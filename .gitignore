@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+data/
+.venv/
+__pycache__/
+swing-capture-debug.apk
+.build/
+ios/*.xcodeproj/
+/*.pdf
+.DS_Store

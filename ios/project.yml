@@ -1,0 +1,32 @@
+name: SwingCapture
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  SwingCapture:
+    type: application
+    platform: iOS
+    sources: [App, Core]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.anishmanchanda.swingcapture
+        DEVELOPMENT_TEAM: YRTAZ9C9X3
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Swing Capture
+        NSCameraUsageDescription: Films your range session and saves each swing as a clip.
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeRight]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true

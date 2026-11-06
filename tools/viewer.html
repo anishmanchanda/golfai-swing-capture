@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swing Viewer</title>
+<style>
+  :root { --bg:#fff; --fg:#17231d; --muted:#5d6b64; --line:#d5dcd8; --accent:#14532d; --clip:#bbdec8; --mark:#b45309; --panel:#f3f6f4; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111614; --fg:#e8eeea; --muted:#9aa8a1; --line:#2c3531; --accent:#6fcf97; --clip:#2b5a3f; --mark:#f0a64a; --panel:#1a211e; } }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--fg); font:15px/1.45 system-ui,sans-serif; }
+  main { max-width:1100px; margin:auto; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  p { margin:0 0 12px; color:var(--muted); }
+  label { display:inline-block; margin:0 16px 8px 0; font-weight:600; }
+  input[type=file] { display:block; font-weight:400; margin-top:4px; }
+  .stage { position:relative; background:#000; margin-top:8px; }
+  video { display:block; width:100%; max-height:62vh; }
+  #badge { position:absolute; top:10px; left:10px; padding:4px 10px; border-radius:6px; background:rgba(0,0,0,.72); color:#fff; font-weight:600; display:none; }
+  #track { position:relative; height:34px; background:var(--panel); border:1px solid var(--line); margin-top:8px; cursor:pointer; }
+  .clip { position:absolute; top:0; bottom:0; background:var(--clip); }
+  .mark { position:absolute; top:0; bottom:0; width:2px; background:var(--mark); }
+  #now { position:absolute; top:0; bottom:0; width:2px; background:var(--fg); pointer-events:none; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-variant-numeric:tabular-nums; }
+  .scroll { overflow-x:auto; }
+  th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-weight:600; }
+  tr.active { background:var(--panel); }
+  button { font:inherit; padding:2px 6px; border:1px solid var(--line); border-radius:4px; background:var(--panel); color:var(--fg); cursor:pointer; }
+  #summary { margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Swing Viewer</h1>
+  <p>Open a session video and its <code>result.json</code>. Left and right arrow keys step one frame.</p>
+  <label>Session video <input type="file" id="videoFile" accept="video/*"></label>
+  <label>Result file <input type="file" id="resultFile" accept=".json,application/json"></label>
+  <div class="stage"><video id="video" controls muted playsinline></video><div id="badge"></div></div>
+  <div id="track" aria-label="Session timeline"><div id="now"></div></div>
+  <div id="summary"></div>
+  <div class="scroll"><table id="swings" hidden></table></div>
+</main>
+<script>
+const EVENTS = ['address','toe_up','mid_backswing','top','mid_downswing','impact','mid_follow_through','finish'];
+const SHORT = {address:'Address',toe_up:'Toe-up',mid_backswing:'Mid-back',top:'Top',mid_downswing:'Mid-down',impact:'Impact',mid_follow_through:'Mid-through',finish:'Finish'};
+const video = document.getElementById('video');
+const track = document.getElementById('track');
+const now = document.getElementById('now');
+const badge = document.getElementById('badge');
+const table = document.getElementById('swings');
+let result = null;
+
+const seconds = ms => (ms / 1000).toFixed(2);
+const durationMs = () => (result && result.duration_ms) || (video.duration * 1000) || 1;
+const seek = ms => { video.currentTime = ms / 1000; };
+
+document.getElementById('videoFile').onchange = e => {
+  if (e.target.files[0]) { video.src = URL.createObjectURL(e.target.files[0]); }
+};
+document.getElementById('resultFile').onchange = async e => {
+  if (!e.target.files[0]) return;
+  try { show(JSON.parse(await e.target.files[0].text())); }
+  catch (err) { document.getElementById('summary').textContent = 'Could not read that file: ' + err.message; }
+};
+video.addEventListener('loadedmetadata', draw);
+video.addEventListener('timeupdate', update);
+track.onclick = e => { const r = track.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * durationMs()); };
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault(); video.pause();
+  video.currentTime += (e.key === 'ArrowRight' ? 1 : -1) / ((result && result.fps) || 30);
+});
+
+function show(data) {
+  if (!Array.isArray(data.swings)) throw new Error('no swings list');
+  result = data;
+  const d = data.device || {};
+  const bits = [`${data.swings.length} swings`, data.duration_ms ? `${seconds(data.duration_ms)} s of video` : null, d.model,
+    d.fps_processed != null ? `pose ${d.fps_processed} fps` : null, d.battery_used_pct != null ? `battery ${d.battery_used_pct}%` : null,
+    d.uploaded_mb != null ? `uploaded ${d.uploaded_mb} of ${d.full_video_mb} MB` : null];
+  document.getElementById('summary').textContent = bits.filter(Boolean).join(' · ');
+  table.hidden = false;
+  table.replaceChildren();
+  const head = table.insertRow();
+  ['#', 'Clip (s)', 'View', 'Hand', 'Tempo', ...EVENTS.map(n => SHORT[n])].forEach(t => { const th = document.createElement('th'); th.textContent = t; head.append(th); });
+  data.swings.forEach(s => {
+    const row = table.insertRow(); row.dataset.id = s.swing_id;
+    row.insertCell().textContent = s.swing_id;
+    row.insertCell().textContent = `${seconds(s.start_ms)}–${seconds(s.end_ms)}`;
+    row.insertCell().textContent = s.view || '—';
+    row.insertCell().textContent = s.handedness || '—';
+    row.insertCell().textContent = s.tempo != null ? s.tempo.toFixed(1) : '—';
+    EVENTS.forEach(n => {
+      const cell = row.insertCell(), ms = (s.events_ms || {})[n];
+      if (ms == null) { cell.textContent = '—'; return; }
+      const b = document.createElement('button'); b.textContent = seconds(ms); b.onclick = () => seek(ms); cell.append(b);
+    });
+  });
+  draw();
+}
+
+function draw() {
+  track.querySelectorAll('.clip,.mark').forEach(n => n.remove());
+  if (!result) return;
+  const pct = ms => (ms / durationMs() * 100) + '%';
+  result.swings.forEach(s => {
+    const c = document.createElement('div'); c.className = 'clip'; c.style.left = pct(s.start_ms);
+    c.style.width = ((s.end_ms - s.start_ms) / durationMs() * 100) + '%'; c.title = `Swing ${s.swing_id}`; track.append(c);
+    const impact = (s.events_ms || {}).impact;
+    if (impact != null) { const m = document.createElement('div'); m.className = 'mark'; m.style.left = pct(impact); track.append(m); }
+  });
+}
+
+function update() {
+  const ms = video.currentTime * 1000;
+  now.style.left = (ms / durationMs() * 100) + '%';
+  const s = result && result.swings.find(x => ms >= x.start_ms && ms <= x.end_ms);
+  table.querySelectorAll('tr').forEach(r => r.classList.toggle('active', !!s && r.dataset.id == s.swing_id));
+  if (!s) { badge.style.display = 'none'; return; }
+  const passed = EVENTS.filter(n => (s.events_ms || {})[n] != null && (s.events_ms)[n] <= ms);
+  badge.textContent = `Swing ${s.swing_id}` + (passed.length ? ' · ' + SHORT[passed[passed.length - 1]] : '');
+  badge.style.display = 'block';
+}
+</script>
+</body>
+</html>
