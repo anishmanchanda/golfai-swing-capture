@@ -103,3 +103,14 @@ Normal speed, six reviewed videos plus unreviewed ref09 (31 clips). 0 clips lost
 | **Total** | **451 to 458** | **13 of 17** | **4** | **15** | **7 of 25** |
 
 8 of the 15 new clips match no flagged miss and are unverified. Replay on saved pose predicted 5 of 25 found and rory40 3:08 caught; live, 7 were found and 3:08 was not.
+
+## GolfPose club detector test (8 Nov)
+
+GolfPose's small YOLOX-s golfer and club detector, rebuilt in `tools/golfpose_yolox.py`, run on golfer crops at a 0.1 score threshold: 10 frames from each of the 17 flagged false clips and 18 random real clips. Measured, not tuned.
+
+| | Frames with a club | Frames with a golfer |
+|---|---|---|
+| False clips | 42 of 170 (25%) | 62 of 170 |
+| Real clips | 61 of 180 (34%) | 87 of 180 |
+
+It finds golfers near the camera but rarely the club, and misses small far-away golfers. It can't filter false clips as it is. Fine-tuning it on range footage, with ClubheadDB or Roboflow's club-head frames, is the route if the club is needed. About 110–210 ms a frame on this Mac's CPU, so it isn't real-time, but checking only candidate swings could fit.

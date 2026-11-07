@@ -75,7 +75,7 @@ async function show() {
   if (!s) { $("status").textContent = "Nothing to review"; return; }
   const done = items.filter(x => x.status !== "pending").length;
   $("status").textContent = `Swing ${s.swing_id} · ${at + 1} of ${items.length} · ${done} reviewed · ${s.status}`;
-  $("note").textContent = s.in_order ? "" : "SwingNet's own picks were out of order, so these were forced into order. Check them closely.";
+  $("note").textContent = s.in_order ? "" : "Times put in order automatically. Low-confidence events (orange numbers) may still be wrong.";
   $("grid").replaceChildren(...EVENTS.map((e, i) => {
     const f = document.createElement("figure");
     const conf = s.confidence[e];
