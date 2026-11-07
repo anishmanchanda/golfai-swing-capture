@@ -56,16 +56,6 @@ adb install -r -g app\build\outputs\apk\debug\app-debug.apk
 
 **Pass:** tests pass and the app opens. Pick a label for this phone in the form `android-<model>`, such as `android-a55`, and use it below.
 
-## Test 1: Camera buffer check (2 minutes)
-
-Hold the phone sideways with the charging port on the right. In **Swing Capture**, press **Start**, wait 10 seconds, wave at the camera, press **Test clip** about a second later, then press **Stop**.
-
-```powershell
-python tools/run_android.py pull <label>
-```
-
-**Pass:** `data/camera/<label>/s.../clips/test_001.mp4` shows the wave and plays the right way up.
-
 ## Test 2: Video runs
 
 Download the videos, about 2.7 GB:
@@ -115,6 +105,8 @@ python tools/run_android.py pull <label>
 **Report:** battery start and end, temperature start and peak, the highest `thermal_status`, frames dropped, and clips lost, all from `telemetry.csv`.
 
 The app's temperature column may lag: on the A51 it read 29.1°C while the system read up to 30.1°C. `battery_after_camera.txt` holds the system's reading right after you plug in, so compare the two.
+
+Also open one clip from `data/camera/<label>/`. It should play the right way up and start before the golfer begins the swing, which checks the camera's video memory (M3).
 
 Filming a screen tests heat and speed, not swing accuracy.
 
