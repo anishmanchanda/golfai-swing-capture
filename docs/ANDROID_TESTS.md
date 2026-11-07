@@ -2,9 +2,19 @@
 
 **Goal:** find out whether the app works on this Android phone: how fast pose runs, whether it finds the same swings as the iPad, and whether it gets too hot in 30 minutes of filming. It's the first test on a phone that might count as mid-range, which requirement M6 asks for.
 
+**Use branch `swing-rule-v5`.** The swing rule changed on 7 Nov (see [DETECTOR_V2.md](DETECTOR_V2.md)), and the iPad results to compare with are in `results/ipad_v4/`. If you have local fixes, such as decoder or speed changes for your phone, commit them on a branch made from `swing-rule-v5` before building, and list them in your notes.
+
+```powershell
+git fetch origin
+```
+
+```powershell
+git switch swing-rule-v5
+```
+
 Only a Samsung A51 has been tried so far. It reached 3.9 pose fps and found 3 of the 6 swings the laptop found in the same 4 minutes, so a low pose rate here is a real possibility, not a surprise.
 
-Time needed: about 1 hour of setup and download, then up to 3 hours of video running by itself, plus a 30-minute camera test. Phone storage: at least 2 GB free. PC storage: about 8 GB. No emulator is needed.
+Time needed: about 1 hour of setup and download, then up to 3 hours of video running by itself, plus a 30-minute camera test and about 1 hour 40 minutes of watching review videos. Phone storage: at least 2 GB free. PC storage: about 10 GB. No emulator is needed.
 
 ## Setup on Windows
 
@@ -46,16 +56,6 @@ adb install -r -g app\build\outputs\apk\debug\app-debug.apk
 
 **Pass:** tests pass and the app opens. Pick a label for this phone in the form `android-<model>`, such as `android-a55`, and use it below.
 
-## Test 1: Camera buffer check (2 minutes)
-
-Hold the phone sideways with the charging port on the right. In **Swing Capture**, press **Start**, wait 10 seconds, wave at the camera, press **Test clip** about a second later, then press **Stop**.
-
-```powershell
-python tools/run_android.py pull <label>
-```
-
-**Pass:** `data/camera/<label>/s.../clips/test_001.mp4` shows the wave and plays the right way up.
-
 ## Test 2: Video runs
 
 Download the videos, about 2.7 GB:
@@ -84,10 +84,10 @@ A rerun skips finished videos. An unfinished video is printed as `INCOMPLETE`, a
 Compare with the iPad, video by video:
 
 ```powershell
-python tools/compare_results.py results/ipad/lefty16/result.json results/<label>/lefty16/result.json
+python tools/compare_results.py results/ipad_v4/lefty16/result.json results/<label>/lefty16/result.json
 ```
 
-This compares devices only. Plugged-in heat and battery numbers here don't count towards M6.
+Repeat for `pro27`, `hcp15`, `korda24`, `rory40` and `raw44`. The iPad found 39, 77, 58, 57, 76 and 151 clips. This compares devices only. Plugged-in heat and battery numbers here don't count towards M6.
 
 ## Test 3: 30-minute heat test (M6)
 
@@ -105,6 +105,8 @@ python tools/run_android.py pull <label>
 **Report:** battery start and end, temperature start and peak, the highest `thermal_status`, frames dropped, and clips lost, all from `telemetry.csv`.
 
 The app's temperature column may lag: on the A51 it read 29.1°C while the system read up to 30.1°C. `battery_after_camera.txt` holds the system's reading right after you plug in, so compare the two.
+
+Also open one clip from `data/camera/<label>/`. It should play the right way up and start before the golfer begins the swing, which checks the camera's video memory (M3).
 
 Filming a screen tests heat and speed, not swing accuracy.
 
@@ -131,6 +133,48 @@ adb shell am start -S -n golfai.capture/.MainActivity --es video /sdcard/Android
 Stop the server after 3 minutes and restart it 5 minutes later.
 
 **Pass:** `pending_uploads` in `telemetry.csv` rises during the outage and returns to 0, and `data/uploads` has one playable file per clip.
+
+## Test 5: Review by eye
+
+This shows whether this phone's clips are real swings and which swings it missed, which the runner can't tell you. Do it for each finished video, starting with `lefty16`. It takes about 1 hour 40 minutes across all 6 videos with leftovers at 2x, and you can split it up.
+
+Install what it needs:
+
+```powershell
+python -m pip install opencv-python numpy
+```
+
+```powershell
+winget install Gyan.FFmpeg
+```
+
+Make the two videos, using the label from the night run:
+
+```powershell
+python tools/make_review.py lefty16 <label>
+```
+
+They appear in `data/sessions/lefty16/<label>/review/`. The clip number and original video time are printed at the top of every frame.
+
+| File | Question | What to note |
+|---|---|---|
+| `clips.mp4` | Does each clip contain a swing? | `clip 7: no swing`, or `clip 12: cut off` |
+| `leftovers.mp4` | Is there any swing the app missed? Watch at 2x | `03:39: missed swing` |
+
+- **Practice swing:** counts as a swing.
+- **Waggle or small rehearsal:** doesn't count. A clip with only that is `no swing`.
+- **Cut off:** the clip misses the start of the swing or the finish.
+- **Not sure:** say `unsure`. Don't guess.
+
+Check it yourself; Claude can't watch video for you here. Save your notes as `results/<label>/<video>/review.txt`. If nothing's wrong, write `all fine`.
+
+```text
+clip 7: no swing
+clip 12: cut off
+03:39: missed swing
+```
+
+This gives swings captured, swings missed and false clips. It can't measure timing error, and it isn't blind labelling, because you're checking the app's own output.
 
 ## Send the results back
 

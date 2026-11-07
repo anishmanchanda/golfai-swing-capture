@@ -36,7 +36,12 @@ for item in "$@"; do
     # iOS's "available" space includes what it may not clear in time: beginner seems to have run out at 16 min, starting with 36 MB really free.
     # 1 GB leaves room for the clips: raw44, the busiest, made 132 of about 5 MB in 44 minutes.
     need=$(( $(stat -f %z "data/sessions/$name/video.mp4") + 1000000000 ))
-    free=$(ideviceinfo -u "$device" -q com.apple.disk_usage 2>/dev/null | awk '/^AmountDataAvailable/ {print $2}')
+    # Space freed by the last video takes a while to show (675 MB read just after, 1651 MB moments later), so wait for it.
+    for _ in $(seq 1 10); do
+        free=$(ideviceinfo -u "$device" -q com.apple.disk_usage 2>/dev/null | awk '/^AmountDataAvailable/ {print $2}')
+        { [ -z "$free" ] || [ "$free" -ge "$need" ]; } && break
+        sleep 30
+    done
     if [ -n "$free" ] && [ "$free" -lt "$need" ]; then
         echo "$(date +%H:%M:%S) $name: skipped, $((free / 1000000)) MB free and it needs $((need / 1000000)) MB"
         continue

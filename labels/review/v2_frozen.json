@@ -1,0 +1,2 @@
+{"_about":"Rule v2 values, frozen after tuning on lefty16, pro27, rory40 and before hcp15 and korda24 were scored.",
+ "minRise":0.5,"riseWindowMs":1500,"settleBand":0.1,"topNearFraction":0.85,"minBackswingMs":250,"maxBackswingMs":4000,"maxDownswingMs":700,"minDownSpeed":2.5,"impactBand":0.2,"reversalFraction":0.6,"maxHipShift":0.8,"maxGapMs":500,"minFollowRise":0.8,"followWaitMs":1200,"relaxedRise":0.3,"minUpright":0.65,"gapMinRise":1.0}

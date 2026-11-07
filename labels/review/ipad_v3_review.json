@@ -1,0 +1,9 @@
+{
+  "_about": "Owner's by-eye second pass over the v3 iPad run. Not blind. false_clips = v3 clip numbers with no real swing. unsure_clips = v3 clips the owner doubts. dropped_real = old-run clips v3 lost that are real swings. dropped_unsure = old-run clips the owner can't call. missed = original-video times with a swing and no clip. missed_unsure = flagged with doubt. lefty16 'all good' covers only its new and dropped clips.",
+  "lefty16": {"false_clips": [], "unsure_clips": [], "dropped_real": [], "dropped_unsure": [], "missed": [], "missed_unsure": []},
+  "pro27": {"false_clips": [7], "unsure_clips": [63], "dropped_real": [], "dropped_unsure": [], "missed": [], "missed_unsure": []},
+  "hcp15": {"false_clips": [39, 48, 56], "unsure_clips": [], "dropped_real": [], "dropped_unsure": [{"old_clip": 9, "at": "2:40"}, {"old_clip": 29, "at": "6:41"}], "missed": [], "missed_unsure": []},
+  "korda24": {"false_clips": [3, 5, 8, 19, 39, 42], "unsure_clips": [], "dropped_real": [{"old_clip": 2, "at": "0:34"}], "dropped_unsure": [], "missed": [], "missed_unsure": []},
+  "rory40": {"false_clips": [35], "unsure_clips": [], "dropped_real": [{"old_clip": 36, "at": "22:38"}], "dropped_unsure": [], "missed": ["0:03", "0:18", "0:35", "3:08", "6:08", "10:01", "17:34", "18:04", "22:39", "28:30", "34:34"], "missed_unsure": ["4:38"], "note": "Lighter swings for nearby shots still count as swings. 3:08: held the club up, then released."},
+  "raw44": {"false_clips": [70, 91, 94, 130, 139, 142], "unsure_clips": [], "dropped_real": [], "dropped_unsure": [], "missed": ["8:44", "9:22", "12:33", "18:49", "22:59", "23:43", "27:00", "30:08", "35:29", "35:42", "42:29", "43:08", "43:52"], "missed_unsure": [], "note": "False clips are the golfer placing a ball on the tee."}
+}

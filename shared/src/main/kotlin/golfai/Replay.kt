@@ -8,10 +8,10 @@ import java.io.File
  * Doesn't simulate phone speed. Final numbers must come from the phone.
  */
 fun main(args: Array<String>) {
-    require(args.size in 2..3) { "usage: replay <landmarks.csv> <result.json> [speedWindowMs,stillSpeed,addressStillMs]" }
+    require(args.size in 2..3) { "usage: replay <landmarks.csv> <result.json> [speedWindowMs,stillSpeed]" }
     val session = readLandmarks(File(args[0]))
     val settings = args.getOrNull(2)?.split(",")?.let {
-        Settings(speedWindowMs = it[0].toLong(), stillSpeed = it[1].toDouble(), addressStillMs = it[2].toLong())
+        Settings(speedWindowMs = it[0].toLong(), stillSpeed = it[1].toDouble())
     } ?: Settings()
     File(args[1]).writeText(replay(session, settings).toJson())
 }
