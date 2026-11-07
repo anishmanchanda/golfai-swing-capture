@@ -1,0 +1,164 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event Review</title>
+<style>
+:root{--bg:#fff;--fg:#17201a;--dim:#5f6b63;--line:#d6dcd7;--on:#14653a;--warn:#a13d12}
+@media (prefers-color-scheme:dark){:root{--bg:#141815;--fg:#e8ece9;--dim:#9aa59e;--line:#333b35;--on:#6fcf97;--warn:#f0a070}}
+*{box-sizing:border-box}
+body{margin:0;padding:12px 16px;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:10px}
+h1{font-size:16px;margin:0}
+input,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+button{cursor:pointer}
+#status{font-weight:600}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:700px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure{margin:0;border:2px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer}
+figure.sel{border-color:var(--on)}
+figure.moved figcaption b{color:var(--on)}
+figure.none canvas{opacity:.15}
+canvas{width:100%;display:block;background:#000}
+figcaption{padding:3px 6px;font:12px ui-monospace,monospace}
+figcaption i{float:right;font-style:normal;color:var(--dim)}
+figcaption i.low{color:var(--warn)}
+#help{color:var(--dim);font-size:13px;margin-top:10px}
+#note{color:var(--warn);min-height:20px;margin:6px 0}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font:12px ui-monospace,monospace}
+</style>
+<header>
+  <h1>Event Review</h1>
+  <label>Run folder <input type="file" id="folder" webkitdirectory multiple></label>
+  <button id="save">Save JSON</button>
+  <span id="status">Choose a run folder holding swingnet.json, result.json and clips/</span>
+</header>
+<div id="note"></div>
+<div id="grid"></div>
+<p id="help">
+  <kbd>1</kbd>–<kbd>8</kbd> pick an event · <kbd>←</kbd> <kbd>→</kbd> move it one frame · <kbd>Shift</kbd>+arrows 5 frames · <kbd>D</kbd> event didn't happen<br>
+  <kbd>Enter</kbd> accept and go on · <kbd>X</kbd> no swing in this clip · <kbd>U</kbd> can't judge · <kbd>Backspace</kbd> previous swing · Least certain swings come first.
+</p>
+<video id="v" muted playsinline hidden></video>
+<script>
+// Proposals are SwingNet's and may be wrong. What a person changes is kept, so the export shows how often proposals were corrected.
+const EVENTS = ["address", "toe_up", "mid_backswing", "top", "mid_downswing", "impact", "mid_follow_through", "finish"];
+const $ = id => document.getElementById(id);
+const v = $("v");
+let session = "", items = [], at = 0, sel = 0, token = 0;
+
+const certainty = s => EVENTS.reduce((m, e) => Math.min(m, s.confidence[e]), 1) + (s.in_order ? 1 : 0);
+const key = () => "event-review:" + session;
+function persist() { try { localStorage.setItem(key(), JSON.stringify(items.map(({ swing_id, status, events_ms }) => ({ swing_id, status, events_ms })))); } catch {} }
+
+function seek(t) {
+  return new Promise(resolve => {
+    v.addEventListener("seeked", resolve, { once: true });
+    v.currentTime = Math.max(0, Math.min(t, (v.duration || t) - 0.001));
+  });
+}
+
+async function draw(i) {
+  const s = items[at], c = document.querySelectorAll("canvas")[i], ms = s.events_ms[EVENTS[i]];
+  const fig = c.parentElement;
+  fig.classList.toggle("none", ms === null);
+  fig.classList.toggle("moved", ms !== s.proposed_ms[EVENTS[i]]);
+  fig.querySelector("b").textContent = ms === null ? "didn't happen" : `${(ms - s.start_ms) / 1000}s`;
+  if (ms === null) return;
+  await seek((Math.round((ms - s.start_ms) * s.fps / 1000) + 0.5) / s.fps);
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext("2d").drawImage(v, 0, 0);
+}
+
+async function show() {
+  const mine = ++token;
+  const s = items[at];
+  if (!s) { $("status").textContent = "Nothing to review"; return; }
+  const done = items.filter(x => x.status !== "pending").length;
+  $("status").textContent = `Swing ${s.swing_id} · ${at + 1} of ${items.length} · ${done} reviewed · ${s.status}`;
+  $("note").textContent = s.in_order ? "" : "Proposed events are out of order";
+  $("grid").replaceChildren(...EVENTS.map((e, i) => {
+    const f = document.createElement("figure");
+    const conf = s.confidence[e];
+    f.innerHTML = `<canvas></canvas><figcaption>${i + 1} ${e}<i class="${conf < 0.3 ? "low" : ""}">${conf.toFixed(2)}</i><br><b></b></figcaption>`;
+    f.className = i === sel ? "sel" : "";
+    f.onclick = () => pick(i);
+    return f;
+  }));
+  v.src = s.url;
+  await new Promise(r => v.addEventListener("loadedmetadata", r, { once: true }));
+  for (let i = 0; i < 8 && mine === token; i++) await draw(i);
+}
+
+function pick(i) {
+  sel = i;
+  document.querySelectorAll("figure").forEach((f, n) => f.classList.toggle("sel", n === i));
+}
+
+function nudge(frames) {
+  const s = items[at], e = EVENTS[sel];
+  const base = s.events_ms[e] ?? s.proposed_ms[e];
+  const frame = Math.round((base - s.start_ms) * s.fps / 1000) + frames;
+  s.events_ms[e] = Math.max(s.start_ms, Math.round(s.start_ms + frame / s.fps * 1000));
+  persist();
+  draw(sel);
+}
+
+function finish(status) {
+  items[at].status = status;
+  persist();
+  if (at < items.length - 1) { at++; sel = 0; show(); } else { $("status").textContent = "All reviewed. Press Save JSON."; }
+}
+
+async function open(files) {
+  const byName = name => files.find(f => (f.webkitRelativePath || f.name).endsWith(name));
+  const net = JSON.parse(await byName("swingnet.json").text());
+  const result = JSON.parse(await byName("result.json").text());
+  session = result.video || "session";
+  const clips = Object.fromEntries(result.swings.map(s => [s.swing_id, s]));
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(key())) || []; } catch {}
+  items = net.swings.flatMap(n => {
+    const r = clips[n.swing_id], file = r && byName(r.clip);
+    if (!file) return [];
+    const old = saved.find(x => x.swing_id === n.swing_id);
+    return [{ ...n, start_ms: r.start_ms, end_ms: r.end_ms, url: URL.createObjectURL(file), proposed_ms: n.events_ms, events_ms: old ? old.events_ms : { ...n.events_ms }, status: old ? old.status : "pending" }];
+  }).sort((a, b) => certainty(a) - certainty(b));
+  at = Math.max(0, items.findIndex(x => x.status === "pending"));
+  sel = 0;
+  await show();
+}
+
+function exportJson() {
+  const swings = items.slice().sort((a, b) => a.swing_id - b.swing_id).map(s => ({
+    swing_id: s.swing_id, status: s.status, events_ms: s.events_ms, proposed_ms: s.proposed_ms,
+    changed: EVENTS.filter(e => s.events_ms[e] !== s.proposed_ms[e]),
+  }));
+  const data = { video: session, method: "AI-proposed (SwingNet), human-reviewed; not blind", swings };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  a.download = session.replace(/\.[^.]+$/, "") + ".reviewed.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  return data;
+}
+
+addEventListener("keydown", e => {
+  if (!items.length || e.target.tagName === "INPUT" && e.target.type !== "file") return;
+  const digit = /^Digit([1-8])$/.exec(e.code);
+  let used = true;
+  if (digit) pick(digit[1] - 1);
+  else if (e.code === "ArrowLeft") nudge(e.shiftKey ? -5 : -1);
+  else if (e.code === "ArrowRight") nudge(e.shiftKey ? 5 : 1);
+  else if (e.code === "KeyD") { items[at].events_ms[EVENTS[sel]] = null; persist(); draw(sel); }
+  else if (e.code === "Enter") finish("accepted");
+  else if (e.code === "KeyX") finish("no_swing");
+  else if (e.code === "KeyU") finish("unsure");
+  else if (e.code === "Backspace" && at > 0) { at--; sel = 0; show(); }
+  else used = false;
+  if (used) e.preventDefault();
+});
+
+$("folder").onchange = e => open([...e.target.files]);
+$("save").onclick = exportJson;
+window.reviewTest = { open, exportJson, get items() { return items; }, get at() { return at; } };
+</script>
