@@ -1,0 +1,178 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swing Marker</title>
+<style>
+:root{--bg:#fff;--fg:#17201a;--dim:#5f6b63;--line:#d6dcd7;--on:#14653a;--warn:#a13d12;--hit:#e6f1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#141815;--fg:#e8ece9;--dim:#9aa59e;--line:#333b35;--on:#6fcf97;--warn:#f0a070;--hit:#1f2c24}}
+*{box-sizing:border-box}
+body{margin:0;padding:12px 16px;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}
+h1{font-size:16px;margin:0}
+input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+button{cursor:pointer}
+input[type=number]{width:70px}
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(300px,2fr);gap:16px}
+@media (max-width:800px){main{grid-template-columns:1fr}}
+video{width:100%;max-height:68vh;background:#000;display:block}
+#now{font:600 15px ui-monospace,monospace;margin:6px 0}
+#help{color:var(--dim);font-size:13px}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font:12px ui-monospace,monospace}
+table{border-collapse:collapse;width:100%;font:13px ui-monospace,monospace}
+td,th{padding:2px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.t{cursor:pointer;color:var(--on)}
+td.no{color:var(--dim)}
+td.unset{color:var(--warn)}
+#swings{max-height:24vh;overflow:auto;margin-bottom:8px}
+#swings div{padding:3px 6px;cursor:pointer;border-bottom:1px solid var(--line)}
+#swings div.cur{background:var(--hit);font-weight:600}
+#warn{color:var(--warn);min-height:20px;font-size:13px}
+</style>
+<header>
+  <h1>Swing Marker</h1>
+  <input type="file" id="file" accept="video/*" aria-label="Video file">
+  <label>fps <input type="number" id="fps" value="30" min="1" step="any"></label>
+  <label>Speed <select id="speed"><option>0.25<option>0.5<option selected>1<option>2<option>4</select></label>
+  <button id="save">Save JSON</button>
+  <button id="del">Delete swing</button>
+</header>
+<main>
+  <section>
+    <video id="v" controls tabindex="-1"></video>
+    <div id="now">Open a video to begin</div>
+    <p id="help">
+      <kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> one frame · <kbd>Shift</kbd>+arrows 1 s · <kbd>↑</kbd> <kbd>↓</kbd> 10 s<br>
+      <kbd>N</kbd> new swing · <kbd>S</kbd> start · <kbd>E</kbd> end · <kbd>1</kbd>–<kbd>8</kbd> mark event here · <kbd>Shift</kbd>+<kbd>1</kbd>–<kbd>8</kbd> event didn't happen · <kbd>0</kbd> then a digit clears it<br>
+      <kbd>P</kbd> shot or practice · <kbd>[</kbd> <kbd>]</kbd> previous or next swing
+    </p>
+  </section>
+  <section>
+    <div id="swings"></div>
+    <div id="warn"></div>
+    <table id="events"></table>
+  </section>
+</main>
+<script>
+// Marks each swing's start, end and 8 events by hand (P3). It never loads the app's results, so they can't influence the marks.
+// A time is a whole frame's start; null means the event didn't happen in this swing; a missing key means not marked yet.
+const EVENTS = ["address", "toe_up", "mid_backswing", "top", "mid_downswing", "impact", "mid_follow_through", "finish"];
+const REQUIRED = ["address", "top", "impact"];
+const $ = id => document.getElementById(id);
+const v = $("v");
+let name = "", swings = [], cur = -1, clearing = false;
+
+const fps = () => Number($("fps").value) || 30;
+const frameNow = () => Math.floor(v.currentTime * fps() + 1e-3);
+const msNow = () => Math.round(frameNow() / fps() * 1000);
+const clock = ms => { const s = ms / 1000; return `${Math.floor(s / 60)}:${(s % 60).toFixed(3).padStart(6, "0")}`; };
+const seekMs = ms => { v.pause(); v.currentTime = (Math.round(ms * fps() / 1000) + 0.5) / fps(); };
+const stepFrames = n => { v.pause(); v.currentTime = Math.max(0, (frameNow() + n + 0.5) / fps()); };
+const key = () => "swing-marker:" + name;
+
+function problems(s) {
+  const out = [];
+  for (const e of REQUIRED) if (s.events_ms[e] === null || s.events_ms[e] === undefined) out.push(`needs ${e}`);
+  if (s.start_ms === undefined) out.push("needs start");
+  if (s.end_ms === undefined) out.push("needs end");
+  const times = [s.start_ms, ...EVENTS.map(e => s.events_ms[e]), s.end_ms].filter(t => t !== undefined && t !== null);
+  if (times.some((t, i) => i && t < times[i - 1])) out.push("times out of order");
+  return out;
+}
+
+function persist() { try { localStorage.setItem(key(), JSON.stringify({ fps: fps(), swings })); } catch {} }
+
+function render() {
+  const s = swings[cur];
+  $("swings").replaceChildren(...swings.map((x, i) => {
+    const row = document.createElement("div");
+    const marked = EVENTS.filter(e => e in x.events_ms).length;
+    row.textContent = `#${x.swing_id} ${x.start_ms === undefined ? "no start" : clock(x.start_ms)} · ${marked}/8 · ${x.shot ? "shot" : "practice"}${problems(x).length ? " · !" : ""}`;
+    row.className = i === cur ? "cur" : "";
+    row.onclick = () => { cur = i; if (x.start_ms !== undefined) seekMs(x.start_ms); render(); };
+    return row;
+  }));
+  $("warn").textContent = s ? problems(s).join(", ") : "Press N at a new swing";
+  $("events").replaceChildren();
+  if (!s) return;
+  const rows = [["S", "start", s.start_ms], ...EVENTS.map((e, i) => [String(i + 1), e, s.events_ms[e]]), ["E", "end", s.end_ms]];
+  for (const [k, label, t] of rows) {
+    const tr = $("events").insertRow();
+    tr.insertCell().textContent = k;
+    tr.insertCell().textContent = label;
+    const c = tr.insertCell();
+    if (t === undefined) { c.textContent = "not marked"; c.className = "unset"; }
+    else if (t === null) { c.textContent = "didn't happen"; c.className = "no"; }
+    else { c.textContent = clock(t); c.className = "t"; c.onclick = () => seekMs(t); }
+  }
+}
+
+function changed() { persist(); render(); }
+
+function newSwing() {
+  swings.push({ swing_id: swings.length ? swings[swings.length - 1].swing_id + 1 : 1, shot: true, events_ms: {} });
+  cur = swings.length - 1;
+  changed();
+}
+
+function openFile(file) {
+  name = file.name;
+  if (v.src) URL.revokeObjectURL(v.src);
+  v.src = URL.createObjectURL(file);
+  swings = []; cur = -1;
+  try {
+    const saved = JSON.parse(localStorage.getItem(key()));
+    if (saved) { swings = saved.swings; $("fps").value = saved.fps; cur = swings.length - 1; }
+  } catch {}
+  render();
+}
+
+function exportJson() {
+  const data = { video: name, fps: fps(), duration_ms: Math.round((v.duration || 0) * 1000), marked_by_hand: true, swings };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  a.download = name.replace(/\.[^.]+$/, "") + ".labels.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  return data;
+}
+
+addEventListener("keydown", e => {
+  if (["INPUT", "SELECT"].includes(e.target.tagName) && e.target.type !== "file") return;
+  const s = swings[cur];
+  const digit = /^Digit([0-8])$/.exec(e.code);
+  let used = true;
+  if (e.code === "Space") v.paused ? v.play() : v.pause();
+  else if (e.code === "ArrowLeft") stepFrames(e.shiftKey ? -Math.round(fps()) : -1);
+  else if (e.code === "ArrowRight") stepFrames(e.shiftKey ? Math.round(fps()) : 1);
+  else if (e.code === "ArrowUp") stepFrames(Math.round(fps()) * 10);
+  else if (e.code === "ArrowDown") stepFrames(-Math.round(fps()) * 10);
+  else if (e.code === "KeyN") newSwing();
+  else if (e.code === "BracketLeft" && cur > 0) { cur--; render(); }
+  else if (e.code === "BracketRight" && cur < swings.length - 1) { cur++; render(); }
+  else if (!s) used = false;
+  else if (e.code === "KeyS") { s.start_ms = msNow(); changed(); }
+  else if (e.code === "KeyE") { s.end_ms = msNow(); changed(); }
+  else if (e.code === "KeyP") { s.shot = !s.shot; changed(); }
+  else if (digit && digit[1] === "0") clearing = true;
+  else if (digit) {
+    const event = EVENTS[digit[1] - 1];
+    if (clearing) delete s.events_ms[event];
+    else s.events_ms[event] = e.shiftKey ? null : msNow();
+    clearing = false;
+    changed();
+  } else used = false;
+  if (used) e.preventDefault();
+});
+
+v.addEventListener("timeupdate", () => { $("now").textContent = `${clock(msNow())}  frame ${frameNow()}`; });
+v.addEventListener("seeked", () => { $("now").textContent = `${clock(msNow())}  frame ${frameNow()}`; });
+$("file").onchange = e => e.target.files[0] && openFile(e.target.files[0]);
+$("speed").onchange = e => { v.playbackRate = Number(e.target.value); e.target.blur(); };
+$("fps").onchange = persist;
+$("save").onclick = exportJson;
+$("del").onclick = () => {
+  if (cur >= 0 && confirm(`Delete swing #${swings[cur].swing_id}?`)) { swings.splice(cur, 1); cur = swings.length - 1; changed(); }
+};
+window.markerTest = { openFile, exportJson, problems, get swings() { return swings; } };
+render();
+</script>

@@ -85,5 +85,5 @@ The current rule doesn't match this: it needs the hands to rise 0.8 torso after 
 
 Replay on saved iPad pose, measured:
 
-- **Lowering that limit to 0.6** finds 13 of the 25 flagged misses in rory40 and raw44 (5 at 0.8), but adds 10 new korda24 clips. None of those 10 is flagged as a miss. Its last 6 new clips were all false, so these need checking.
+- **Lowering that limit to 0.6** finds 13 of the 25 flagged misses in rory40 and raw44 (5 at 0.8), but adds 10 new korda24 clips. By frame strips, 1 is a real swing and 9 are not, so the limit stays at 0.8.
 - **Rejecting clips with wrists apart doesn't work as one rule.** Median wrist gap above 0.3 torso rejects 9 of 17 false clips and 128 of 433 others, 124 of them in raw44, where the golfer is small. Outside raw44 it rejects 5 of 11 false clips and 4 of 294 others, but a limit chosen after seeing this can't be called proven.
