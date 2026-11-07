@@ -84,10 +84,10 @@ A rerun skips finished videos. An unfinished video is printed as `INCOMPLETE`, a
 Compare with the iPad, video by video:
 
 ```powershell
-python tools/compare_results.py results/ipad/lefty16/result.json results/<label>/lefty16/result.json
+python tools/compare_results.py results/ipad_v4/lefty16/result.json results/<label>/lefty16/result.json
 ```
 
-This compares devices only. Plugged-in heat and battery numbers here don't count towards M6.
+Repeat for `pro27`, `hcp15`, `korda24`, `rory40` and `raw44`. The iPad found 39, 77, 58, 57, 76 and 151 clips. This compares devices only. Plugged-in heat and battery numbers here don't count towards M6.
 
 ## Test 3: 30-minute heat test (M6)
 
