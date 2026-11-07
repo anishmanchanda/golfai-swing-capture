@@ -105,8 +105,25 @@ def propose(model, frames, device):
             logits = model(tensor[i:i + 64].unsqueeze(0).to(device))
             parts.append(torch.softmax(logits, dim=1).cpu().numpy())
     probs = np.concatenate(parts)
-    best = probs[:, :8].argmax(axis=0)
-    return best, probs[best, range(8)]
+    free = probs[:, :8].argmax(axis=0)
+    best = ordered_frames(probs[:, :8])
+    return best, probs[best, range(8)], bool(np.all(free[:-1] <= free[1:]))
+
+
+def ordered_frames(probs):
+    """The most likely frames for the 8 events given that they happen in order. Picking each alone can put them out of order."""
+    logp = np.log(probs + 1e-9)
+    frames, events = logp.shape
+    score = logp[:, 0].copy()
+    back = np.zeros((frames, events), dtype=int)
+    for e in range(1, events):
+        best_so_far = np.maximum.accumulate(score)
+        back[:, e] = [int(np.argmax(score[:i + 1])) for i in range(frames)]
+        score = best_so_far + logp[:, e]
+    path = [int(np.argmax(score))]
+    for e in range(events - 1, 0, -1):
+        path.append(int(back[path[-1], e]))
+    return np.array(path[::-1])
 
 
 def main():
@@ -133,18 +150,30 @@ def main():
         cap.release()
         box = golfer_box(pose, times, s["start_ms"], s["end_ms"], scale)
         frames, fps = read_frames(clip, box)
-        best, conf = propose(model, frames, device)
+        best, conf, free_in_order = propose(model, frames, device)
         out.append({
             "swing_id": s["swing_id"],
             "fps": fps,
             "cropped": box is not None,
             "events_ms": {e: round(s["start_ms"] + int(f) / fps * 1000) for e, f in zip(EVENTS, best)},
             "confidence": {e: round(float(c), 3) for e, c in zip(EVENTS, conf)},
-            "in_order": bool(all(best[i] <= best[i + 1] for i in range(7))),
+            "in_order": free_in_order,  # False: SwingNet's own picks were out of order, so this clip is less trustworthy
         })
     (folder / "swingnet.json").write_text(json.dumps({"source": "SwingNet, CC BY-NC 4.0; proposals, not ground truth", "swings": out}, indent=1))
     print(f"{a.session}/{a.label}: {len(out)} clips, {sum(o['in_order'] for o in out)} with events in order")
 
 
+def self_test():
+    probs = np.full((10, 8), 0.01)
+    for e, f in enumerate([0, 1, 2, 4, 5, 6, 7, 9]):
+        probs[f, e] = 0.5
+    assert list(ordered_frames(probs)) == [0, 1, 2, 4, 5, 6, 7, 9]
+    probs[8, 2] = 0.9  # a confident mid-backswing after impact, as seen on lefty16 swing 7
+    path = ordered_frames(probs)
+    assert all(path[i] <= path[i + 1] for i in range(7)), path
+    assert path[5] == 6 and path[2] == 2, path
+
+
 if __name__ == "__main__":
+    self_test()
     main()

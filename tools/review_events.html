@@ -75,7 +75,7 @@ async function show() {
   if (!s) { $("status").textContent = "Nothing to review"; return; }
   const done = items.filter(x => x.status !== "pending").length;
   $("status").textContent = `Swing ${s.swing_id} · ${at + 1} of ${items.length} · ${done} reviewed · ${s.status}`;
-  $("note").textContent = s.in_order ? "" : "Proposed events are out of order";
+  $("note").textContent = s.in_order ? "" : "SwingNet's own picks were out of order, so these were forced into order. Check them closely.";
   $("grid").replaceChildren(...EVENTS.map((e, i) => {
     const f = document.createElement("figure");
     const conf = s.confidence[e];
@@ -121,7 +121,8 @@ async function open(files) {
     const r = clips[n.swing_id], file = r && byName(r.clip);
     if (!file) return [];
     const old = saved.find(x => x.swing_id === n.swing_id);
-    return [{ ...n, start_ms: r.start_ms, end_ms: r.end_ms, url: URL.createObjectURL(file), proposed_ms: n.events_ms, events_ms: old ? old.events_ms : { ...n.events_ms }, status: old ? old.status : "pending" }];
+    const reviewed = old && old.status !== "pending"; // unreviewed clips always take the latest proposals
+    return [{ ...n, start_ms: r.start_ms, end_ms: r.end_ms, url: URL.createObjectURL(file), proposed_ms: n.events_ms, events_ms: reviewed ? old.events_ms : { ...n.events_ms }, status: reviewed ? old.status : "pending" }];
   }).sort((a, b) => certainty(a) - certainty(b));
   at = Math.max(0, items.findIndex(x => x.status === "pending"));
   sel = 0;
