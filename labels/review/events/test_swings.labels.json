@@ -1,0 +1,436 @@
+{
+  "method": "Marked by hand without seeing proposals or the app's event times. Clip edges come from the app.",
+  "swings": [
+    {
+      "video": "lefty16",
+      "swing_id": 3,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 37300,
+        "toe_up": 37533,
+        "top": 38167,
+        "mid_backswing": 37933,
+        "mid_downswing": 38333,
+        "impact": 38400,
+        "mid_follow_through": 38500,
+        "finish": 38967
+      },
+      "fps": 30.00101057299489,
+      "start_ms": 37300,
+      "end_ms": 38967
+    },
+    {
+      "video": "lefty16",
+      "swing_id": 10,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 194867,
+        "toe_up": 195200,
+        "mid_backswing": 195433,
+        "top": 195833,
+        "mid_downswing": 196067,
+        "impact": 196100,
+        "mid_follow_through": 196167,
+        "finish": 196500
+      },
+      "fps": 30.00101057299489,
+      "start_ms": 194867,
+      "end_ms": 196500
+    },
+    {
+      "video": "lefty16",
+      "swing_id": 25,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 593233,
+        "toe_up": 593500,
+        "mid_backswing": 593767,
+        "top": 594100,
+        "mid_downswing": 594300,
+        "impact": 594367,
+        "mid_follow_through": 594400,
+        "finish": 594700
+      },
+      "fps": 30.00101057299489,
+      "start_ms": 593233,
+      "end_ms": 594700
+    },
+    {
+      "video": "lefty16",
+      "swing_id": 29,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 693767,
+        "toe_up": 694100,
+        "mid_backswing": 694400,
+        "top": 694667,
+        "mid_downswing": 694900,
+        "impact": 694933,
+        "mid_follow_through": 695000,
+        "finish": 695300
+      },
+      "fps": 30.00101057299489,
+      "start_ms": 693767,
+      "end_ms": 695300
+    },
+    {
+      "video": "lefty16",
+      "swing_id": 37,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 930133,
+        "toe_up": 930467,
+        "mid_backswing": 930800,
+        "top": 931033,
+        "mid_downswing": 931200,
+        "impact": 931233,
+        "mid_follow_through": 931300,
+        "finish": 931633
+      },
+      "fps": 30.00101057299489,
+      "start_ms": 930133,
+      "end_ms": 931633
+    },
+    {
+      "video": "pro27",
+      "swing_id": 10,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 183600,
+        "toe_up": 183900,
+        "mid_backswing": 184067,
+        "top": 184467,
+        "mid_downswing": 184900,
+        "impact": 184967,
+        "mid_follow_through": 185067,
+        "finish": 185533
+      },
+      "fps": 30.00061229451002,
+      "start_ms": 183600,
+      "end_ms": 185533
+    },
+    {
+      "video": "pro27",
+      "swing_id": 28,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 591333,
+        "toe_up": 591667,
+        "mid_backswing": 591933,
+        "top": 592267,
+        "mid_downswing": 592467,
+        "impact": 592533,
+        "mid_follow_through": 592600,
+        "finish": 592867
+      },
+      "fps": 30.00061229451002,
+      "start_ms": 591333,
+      "end_ms": 592867
+    },
+    {
+      "video": "pro27",
+      "swing_id": 32,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 655867,
+        "toe_up": 656200,
+        "mid_backswing": 656400,
+        "top": 656800,
+        "mid_downswing": 657000,
+        "impact": 657067,
+        "mid_follow_through": 657133,
+        "finish": 657400
+      },
+      "fps": 30.00061229451002,
+      "start_ms": 655867,
+      "end_ms": 657400
+    },
+    {
+      "video": "pro27",
+      "swing_id": 40,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 862400,
+        "toe_up": 862733,
+        "mid_backswing": 862867,
+        "top": 863200,
+        "mid_downswing": 863400,
+        "impact": 863467,
+        "mid_follow_through": 863533,
+        "finish": 863800
+      },
+      "fps": 30.00061229451002,
+      "start_ms": 862400,
+      "end_ms": 863800
+    },
+    {
+      "video": "pro27",
+      "swing_id": 72,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 1566133,
+        "toe_up": 1566533,
+        "mid_backswing": 1566733,
+        "top": 1567200,
+        "mid_downswing": 1567600,
+        "impact": 1567667,
+        "mid_follow_through": 1567733,
+        "finish": 1568200
+      },
+      "fps": 30.00061229451002,
+      "start_ms": 1566133,
+      "end_ms": 1568200
+    },
+    {
+      "video": "hcp15",
+      "swing_id": 5,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 43480,
+        "toe_up": 43960,
+        "mid_backswing": 44280,
+        "top": 45880,
+        "mid_downswing": 46120,
+        "impact": 46200,
+        "mid_follow_through": 46280,
+        "finish": 47160
+      },
+      "fps": 25.000642277258248,
+      "start_ms": 43480,
+      "end_ms": 47160
+    },
+    {
+      "video": "hcp15",
+      "swing_id": 10,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 145040,
+        "toe_up": 145440,
+        "mid_backswing": 145680,
+        "top": 146080,
+        "mid_downswing": 146320,
+        "impact": 146400,
+        "mid_follow_through": 146480,
+        "finish": 147040
+      },
+      "fps": 25.000642277258248,
+      "start_ms": 145040,
+      "end_ms": 147040
+    },
+    {
+      "video": "hcp15",
+      "swing_id": 14,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 217040,
+        "top": 217600,
+        "impact": 217960
+      },
+      "fps": 25.000642277258248,
+      "start_ms": 217040
+    },
+    {
+      "video": "hcp15",
+      "swing_id": 20,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 345120,
+        "toe_up": 345560,
+        "mid_backswing": 345720,
+        "top": 346200,
+        "mid_downswing": 346440,
+        "impact": 346480,
+        "mid_follow_through": 346560,
+        "finish": 346840
+      },
+      "fps": 25.000642277258248,
+      "start_ms": 345120,
+      "end_ms": 346840
+    },
+    {
+      "video": "hcp15",
+      "swing_id": 26,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 565880,
+        "toe_up": 566400,
+        "mid_backswing": 566640,
+        "top": 567000,
+        "mid_downswing": 567240,
+        "impact": 567280,
+        "mid_follow_through": 567400,
+        "finish": 567760
+      },
+      "fps": 25.000642277258248,
+      "start_ms": 565880,
+      "end_ms": 567760
+    },
+    {
+      "video": "korda24",
+      "swing_id": 5,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 79920,
+        "toe_up": 80320,
+        "mid_backswing": 80560,
+        "top": 80920,
+        "mid_downswing": 81120,
+        "impact": 81160,
+        "mid_follow_through": 81280,
+        "finish": 81760
+      },
+      "fps": 25.00069461809897,
+      "start_ms": 79920,
+      "end_ms": 81760
+    },
+    {
+      "video": "korda24",
+      "swing_id": 12,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 206240,
+        "toe_up": 206640,
+        "mid_backswing": 206800,
+        "top": 207160,
+        "mid_downswing": 207360,
+        "impact": 207400,
+        "mid_follow_through": 207520,
+        "finish": 207920
+      },
+      "fps": 25.00069461809897,
+      "start_ms": 206240,
+      "end_ms": 207920
+    },
+    {
+      "video": "korda24",
+      "swing_id": 19,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 431240,
+        "toe_up": 431640,
+        "mid_backswing": 431800,
+        "top": 432120,
+        "mid_downswing": 432320,
+        "impact": 432360,
+        "mid_follow_through": 432480,
+        "finish": 432960
+      },
+      "fps": 25.00069461809897,
+      "start_ms": 431240,
+      "end_ms": 432960
+    },
+    {
+      "video": "korda24",
+      "swing_id": 22,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 469320,
+        "toe_up": 469720,
+        "mid_backswing": 469800,
+        "top": 470160,
+        "mid_downswing": 470360,
+        "impact": 470400,
+        "mid_follow_through": 470520,
+        "finish": 470920
+      },
+      "fps": 25.00069461809897,
+      "start_ms": 469320,
+      "end_ms": 470920
+    },
+    {
+      "video": "korda24",
+      "swing_id": 51,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 1288480,
+        "toe_up": 1288840,
+        "mid_backswing": 1289040,
+        "top": 1289400,
+        "mid_downswing": 1289640,
+        "impact": 1289680,
+        "mid_follow_through": 1289720,
+        "finish": 1290040
+      },
+      "fps": 25.00069461809897,
+      "start_ms": 1288480,
+      "end_ms": 1290040
+    },
+    {
+      "video": "rory40",
+      "swing_id": 22,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 546012,
+        "toe_up": 546346,
+        "mid_backswing": 546546,
+        "top": 547046,
+        "mid_downswing": 547246,
+        "impact": 547280,
+        "mid_follow_through": 547380,
+        "finish": 547814
+      },
+      "fps": 29.970445207830654,
+      "start_ms": 546012,
+      "end_ms": 547814
+    },
+    {
+      "video": "rory40",
+      "swing_id": 37,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 913346,
+        "toe_up": 913746,
+        "mid_backswing": 913979,
+        "top": 914413,
+        "mid_downswing": 914647,
+        "impact": 914680,
+        "mid_follow_through": 914747,
+        "finish": 914980
+      },
+      "fps": 29.970445207830654,
+      "start_ms": 913346,
+      "end_ms": 914980
+    },
+    {
+      "video": "rory40",
+      "swing_id": 71,
+      "shot": true,
+      "status": "marking",
+      "events_ms": {
+        "address": 2186650,
+        "toe_up": 2186884,
+        "mid_backswing": 2186984,
+        "top": 2187318,
+        "mid_downswing": 2187518,
+        "impact": 2187551,
+        "mid_follow_through": 2187585,
+        "finish": 2187785
+      },
+      "fps": 29.970445207830654,
+      "start_ms": 2186650,
+      "end_ms": 2187785
+    }
+  ]
+}
