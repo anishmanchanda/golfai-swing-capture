@@ -87,3 +87,19 @@ Replay on saved iPad pose, measured:
 
 - **Lowering that limit to 0.6** finds 13 of the 25 flagged misses in rory40 and raw44 (5 at 0.8), but adds 10 new korda24 clips. By frame strips, 1 is a real swing and 9 are not, so the limit stays at 0.8.
 - **Rejecting clips with wrists apart doesn't work as one rule.** Median wrist gap above 0.3 torso rejects 9 of 17 false clips and 128 of 433 others, 124 of them in raw44, where the golfer is small. Outside raw44 it rejects 5 of 11 false clips and 4 of 294 others, but a limit chosen after seeing this can't be called proven.
+
+## iPad run v4: wobble and bending fixes
+
+Normal speed, six reviewed videos plus unreviewed ref09 (31 clips). 0 clips lost, heat nominal throughout, pose 10.1-14.4 fps. Scored against the owner's review of v3, so this is a tuning result, not a clean test. Results are in `results/ipad_v4/`.
+
+| Video | Clips, v3 to v4 | Flagged false clips left | Other clips lost | New clips | Flagged misses found |
+|---|---|---|---|---|---|
+| lefty16 | 39 to 39 | none flagged | 0 | 0 | none flagged |
+| pro27 | 77 to 77 | 1 of 1 | 0 | 0 | none flagged |
+| hcp15 | 58 to 58 | 3 of 3 | 0 | 0 | none flagged |
+| korda24 | 55 to 57 | 6 of 6 | 0 | 2 | none flagged |
+| rory40 | 77 to 76 | 1 of 1 | 2 | 1 | 0 of 12 |
+| raw44 | 145 to 151 | 2 of 6 | 2 | 12 | 7 of 13 |
+| **Total** | **451 to 458** | **13 of 17** | **4** | **15** | **7 of 25** |
+
+8 of the 15 new clips match no flagged miss and are unverified. Replay on saved pose predicted 5 of 25 found and rory40 3:08 caught; live, 7 were found and 3:08 was not.
