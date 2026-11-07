@@ -24,28 +24,18 @@ A swing doesn't need all 8 events. It counts if the club goes back from address,
 | 7 | Mid-follow-through | The shaft is level with the ground after impact |
 | 8 | Finish | Just before the golfer relaxes the final pose |
 
-## Part 1: Mark 25 swings from scratch
+## Part 1: Mark 25 swings from scratch (not a review)
 
-These swings were picked at random. Don't open Part 2 for a video until its swings here are done.
+This part deliberately shows no generated times, so your marks can check them fairly. The 25 swings were picked at random and come up one after another.
 
-1. Open [mark_swings.html](../tools/mark_swings.html) in Chrome.
-2. Choose the video and set **fps** to the value in the table. A wrong fps makes every time wrong.
-3. Click the video's timeline at each listed time. The swing starts within a few seconds after it.
-4. Press `N`, then step with `←` `→` and mark: `S` start, `1`–`8` events, `E` end. `Shift`+`1`–`8` means the event didn't happen.
-5. If there's no swing there, press nothing and go to the next time.
-6. Press **Save JSON** when the video is done. Move the file to `labels/review/events/`.
+- [ ] Open [mark_swings.html](../tools/mark_swings.html) in Chrome.
+- [ ] Under **Test swings**, choose the `data/sessions` folder once. Chrome may ask to confirm "upload", but files stay on your Mac.
+- [ ] For each swing, step with `←` `→` and press `1`–`8` on the right frame. `Shift`+`1`–`8` means the event didn't happen, and `X` means there's no swing in the clip. After all 8, the next swing opens by itself.
+- [ ] Press **Save JSON** at the end. Move `test_swings.labels.json` to `labels/review/events/`.
 
-| Done | Video | fps | Go to these times |
-|---|---|---|---|
-| [ ] | [lefty16](../data/sessions/lefty16/video.mp4) | 30 | 0:35, 3:12, 9:51, 11:31, 15:28 |
-| [ ] | [pro27](../data/sessions/pro27/video.mp4) | 30 | 3:01, 9:49, 10:53, 14:20, 26:04 |
-| [ ] | [hcp15](../data/sessions/hcp15/video.mp4) | 25 | 0:41, 2:23, 3:34, 5:43, 9:23 |
-| [ ] | [korda24](../data/sessions/korda24/video.mp4) | 25 | 1:17, 3:24, 7:09, 7:47, 21:26 |
-| [ ] | [rory40](../data/sessions/rory40/video.mp4) | 29.97 | 9:03, 9:40, 12:44, 15:10, 36:23 |
+## Part 2: Review the generated times
 
-## Part 2: Accept or correct the proposals
-
-The proposals come from SwingNet and can be wrong. Address and finish are its weakest events. The least certain clips come first, and these are usually the ones needing the most correction. Your progress is saved in the browser, so you can stop at any time.
+This is the review. Each clip shows 8 frames, one per event, with the generated time under each. The proposals come from SwingNet and can be wrong. Address and finish are its weakest events. The least certain clips come first, and these are usually the ones needing the most correction. Your progress is saved in the browser, so you can stop at any time.
 
 1. Open [review_events.html](../tools/review_events.html) in Chrome.
 2. Under **Run folder**, choose the video's `ipad_v4` folder from the table. Chrome may ask to confirm "upload", but files stay on your Mac.

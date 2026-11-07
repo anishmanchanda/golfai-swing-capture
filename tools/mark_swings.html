@@ -30,7 +30,8 @@ td.unset{color:var(--warn)}
 </style>
 <header>
   <h1>Swing Marker</h1>
-  <input type="file" id="file" accept="video/*" aria-label="Video file">
+  <label>Test swings: choose data/sessions <input type="file" id="sessions" webkitdirectory multiple></label>
+  <label>Or a whole video <input type="file" id="file" accept="video/*"></label>
   <label>fps <input type="number" id="fps" value="30" min="1" step="any"></label>
   <label>Speed <select id="speed"><option>0.25<option>0.5<option selected>1<option>2<option>4</select></label>
   <button id="save">Save JSON</button>
@@ -43,7 +44,8 @@ td.unset{color:var(--warn)}
     <p id="help">
       <kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> one frame · <kbd>Shift</kbd>+arrows 1 s · <kbd>↑</kbd> <kbd>↓</kbd> 10 s<br>
       <kbd>N</kbd> new swing · <kbd>S</kbd> start · <kbd>E</kbd> end · <kbd>1</kbd>–<kbd>8</kbd> mark event here · <kbd>Shift</kbd>+<kbd>1</kbd>–<kbd>8</kbd> event didn't happen · <kbd>0</kbd> then a digit clears it<br>
-      <kbd>P</kbd> shot or practice · <kbd>[</kbd> <kbd>]</kbd> previous or next swing
+      <kbd>P</kbd> shot or practice · <kbd>[</kbd> <kbd>]</kbd> previous or next swing<br>
+      Test swings: mark all 8 and the next swing opens by itself · <kbd>X</kbd> no swing in this clip, go on · N, S and E aren't needed
     </p>
   </section>
   <section>
@@ -59,42 +61,48 @@ const EVENTS = ["address", "toe_up", "mid_backswing", "top", "mid_downswing", "i
 const REQUIRED = ["address", "top", "impact"];
 const $ = id => document.getElementById(id);
 const v = $("v");
-let name = "", swings = [], cur = -1, clearing = false;
+// The test swings were drawn at random from the ipad_v4 clips. Only each clip's start time is read from result.json, never the app's events.
+const TEST_SWINGS = { lefty16: [3, 10, 25, 29, 37], pro27: [10, 28, 32, 40, 72], hcp15: [5, 10, 14, 20, 26], korda24: [5, 12, 19, 22, 51], rory40: [22, 23, 31, 37, 71] };
+let name = "", swings = [], cur = -1, clearing = false, offset = 0, queue = false;
 
 const fps = () => Number($("fps").value) || 30;
 const frameNow = () => Math.floor(v.currentTime * fps() + 1e-3);
-const msNow = () => Math.round(frameNow() / fps() * 1000);
+const msNow = () => offset + Math.round(frameNow() / fps() * 1000);
 const clock = ms => { const s = ms / 1000; return `${Math.floor(s / 60)}:${(s % 60).toFixed(3).padStart(6, "0")}`; };
-const seekMs = ms => { v.pause(); v.currentTime = (Math.round(ms * fps() / 1000) + 0.5) / fps(); };
+const seekMs = ms => { v.pause(); v.currentTime = (Math.round((ms - offset) * fps() / 1000) + 0.5) / fps(); };
 const stepFrames = n => { v.pause(); v.currentTime = Math.max(0, (frameNow() + n + 0.5) / fps()); };
 const key = () => "swing-marker:" + name;
 
 function problems(s) {
   const out = [];
+  if (s.status === "no_swing") return out;
   for (const e of REQUIRED) if (s.events_ms[e] === null || s.events_ms[e] === undefined) out.push(`needs ${e}`);
-  if (s.start_ms === undefined) out.push("needs start");
-  if (s.end_ms === undefined) out.push("needs end");
+  if (!queue && s.start_ms === undefined) out.push("needs start");
+  if (!queue && s.end_ms === undefined) out.push("needs end");
   const times = [s.start_ms, ...EVENTS.map(e => s.events_ms[e]), s.end_ms].filter(t => t !== undefined && t !== null);
   if (times.some((t, i) => i && t < times[i - 1])) out.push("times out of order");
   return out;
 }
 
-function persist() { try { localStorage.setItem(key(), JSON.stringify({ fps: fps(), swings })); } catch {} }
+function persist() { try { localStorage.setItem(key(), JSON.stringify({ fps: fps(), swings: swings.map(({ file, ...s }) => s) })); } catch {} }
 
 function render() {
   const s = swings[cur];
   $("swings").replaceChildren(...swings.map((x, i) => {
     const row = document.createElement("div");
     const marked = EVENTS.filter(e => e in x.events_ms).length;
-    row.textContent = `#${x.swing_id} ${x.start_ms === undefined ? "no start" : clock(x.start_ms)} · ${marked}/8 · ${x.shot ? "shot" : "practice"}${problems(x).length ? " · !" : ""}`;
+    row.textContent = queue
+      ? `${i + 1}. ${x.video} · ${x.status === "no_swing" ? "no swing" : `${marked}/8`}${problems(x).length && marked === 8 ? " · !" : ""}`
+      : `#${x.swing_id} ${x.start_ms === undefined ? "no start" : clock(x.start_ms)} · ${marked}/8 · ${x.shot ? "shot" : "practice"}${problems(x).length ? " · !" : ""}`;
     row.className = i === cur ? "cur" : "";
-    row.onclick = () => { cur = i; if (x.start_ms !== undefined) seekMs(x.start_ms); render(); };
+    row.onclick = () => { if (queue) return openClip(i); cur = i; if (x.start_ms !== undefined) seekMs(x.start_ms); render(); };
     return row;
   }));
   $("warn").textContent = s ? problems(s).join(", ") : "Press N at a new swing";
   $("events").replaceChildren();
   if (!s) return;
-  const rows = [["S", "start", s.start_ms], ...EVENTS.map((e, i) => [String(i + 1), e, s.events_ms[e]]), ["E", "end", s.end_ms]];
+  const rows = EVENTS.map((e, i) => [String(i + 1), e, s.events_ms[e]]);
+  if (!queue) { rows.unshift(["S", "start", s.start_ms]); rows.push(["E", "end", s.end_ms]); }
   for (const [k, label, t] of rows) {
     const tr = $("events").insertRow();
     tr.insertCell().textContent = k;
@@ -108,7 +116,50 @@ function render() {
 
 function changed() { persist(); render(); }
 
+function openClip(i) {
+  const s = swings[i];
+  cur = i;
+  offset = s.clip_start_ms;
+  $("fps").value = s.fps;
+  if (v.src) URL.revokeObjectURL(v.src);
+  v.src = URL.createObjectURL(s.file);
+  v.currentTime = 0;
+  render();
+}
+
+function nextClip() {
+  const i = swings.findIndex((s, n) => n > cur && !isDone(s));
+  const any = i >= 0 ? i : swings.findIndex(s => !isDone(s));
+  if (any >= 0) openClip(any);
+  else { render(); $("warn").textContent = "All done. Press Save JSON."; }
+}
+
+const isDone = s => s.status === "no_swing" || EVENTS.every(e => e in s.events_ms);
+
+async function openSessions(files) {
+  const find = suffix => files.find(f => f.webkitRelativePath.endsWith(suffix));
+  name = "test_swings";
+  queue = true;
+  swings = [];
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(key())).swings; } catch {}
+  for (const [video, ids] of Object.entries(TEST_SWINGS)) {
+    const result = JSON.parse(await find(`/${video}/ipad_v4/result.json`).text());
+    for (const id of ids) {
+      const clip = result.swings.find(s => s.swing_id === id);
+      const old = saved.find(s => s.video === video && s.swing_id === id);
+      swings.push({
+        video, swing_id: id, shot: old ? old.shot : true, status: old ? old.status : "marking", events_ms: old ? old.events_ms : {},
+        clip_start_ms: clip.start_ms, fps: result.fps, file: find(`/${video}/ipad_v4/${clip.clip}`),
+      });
+    }
+  }
+  cur = -1;
+  nextClip();
+}
+
 function newSwing() {
+  if (queue) return;
   swings.push({ swing_id: swings.length ? swings[swings.length - 1].swing_id + 1 : 1, shot: true, events_ms: {} });
   cur = swings.length - 1;
   changed();
@@ -116,6 +167,8 @@ function newSwing() {
 
 function openFile(file) {
   name = file.name;
+  queue = false;
+  offset = 0;
   if (v.src) URL.revokeObjectURL(v.src);
   v.src = URL.createObjectURL(file);
   swings = []; cur = -1;
@@ -126,8 +179,16 @@ function openFile(file) {
   render();
 }
 
+function buildJson() {
+  if (queue) return {
+    method: "Marked by hand without seeing proposals or the app's event times. Clip edges come from the app.",
+    swings: swings.map(({ file, fps: rate, clip_start_ms, ...s }) => ({ ...s, fps: rate, start_ms: s.events_ms.address, end_ms: s.events_ms.finish })),
+  };
+  return { video: name, fps: fps(), duration_ms: Math.round((v.duration || 0) * 1000), marked_by_hand: true, swings };
+}
+
 function exportJson() {
-  const data = { video: name, fps: fps(), duration_ms: Math.round((v.duration || 0) * 1000), marked_by_hand: true, swings };
+  const data = buildJson();
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
   a.download = name.replace(/\.[^.]+$/, "") + ".labels.json";
@@ -147,6 +208,7 @@ addEventListener("keydown", e => {
   else if (e.code === "ArrowUp") stepFrames(Math.round(fps()) * 10);
   else if (e.code === "ArrowDown") stepFrames(-Math.round(fps()) * 10);
   else if (e.code === "KeyN") newSwing();
+  else if (queue && e.code === "KeyX" && s) { s.status = "no_swing"; persist(); nextClip(); }
   else if (e.code === "BracketLeft" && cur > 0) { cur--; render(); }
   else if (e.code === "BracketRight" && cur < swings.length - 1) { cur++; render(); }
   else if (!s) used = false;
@@ -160,6 +222,7 @@ addEventListener("keydown", e => {
     else s.events_ms[event] = e.shiftKey ? null : msNow();
     clearing = false;
     changed();
+    if (queue && isDone(s)) nextClip();
   } else used = false;
   if (used) e.preventDefault();
 });
@@ -167,12 +230,13 @@ addEventListener("keydown", e => {
 v.addEventListener("timeupdate", () => { $("now").textContent = `${clock(msNow())}  frame ${frameNow()}`; });
 v.addEventListener("seeked", () => { $("now").textContent = `${clock(msNow())}  frame ${frameNow()}`; });
 $("file").onchange = e => e.target.files[0] && openFile(e.target.files[0]);
+$("sessions").onchange = e => openSessions([...e.target.files]);
 $("speed").onchange = e => { v.playbackRate = Number(e.target.value); e.target.blur(); };
 $("fps").onchange = persist;
 $("save").onclick = exportJson;
 $("del").onclick = () => {
   if (cur >= 0 && confirm(`Delete swing #${swings[cur].swing_id}?`)) { swings.splice(cur, 1); cur = swings.length - 1; changed(); }
 };
-window.markerTest = { openFile, exportJson, problems, get swings() { return swings; } };
+window.markerTest = { openFile, openSessions, buildJson, problems, get swings() { return swings; }, get cur() { return cur; } };
 render();
 </script>
