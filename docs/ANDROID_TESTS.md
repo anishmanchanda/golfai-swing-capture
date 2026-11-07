@@ -2,6 +2,16 @@
 
 **Goal:** find out whether the app works on this Android phone: how fast pose runs, whether it finds the same swings as the iPad, and whether it gets too hot in 30 minutes of filming. It's the first test on a phone that might count as mid-range, which requirement M6 asks for.
 
+**Use branch `swing-rule-v5`.** The swing rule changed on 7 Nov (see [DETECTOR_V2.md](DETECTOR_V2.md)), and the iPad results to compare with are in `results/ipad_v4/`. If you have local fixes, such as decoder or speed changes for your phone, commit them on a branch made from `swing-rule-v5` before building, and list them in your notes.
+
+```powershell
+git fetch origin
+```
+
+```powershell
+git switch swing-rule-v5
+```
+
 Only a Samsung A51 has been tried so far. It reached 3.9 pose fps and found 3 of the 6 swings the laptop found in the same 4 minutes, so a low pose rate here is a real possibility, not a surprise.
 
 Time needed: about 1 hour of setup and download, then up to 3 hours of video running by itself, plus a 30-minute camera test and about 1 hour 40 minutes of watching review videos. Phone storage: at least 2 GB free. PC storage: about 10 GB. No emulator is needed.
