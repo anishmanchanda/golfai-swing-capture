@@ -49,7 +49,8 @@ def frames(path, width, height):
 def encoder(path, width, height, fps):
     return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24",
                              "-s", f"{width}x{height}", "-r", str(fps), "-i", "-",
-                             "-c:v", "h264_videotoolbox", "-b:v", "1800k", "-pix_fmt", "yuv420p", str(path)],
+                             "-c:v", "h264_videotoolbox" if sys.platform == "darwin" else "libx264",
+                             "-b:v", "1800k", "-pix_fmt", "yuv420p", str(path)],
                             stdin=subprocess.PIPE)
 
 
@@ -82,7 +83,7 @@ def main(session, label):
     # A missed swing may be smaller than any found one, so movement means half the weakest found swing's peak.
     counts = np.asarray(changed)
     weakest = min(counts[int(s["events_ms"]["address"] * fps / 1000):int(s["events_ms"]["finish"] * fps / 1000) + 1].max()
-                  for s in swings)
+                  for s in swings) if swings else 2 * MOST_PIXELS
     moving = counts >= min(MOST_PIXELS, weakest // 2)
     # The check on the still-removal: it must not cut the moving part of any swing the app did find.
     near = keep_frames(moving, [], fps)

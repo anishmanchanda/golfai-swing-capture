@@ -4,7 +4,7 @@
 
 Only a Samsung A51 has been tried so far. It reached 3.9 pose fps and found 3 of the 6 swings the laptop found in the same 4 minutes, so a low pose rate here is a real possibility, not a surprise.
 
-Time needed: about 1 hour of setup and download, then up to 3 hours of video running by itself, plus a 30-minute camera test. Phone storage: at least 2 GB free. PC storage: about 8 GB. No emulator is needed.
+Time needed: about 1 hour of setup and download, then up to 3 hours of video running by itself, plus a 30-minute camera test and about 1 hour 40 minutes of watching review videos. Phone storage: at least 2 GB free. PC storage: about 10 GB. No emulator is needed.
 
 ## Setup on Windows
 
@@ -131,6 +131,48 @@ adb shell am start -S -n golfai.capture/.MainActivity --es video /sdcard/Android
 Stop the server after 3 minutes and restart it 5 minutes later.
 
 **Pass:** `pending_uploads` in `telemetry.csv` rises during the outage and returns to 0, and `data/uploads` has one playable file per clip.
+
+## Test 5: Review by eye
+
+This shows whether this phone's clips are real swings and which swings it missed, which the runner can't tell you. Do it for each finished video, starting with `lefty16`. It takes about 1 hour 40 minutes across all 6 videos with leftovers at 2x, and you can split it up.
+
+Install what it needs:
+
+```powershell
+python -m pip install opencv-python numpy
+```
+
+```powershell
+winget install Gyan.FFmpeg
+```
+
+Make the two videos, using the label from the night run:
+
+```powershell
+python tools/make_review.py lefty16 <label>
+```
+
+They appear in `data/sessions/lefty16/<label>/review/`. The clip number and original video time are printed at the top of every frame.
+
+| File | Question | What to note |
+|---|---|---|
+| `clips.mp4` | Does each clip contain a swing? | `clip 7: no swing`, or `clip 12: cut off` |
+| `leftovers.mp4` | Is there any swing the app missed? Watch at 2x | `03:39: missed swing` |
+
+- **Practice swing:** counts as a swing.
+- **Waggle or small rehearsal:** doesn't count. A clip with only that is `no swing`.
+- **Cut off:** the clip misses the start of the swing or the finish.
+- **Not sure:** say `unsure`. Don't guess.
+
+Check it yourself; Claude can't watch video for you here. Save your notes as `results/<label>/<video>/review.txt`. If nothing's wrong, write `all fine`.
+
+```text
+clip 7: no swing
+clip 12: cut off
+03:39: missed swing
+```
+
+This gives swings captured, swings missed and false clips. It can't measure timing error, and it isn't blind labelling, because you're checking the app's own output.
 
 ## Send the results back
 

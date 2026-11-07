@@ -1,0 +1,8 @@
+{
+ "_about": "Owner's by-eye review of the iPad run, from docs/REVIEW_CHECKLIST.md. Not blind: reviewer saw the app's output. missed = original-video seconds. bad_clips = clip numbers with no real swing. two_in_one = clips holding two swings. unsure = reviewer hedged. reviewed_until_s = leftovers reviewed up to here.",
+ "lefty16": {"role":"tune","missed":["0:36","1:23","2:02","2:20","3:40","5:30","6:20","15:06","15:30","16:14"],"bad_clips":[],"two_in_one":[],"unsure_clips":[]},
+ "pro27": {"role":"tune","missed":["0:38","0:45","0:50","1:09","2:05","5:05","6:12","6:24","7:20","8:35","10:00","10:10","10:19","11:18","12:38","12:45","12:55","16:05","16:10","16:20","16:38","17:00","18:46","19:08","25:29"],"bad_clips":[24,25],"two_in_one":[22,36,38],"unsure_clips":[]},
+ "rory40": {"role":"tune","reviewed_until_s":342,"missed":["0:07","0:20","0:37","1:21","1:39","2:50","3:10","3:57","4:10","4:35","5:28","5:42"],"bad_clips":[29,46,47,48,49,50,51,52,58],"two_in_one":[],"unsure_clips":[9,38,39,42,61]},
+ "hcp15": {"role":"held_back","missed":["3:37","11:39","24:50"],"unsure_missed":["0:32"],"bad_clips":[11,23],"two_in_one":[12],"unsure_clips":[42,43]},
+ "korda24": {"role":"held_back","missed":["4:40","12:16","23:29"],"bad_clips":[35,36,42,48],"two_in_one":[],"unsure_clips":[]}
+}

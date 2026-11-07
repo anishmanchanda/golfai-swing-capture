@@ -3,19 +3,29 @@ import Foundation
 // Swift port of shared/src/main/kotlin/golfai. Keep the two in step: tools/compare_results.py diffs their output.
 
 public struct Settings {
-    public var addressStillMs: Int64 = 250
     public var stillSpeed = 0.4
     public var minRise = 0.5
-    public var topDropFraction = 0.15
+    public var riseWindowMs: Int64 = 1500
+    public var wakeRise = 0.15
+    public var settleBand = 0.1
+    public var minUpright = 0.65
+    public var topNearFraction = 0.85
+    public var minTopFall = 0.3
+    public var minAddressHeight = -1.0
     public var impactBand = 0.2
     public var reversalFraction = 0.6
     public var minBackswingMs: Int64 = 250
-    public var maxBackswingMs: Int64 = 2500
+    public var maxBackswingMs: Int64 = 4000
     public var maxDownswingMs: Int64 = 700
     public var minDownSpeed = 2.5
     public var maxHipShift = 0.8
     public var maxGapMs: Int64 = 500
     public var speedWindowMs: Int64 = 200
+    public var minFollowRise = 0.8
+    public var followWaitMs: Int64 = 1200
+    public var relaxedRise = 0.3
+    public var relaxedHoldMs: Int64 = 500
+    public var gapMinRise = 1.0
     public var finishStillMs: Int64 = 300
     public var maxFinishHoldMs: Int64 = 1500
     public var maxFollowMs: Int64 = 2500
@@ -27,7 +37,7 @@ public struct Settings {
     public var idlePoseIntervalMs: Int64 = 200
     public var motionThreshold = 0.012
     public var detectionDelayMs: Int64 = 1000
-    public var bufferMs: Int64 = 9000
+    public var bufferMs: Int64 = 11000
     public init() {}
 }
 
@@ -51,6 +61,8 @@ public struct PoseFrame {
     private func mid(_ a: Pt, _ b: Pt) -> Pt { Pt((a.x + b.x) / 2, (a.y + b.y) / 2) }
     var hands: Pt { mid(leftWrist, rightWrist) }
     var hips: Pt { mid(leftHip, rightHip) }
+    /// Shoulders above hips as a share of the torso: about 1 standing, near 0 bent over.
+    var upright: Double { torso > 0 ? (hips.y - mid(leftShoulder, rightShoulder).y) / torso : 0 }
     var torso: Double {
         let shoulders = mid(leftShoulder, rightShoulder)
         return hypot(shoulders.x - hips.x, shoulders.y - hips.y)
@@ -77,19 +89,26 @@ func classifyView(_ address: PoseFrame?, _ top: PoseFrame?, _ s: Settings) -> (v
 }
 
 public final class SwingDetector {
-    private enum State { case idle, backswing, downswing, follow }
+    private enum State { case seek, backswing, downswing, follow }
+    private struct Low { let frame: PoseFrame; let height: Double }
 
     private let s: Settings
-    private var state = State.idle
+    private var state = State.seek
     private var last: PoseFrame?
+    private var lastHeight = 0.0
     private var recent: [PoseFrame] = []
-    private var stillSince: Int64 = -1
+    private var torsos: [Double] = []
+    private var lows: [Low] = []
+    private var rising = false
     private var addressMs: Int64 = 0
-    private var addressY = 0.0, addressHipX = 0.0, addressHipY = 0.0, peakRise = 0.0
+    private var addressHeight = 0.0, addressHipX = 0.0, addressHipY = 0.0, peakRise = 0.0
     private var topMs: Int64 = 0
+    private var nearTopMs: Int64 = 0
     private var peakDownSpeed = 0.0
     private var impactMs: Int64 = 0
+    private var followRisen = false
     private var followStillSince: Int64 = -1
+    private var relaxedSince: Int64 = -1
     private var addressFrame: PoseFrame?
     private var topFrame: PoseFrame?
     private var armLevelUp: [Int64?] = [nil, nil]   // left, right
@@ -97,46 +116,55 @@ public final class SwingDetector {
 
     public init(_ settings: Settings = Settings()) { s = settings }
 
-    public var active: Bool { state != .idle }
+    public var active: Bool { state != .seek || rising }
 
     public func onFrame(_ f: PoseFrame) -> DetectedSwing? {
         let previous = last
+        if let previous, f.tMs <= previous.tMs { return nil }
+        guard f.torso > 0 else { return nil }
         last = f
-        let torso = f.torso
-        guard let prev = previous, f.tMs > prev.tMs, torso > 0 else { return nil }
+        let torso = smoothTorso(f.torso)
+        let height = (f.hips.y - f.hands.y) / torso
+        let prevHeight = lastHeight
+        lastHeight = height
+        guard let prev = previous else { return nil }
 
         let gapMs = f.tMs - prev.tMs
         if gapMs > s.maxGapMs {
-            if state == .follow {
-                let swing = complete(prev.tMs, finishSeen: false)
-                reset()
-                return swing
-            }
+            let swing = state == .follow && (followRisen || peakRise >= s.gapMinRise) ? complete(prev.tMs, finishSeen: false) : nil
             reset()
-            return nil
+            return swing
         }
 
-        let dt = Double(gapMs) / 1000
         let isStill = handSpeed(f, torso) < s.stillSpeed
-
+        let dt = Double(gapMs) / 1000
         switch state {
-        case .idle: return idle(f, prev, isStill)
+        case .seek:
+            seek(f, prev, height, torso)
+            return nil
         case .backswing:
             noteArmLevel(prev, f, &armLevelUp, rising: true)
-            return backswing(f, prev, isStill, torso, dt)
+            backswing(f, prev, height, prevHeight, torso, dt)
+            return nil
         case .downswing:
             noteArmLevel(prev, f, &armLevelDown, rising: false)
-            return downswing(f, prev, torso, dt)
-        case .follow: return follow(f, isStill)
+            downswing(f, prev, height, prevHeight, torso, dt)
+            return nil
+        case .follow:
+            return follow(f, height, isStill)
         }
     }
 
     /// Call at the end of a session, so a swing still in its follow-through isn't lost.
     public func flush() -> DetectedSwing? {
-        guard let end = last?.tMs, state == .follow else { return nil }
-        let swing = complete(end, finishSeen: false)
-        reset()
-        return swing
+        guard let end = last?.tMs, state == .follow, followRisen || peakRise >= s.gapMinRise else { return nil }
+        return finish(end, seen: false)
+    }
+
+    private func smoothTorso(_ torso: Double) -> Double {
+        torsos.append(torso)
+        if torsos.count > 9 { torsos.removeFirst() }
+        return torsos.sorted()[torsos.count / 2]
     }
 
     private func handSpeed(_ f: PoseFrame, _ torso: Double) -> Double {
@@ -147,87 +175,99 @@ public final class SwingDetector {
         return seconds > 0 ? hypot(f.hands.x - from.hands.x, f.hands.y - from.hands.y) / torso / seconds : 0
     }
 
-    private func idle(_ f: PoseFrame, _ prev: PoseFrame, _ isStill: Bool) -> DetectedSwing? {
-        if isStill {
-            if stillSince < 0 { stillSince = prev.tMs }
-            return nil
-        }
-        if stillSince >= 0 && prev.tMs - stillSince >= s.addressStillMs {
-            state = .backswing
-            addressMs = prev.tMs
-            addressY = prev.hands.y
-            addressHipX = prev.hips.x
-            addressHipY = prev.hips.y
-            peakRise = 0
-            topMs = f.tMs
-            addressFrame = prev
-            topFrame = f
-            armLevelUp = [nil, nil]
-            armLevelDown = [nil, nil]
-        }
-        stillSince = -1
-        return nil
+    private func seek(_ f: PoseFrame, _ prev: PoseFrame, _ height: Double, _ torso: Double) {
+        lows.append(Low(frame: f, height: height))
+        while f.tMs - lows[0].frame.tMs > s.riseWindowMs { lows.removeFirst() }
+        let lowest = lows.map(\.height).min()!
+        rising = height - lowest >= s.wakeRise
+        if height - lowest < s.minRise { return }
+        let base = lows.last { $0.height <= lowest + s.settleBand }!
+        if base.height < s.minAddressHeight || base.frame.upright < s.minUpright { return }
+
+        addressFrame = base.frame
+        addressMs = base.frame.tMs
+        addressHeight = base.height
+        addressHipX = base.frame.hips.x
+        addressHipY = base.frame.hips.y
+        peakRise = height - addressHeight
+        topMs = f.tMs
+        nearTopMs = f.tMs
+        topFrame = f
+        armLevelUp = [nil, nil]
+        armLevelDown = [nil, nil]
+        noteArmLevel(prev, f, &armLevelUp, rising: true)
+        if hipShift(f, torso) > s.maxHipShift { reset() } else { state = .backswing }
     }
 
-    private func backswing(_ f: PoseFrame, _ prev: PoseFrame, _ isStill: Bool, _ torso: Double, _ dt: Double) -> DetectedSwing? {
-        let rise = (addressY - f.hands.y) / torso
+    private func backswing(_ f: PoseFrame, _ prev: PoseFrame, _ height: Double, _ prevHeight: Double, _ torso: Double, _ dt: Double) {
+        let rise = height - addressHeight
         if rise > peakRise {
             peakRise = rise
             topMs = f.tMs
             topFrame = f
         }
-        let walked = hipShift(f, torso) > s.maxHipShift
-        let tooSlow = f.tMs - addressMs > s.maxBackswingMs
-        let settledLow = isStill && peakRise < s.minRise
-        let fellBackLow = peakRise < s.minRise && rise <= 0 && f.tMs - addressMs > s.minBackswingMs
-        if walked || tooSlow || settledLow || fellBackLow {
-            restartFromStill(f, isStill)
-            return nil
+        let nearTop = rise >= peakRise * s.topNearFraction || peakRise - rise < s.minTopFall
+        if nearTop { nearTopMs = f.tMs }
+        if hipShift(f, torso) > s.maxHipShift || f.tMs - addressMs > s.maxBackswingMs {
+            reset()
+            return
         }
-        if peakRise >= s.minRise && rise <= peakRise * (1 - s.topDropFraction) {
-            if topMs - addressMs < s.minBackswingMs {
-                restartFromStill(f, isStill)
-                return nil
+        if peakRise >= s.minRise && !nearTop {
+            if topMs - addressMs < s.minBackswingMs && nearTopMs - addressMs < s.minBackswingMs {
+                reset()
+                return
             }
             state = .downswing
             peakDownSpeed = 0
             noteArmLevel(prev, f, &armLevelDown, rising: false)
-            return downswing(f, prev, torso, dt)
+            downswing(f, prev, height, prevHeight, torso, dt)
         }
-        return nil
     }
 
-    private func downswing(_ f: PoseFrame, _ prev: PoseFrame, _ torso: Double, _ dt: Double) -> DetectedSwing? {
-        peakDownSpeed = max(peakDownSpeed, (f.hands.y - prev.hands.y) / torso / dt)
-        if f.tMs - topMs > s.maxDownswingMs || hipShift(f, torso) > s.maxHipShift {
+    private func downswing(_ f: PoseFrame, _ prev: PoseFrame, _ height: Double, _ prevHeight: Double, _ torso: Double, _ dt: Double) {
+        peakDownSpeed = max(peakDownSpeed, (prevHeight - height) / dt)
+        if f.tMs - nearTopMs > s.maxDownswingMs || hipShift(f, torso) > s.maxHipShift {
             reset()
-            return nil
+            return
         }
-        let impactY = addressY - s.impactBand * torso
-        if f.hands.y >= impactY {
-            if peakDownSpeed < s.minDownSpeed {
-                reset()
-                return nil
-            }
-            let span = f.hands.y - prev.hands.y
-            let fraction = span > 0 ? min(max((impactY - prev.hands.y) / span, 0), 1) : 1
-            let crossingMs = Double(prev.tMs) + Double(f.tMs - prev.tMs) * fraction
-            impactMs = Int64(crossingMs + s.impactBand / peakDownSpeed * 1000)
-            followStillSince = -1
-            state = .follow
-            return nil
+        let impactHeight = addressHeight + s.impactBand
+        let reachedBand = height <= impactHeight
+        let prevRise = prevHeight - addressHeight
+        let reversed = height > prevHeight && prevRise < peakRise * s.reversalFraction
+        if !reachedBand && !reversed { return }
+        if peakDownSpeed < s.minDownSpeed {
+            reset()
+            return
         }
-        let prevRise = (addressY - prev.hands.y) / torso
-        if f.hands.y < prev.hands.y && prevRise < peakRise * s.reversalFraction && peakDownSpeed >= s.minDownSpeed {
-            let toAddressMs = max(prevRise, 0) / peakDownSpeed * 1000
-            impactMs = min(prev.tMs + Int64(toAddressMs), f.tMs)
-            followStillSince = -1
-            state = .follow
+        if reachedBand {
+            let span = prevHeight - height
+            let fraction = span > 0 ? min(max((prevHeight - impactHeight) / span, 0), 1) : 1
+            impactMs = Int64(Double(prev.tMs) + Double(f.tMs - prev.tMs) * fraction + s.impactBand / peakDownSpeed * 1000)
+        } else {
+            impactMs = min(prev.tMs + Int64(max(prevRise, 0) / peakDownSpeed * 1000), f.tMs)
         }
-        return nil
+        followRisen = false
+        followStillSince = -1
+        relaxedSince = -1
+        state = .follow
     }
 
-    private func follow(_ f: PoseFrame, _ isStill: Bool) -> DetectedSwing? {
+    private func follow(_ f: PoseFrame, _ height: Double, _ isStill: Bool) -> DetectedSwing? {
+        let rise = height - addressHeight
+        if !followRisen {
+            if rise >= s.minFollowRise {
+                followRisen = true
+            } else if f.tMs - impactMs > s.followWaitMs {
+                reset()
+            }
+            return nil
+        }
+        if rise <= s.relaxedRise {
+            if relaxedSince < 0 { relaxedSince = f.tMs }
+            if f.tMs - relaxedSince >= s.relaxedHoldMs { return finish(relaxedSince, seen: true) }
+        } else {
+            relaxedSince = -1
+        }
         if isStill {
             if followStillSince < 0 { followStillSince = f.tMs }
             if f.tMs - followStillSince >= s.maxFinishHoldMs { return finish(f.tMs, seen: true) }
@@ -278,14 +318,10 @@ public final class SwingDetector {
         max(abs(f.hips.x - addressHipX), abs(f.hips.y - addressHipY)) / torso
     }
 
-    private func restartFromStill(_ f: PoseFrame, _ isStill: Bool) {
-        reset()
-        if isStill { stillSince = f.tMs }
-    }
-
     private func reset() {
-        state = .idle
-        stillSince = -1
+        state = .seek
+        lows.removeAll()
+        rising = false
     }
 }
 

@@ -9,7 +9,7 @@ import kotlin.random.Random
 /** Synthetic motion only. These tests prove the logic, not real-world accuracy. */
 class SwingDetectorTest {
     private val torso = 200.0
-    private val addressY = 600.0
+    private val addressY = 460.0 // hands 0.3 torso below the hips, as measured at real address
 
     /** Hand height in torso lengths above address, as (time ms, rise) points joined by straight lines. */
     private fun sequence(
@@ -73,8 +73,59 @@ class SwingDetectorTest {
     }
 
     @Test fun `wedge half swing is caught`() {
-        val wedge = listOf(0L to 0.0, 1000L to 0.0, 1500L to 0.7, 1700L to 0.0, 2000L to 0.6, 3000L to 0.6, 3600L to 0.0, 4500L to 0.0)
+        val wedge = listOf(0L to 0.0, 1000L to 0.0, 1500L to 0.7, 1700L to 0.0, 2000L to 0.9, 3000L to 0.9, 3600L to 0.0, 4500L to 0.0)
         assertEquals(1, run(sequence(wedge, 30)).size)
+    }
+
+    /** A known limit: a follow-through below minFollowRise looks the same as a rehearsal. Real chips may fall here. */
+    @Test fun `half swing with a low follow through is treated as a rehearsal`() {
+        val low = listOf(0L to 0.0, 1000L to 0.0, 1500L to 0.7, 1700L to 0.0, 2000L to 0.6, 3000L to 0.6, 3600L to 0.0, 4500L to 0.0)
+        assertEquals(emptyList<DetectedSwing>(), run(sequence(low, 30)))
+    }
+
+    @Test fun `rehearsing the backswing without following through is not a swing`() {
+        val rehearsal = listOf(0L to 0.0, 1000L to 0.0, 1800L to 1.5, 2200L to 0.0, 5000L to 0.0)
+        assertEquals(emptyList<DetectedSwing>(), run(sequence(rehearsal, 30)))
+    }
+
+    @Test fun `a small dip in hand height on the way up is not the top`() {
+        val points = listOf(0L to 0.0, 1000L to 0.0, 1300L to 0.55, 1350L to 0.4, 1800L to 1.5, 2050L to 0.0, 2500L to 1.4, 3500L to 1.4, 4500L to 1.4)
+        val swings = run(sequence(points, 30))
+        assertEquals(1, swings.size)
+        assertNear("top", 1800, swings[0].topMs, 100)
+    }
+
+    @Test fun `standing up after reaching the ground is not a swing`() {
+        val ground = 1.2 // hands about 1.5 torso below the hips
+        val points = listOf(0L to -ground, 1000L to -ground, 1500L to 0.0, 1800L to -0.8, 2200L to 0.0, 3200L to 0.0)
+        assertEquals(0, run(sequence(points, 30)).size)
+    }
+
+    @Test fun `holding the club up at the top is still a swing`() {
+        val held = listOf(0L to 0.0, 1000L to 0.0, 1800L to 1.6, 3300L to 1.6, 3550L to 0.0, 3900L to 1.6, 5000L to 1.6, 5600L to 0.0)
+        assertEquals(1, run(sequence(held, 30)).size)
+    }
+
+    @Test fun `hands never resting before the takeaway is still a swing`() {
+        val noRest = listOf(0L to 0.0, 300L to 0.2, 600L to 0.0, 900L to 0.2, 1000L to 0.0, 1900L to 1.8, 2150L to 0.0, 2500L to 1.6, 3500L to 1.6, 4200L to 0.0)
+        assertEquals(1, run(sequence(noRest, 5)).size)
+    }
+
+    @Test fun `standing up from bending over is not a swing`() {
+        val moves = sequence(fullSwing, 30)
+        val bent = moves.map { it.copy(leftShoulder = Pt(it.leftShoulder.x + 190, 380.0), rightShoulder = Pt(it.rightShoulder.x + 190, 380.0)) }
+        assertEquals(emptyList<DetectedSwing>(), run(bent))
+    }
+
+    @Test fun `a second swing straight after the first gets its own clip`() {
+        val two = listOf(0L to 0.0, 1000L to 0.0, 1900L to 1.8, 2150L to 0.0, 2500L to 1.6, 3000L to 0.0, 3700L to 0.0, 4600L to 1.8, 4850L to 0.0, 5200L to 1.6, 6200L to 1.6, 6900L to 0.0)
+        assertEquals(2, run(sequence(two, 30)).size)
+    }
+
+    /** A known limit: hands down for under relaxedHoldMs between swings looks like flicker, so both land in one clip. */
+    @Test fun `a second swing with no pause between stays in the same clip`() {
+        val two = listOf(0L to 0.0, 1000L to 0.0, 1900L to 1.8, 2150L to 0.0, 2500L to 1.6, 3000L to 0.0, 3900L to 1.8, 4150L to 0.0, 4500L to 1.6, 5500L to 1.6, 6200L to 0.0)
+        assertEquals(1, run(sequence(two, 30)).size)
     }
 
     @Test fun `hands stopping short of address height at impact is still a swing`() {
@@ -143,6 +194,13 @@ class SwingDetectorTest {
         assertEquals(emptyList<DetectedSwing>(), run(sequence(slow, 10)))
     }
 
+    @Test fun `hands flickering low during the finish don't end the clip`() {
+        val frames = sequence(fullSwing, 30).map {
+            if (it.tMs in 2800..2900) it.copy(leftWrist = Pt(it.leftWrist.x, addressY), rightWrist = Pt(it.rightWrist.x, addressY)) else it
+        }
+        assertNear("finish", 3500, run(frames).single().finishMs, 150)
+    }
+
     @Test fun `active is true only during a swing`() {
         val detector = SwingDetector()
         val seen = sequence(fullSwing, 30).map { detector.onFrame(it); it.tMs to detector.active }
@@ -151,10 +209,15 @@ class SwingDetectorTest {
         assertTrue(seen.last().let { !it.second })
     }
 
-    /** Documents a limit the phone pipeline must respect: see DESIGN.md D6. */
-    @Test fun `pose that only wakes at the takeaway misses the swing`() {
+    @Test fun `pose that only wakes at the takeaway still finds the swing`() {
         val frames = sequence(fullSwing, 30).filter { it.tMs >= 1000 }
-        assertEquals(emptyList<DetectedSwing>(), run(frames))
+        assertEquals(1, run(frames).size)
+    }
+
+    @Test fun `a small rise asks for full-rate pose before it counts as a swing`() {
+        val detector = SwingDetector()
+        val seen = sequence(listOf(0L to 0.0, 1000L to 0.0, 1100L to 0.3, 1200L to 0.3), 10).map { detector.onFrame(it); detector.active }
+        assertTrue(seen.last())
     }
 
     @Test fun `low-rate pose during stillness, then full rate, finds the swing`() {

@@ -3,17 +3,23 @@ package golfai
 /**
  * Every tunable in one place, so a curveball is a settings change.
  * Lengths marked "torso" are torso lengths, which makes the rule independent of camera distance.
- * These values are starting guesses tuned only on synthetic swings. Tune them on labelled sessions.
+ * Rule v2 values were chosen on the owner's review of lefty16, pro27 and rory40, then frozen before
+ * hcp15 and korda24 were scored (labels/review/v2_frozen.json). See docs/DETECTOR_V2.md.
  */
 data class Settings(
-    val addressStillMs: Long = 250,      // hands must rest this long before a swing can start
     val stillSpeed: Double = 0.4,        // torso/s; below this the hands count as still
     val minRise: Double = 0.5,           // torso; hands must rise this far above address (wedges pass)
-    val topDropFraction: Double = 0.15,  // fall from peak that confirms the downswing has begun
+    val riseWindowMs: Long = 1500,       // the rise must happen within this long; a slow drift upward isn't a takeaway
+    val wakeRise: Double = 0.15,         // torso; a rise this big asks for full-rate pose, before minRise is reached
+    val settleBand: Double = 0.1,        // torso; address is the last frame this close to the lowest recent height
+    val minUpright: Double = 0.65,       // shoulders above hips at address, as a share of torso; bending over scores low
+    val topNearFraction: Double = 0.85,  // share of the rise; below this the downswing has begun, at or above is still the top
+    val minTopFall: Double = 0.3,        // torso; a smaller dip on the way up or at the top is pose wobble, not the downswing
+    val minAddressHeight: Double = -1.0, // torso above hips; hands lower than this at the start are bending to the ground
     val impactBand: Double = 0.2,        // torso above address; hands often stop short of address height
     val reversalFraction: Double = 0.6,  // hands reversing below this share of peak height counts as impact
     val minBackswingMs: Long = 250,      // faster than this is a tracking glitch
-    val maxBackswingMs: Long = 2500,
+    val maxBackswingMs: Long = 4000,      // includes holding the club up at the top
     val maxDownswingMs: Long = 700,
     val minDownSpeed: Double = 2.5,      // torso/s; lowering the hands slowly is not a swing
     val maxHipShift: Double = 0.8,       // torso; moving further than this is walking, not swinging
@@ -21,6 +27,11 @@ data class Settings(
     // Measure speed over this span. Real pose jitter is about 4-8 px a frame (ref 10), so 100 ms read a
     // resting golfer as moving, and more frames found fewer swings (40 at 25 fps, 47 at 15 fps; now 49 and 46).
     val speedWindowMs: Long = 200,
+    val minFollowRise: Double = 0.8,     // torso above address; the hands must rise again after impact, or it was a rehearsal
+    val followWaitMs: Long = 1200,       // how long after impact they may take to do that
+    val relaxedRise: Double = 0.3,       // torso above address; hands back down here means the swing is over
+    val relaxedHoldMs: Long = 500,       // hands must stay down this long: a far-away golfer's pose flickers low during the finish
+    val gapMinRise: Double = 1.0,        // torso; a swing this big still counts if pose is lost right after impact
     val finishStillMs: Long = 300,       // hands must hold this long after impact to count as the final pose
     val maxFinishHoldMs: Long = 1500,    // stop waiting for the golfer to relax after this
     val maxFollowMs: Long = 2500,
@@ -32,7 +43,7 @@ data class Settings(
     val idlePoseIntervalMs: Long = 200,  // low-rate pose while nothing's happening; stillness must stay visible
     val motionThreshold: Double = 0.012, // mean brightness change (0..1) that counts as movement
     val detectionDelayMs: Long = 1000,   // allowance for pose lag and dropped frames on a phone; measure it
-    val bufferMs: Long = 9000,
+    val bufferMs: Long = 11000,
 ) {
     /** Detection ends after the swing does, so the buffer must still hold the swing's start by then. */
     val longestSwingMs: Long

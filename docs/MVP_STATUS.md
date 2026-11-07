@@ -121,6 +121,10 @@ Detection at lower rates, ref 10, before the speed-window change (compared with 
 
 Impact timing gets worse as the rate falls: median 13 ms at 15 fps, 50 ms at 8 fps, 69 ms at 5 fps. **Aim for at least 10–15 pose fps on the phone.**
 
+## Swing rule v2
+
+The rule was redesigned after the owner reviewed the first iPad run. On the five reviewed videos, it found 45 of 53 flagged misses, left 3 of 17 flagged false clips, and lost 17 of 231 clips the review didn't mark as false or unsure. See [DETECTOR_V2.md](DETECTOR_V2.md). The items below that mention tuning or false clips came before this.
+
 ## Known problems
 
 - **Thresholds are tuned on the same two videos they're reported on.** Choose new sessions for the held-out test.
