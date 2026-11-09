@@ -28,7 +28,7 @@ MEAN, STD = np.array([0.485, 0.456, 0.406]), np.array([0.229, 0.224, 0.225])
 CROP_TORSOS = 5.5  # golfer plus the club above the head; GolfDB's clips frame the golfer about this tightly
 
 
-def load_model(device):
+def load_model(device, tuned=None):
     spec = importlib.util.spec_from_file_location("MobileNetV2", DL / "golfdb/MobileNetV2.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -49,6 +49,10 @@ def load_model(device):
     model = EventDetector()
     saved = torch.load(DL / "swingnet_1800.pth.tar", map_location="cpu", weights_only=True)
     model.load_state_dict(saved["model_state_dict"])
+    if tuned:  # LSTM and output layer retrained by tools/swingnet_finetune.py; image layers stay SwingNet's
+        ft = torch.load(tuned, map_location="cpu", weights_only=True)
+        model.rnn.load_state_dict(ft["rnn"])
+        model.lin.load_state_dict(ft["lin"])
     return model.to(device).eval()
 
 
@@ -131,6 +135,7 @@ def main():
     parser.add_argument("session")
     parser.add_argument("label")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--model", help="fine-tuned weights (data/swingnet/swingnet_ft.pth); output goes to swingnet_ft.json")
     a = parser.parse_args()
     folder = ROOT / "data/sessions" / a.session / a.label
     result = json.loads((folder / "result.json").read_text())
@@ -140,7 +145,7 @@ def main():
     full_width = full.get(cv2.CAP_PROP_FRAME_WIDTH)
     full.release()
     device = "mps" if torch.backends.mps.is_available() else "cpu"
-    model = load_model(device)
+    model = load_model(device, a.model)
     out = []
     swings = [s for s in result["swings"] if s.get("clip")][:a.limit]
     for s in swings:
@@ -159,7 +164,8 @@ def main():
             "confidence": {e: round(float(c), 3) for e, c in zip(EVENTS, conf)},
             "in_order": free_in_order,  # False: SwingNet's own picks were out of order, so this clip is less trustworthy
         })
-    (folder / "swingnet.json").write_text(json.dumps({"source": "SwingNet, CC BY-NC 4.0; proposals, not ground truth", "swings": out}, indent=1))
+    name, source = ("swingnet_ft.json", f"SwingNet fine-tuned ({a.model}), CC BY-NC 4.0") if a.model else ("swingnet.json", "SwingNet, CC BY-NC 4.0")
+    (folder / name).write_text(json.dumps({"source": source + "; proposals, not ground truth", "swings": out}, indent=1))
     print(f"{a.session}/{a.label}: {len(out)} clips, {sum(o['in_order'] for o in out)} with events in order")
 
 

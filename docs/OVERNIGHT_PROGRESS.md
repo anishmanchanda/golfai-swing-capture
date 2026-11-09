@@ -1,0 +1,155 @@
+# Overnight progress
+
+## Morning summary (11 Nov)
+**Result first:**
+- **Fine-tuning SwingNet on your 107 swings roughly doubles accuracy on the events you corrected**, measured with each video tested by a model that never saw it.
+  - Best variant (step 1, LSTM only, your labels only): 41/82 within ±2 frames, against 19/82 for SwingNet.
+  - On all labels it scores lower (700 against 771), mainly on finish.
+  - Those labels are SwingNet's own picks, so that test favours SwingNet. Only blind labels can settle which model really places events better.
+- **The clearest product gain is the non-swing filter.** The tuned model's clip score below 0.05 rejects 19–20 of your 25 non-swing clips and none of the 107 swings, in every run. SwingNet at the same cut rejects 13. On 333 AI-reviewed swings the models never saw, it rejected 0.
+- **I reviewed all 357 pending and unsure clips** (`*.ai_reviewed.json`): 333 swings, 20 unsure, 2 no swing, 2 practice. I fixed 38 finishes that sat on a relaxed pose; raw44's finish problem is real.
+
+**What failed (measured):**
+- **Training on my AI labels made every variant worse** (moved 25/82 and 31/82). My event labels are mostly SwingNet's picks, so they pull the model back.
+- **Whole-clip pass (5a)** added nothing: 40/82.
+- **Retraining the last image blocks (5b)** helped toe-up, the only event that improved on all labels (96 against 91), but hurt address: 38/82 overall.
+- **A motion rule for finish** failed: 10/106.
+- I stopped 5b-with-AI-labels before it finished, since AI labels had already lost twice.
+
+**Needs you:**
+1. **About 20 blind labels:** swings marked without seeing proposals. Without them I can't tell whether the tuned model's address and finish are better or worse than SwingNet's.
+2. **Whether to ship the tuned clip score as the reject filter on the phone.** It needs the model on the phone (M4) and the CC BY-NC licence question.
+3. **Spot-check a few of my raw44 finish fixes.** 7 were set by rule (mid-follow-through + 22 frames), not by eye.
+
+**Process note:** I wrongly ran training on the 8 GB Mac twice and wasted time on the Colab Drive mount. Everything heavy now runs on Colab via `colab` CLI uploads in 20 MB pieces, with a keep-alive. Raw outputs are in `results/swingnet_ft/`.
+
+
+## Step 1: first fine-tune (done 10 Nov, measured on Colab T4)
+LSTM-only retrain, 1500 steps, learning rate 1e-4, mirror augmentation. Leave-one-video-out over 7 videos, scored on human labels only.
+
+- **Baseline check:** the original SwingNet reproduced its proposals exactly on all 8 events (address 92/92 … finish 106/106).
+
+Within 2 frames of the human label:
+
+| event | all: SwingNet | all: tuned | moved: SwingNet | moved: tuned |
+|---|---|---|---|---|
+| address | 54/92 | 39/92 | 2/40 | 15/40 |
+| toe_up | 93/107 | 92/107 | 9/23 | 13/23 |
+| mid_backswing | 105/107 | 105/107 | 5/7 | 7/7 |
+| top | 104/107 | 96/107 | 0/3 | 1/3 |
+| mid_downswing | 107/107 | 106/107 | 2/2 | 2/2 |
+| impact | 101/101 | 100/101 | 0/0 | 0/0 |
+| mid_follow_through | 106/107 | 103/107 | 1/2 | 1/2 |
+| finish | 101/106 | **53/106** | 0/5 | 1/5 |
+| total | 771/834 | 694/834 | 19/82 | 40/82 |
+
+How to read the table:
+- **"moved"** counts the events the owner moved by more than 2 frames. It's the fair test, and on it the tuned model is about twice as good: 40/82 against 19/82.
+- **"all"** is biased toward SwingNet, because the unmoved labels are its own picks. Even so, the drop in finish, from 101 to 53, is too big to blame on that bias. Top (104 to 96) and address (54 to 39) also fell.
+- **Verdict:** the tuned model is better on the events people correct and worse on finish, so it's not ready to replace SwingNet yet.
+
+Clip confidence (mean of the 6 middle events):
+
+| model | accepted median | no-swing median | below 0.1 | below 0.2 |
+|---|---|---|---|---|
+| SwingNet | 0.64 | 0.04 | rejects 17/25 no-swing, 0/107 swings | rejects 22/25 no-swing, 0/107 swings |
+| tuned | 0.72 | 0.01 | rejects 22/25 no-swing, 1/107 swings | rejects 22/25 no-swing, 4/107 swings |
+
+The tuned model separates swings from non-swings more widely, but its cut-off has to be lower. Check which swing it rejects.
+
+## Next
+Step 2: find out why finish got worse before adopting the tuned model (see OVERNIGHT_LOOP.md).
+
+## Step 2: finish regression and hybrid (done, measured locally, leave-one-video-out)
+- **Finish "regression" is mostly a scoring artefact (inferred from frame strips of 10 clips).**
+  - Finish is a pose held for 1–2 s, so ±2 frames is too strict a test.
+  - In korda24 #21 and #28, the human label sits after the golfer starts relaxing, and the tuned pick is inside the hold, closer to GolfDB's "frame before the golfer relaxes their final pose".
+  - In lefty16, SwingNet often picks a second, relaxed hold with the club vertical, which is after the finish.
+- **A motion rule for finish failed:** 10/106 within 2 frames, median 22 frames after the label. Dropped.
+- **Hybrid test** (tuned model for address, toe-up and mid-backswing; SwingNet for the rest; split chosen after seeing step 1):
+
+  | | SwingNet | tuned | hybrid |
+  |---|---|---|---|
+  | all labels ±2 | 771/834 | 700/834 | 757/834 |
+  | moved | 19/82 | 41/82 | 38/82 |
+  | address, all | 54/92 | 42/92 | 42/92 |
+
+- **Decision:** don't switch proposals.
+  - The tuned address fixes 14 of the moved addresses but breaks 26 the owner had accepted.
+  - The labels are anchored on SwingNet, so only blind labels can settle this. That needs the owner: about 20 swings marked without proposals.
+- **What the tuned model does better (measured):** rejecting non-swings.
+
+  | model | cut-off | no-swing rejected | real swings rejected |
+  |---|---|---|---|
+  | tuned | below 0.05 | 20/25 | 0/107 |
+  | SwingNet | below 0.05 | 13/25 | 0/107 |
+  | SwingNet | below 0.1 | 17/25 | 0/107 |
+
+  0.05 was picked from 3 tried cut-offs, so it has to be re-tested on the AI-classified pending clips, which the model never saw.
+
+## Step 3: AI review (in progress)
+- **Self-check (measured):** blind on 10 owner-accepted clips, my picks matched the owner on 72/80 events within ±2. That's exactly SwingNet's own agreement, and address was the weakest at 5/10. One clip (lefty16 #19) leaked: I'd seen its label earlier.
+- **So:** image review doesn't add frame precision, and AI event labels would only teach SwingNet its own picks. The AI review therefore classifies clips (accepted, practice, no_swing, unsure) and fixes only events in the wrong phase, for example a finish after the golfer has relaxed, or events spanning two swings.
+- **Done.** `labels/review/events/<video>.ai_reviewed.json` covers 357 clips:
+
+  | Verdict | Clips |
+  |---|---|
+  | accepted | 333 |
+  | unsure | 20 |
+  | no swing | 2 (rory40 #16, #35) |
+  | practice | 2 (hcp15 #42, #51) |
+
+  - **Wrong-phase finishes:** I moved 38. 32 are in raw44 (SwingNet picks the relaxed pose near the clip end), the others in lefty16 and pro27.
+  - **Inferred finishes:** for 7 raw44 finishes, I set finish = mid-follow-through + 22 frames, the median gap I measured on 13 raw44 finishes fixed by eye, and didn't view each one.
+  - **Unsure:** mostly far golfers (ref09), clips starting mid-swing, or two swings in one clip.
+- **Cut-off check** on these clips the models never trained on (measured, but with only 4 negatives):
+
+  | model | cut-off | AI-accepted swings rejected | non-swings rejected |
+  |---|---|---|---|
+  | SwingNet | below 0.1 | 0/333 | 1/4 |
+  | tuned | below 0.05 | 0/333 | 2/4 |
+  | tuned | below 0.2 | 0/333 | 3/4 |
+
+  - **Measured:** neither model wrongly rejects swings at any of these cut-offs.
+  - **Inferred:** the tuned score is a better reject filter. There are too few negatives in pending clips to say more.
+- **`tools/swingnet_propose.py --model`** now writes `swingnet_ft.json`, beside `swingnet.json`, for all 7 videos. 24 s per video locally.
+
+## Step 4: retrain with AI labels (next)
+- **Done (measured on a Colab T4, leave-one-video-out, scored on human labels only).** Training on the human labels plus 335 AI-labelled clips **made it worse**:
+
+  | | SwingNet | tuned with AI labels | step 1 (human labels only) |
+  |---|---|---|---|
+  | moved events | 21/82 | 25/82 | 41/82 |
+  | moved address | 4/40 | 7/40 | 16/40 |
+  | finish, all | 90/106 | 58/106 | — |
+
+  - **Why (inferred):** the AI labels' events are mostly SwingNet's own picks, because I only moved wrong-phase finishes. They pull the model back toward SwingNet's addresses.
+  - **Decision:** don't train on AI event labels. They're still useful as swing / non-swing class labels and for the finish fixes.
+- **Caveat:** in this run the baseline matched the original proposals only on address 74/92 and finish 83/106, against 100% before. Colab cut its own crops from the clips, and decoding there differs slightly from the Mac. Both columns use the same crops, so the comparison within the run is fair, but its numbers aren't directly comparable with step 1.
+
+## Step 5a: whole-clip LSTM pass (done, measured on Colab, human labels only)
+| | SwingNet (whole pass) | tuned (whole pass) |
+|---|---|---|
+| moved events | 23/82 | 40/82 |
+| moved address | 5/40 | 17/40 |
+| all labels | 747/834 | 698/834 |
+| finish, all | 80/106 | 53/106 |
+
+- **Result:** the same as step 1's chunked training (41/82 against 19/82). The one-pass change adds nothing measurable. Untrained SwingNet does slightly worse with one pass on finish (80 against 90) and top.
+- **Reject filter:** the tuned model rejects 20/25 non-swings below 0.05 with no swings lost, again. It's the most consistent gain across all runs.
+- **Whole pass with AI labels (measured):** moved 31/82 against SwingNet's 23/82; all labels 710/834.
+  - Again, AI event labels make it worse than training on human labels only (40/82).
+  - Reject filter below 0.05: 20/25 non-swings rejected, 0 swings lost.
+
+## Step 5b: retrain MobileNetV2 blocks 15–18 too (done, measured on Colab, human labels only)
+| | SwingNet | tuned (5b) |
+|---|---|---|
+| moved events | 21/82 | 38/82 |
+| moved address | 4/40 | 10/40 |
+| moved toe_up | 8/23 | 15/23 |
+| toe_up, all labels | 91/107 | 96/107 |
+| all labels | 757/834 | 695/834 |
+
+- **Toe-up** is the only event where any variant beat SwingNet even on SwingNet-anchored labels. That fits the motion-blur idea: retraining the image layers is what helps shaft-parallel events.
+- **Reject filter below 0.05:** 19/25 non-swings rejected, 0 swings lost.
+- I stopped 5b with AI labels before it finished.

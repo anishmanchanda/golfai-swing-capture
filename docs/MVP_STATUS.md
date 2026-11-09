@@ -140,7 +140,9 @@ The rule was redesigned after the owner reviewed the first iPad run. On the five
 - **Not built:** heat-based slowdown (D14), and a persistent upload queue across sessions is only tested in unit tests. HTTP is plain for the mock server; a real server must use HTTPS.
 - **GolfDB and SwingNet aren't used yet.** GolfDB's CC BY-NC licence needs disclosing if they are.
 
-## Open work (updated 8 Nov)
+## Open work (updated 11 Nov)
+
+**Overnight 10–11 Nov:** fine-tune results, the AI review and what needs the owner are in [OVERNIGHT_PROGRESS.md](OVERNIGHT_PROGRESS.md) (summary at the top). Raw outputs are in `results/swingnet_ft/`.
 
 **This section is current. Older sections above may be out of date:** P3 has started, SwingNet is now used for review proposals on the Mac, and the iPad's latest run is `results/ipad_v4/`. Dates: curveball about 11 Nov, deadline 21 Nov. Submission write-up is on hold; the product comes first.
 
@@ -148,7 +150,7 @@ The rule was redesigned after the owner reviewed the first iPad run. On the five
 
 | Item | Who | State | Done when |
 |---|---|---|---|
-| Event review in `tools/review_events.html` | Owner | On the first video (lefty16). Plan: 15 clips per video, 105 total, more if time. Order is in [EVENT_REVIEW_CHECKLIST.md](EVENT_REVIEW_CHECKLIST.md) | 7 `*.reviewed.json` files, moved from Downloads to `labels/review/events/` |
+| Event review | Owner + Claude | Done. Owner: 107 accepted, 25 no swing, 25 unsure (`*.reviewed.json`). Claude: 357 clips (`*.ai_reviewed.json`; not for scoring or event training) | — |
 | Overnight Android run | Keshav | Prompt given, not started as far as we know. Branch `swing-rule-v5`, guide [ANDROID_TESTS.md](ANDROID_TESTS.md) | `results/<label>` branch pushed; compared with `results/ipad_v4` |
 | Unplugged 30-minute heat test (M6) | Keshav | Not started. Includes checking one camera clip is upright and starts before the swing (M3) | Numbers in `results/<label>/NOTES.md` |
 
@@ -163,8 +165,8 @@ The rule was redesigned after the owner reviewed the first iPad run. On the five
 
 ### Next, in order
 
-1. **Fine-tune trial.** Train SwingNet on the reviewed clips, holding back 3 of each video's 15 (21 clips). Compare with plain SwingNet on those 21. They aren't blind, and the report must say so. If it clearly wins, review the rest; if not, stop.
-2. **Score the review.** Correction rate per event, `X` counts, and low-confidence events (below 0.3) reported separately. Clips are least-certain first, so a part-done video shows the hardest clips only.
+1. **Blind labels, about 20 swings marked without proposals.** The fine-tuned model doubles accuracy on corrected events (41/82 against 19/82, leave-one-video-out), but scores lower on SwingNet-anchored labels. Only blind labels can settle which is better.
+2. **Reject filter.** The fine-tuned clip score below 0.05 rejects 19–20/25 non-swings with 0/107 swings lost in every run; SwingNet rejects 13/25. To ship it, the model has to run on the phone (item 3).
 3. **Get event times onto the phone (M4).** The app still gives 6 of 8 events, and SwingNet runs only on the Mac. Needs conversion to Core ML and LiteRT. Check the licence first: SwingNet is CC BY-NC.
 4. **Review iPad v4 clip changes.** Build `new`, `dropped` and `ref09` review videos.
 5. **Fresh videos for a clean test.** The current 7 have been used for tuning.

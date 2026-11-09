@@ -1,0 +1,1508 @@
+{
+  "video": "korda24.mp4",
+  "method": "AI-proposed (SwingNet), human-reviewed; not blind",
+  "swings": [
+    {
+      "swing_id": 1,
+      "status": "accepted",
+      "events_ms": {
+        "address": 14680,
+        "toe_up": 15120,
+        "mid_backswing": 15320,
+        "top": 15600,
+        "mid_downswing": 15760,
+        "impact": 15880,
+        "mid_follow_through": 15960,
+        "finish": 16880
+      },
+      "proposed_ms": {
+        "address": 14680,
+        "toe_up": 15120,
+        "mid_backswing": 15320,
+        "top": 15600,
+        "mid_downswing": 15760,
+        "impact": 15880,
+        "mid_follow_through": 15960,
+        "finish": 16880
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 2,
+      "status": "pending",
+      "events_ms": {
+        "address": 34480,
+        "toe_up": 34920,
+        "mid_backswing": 35080,
+        "top": 35400,
+        "mid_downswing": 35560,
+        "impact": 35680,
+        "mid_follow_through": 35760,
+        "finish": 36520
+      },
+      "proposed_ms": {
+        "address": 34480,
+        "toe_up": 34920,
+        "mid_backswing": 35080,
+        "top": 35400,
+        "mid_downswing": 35560,
+        "impact": 35680,
+        "mid_follow_through": 35760,
+        "finish": 36520
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 3,
+      "status": "pending",
+      "events_ms": {
+        "address": 55560,
+        "toe_up": 56040,
+        "mid_backswing": 56240,
+        "top": 56520,
+        "mid_downswing": 56680,
+        "impact": 56840,
+        "mid_follow_through": 56920,
+        "finish": 57680
+      },
+      "proposed_ms": {
+        "address": 55560,
+        "toe_up": 56040,
+        "mid_backswing": 56240,
+        "top": 56520,
+        "mid_downswing": 56680,
+        "impact": 56840,
+        "mid_follow_through": 56920,
+        "finish": 57680
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 4,
+      "status": "no_swing",
+      "events_ms": {
+        "address": 74960,
+        "toe_up": 72520,
+        "mid_backswing": 72520,
+        "top": 72720,
+        "mid_downswing": 72720,
+        "impact": 72720,
+        "mid_follow_through": 72960,
+        "finish": 72960
+      },
+      "proposed_ms": {
+        "address": 70600,
+        "toe_up": 72520,
+        "mid_backswing": 72520,
+        "top": 72720,
+        "mid_downswing": 72720,
+        "impact": 72720,
+        "mid_follow_through": 72960,
+        "finish": 72960
+      },
+      "changed": [
+        "address"
+      ]
+    },
+    {
+      "swing_id": 5,
+      "status": "pending",
+      "events_ms": {
+        "address": 79720,
+        "toe_up": 80360,
+        "mid_backswing": 80560,
+        "top": 80840,
+        "mid_downswing": 81040,
+        "impact": 81160,
+        "mid_follow_through": 81240,
+        "finish": 82000
+      },
+      "proposed_ms": {
+        "address": 79720,
+        "toe_up": 80360,
+        "mid_backswing": 80560,
+        "top": 80840,
+        "mid_downswing": 81040,
+        "impact": 81160,
+        "mid_follow_through": 81240,
+        "finish": 82000
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 6,
+      "status": "no_swing",
+      "events_ms": {
+        "address": 89760,
+        "toe_up": 88640,
+        "mid_backswing": 88640,
+        "top": 88640,
+        "mid_downswing": 89200,
+        "impact": 89440,
+        "mid_follow_through": 89560,
+        "finish": 89560
+      },
+      "proposed_ms": {
+        "address": 88440,
+        "toe_up": 88640,
+        "mid_backswing": 88640,
+        "top": 88640,
+        "mid_downswing": 89200,
+        "impact": 89440,
+        "mid_follow_through": 89560,
+        "finish": 89560
+      },
+      "changed": [
+        "address"
+      ]
+    },
+    {
+      "swing_id": 7,
+      "status": "accepted",
+      "events_ms": {
+        "address": 102320,
+        "toe_up": 102720,
+        "mid_backswing": 102880,
+        "top": 103200,
+        "mid_downswing": 103360,
+        "impact": 103520,
+        "mid_follow_through": 103600,
+        "finish": 104320
+      },
+      "proposed_ms": {
+        "address": 102320,
+        "toe_up": 102720,
+        "mid_backswing": 102880,
+        "top": 103200,
+        "mid_downswing": 103360,
+        "impact": 103520,
+        "mid_follow_through": 103600,
+        "finish": 104320
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 8,
+      "status": "accepted",
+      "events_ms": {
+        "address": 126040,
+        "toe_up": 126400,
+        "mid_backswing": 126600,
+        "top": 126880,
+        "mid_downswing": 127040,
+        "impact": 127200,
+        "mid_follow_through": 127280,
+        "finish": 127800
+      },
+      "proposed_ms": {
+        "address": 126040,
+        "toe_up": 126400,
+        "mid_backswing": 126600,
+        "top": 126880,
+        "mid_downswing": 127040,
+        "impact": 127200,
+        "mid_follow_through": 127280,
+        "finish": 127800
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 9,
+      "status": "no_swing",
+      "events_ms": {
+        "address": 137480,
+        "toe_up": 136360,
+        "mid_backswing": 136360,
+        "top": 136360,
+        "mid_downswing": 136360,
+        "impact": 136360,
+        "mid_follow_through": 136360,
+        "finish": 136360
+      },
+      "proposed_ms": {
+        "address": 136360,
+        "toe_up": 136360,
+        "mid_backswing": 136360,
+        "top": 136360,
+        "mid_downswing": 136360,
+        "impact": 136360,
+        "mid_follow_through": 136360,
+        "finish": 136360
+      },
+      "changed": [
+        "address"
+      ]
+    },
+    {
+      "swing_id": 10,
+      "status": "pending",
+      "events_ms": {
+        "address": 151840,
+        "toe_up": 152240,
+        "mid_backswing": 152440,
+        "top": 152720,
+        "mid_downswing": 152840,
+        "impact": 152960,
+        "mid_follow_through": 153080,
+        "finish": 153680
+      },
+      "proposed_ms": {
+        "address": 151840,
+        "toe_up": 152240,
+        "mid_backswing": 152440,
+        "top": 152720,
+        "mid_downswing": 152840,
+        "impact": 152960,
+        "mid_follow_through": 153080,
+        "finish": 153680
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 11,
+      "status": "accepted",
+      "events_ms": {
+        "address": 173840,
+        "toe_up": 174360,
+        "mid_backswing": 174560,
+        "top": 174880,
+        "mid_downswing": 175000,
+        "impact": 175120,
+        "mid_follow_through": 175280,
+        "finish": 175760
+      },
+      "proposed_ms": {
+        "address": 173840,
+        "toe_up": 174240,
+        "mid_backswing": 174560,
+        "top": 174880,
+        "mid_downswing": 175040,
+        "impact": 175160,
+        "mid_follow_through": 175280,
+        "finish": 175760
+      },
+      "changed": [
+        "toe_up",
+        "mid_downswing",
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 12,
+      "status": "accepted",
+      "events_ms": {
+        "address": 206200,
+        "toe_up": 206640,
+        "mid_backswing": 206840,
+        "top": 207120,
+        "mid_downswing": 207280,
+        "impact": 207360,
+        "mid_follow_through": 207520,
+        "finish": 209600
+      },
+      "proposed_ms": {
+        "address": 206200,
+        "toe_up": 206640,
+        "mid_backswing": 206840,
+        "top": 207120,
+        "mid_downswing": 207280,
+        "impact": 207400,
+        "mid_follow_through": 207520,
+        "finish": 209600
+      },
+      "changed": [
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 13,
+      "status": "accepted",
+      "events_ms": {
+        "address": 226400,
+        "toe_up": 226800,
+        "mid_backswing": 227040,
+        "top": 227280,
+        "mid_downswing": 227440,
+        "impact": 227560,
+        "mid_follow_through": 227680,
+        "finish": 229360
+      },
+      "proposed_ms": {
+        "address": 226400,
+        "toe_up": 226640,
+        "mid_backswing": 227040,
+        "top": 227280,
+        "mid_downswing": 227440,
+        "impact": 227600,
+        "mid_follow_through": 227680,
+        "finish": 229360
+      },
+      "changed": [
+        "toe_up",
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 14,
+      "status": "accepted",
+      "events_ms": {
+        "address": 263040,
+        "toe_up": 263400,
+        "mid_backswing": 263600,
+        "top": 263880,
+        "mid_downswing": 264040,
+        "impact": 264120,
+        "mid_follow_through": 264280,
+        "finish": 265200
+      },
+      "proposed_ms": {
+        "address": 263040,
+        "toe_up": 263400,
+        "mid_backswing": 263600,
+        "top": 263880,
+        "mid_downswing": 264040,
+        "impact": 264160,
+        "mid_follow_through": 264280,
+        "finish": 265200
+      },
+      "changed": [
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 15,
+      "status": "pending",
+      "events_ms": {
+        "address": 280680,
+        "toe_up": 281320,
+        "mid_backswing": 281520,
+        "top": 281800,
+        "mid_downswing": 281960,
+        "impact": 282120,
+        "mid_follow_through": 282200,
+        "finish": 283080
+      },
+      "proposed_ms": {
+        "address": 280680,
+        "toe_up": 281320,
+        "mid_backswing": 281520,
+        "top": 281800,
+        "mid_downswing": 281960,
+        "impact": 282120,
+        "mid_follow_through": 282200,
+        "finish": 283080
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 16,
+      "status": "pending",
+      "events_ms": {
+        "address": 332360,
+        "toe_up": 332880,
+        "mid_backswing": 333120,
+        "top": 333360,
+        "mid_downswing": 333520,
+        "impact": 333680,
+        "mid_follow_through": 333760,
+        "finish": 335200
+      },
+      "proposed_ms": {
+        "address": 332360,
+        "toe_up": 332880,
+        "mid_backswing": 333120,
+        "top": 333360,
+        "mid_downswing": 333520,
+        "impact": 333680,
+        "mid_follow_through": 333760,
+        "finish": 335200
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 17,
+      "status": "accepted",
+      "events_ms": {
+        "address": 349800,
+        "toe_up": 350200,
+        "mid_backswing": 350440,
+        "top": 350680,
+        "mid_downswing": 350800,
+        "impact": 350920,
+        "mid_follow_through": 351080,
+        "finish": 351720
+      },
+      "proposed_ms": {
+        "address": 349800,
+        "toe_up": 350160,
+        "mid_backswing": 350440,
+        "top": 350680,
+        "mid_downswing": 350840,
+        "impact": 350960,
+        "mid_follow_through": 351080,
+        "finish": 351720
+      },
+      "changed": [
+        "toe_up",
+        "mid_downswing",
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 18,
+      "status": "accepted",
+      "events_ms": {
+        "address": 371720,
+        "toe_up": 372440,
+        "mid_backswing": 372680,
+        "top": 372920,
+        "mid_downswing": 373040,
+        "impact": 373160,
+        "mid_follow_through": 373280,
+        "finish": 373960
+      },
+      "proposed_ms": {
+        "address": 371720,
+        "toe_up": 372440,
+        "mid_backswing": 372680,
+        "top": 372920,
+        "mid_downswing": 373040,
+        "impact": 373200,
+        "mid_follow_through": 373280,
+        "finish": 373960
+      },
+      "changed": [
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 19,
+      "status": "pending",
+      "events_ms": {
+        "address": 431040,
+        "toe_up": 431640,
+        "mid_backswing": 431840,
+        "top": 432080,
+        "mid_downswing": 432280,
+        "impact": 432400,
+        "mid_follow_through": 432480,
+        "finish": 433120
+      },
+      "proposed_ms": {
+        "address": 431040,
+        "toe_up": 431640,
+        "mid_backswing": 431840,
+        "top": 432080,
+        "mid_downswing": 432280,
+        "impact": 432400,
+        "mid_follow_through": 432480,
+        "finish": 433120
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 20,
+      "status": "no_swing",
+      "events_ms": {
+        "address": 448480,
+        "toe_up": 444560,
+        "mid_backswing": 440240,
+        "top": 440240,
+        "mid_downswing": 440240,
+        "impact": 442080,
+        "mid_follow_through": 440240,
+        "finish": 440240
+      },
+      "proposed_ms": {
+        "address": 440240,
+        "toe_up": 440240,
+        "mid_backswing": 440240,
+        "top": 440240,
+        "mid_downswing": 440240,
+        "impact": 440240,
+        "mid_follow_through": 440240,
+        "finish": 440240
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 21,
+      "status": "accepted",
+      "events_ms": {
+        "address": 450160,
+        "toe_up": 450600,
+        "mid_backswing": 450760,
+        "top": 451080,
+        "mid_downswing": 451200,
+        "impact": 451280,
+        "mid_follow_through": 451480,
+        "finish": 453200
+      },
+      "proposed_ms": {
+        "address": 450000,
+        "toe_up": 450600,
+        "mid_backswing": 450760,
+        "top": 451080,
+        "mid_downswing": 451200,
+        "impact": 451320,
+        "mid_follow_through": 451480,
+        "finish": 453200
+      },
+      "changed": [
+        "address",
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 22,
+      "status": "accepted",
+      "events_ms": {
+        "address": 469280,
+        "toe_up": 469680,
+        "mid_backswing": 469880,
+        "top": 470160,
+        "mid_downswing": 470280,
+        "impact": 470440,
+        "mid_follow_through": 470520,
+        "finish": 472560
+      },
+      "proposed_ms": {
+        "address": 469080,
+        "toe_up": 469680,
+        "mid_backswing": 469880,
+        "top": 470160,
+        "mid_downswing": 470280,
+        "impact": 470440,
+        "mid_follow_through": 470520,
+        "finish": 472560
+      },
+      "changed": [
+        "address"
+      ]
+    },
+    {
+      "swing_id": 23,
+      "status": "pending",
+      "events_ms": {
+        "address": 488480,
+        "toe_up": 489040,
+        "mid_backswing": 489280,
+        "top": 489520,
+        "mid_downswing": 489680,
+        "impact": 489800,
+        "mid_follow_through": 489920,
+        "finish": 490840
+      },
+      "proposed_ms": {
+        "address": 488480,
+        "toe_up": 489040,
+        "mid_backswing": 489280,
+        "top": 489520,
+        "mid_downswing": 489680,
+        "impact": 489800,
+        "mid_follow_through": 489920,
+        "finish": 490840
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 24,
+      "status": "accepted",
+      "events_ms": {
+        "address": 508040,
+        "toe_up": 508320,
+        "mid_backswing": 508560,
+        "top": 508800,
+        "mid_downswing": 508960,
+        "impact": 509080,
+        "mid_follow_through": 509200,
+        "finish": 509920
+      },
+      "proposed_ms": {
+        "address": 508040,
+        "toe_up": 508320,
+        "mid_backswing": 508560,
+        "top": 508800,
+        "mid_downswing": 508960,
+        "impact": 509080,
+        "mid_follow_through": 509200,
+        "finish": 509920
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 25,
+      "status": "pending",
+      "events_ms": {
+        "address": 542240,
+        "toe_up": 542840,
+        "mid_backswing": 543080,
+        "top": 543280,
+        "mid_downswing": 543440,
+        "impact": 543600,
+        "mid_follow_through": 543720,
+        "finish": 544400
+      },
+      "proposed_ms": {
+        "address": 542240,
+        "toe_up": 542840,
+        "mid_backswing": 543080,
+        "top": 543280,
+        "mid_downswing": 543440,
+        "impact": 543600,
+        "mid_follow_through": 543720,
+        "finish": 544400
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 26,
+      "status": "pending",
+      "events_ms": {
+        "address": 564120,
+        "toe_up": 564640,
+        "mid_backswing": 564840,
+        "top": 565120,
+        "mid_downswing": 565280,
+        "impact": 565400,
+        "mid_follow_through": 565480,
+        "finish": 566360
+      },
+      "proposed_ms": {
+        "address": 564120,
+        "toe_up": 564640,
+        "mid_backswing": 564840,
+        "top": 565120,
+        "mid_downswing": 565280,
+        "impact": 565400,
+        "mid_follow_through": 565480,
+        "finish": 566360
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 27,
+      "status": "pending",
+      "events_ms": {
+        "address": 642040,
+        "toe_up": 642480,
+        "mid_backswing": 642720,
+        "top": 642920,
+        "mid_downswing": 643120,
+        "impact": 643200,
+        "mid_follow_through": 643320,
+        "finish": 644360
+      },
+      "proposed_ms": {
+        "address": 642040,
+        "toe_up": 642480,
+        "mid_backswing": 642720,
+        "top": 642920,
+        "mid_downswing": 643120,
+        "impact": 643200,
+        "mid_follow_through": 643320,
+        "finish": 644360
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 28,
+      "status": "accepted",
+      "events_ms": {
+        "address": 667080,
+        "toe_up": 667600,
+        "mid_backswing": 667800,
+        "top": 668040,
+        "mid_downswing": 668160,
+        "impact": 668280,
+        "mid_follow_through": 668440,
+        "finish": 670760
+      },
+      "proposed_ms": {
+        "address": 667080,
+        "toe_up": 667600,
+        "mid_backswing": 667800,
+        "top": 668040,
+        "mid_downswing": 668200,
+        "impact": 668360,
+        "mid_follow_through": 668440,
+        "finish": 670760
+      },
+      "changed": [
+        "mid_downswing",
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 29,
+      "status": "accepted",
+      "events_ms": {
+        "address": 696120,
+        "toe_up": 696440,
+        "mid_backswing": 696600,
+        "top": 696920,
+        "mid_downswing": 697080,
+        "impact": 697160,
+        "mid_follow_through": 697320,
+        "finish": 698080
+      },
+      "proposed_ms": {
+        "address": 696120,
+        "toe_up": 696440,
+        "mid_backswing": 696600,
+        "top": 696920,
+        "mid_downswing": 697080,
+        "impact": 697200,
+        "mid_follow_through": 697320,
+        "finish": 698080
+      },
+      "changed": [
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 30,
+      "status": "accepted",
+      "events_ms": {
+        "address": 718040,
+        "toe_up": 718400,
+        "mid_backswing": 718640,
+        "top": 718920,
+        "mid_downswing": 719040,
+        "impact": 719120,
+        "mid_follow_through": 719280,
+        "finish": 720080
+      },
+      "proposed_ms": {
+        "address": 718040,
+        "toe_up": 718400,
+        "mid_backswing": 718640,
+        "top": 718920,
+        "mid_downswing": 719040,
+        "impact": 719200,
+        "mid_follow_through": 719280,
+        "finish": 720080
+      },
+      "changed": [
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 31,
+      "status": "pending",
+      "events_ms": {
+        "address": 736640,
+        "toe_up": 737320,
+        "mid_backswing": 737520,
+        "top": 737800,
+        "mid_downswing": 737960,
+        "impact": 738080,
+        "mid_follow_through": 738200,
+        "finish": 739280
+      },
+      "proposed_ms": {
+        "address": 736640,
+        "toe_up": 737320,
+        "mid_backswing": 737520,
+        "top": 737800,
+        "mid_downswing": 737960,
+        "impact": 738080,
+        "mid_follow_through": 738200,
+        "finish": 739280
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 32,
+      "status": "pending",
+      "events_ms": {
+        "address": 777600,
+        "toe_up": 778280,
+        "mid_backswing": 778480,
+        "top": 778800,
+        "mid_downswing": 778920,
+        "impact": 779040,
+        "mid_follow_through": 779120,
+        "finish": 779840
+      },
+      "proposed_ms": {
+        "address": 777600,
+        "toe_up": 778280,
+        "mid_backswing": 778480,
+        "top": 778800,
+        "mid_downswing": 778920,
+        "impact": 779040,
+        "mid_follow_through": 779120,
+        "finish": 779840
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 33,
+      "status": "pending",
+      "events_ms": {
+        "address": 827160,
+        "toe_up": 827800,
+        "mid_backswing": 828040,
+        "top": 828360,
+        "mid_downswing": 828480,
+        "impact": 828600,
+        "mid_follow_through": 828680,
+        "finish": 829360
+      },
+      "proposed_ms": {
+        "address": 827160,
+        "toe_up": 827800,
+        "mid_backswing": 828040,
+        "top": 828360,
+        "mid_downswing": 828480,
+        "impact": 828600,
+        "mid_follow_through": 828680,
+        "finish": 829360
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 34,
+      "status": "accepted",
+      "events_ms": {
+        "address": 864000,
+        "toe_up": 864600,
+        "mid_backswing": 864760,
+        "top": 865160,
+        "mid_downswing": 865240,
+        "impact": 865360,
+        "mid_follow_through": 865480,
+        "finish": 866160
+      },
+      "proposed_ms": {
+        "address": 864000,
+        "toe_up": 864600,
+        "mid_backswing": 864760,
+        "top": 865160,
+        "mid_downswing": 865280,
+        "impact": 865400,
+        "mid_follow_through": 865480,
+        "finish": 866160
+      },
+      "changed": [
+        "mid_downswing",
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 35,
+      "status": "accepted",
+      "events_ms": {
+        "address": 892080,
+        "toe_up": 892600,
+        "mid_backswing": 892840,
+        "top": 893160,
+        "mid_downswing": 893240,
+        "impact": 893360,
+        "mid_follow_through": 893480,
+        "finish": 894080
+      },
+      "proposed_ms": {
+        "address": 892080,
+        "toe_up": 892600,
+        "mid_backswing": 892840,
+        "top": 893160,
+        "mid_downswing": 893280,
+        "impact": 893360,
+        "mid_follow_through": 893480,
+        "finish": 894080
+      },
+      "changed": [
+        "mid_downswing"
+      ]
+    },
+    {
+      "swing_id": 36,
+      "status": "accepted",
+      "events_ms": {
+        "address": 913040,
+        "toe_up": 913800,
+        "mid_backswing": 914040,
+        "top": 914320,
+        "mid_downswing": 914440,
+        "impact": 914560,
+        "mid_follow_through": 914680,
+        "finish": 915360
+      },
+      "proposed_ms": {
+        "address": 913040,
+        "toe_up": 913800,
+        "mid_backswing": 914040,
+        "top": 914320,
+        "mid_downswing": 914480,
+        "impact": 914600,
+        "mid_follow_through": 914680,
+        "finish": 915360
+      },
+      "changed": [
+        "mid_downswing",
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 37,
+      "status": "pending",
+      "events_ms": {
+        "address": 971080,
+        "toe_up": 971680,
+        "mid_backswing": 971880,
+        "top": 972120,
+        "mid_downswing": 972320,
+        "impact": 972480,
+        "mid_follow_through": 972560,
+        "finish": 973080
+      },
+      "proposed_ms": {
+        "address": 971080,
+        "toe_up": 971680,
+        "mid_backswing": 971880,
+        "top": 972120,
+        "mid_downswing": 972320,
+        "impact": 972480,
+        "mid_follow_through": 972560,
+        "finish": 973080
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 38,
+      "status": "pending",
+      "events_ms": {
+        "address": 998280,
+        "toe_up": 998800,
+        "mid_backswing": 999000,
+        "top": 999320,
+        "mid_downswing": 999440,
+        "impact": 999560,
+        "mid_follow_through": 999640,
+        "finish": 1000160
+      },
+      "proposed_ms": {
+        "address": 998280,
+        "toe_up": 998800,
+        "mid_backswing": 999000,
+        "top": 999320,
+        "mid_downswing": 999440,
+        "impact": 999560,
+        "mid_follow_through": 999640,
+        "finish": 1000160
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 39,
+      "status": "pending",
+      "events_ms": {
+        "address": 1032000,
+        "toe_up": 1032440,
+        "mid_backswing": 1032680,
+        "top": 1032960,
+        "mid_downswing": 1033120,
+        "impact": 1033240,
+        "mid_follow_through": 1033320,
+        "finish": 1034360
+      },
+      "proposed_ms": {
+        "address": 1032000,
+        "toe_up": 1032440,
+        "mid_backswing": 1032680,
+        "top": 1032960,
+        "mid_downswing": 1033120,
+        "impact": 1033240,
+        "mid_follow_through": 1033320,
+        "finish": 1034360
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 40,
+      "status": "no_swing",
+      "events_ms": {
+        "address": 1039760,
+        "toe_up": 1039960,
+        "mid_backswing": 1040040,
+        "top": 1040520,
+        "mid_downswing": 1041080,
+        "impact": 1041280,
+        "mid_follow_through": 1041280,
+        "finish": 1041280
+      },
+      "proposed_ms": {
+        "address": 1039760,
+        "toe_up": 1039960,
+        "mid_backswing": 1040040,
+        "top": 1040520,
+        "mid_downswing": 1041080,
+        "impact": 1041280,
+        "mid_follow_through": 1041280,
+        "finish": 1041280
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 41,
+      "status": "pending",
+      "events_ms": {
+        "address": 1062040,
+        "toe_up": 1062480,
+        "mid_backswing": 1062680,
+        "top": 1063000,
+        "mid_downswing": 1063120,
+        "impact": 1063200,
+        "mid_follow_through": 1063280,
+        "finish": 1063800
+      },
+      "proposed_ms": {
+        "address": 1062040,
+        "toe_up": 1062480,
+        "mid_backswing": 1062680,
+        "top": 1063000,
+        "mid_downswing": 1063120,
+        "impact": 1063200,
+        "mid_follow_through": 1063280,
+        "finish": 1063800
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 42,
+      "status": "no_swing",
+      "events_ms": {
+        "address": 1070360,
+        "toe_up": 1070760,
+        "mid_backswing": 1071120,
+        "top": 1072000,
+        "mid_downswing": 1072160,
+        "impact": 1072160,
+        "mid_follow_through": 1072480,
+        "finish": 1072480
+      },
+      "proposed_ms": {
+        "address": 1070360,
+        "toe_up": 1070760,
+        "mid_backswing": 1071120,
+        "top": 1072000,
+        "mid_downswing": 1072160,
+        "impact": 1072160,
+        "mid_follow_through": 1072480,
+        "finish": 1072480
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 43,
+      "status": "pending",
+      "events_ms": {
+        "address": 1089320,
+        "toe_up": 1089880,
+        "mid_backswing": 1090080,
+        "top": 1090320,
+        "mid_downswing": 1090520,
+        "impact": 1090640,
+        "mid_follow_through": 1090720,
+        "finish": 1091240
+      },
+      "proposed_ms": {
+        "address": 1089320,
+        "toe_up": 1089880,
+        "mid_backswing": 1090080,
+        "top": 1090320,
+        "mid_downswing": 1090520,
+        "impact": 1090640,
+        "mid_follow_through": 1090720,
+        "finish": 1091240
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 44,
+      "status": "no_swing",
+      "events_ms": {
+        "address": 1100960,
+        "toe_up": 1099640,
+        "mid_backswing": 1099720,
+        "top": 1099720,
+        "mid_downswing": 1099720,
+        "impact": 1099840,
+        "mid_follow_through": 1099840,
+        "finish": 1099840
+      },
+      "proposed_ms": {
+        "address": 1098840,
+        "toe_up": 1099640,
+        "mid_backswing": 1099720,
+        "top": 1099720,
+        "mid_downswing": 1099720,
+        "impact": 1099840,
+        "mid_follow_through": 1099840,
+        "finish": 1099840
+      },
+      "changed": [
+        "address"
+      ]
+    },
+    {
+      "swing_id": 45,
+      "status": "pending",
+      "events_ms": {
+        "address": 1116840,
+        "toe_up": 1117280,
+        "mid_backswing": 1117480,
+        "top": 1117760,
+        "mid_downswing": 1117920,
+        "impact": 1118040,
+        "mid_follow_through": 1118120,
+        "finish": 1118680
+      },
+      "proposed_ms": {
+        "address": 1116840,
+        "toe_up": 1117280,
+        "mid_backswing": 1117480,
+        "top": 1117760,
+        "mid_downswing": 1117920,
+        "impact": 1118040,
+        "mid_follow_through": 1118120,
+        "finish": 1118680
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 46,
+      "status": "no_swing",
+      "events_ms": {
+        "address": 1130000,
+        "toe_up": 1126320,
+        "mid_backswing": 1126560,
+        "top": 1126800,
+        "mid_downswing": 1127120,
+        "impact": 1127520,
+        "mid_follow_through": 1127520,
+        "finish": 1127520
+      },
+      "proposed_ms": {
+        "address": 1124360,
+        "toe_up": 1126320,
+        "mid_backswing": 1126560,
+        "top": 1126800,
+        "mid_downswing": 1127120,
+        "impact": 1127520,
+        "mid_follow_through": 1127520,
+        "finish": 1127520
+      },
+      "changed": [
+        "address"
+      ]
+    },
+    {
+      "swing_id": 47,
+      "status": "pending",
+      "events_ms": {
+        "address": 1143040,
+        "toe_up": 1143480,
+        "mid_backswing": 1143720,
+        "top": 1144000,
+        "mid_downswing": 1144160,
+        "impact": 1144280,
+        "mid_follow_through": 1144360,
+        "finish": 1144880
+      },
+      "proposed_ms": {
+        "address": 1143040,
+        "toe_up": 1143480,
+        "mid_backswing": 1143720,
+        "top": 1144000,
+        "mid_downswing": 1144160,
+        "impact": 1144280,
+        "mid_follow_through": 1144360,
+        "finish": 1144880
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 48,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1172640,
+        "toe_up": 1173080,
+        "mid_backswing": 1173320,
+        "top": 1173560,
+        "mid_downswing": 1173720,
+        "impact": 1173840,
+        "mid_follow_through": 1173960,
+        "finish": 1174760
+      },
+      "proposed_ms": {
+        "address": 1172240,
+        "toe_up": 1173080,
+        "mid_backswing": 1173320,
+        "top": 1173560,
+        "mid_downswing": 1173720,
+        "impact": 1173840,
+        "mid_follow_through": 1173960,
+        "finish": 1174760
+      },
+      "changed": [
+        "address"
+      ]
+    },
+    {
+      "swing_id": 49,
+      "status": "pending",
+      "events_ms": {
+        "address": 1216640,
+        "toe_up": 1217000,
+        "mid_backswing": 1217200,
+        "top": 1217480,
+        "mid_downswing": 1217640,
+        "impact": 1217760,
+        "mid_follow_through": 1217840,
+        "finish": 1218320
+      },
+      "proposed_ms": {
+        "address": 1216640,
+        "toe_up": 1217000,
+        "mid_backswing": 1217200,
+        "top": 1217480,
+        "mid_downswing": 1217640,
+        "impact": 1217760,
+        "mid_follow_through": 1217840,
+        "finish": 1218320
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 50,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1256480,
+        "toe_up": 1256800,
+        "mid_backswing": 1256960,
+        "top": 1257280,
+        "mid_downswing": 1257400,
+        "impact": 1257520,
+        "mid_follow_through": 1257600,
+        "finish": 1258080
+      },
+      "proposed_ms": {
+        "address": 1256480,
+        "toe_up": 1256760,
+        "mid_backswing": 1256960,
+        "top": 1257280,
+        "mid_downswing": 1257400,
+        "impact": 1257520,
+        "mid_follow_through": 1257600,
+        "finish": 1258080
+      },
+      "changed": [
+        "toe_up"
+      ]
+    },
+    {
+      "swing_id": 51,
+      "status": "pending",
+      "events_ms": {
+        "address": 1288360,
+        "toe_up": 1288800,
+        "mid_backswing": 1289000,
+        "top": 1289360,
+        "mid_downswing": 1289520,
+        "impact": 1289640,
+        "mid_follow_through": 1289720,
+        "finish": 1290200
+      },
+      "proposed_ms": {
+        "address": 1288360,
+        "toe_up": 1288800,
+        "mid_backswing": 1289000,
+        "top": 1289360,
+        "mid_downswing": 1289520,
+        "impact": 1289640,
+        "mid_follow_through": 1289720,
+        "finish": 1290200
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 52,
+      "status": "no_swing",
+      "events_ms": {
+        "address": 1306640,
+        "toe_up": 1308520,
+        "mid_backswing": 1308520,
+        "top": 1308600,
+        "mid_downswing": 1308600,
+        "impact": 1308600,
+        "mid_follow_through": 1308720,
+        "finish": 1308720
+      },
+      "proposed_ms": {
+        "address": 1306640,
+        "toe_up": 1308520,
+        "mid_backswing": 1308520,
+        "top": 1308600,
+        "mid_downswing": 1308600,
+        "impact": 1308600,
+        "mid_follow_through": 1308720,
+        "finish": 1308720
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 53,
+      "status": "pending",
+      "events_ms": {
+        "address": 1324080,
+        "toe_up": 1324600,
+        "mid_backswing": 1324880,
+        "top": 1325120,
+        "mid_downswing": 1325320,
+        "impact": 1325400,
+        "mid_follow_through": 1325520,
+        "finish": 1326000
+      },
+      "proposed_ms": {
+        "address": 1324080,
+        "toe_up": 1324600,
+        "mid_backswing": 1324880,
+        "top": 1325120,
+        "mid_downswing": 1325320,
+        "impact": 1325400,
+        "mid_follow_through": 1325520,
+        "finish": 1326000
+      },
+      "changed": []
+    },
+    {
+      "swing_id": 54,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1362120,
+        "toe_up": 1362720,
+        "mid_backswing": 1362920,
+        "top": 1363200,
+        "mid_downswing": 1363320,
+        "impact": 1363440,
+        "mid_follow_through": 1363640,
+        "finish": 1365360
+      },
+      "proposed_ms": {
+        "address": 1362120,
+        "toe_up": 1362640,
+        "mid_backswing": 1363000,
+        "top": 1363120,
+        "mid_downswing": 1363360,
+        "impact": 1363520,
+        "mid_follow_through": 1363600,
+        "finish": 1365360
+      },
+      "changed": [
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through"
+      ]
+    },
+    {
+      "swing_id": 55,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1377120,
+        "toe_up": 1377520,
+        "mid_backswing": 1377720,
+        "top": 1377960,
+        "mid_downswing": 1378120,
+        "impact": 1378240,
+        "mid_follow_through": 1378400,
+        "finish": 1380080
+      },
+      "proposed_ms": {
+        "address": 1377000,
+        "toe_up": 1377400,
+        "mid_backswing": 1377800,
+        "top": 1377960,
+        "mid_downswing": 1378120,
+        "impact": 1378320,
+        "mid_follow_through": 1378400,
+        "finish": 1380080
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 56,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1393080,
+        "toe_up": 1393360,
+        "mid_backswing": 1393600,
+        "top": 1393800,
+        "mid_downswing": 1393880,
+        "impact": 1394040,
+        "mid_follow_through": 1394200,
+        "finish": 1395400
+      },
+      "proposed_ms": {
+        "address": 1393080,
+        "toe_up": 1393280,
+        "mid_backswing": 1393600,
+        "top": 1393800,
+        "mid_downswing": 1393960,
+        "impact": 1394120,
+        "mid_follow_through": 1394200,
+        "finish": 1395400
+      },
+      "changed": [
+        "toe_up",
+        "mid_downswing",
+        "impact"
+      ]
+    },
+    {
+      "swing_id": 57,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1408840,
+        "toe_up": 1409200,
+        "mid_backswing": 1409480,
+        "top": 1409680,
+        "mid_downswing": 1409800,
+        "impact": 1409920,
+        "mid_follow_through": 1410120,
+        "finish": 1412840
+      },
+      "proposed_ms": {
+        "address": 1408000,
+        "toe_up": 1409040,
+        "mid_backswing": 1409520,
+        "top": 1409680,
+        "mid_downswing": 1409840,
+        "impact": 1410000,
+        "mid_follow_through": 1410120,
+        "finish": 1412840
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "mid_downswing",
+        "impact"
+      ]
+    }
+  ]
+}
