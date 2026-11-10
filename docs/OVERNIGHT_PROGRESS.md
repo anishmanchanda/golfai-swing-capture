@@ -204,5 +204,19 @@ Both wrists relative to the hips, in torso lengths, plus their speed: 8 numbers 
 - **Cost:** the phone would have to feed pose into the event model. Not worth it for this gain.
 - Raw output: `results/swingnet_ft/out_cv-pose.txt`.
 
-### Step 11: how long to train (running on Colab)
+### Step 11: how long to train (done, measured on Colab T4, human labels only). No gain.
 Step 10 (blind labels) waits for the owner's marks. Meanwhile: score the tuned model after 100, 250, 500 and 1000 of its 1500 steps, to see whether address improves before finish breaks. All stopping points are reported; none is picked as the new setting from this test.
+
+| training steps | 0 (SwingNet) | 100 | 250 | 500 | 1000 | 1500 (step 1's setting) |
+|---|---|---|---|---|---|---|
+| moved | 19/82 | 27/82 | 26/82 | 29/82 | 39/82 | 40/82 |
+| all | 771/834 | 745/834 | 720/834 | 706/834 | 717/834 | 694/834 |
+| address, moved | 2/40 | 7/40 | 6/40 | 8/40 | 13/40 | 15/40 |
+| finish, all | 101/106 | 84/106 | 75/106 | 66/106 | 65/106 | 53/106 |
+
+- **There is no good stopping point.** Finish starts breaking in the first 100 steps (101 to 84), while most of the address gain arrives after step 500. Stopping early gives less of the gain and still loses finish.
+- So the finish drop isn't from training too long. The hybrid (tuned for address, toe-up and mid-backswing; SwingNet for the rest) stays the best option: 37–39/82 moved, 754–761/834 all.
+- Raw output: `results/swingnet_ft/out_cv-steps.txt`.
+
+### Second round: stopped (10 Nov)
+Three ideas in a row failed to beat step 1 (averaging, pose inputs, shorter training), so the loop stopped under its own rule. Step 8 changed only the test. What's left is step 10: the blind marks in `labels/review/blind/blind_marks.json`, which need the owner. The Colab session was stopped.
