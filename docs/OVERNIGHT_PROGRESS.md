@@ -153,3 +153,7 @@ Step 2: find out why finish got worse before adopting the tuned model (see OVERN
 - **Toe-up** is the only event where any variant beat SwingNet even on SwingNet-anchored labels. That fits the motion-blur idea: retraining the image layers is what helps shaft-parallel events.
 - **Reject filter below 0.05:** 19/25 non-swings rejected, 0 swings lost.
 - I stopped 5b with AI labels before it finished.
+
+## Second round (10 Nov)
+- **Blind marking is set up** (checked in the browser on 3 clips: marks, resume and save work). `data/blind` holds 21 unreviewed swings, 3 per video. Steps are in EVENT_REVIEW_CHECKLIST.md, Part 3. Waiting on the owner.
+- **Step 7 (`cv-seeds`) is running on Colab.**

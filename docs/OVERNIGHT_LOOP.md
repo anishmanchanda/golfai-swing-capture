@@ -56,6 +56,16 @@ At the start of each iteration, read `docs/OVERNIGHT_PROGRESS.md`, which you kee
    - Commit the tools, the docs and the label JSONs, both human and AI, to `swing-rule-v5`, and push.
    - Put the morning summary in a file and send it with SendUserFile.
 
+## Second round (restarted 10 Nov, owner awake)
+The owner restarted the loop after steps 1–6. Wake every 20 minutes at most while a Colab job runs, and don't stop just because this list is done: pick the next idea from the freedom section. Stop only when the owner says so, or when three ideas in a row fail to beat step 1.
+
+Colab route: pack the tools, labels and `data/swingnet/cache/feat_*.npz` for the human-labelled clips into 19 MB pieces, `colab upload` them into `/content/up`, and poll the log every 60 s to keep the session alive. The script is `go.sh` in the session scratchpad. Nothing heavy on the Mac.
+
+7. **Average instead of a hand-picked split** (`cv-seeds`). Three tuned seeds averaged, plus the mean of the tuned and SwingNet probabilities. It beats step 1 only if "moved" is above 41/82 or "all" is above 771/834 without the other falling.
+8. **Finish as a held pose.** Score finish as correct when the pick falls inside the hold, measured from pose motion, and report it beside the ±2-frame score. This changes the test, not the model, so say so.
+9. **Pose plus image.** Add the pose landmarks for each frame as extra LSTM inputs next to the 1280 image features.
+10. **Blind labels.** When `labels/review/blind/blind_marks.json` appears, score SwingNet and the tuned model (leave-one-video-out) against it. This is the test that settles which model is better. The owner marks it with `tools/review_events.html` on `data/blind`.
+
 ## Freedom to try new ideas
 The owner said: "i dont mind if you want to try something new you have the freedom as long as the results improve".
 

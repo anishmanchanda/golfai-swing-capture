@@ -186,21 +186,24 @@ def hybrid(p_tuned, p_base):
     return p
 
 
+SEEDS = (0,)  # tuned models per held-out video; their probabilities are averaged
+
+
 def cv(ai=False):
     """Leave-one-video-out. With ai=True, Claude's labels join training; the held-out video's are left out too, and scoring is on human labels only."""
     base = load_model(DEVICE)
     base_head = Head(base).to(DEVICE)
     everything = load_all(base, ai)
-    methods = ("swingnet", "tuned", "hybrid")
+    methods = ("swingnet", "tuned", "hybrid", "average")  # average: mean of the two models' per-frame probabilities, no split chosen by hand
     hit = {m: {e: [0, 0] for e in EVENTS} for m in methods}
     moved = {m: {e: [0, 0] for e in EVENTS} for m in methods}  # events the reviewer moved by more than 2 frames
     same = {e: [0, 0] for e in EVENTS}  # baseline frame == the original proposal; checks the baseline really is SwingNet
     scores = {m: {"accepted": [], "no_swing": []} for m in methods}
     for held in VIDEOS:
-        head = train(base, [(o, f, y) for v, s, o, f, y, _, _ in everything if v != held])
+        heads = [train(base, [(o, f, y) for v, s, o, f, y, _, _ in everything if v != held], seed=k) for k in SEEDS]
         for v, s, orig, _, _, fps, start in (c for c in everything if c[0] == held and not c[1].get("ai")):
-            pb, pt = probs(base_head, orig), probs(head, orig)
-            for name, p in (("swingnet", pb), ("tuned", pt), ("hybrid", hybrid(pt, pb))):
+            pb, pt = probs(base_head, orig), np.mean([probs(h, orig) for h in heads], 0)
+            for name, p in (("swingnet", pb), ("tuned", pt), ("hybrid", hybrid(pt, pb)), ("average", (pt + pb) / 2)):
                 best, sc = score(p)
                 scores[name][s["status"]].append(sc)
                 if s["status"] != "accepted":
@@ -248,6 +251,11 @@ def main():
         WHOLE = True
         print("experiment 5a: whole-clip LSTM pass (SwingNet baseline column also uses the whole-clip pass)")
         cv(ai="ai" in sys.argv[1])
+    elif sys.argv[1:] == ["cv-seeds"]:
+        global SEEDS
+        SEEDS = (0, 1, 2)
+        print("experiment 7: 3 tuned seeds averaged, plus the tuned/SwingNet probability average")
+        cv()
     elif sys.argv[1:] == ["train"]:
         base = load_model(DEVICE)
         head = train(base, [(o, f, y) for _, _, o, f, y, _, _ in load_all(base)])
