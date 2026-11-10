@@ -30,6 +30,7 @@ SEQ = 64  # same window as the original training and as swingnet_propose's infer
 SPLIT = None  # experiment 5b: retrain MobileNetV2 blocks from this index on (with the LSTM); features are cached just before it
 WHOLE = False  # experiment 5a: run each clip through the LSTM in one pass (train and inference) instead of 64-frame chunks
 POSE = 0  # experiment 9: this many pose numbers per frame join the image features as LSTM inputs (8 when on)
+STEPS = None  # experiment 11: also score the model at these training steps, e.g. (250, 500, 1000); reported, not selected
 DEVICE = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 
 
@@ -130,7 +131,7 @@ class Head(nn.Module):
         self.rnn = nn.LSTM(1280 + POSE, 256, 1, batch_first=True, bidirectional=True)
         self.lin = nn.Linear(512, 9)
         # pose inputs start with zero weights, so before training the output is exactly SwingNet's
-        self.rnn.load_state_dict({k: torch.cat([w, torch.zeros(len(w), POSE)], 1) if "weight_ih_l0" in k else w for k, w in base.rnn.state_dict().items()})
+        self.rnn.load_state_dict({k: torch.cat([w, w.new_zeros(len(w), POSE)], 1) if "weight_ih_l0" in k else w for k, w in base.rnn.state_dict().items()})
         self.lin.load_state_dict(base.lin.state_dict())
 
     def forward(self, f):
@@ -158,7 +159,10 @@ def train(base, data, steps=1500, seed=0):
         groups.append({"params": head.tail.parameters(), "lr": 1e-5})  # lower rate so the GolfDB image features aren't wrecked
     opt = torch.optim.Adam(groups)
     weight = torch.tensor([1 / 8] * 8 + [1 / 35], device=DEVICE)  # GolfDB's class weights
-    for _ in range(steps):
+    snaps = {}
+    for step in range(steps):
+        if STEPS and step in STEPS:
+            snaps[step] = copy.deepcopy(head)
         head.train()
         if WHOLE:  # whole clips differ in length, so one clip per pass and average the 16 losses
             opt.zero_grad()
@@ -185,6 +189,7 @@ def train(base, data, steps=1500, seed=0):
         opt.zero_grad()
         loss.backward()
         opt.step()
+    head.snaps = snaps
     return head
 
 
@@ -236,7 +241,7 @@ def cv(ai=False):
     base = load_model(DEVICE)
     base_head = Head(base).to(DEVICE)
     everything = load_all(base, ai)
-    methods = ("swingnet", "tuned", "hybrid", "average")  # average: mean of the two models' per-frame probabilities, no split chosen by hand
+    methods = ("swingnet", "tuned", "hybrid", "average") + tuple(f"at{k}" for k in STEPS or ())  # average: mean of the two models' per-frame probabilities, no split chosen by hand
     hit = {m: {e: [0, 0] for e in EVENTS} for m in methods}
     moved = {m: {e: [0, 0] for e in EVENTS} for m in methods}  # events the reviewer moved by more than 2 frames
     same = {e: [0, 0] for e in EVENTS}  # baseline frame == the original proposal; checks the baseline really is SwingNet
@@ -246,7 +251,8 @@ def cv(ai=False):
         heads = [train(base, [(o, f, y) for v, s, o, f, y, _, _ in everything if v != held], seed=k) for k in SEEDS]
         for v, s, orig, _, _, fps, start in (c for c in everything if c[0] == held and not c[1].get("ai")):
             pb, pt = probs(base_head, orig), np.mean([probs(h, orig) for h in heads], 0)
-            for name, p in (("swingnet", pb), ("tuned", pt), ("hybrid", hybrid(pt, pb)), ("average", (pt + pb) / 2)):
+            early = tuple((f"at{k}", probs(h, orig)) for k, h in heads[0].snaps.items())
+            for name, p in (("swingnet", pb), ("tuned", pt), ("hybrid", hybrid(pt, pb)), ("average", (pt + pb) / 2)) + early:
                 best, sc = score(p)
                 scores[name][s["status"]].append(sc)
                 if s["status"] != "accepted":
@@ -307,6 +313,11 @@ def main():
         global SEEDS
         SEEDS = (0, 1, 2)
         print("experiment 7: 3 tuned seeds averaged, plus the tuned/SwingNet probability average")
+        cv()
+    elif sys.argv[1:] == ["cv-steps"]:
+        global STEPS
+        STEPS = (100, 250, 500, 1000)
+        print("experiment 11: the tuned model scored part-way through training (atN = after N of 1500 steps)")
         cv()
     elif sys.argv[1:] == ["cv-pose"]:
         global POSE

@@ -187,5 +187,22 @@ Step 1's model again (1 seed; 40/82 moved, 694/834 all on this run). Hits out of
 - **So:** keep SwingNet's finish. This supports the hybrid (tuned address, toe-up and mid-backswing; SwingNet for the rest), not the tuned model alone.
 - Raw output: `results/swingnet_ft/out_cv-held.txt`.
 
-### Step 9: pose plus image (running on Colab)
+### Step 9: pose plus image (done, measured on Colab T4, human labels only). Small gain, within seed noise.
 Both wrists relative to the hips, in torso lengths, plus their speed: 8 numbers per frame from the iPad run's `landmarks.csv`, added as extra LSTM inputs with zero starting weights. All 132 clips have pose.
+
+| | SwingNet | tuned + pose | hybrid + pose | without pose (step 8 run): tuned / hybrid |
+|---|---|---|---|---|
+| moved | 19/82 | 41/82 | 39/82 | 40/82 / 37/82 |
+| all | 771/834 | 703/834 | 761/834 | 694/834 / 754/834 |
+| address, moved | 2/40 | 18/40 | 18/40 | 15/40 |
+| toe-up, moved | 9/23 | 12/23 | 12/23 | 13/23 |
+| non-swings rejected below 0.05 (swings lost) | 13/25 (0) | 22/25 (0) | 18/25 (0) | 20/25 (0) / 15/25 (0) |
+
+- **Not a clear win.** Every row moved by 1–9 events, and step 7 showed seeds alone move "moved" by about 1. It doesn't beat step 1 (41/82 moved, 771/834 all).
+- **Address is the one place it may help:** 18/40 moved against 15/40, and within 5 frames 81/92 against 78/92. Finish didn't change (52/106 within 2 frames).
+- The hybrid with pose (39/82 moved, 761/834 all, 18/25 non-swings rejected with no swing lost) is the best hybrid so far, by a margin I can't separate from noise.
+- **Cost:** the phone would have to feed pose into the event model. Not worth it for this gain.
+- Raw output: `results/swingnet_ft/out_cv-pose.txt`.
+
+### Step 11: how long to train (running on Colab)
+Step 10 (blind labels) waits for the owner's marks. Meanwhile: score the tuned model after 100, 250, 500 and 1000 of its 1500 steps, to see whether address improves before finish breaks. All stopping points are reported; none is picked as the new setting from this test.
