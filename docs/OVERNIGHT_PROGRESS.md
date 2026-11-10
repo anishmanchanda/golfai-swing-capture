@@ -156,4 +156,36 @@ Step 2: find out why finish got worse before adopting the tuned model (see OVERN
 
 ## Second round (10 Nov)
 - **Blind marking is set up** (checked in the browser on 3 clips: marks, resume and save work). `data/blind` holds 21 unreviewed swings, 3 per video. Steps are in EVENT_REVIEW_CHECKLIST.md, Part 3. Waiting on the owner.
-- **Step 7 (`cv-seeds`) is running on Colab.**
+
+### Step 7: averaging (done, measured on Colab T4, human labels only). No gain.
+Baseline matched the original proposals 100% on all 8 events, so these numbers compare directly with step 1.
+
+| | SwingNet | 3 seeds averaged | hybrid | tuned + SwingNet average | step 1 (1 seed) |
+|---|---|---|---|---|---|
+| moved events | 19/82 | 40/82 | 37/82 | 34/82 | 41/82 |
+| all labels | 771/834 | 704/834 | 761/834 | 725/834 | 700/834 |
+| finish, all | 101/106 | 55/106 | 101/106 | 64/106 | 54/106 |
+| non-swings rejected below 0.05 (swings lost) | 13/25 (0) | 20/25 (0) | 17/25 (0) | 15/25 (0) | 20/25 (0) |
+
+- **Three seeds** give the same result as one (40 against 41 moved), so step 1's numbers aren't seed luck, and more seeds don't help.
+- **Averaging the two models' probabilities** is worse than the hand-picked hybrid on both rows. Dropped.
+- Raw output: `results/swingnet_ft/out_cv-seeds.txt`.
+
+### Step 8: held poses scored more loosely (done, measured on Colab; this changes the test, not the model)
+Step 1's model again (1 seed; 40/82 moved, 694/834 all on this run). Hits out of 92 addresses and 106 finishes:
+
+| | within 2 frames | within 5 | within 10 |
+|---|---|---|---|
+| address, SwingNet | 54 | 68 | 83 |
+| address, tuned | 39 | 78 | 91 |
+| finish, SwingNet | 101 | 101 | 103 |
+| finish, tuned | 53 | 61 | 71 |
+
+- **Address:** the tuned model is behind at ±2 frames but ahead at ±5 (78 against 68) and ±10 (91 against 83), even though most of these labels are SwingNet's own picks. Its misses are small ones; SwingNet's are bigger (a quarter are 4 or more frames late).
+- **Finish:** the tuned model's misses are real, not a ±2-frame artefact. 35 of 106 picks are more than 10 frames from the label, mostly early (lower quartile 7 frames early). **This corrects step 2**, where I inferred from 10 clips that the drop was mostly a scoring artefact.
+- **Still unknown:** whether those early finishes are inside the hold. My "picture barely changed between pick and label" check (image features, cut-off fixed beforehand) fired on almost nothing (0–2 clips), so it can't tell. Only the blind labels can.
+- **So:** keep SwingNet's finish. This supports the hybrid (tuned address, toe-up and mid-backswing; SwingNet for the rest), not the tuned model alone.
+- Raw output: `results/swingnet_ft/out_cv-held.txt`.
+
+### Step 9: pose plus image (running on Colab)
+Both wrists relative to the hips, in torso lengths, plus their speed: 8 numbers per frame from the iPad run's `landmarks.csv`, added as extra LSTM inputs with zero starting weights. All 132 clips have pose.

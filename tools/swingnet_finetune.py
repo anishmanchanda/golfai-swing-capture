@@ -29,6 +29,7 @@ NO_EVENT = 8
 SEQ = 64  # same window as the original training and as swingnet_propose's inference
 SPLIT = None  # experiment 5b: retrain MobileNetV2 blocks from this index on (with the LSTM); features are cached just before it
 WHOLE = False  # experiment 5a: run each clip through the LSTM in one pass (train and inference) instead of 64-frame chunks
+POSE = 0  # experiment 9: this many pose numbers per frame join the image features as LSTM inputs (8 when on)
 DEVICE = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 
 
@@ -87,6 +88,30 @@ def features(model, v, swing_id):
     return z["orig"], z["flip"], float(z["fps"]), float(z["start_ms"])
 
 
+def pose_feats(v, swing_id, n, fps, start_ms, _rows={}):
+    """(frames x 8) for the clip and its mirror: both wrists relative to the hips in torso lengths, and their change per frame x10.
+    From the iPad run's landmarks.csv, interpolated to the clip's frame times; zeros when the clip has no pose. Cached, so Colab needs no CSV."""
+    path = CACHE / f"pose_{v}_{swing_id}.npz"
+    if not path.exists():
+        if v not in _rows:
+            lines = (l for l in open(ROOT / f"data/sessions/{v}/ipad_v4/landmarks.csv") if l[0].isdigit() and ",," not in l and not l.rstrip().endswith(","))
+            _rows[v] = np.array([[float(x) for x in l.split(",")] for l in lines])
+        r = _rows[v]
+        t = start_ms + np.arange(n) * 1000 / fps
+        r = r[(r[:, 0] >= t[0] - 500) & (r[:, 0] <= t[-1] + 500)]
+        pos = np.zeros((n, 4), np.float32)
+        if len(r) > 1:
+            hips = (r[:, 9:11] + r[:, 11:13]) / 2
+            torso = np.linalg.norm((r[:, 5:7] + r[:, 7:9]) / 2 - hips, axis=1, keepdims=True) + 1e-6
+            rel = np.hstack([(r[:, 1:3] - hips) / torso, (r[:, 3:5] - hips) / torso])
+            pos = np.stack([np.interp(t, r[:, 0], rel[:, k]) for k in range(4)], 1).astype(np.float32)
+        mirror = pos[:, [2, 3, 0, 1]] * np.array([-1, 1, -1, 1], np.float32)  # flip x, swap left and right wrists
+        both = [np.hstack([q, 10 * np.gradient(q, axis=0)]).astype(np.float32) for q in (pos, mirror)]
+        np.savez(path, orig=both[0], flip=both[1])
+    z = np.load(path)
+    return z["orig"], z["flip"]
+
+
 def frame_labels(s, n, fps, start_ms):
     y = np.full(n, NO_EVENT)
     if s["status"] == "accepted":
@@ -102,9 +127,10 @@ class Head(nn.Module):
     def __init__(self, base):
         super().__init__()
         self.tail = copy.deepcopy(base.cnn[SPLIT:]) if SPLIT is not None else None  # 5b: trainable last CNN blocks
-        self.rnn = nn.LSTM(1280, 256, 1, batch_first=True, bidirectional=True)
+        self.rnn = nn.LSTM(1280 + POSE, 256, 1, batch_first=True, bidirectional=True)
         self.lin = nn.Linear(512, 9)
-        self.rnn.load_state_dict(base.rnn.state_dict())
+        # pose inputs start with zero weights, so before training the output is exactly SwingNet's
+        self.rnn.load_state_dict({k: torch.cat([w, torch.zeros(len(w), POSE)], 1) if "weight_ih_l0" in k else w for k, w in base.rnn.state_dict().items()})
         self.lin.load_state_dict(base.lin.state_dict())
 
     def forward(self, f):
@@ -166,6 +192,9 @@ def load_all(base, ai=False):
     out = []
     for v, s in clips(ai):
         orig, flip, fps, start = features(base, v, s["swing_id"])
+        if POSE:
+            po, pf = pose_feats(v, s["swing_id"], len(orig), fps, start)
+            orig, flip = np.hstack([orig, po]), np.hstack([flip, pf])
         out.append((v, s, orig, flip, frame_labels(s, len(orig), fps, start), fps, start))
     return out
 
@@ -186,6 +215,19 @@ def hybrid(p_tuned, p_base):
     return p
 
 
+HELD = ("address", "finish")  # held poses: a pick can be right without being within 2 frames of the label
+
+
+def quiet(f, a, b):
+    """True when the picture barely changed between frames a and b: every step's image-feature change is under half the clip's median.
+    ponytail: image features, not pose, and one cut-off fixed before any result was seen; use pose landmarks if this decides anything."""
+    if f.ndim != 2:
+        return False
+    m = np.linalg.norm(np.diff(f, axis=0), axis=1)
+    lo, hi = sorted((a, b))
+    return bool((m[lo:hi] < 0.5 * np.median(m)).all())
+
+
 SEEDS = (0,)  # tuned models per held-out video; their probabilities are averaged
 
 
@@ -199,6 +241,7 @@ def cv(ai=False):
     moved = {m: {e: [0, 0] for e in EVENTS} for m in methods}  # events the reviewer moved by more than 2 frames
     same = {e: [0, 0] for e in EVENTS}  # baseline frame == the original proposal; checks the baseline really is SwingNet
     scores = {m: {"accepted": [], "no_swing": []} for m in methods}
+    off = {m: {e: [] for e in HELD} for m in methods}  # (pick - label in frames, picture still between them)
     for held in VIDEOS:
         heads = [train(base, [(o, f, y) for v, s, o, f, y, _, _ in everything if v != held], seed=k) for k in SEEDS]
         for v, s, orig, _, _, fps, start in (c for c in everything if c[0] == held and not c[1].get("ai")):
@@ -212,7 +255,10 @@ def cv(ai=False):
                     ms = s["events_ms"][ev]
                     if ms is None:
                         continue
-                    ok = abs(int(best[e]) - round((ms - start) * fps / 1000)) <= 2
+                    lab = round((ms - start) * fps / 1000)
+                    ok = abs(int(best[e]) - lab) <= 2
+                    if ev in HELD:
+                        off[name][ev].append((int(best[e]) - lab, quiet(orig, int(best[e]), lab)))
                     hit[name][ev][0] += ok
                     hit[name][ev][1] += 1
                     if abs(s["proposed_ms"][ev] - ms) > 2000 / fps:
@@ -230,6 +276,12 @@ def cv(ai=False):
         cell = lambda d: [sum(d[e][i] for e in EVENTS) for i in (0, 1)] if ev == "total" else d[ev]
         print(f"{ev:20s}" + "".join(f"{'%d/%d' % tuple(cell(hit[m])):>14s}" for m in methods)
               + "".join(f"{'%d/%d' % tuple(cell(moved[m])):>16s}" for m in methods))
+    print("\nHeld poses, a looser test (this changes the test, not the model). 'still' = the picture barely changed between pick and label.")
+    for ev in HELD:
+        for m in methods:
+            d, q = np.array([x[0] for x in off[m][ev]]), np.array([x[1] for x in off[m][ev]])
+            print(f"{ev:8s} {m:9s} pick-label median {np.median(d):+.0f} frames (quartiles {np.percentile(d, 25):+.0f}, {np.percentile(d, 75):+.0f}); "
+                  + ", ".join(f"within {t}: {(abs(d) <= t).sum()}" for t in (2, 5, 10)) + f"; within 2 or still: {((abs(d) <= 2) | q).sum()}; of {len(d)}")
     for m in scores:
         acc, ns = np.array(scores[m]["accepted"]), np.array(scores[m]["no_swing"])
         print(f"{m}: clip score median accepted {np.median(acc):.2f}, no-swing {np.median(ns):.2f}; "
@@ -256,6 +308,16 @@ def main():
         SEEDS = (0, 1, 2)
         print("experiment 7: 3 tuned seeds averaged, plus the tuned/SwingNet probability average")
         cv()
+    elif sys.argv[1:] == ["cv-pose"]:
+        global POSE
+        POSE = 8
+        print("experiment 9: wrist positions and speeds from pose join the image features as LSTM inputs")
+        cv()
+    elif sys.argv[1:] == ["pose-cache"]:  # light: writes pose_*.npz from the feature caches' frame counts, no model
+        for v, s in clips():
+            z = np.load(CACHE / f"feat_{v}_{s['swing_id']}.npz")
+            pose_feats(v, s["swing_id"], len(z["orig"]), float(z["fps"]), float(z["start_ms"]))
+        print("pose cached")
     elif sys.argv[1:] == ["train"]:
         base = load_model(DEVICE)
         head = train(base, [(o, f, y) for _, _, o, f, y, _, _ in load_all(base)])
