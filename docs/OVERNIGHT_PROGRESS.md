@@ -220,3 +220,37 @@ Step 10 (blind labels) waits for the owner's marks. Meanwhile: score the tuned m
 
 ### Second round: stopped (10 Nov)
 Three ideas in a row failed to beat step 1 (averaging, pose inputs, shorter training), so the loop stopped under its own rule. Step 8 changed only the test. What's left is step 10: the blind marks in `labels/review/blind/blind_marks.json`, which need the owner. The Colab session was stopped.
+
+### Step 10: blind labels (done 13 Nov, measured on Colab T4). The hybrid wins by the rule set beforehand.
+The owner marked 21 swings with no proposal shown (`labels/review/blind/blind_marks.json`, 13 Nov).
+- **Scored:** the 18 accepted swings (144 events). ref09 #23 was marked no swing and only counts in the clip-score check.
+- **Left out:** hcp15 #34 and raw44 #86, both left pending.
+  - Owner's note on hcp15 #34: a practice swing that's really two. The golfer stops at mid-downswing and flows back up to toe-up, so the second swing has no address.
+  - The other skipped clip was hard to see. The organisers' email puts that kind of footage out of scope.
+- **Method:** each video's blind swings are scored by a model trained on the other 6 videos' human labels only (`cv-blind`).
+- **Clocks checked first:** every blind clip's start time and fps equal its feature cache's.
+- **Decision rule, written before the run:** the hybrid replaces SwingNet only if, over all events, it is closer to the mark at least as often as SwingNet, and its median error in ms isn't worse on address or finish.
+- **Sanity check:** SwingNet's picks equal its stored proposals on 144/144 events.
+
+Hits within 2 / 5 frames, and median error. Each video is tested by a model that never saw it:
+
+| event | SwingNet | tuned | hybrid | hybrid closer / tie / SwingNet closer |
+|---|---|---|---|---|
+| address | 6, 11 of 18 · 147 ms | 9, 13 · 74 ms | 9, 13 · 74 ms | 8 / 5 / 5 |
+| toe-up | 16, 18 · 33 ms | 16, 18 · 33 ms | 16, 18 · 33 ms | 2 / 15 / 1 |
+| mid-backswing | 18, 18 · 33 ms | 18, 18 · 33 ms | 18, 18 · 33 ms | 4 / 13 / 1 |
+| top | 16, 18 · 34 ms | 13, 18 · 40 ms | 16, 18 · 34 ms | 0 / 18 / 0 |
+| mid-downswing, impact, mid-follow-through | 54, 54 · 0 ms | 54, 54 · 0–17 ms | 54, 54 · 0 ms | all ties |
+| finish | 7, 13 · 126 ms | 6, 12 · 133 ms | 7, 13 · 126 ms | 0 / 18 / 0 |
+| **total** | **117, 132 of 144** | **116, 133** | **120, 134** | **14 / 123 / 7** |
+
+- **By the rule written before the run, the hybrid replaces SwingNet:**
+  - It's closer to the mark 14 times and SwingNet 7 times.
+  - Address median error halves (147 to 74 ms), and finish doesn't get worse (126 ms both).
+  - The hybrid's split was itself chosen on 10 Nov after seeing results; this test is the first independent check of it.
+- **Small sample:** 18 swings. The address gain is 8 closer against 5, so it's real but not large. Inferred: more blind marks would firm it up.
+- **The tuned model alone isn't better** (116 against 117). Its top is worse, which is why the hybrid keeps SwingNet's top.
+- **Finish is weak for every model:** only 7 of 18 within 2 frames, median 126 ms. Earlier tests hid this, because their finish labels were mostly SwingNet's own picks. This is now the biggest timing error.
+- **SwingNet's address was overrated before:** 6/18 within 2 frames here, against 54/92 on the reviewed labels. That old number came from labels that started as its own picks.
+- **The one no-swing clip** (ref09 #23, golfer barely visible) scores 0.33–0.44 on every model, so no reject cut-off would catch it. That footage is out of scope per the organisers' email.
+- Raw output: `results/swingnet_ft/out_cv-blind.txt`.

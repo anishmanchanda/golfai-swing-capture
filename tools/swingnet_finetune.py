@@ -294,6 +294,57 @@ def cv(ai=False):
               + "; ".join(f"<{t}: rejects {(ns < t).sum()}/{len(ns)} no-swing, {(acc < t).sum()}/{len(acc)} swings" for t in (0.05, 0.1, 0.2)))
 
 
+def blind():
+    """Step 10: score each video's blind-marked swings (marked with no proposal shown) with a model trained on the other 6 videos' human labels.
+    Only "accepted" marks count; pending ones (left on purpose) are skipped. A no_swing mark only counts in the clip-score line."""
+    marks = json.loads((ROOT / "labels/review/blind/blind_marks.json").read_text())["swings"]
+    base = load_model(DEVICE)
+    base_head = Head(base).to(DEVICE)
+    everything = load_all(base)
+    methods = ("swingnet", "tuned", "hybrid")
+    err = {m: {e: [] for e in EVENTS} for m in methods}  # (frames off, ms off)
+    wins = {e: [0, 0, 0] for e in EVENTS}  # hybrid closer, tie, SwingNet closer
+    same, neg = [0, 0], []
+    for held in VIDEOS:
+        mine = [s for s in marks if s["video"] == held and s["status"] in ("accepted", "no_swing")]
+        if not mine:
+            continue
+        head = train(base, [(o, f, y) for v, s, o, f, y, _, _ in everything if v != held])
+        props = {s["swing_id"]: s for s in json.loads((ROOT / f"data/sessions/{held}/ipad_v4/swingnet.json").read_text())["swings"]}
+        for s in mine:
+            orig, _, fps, start = features(base, held, s["swing_id"])
+            pb, pt = probs(base_head, orig), probs(head, orig)
+            picks = {m: score(p) for m, p in (("swingnet", pb), ("tuned", pt), ("hybrid", hybrid(pt, pb)))}
+            if s["status"] == "no_swing":
+                neg.append((held, s["swing_id"], {m: round(c, 3) for m, (_, c) in picks.items()}))
+                continue
+            for e, ev in enumerate(EVENTS):
+                ms = s["events_ms"][ev]
+                if ms is None:
+                    continue
+                lab = (ms - start) * fps / 1000  # the mark, in frames (not rounded)
+                for m, (best, _) in picks.items():
+                    err[m][ev].append((abs(int(best[e]) - lab), abs(start + int(best[e]) * 1000 / fps - ms)))
+                h, b = abs(int(picks["hybrid"][0][e]) - lab), abs(int(picks["swingnet"][0][e]) - lab)
+                wins[ev][0 if h < b else 1 if h == b else 2] += 1
+                pms = props[s["swing_id"]]["events_ms"][ev]
+                same[0] += pms is not None and int(picks["swingnet"][0][e]) == round((pms - start) * fps / 1000)
+                same[1] += 1
+        print(f"tested on {held}: {sum(s['status'] == 'accepted' for s in mine)} swings", flush=True)
+    print(f"\nBaseline frame equals swingnet.json's proposal: {same[0]}/{same[1]} events")
+    print("\nBlind marks, each video tested by a model that never saw it. Hits within 2 / 5 frames, and median error in ms.")
+    print(f"{'event':20s}" + "".join(f"{m:>26s}" for m in methods) + f"{'hybrid closer / tie / SwingNet closer':>40s}")
+    for ev in EVENTS + ["total"]:
+        cells = []
+        for m in methods:
+            d = [x for e in EVENTS for x in err[m][e]] if ev == "total" else err[m][ev]
+            f, ms = np.array([x[0] for x in d]), np.array([x[1] for x in d])
+            cells.append(f"{(f <= 2).sum()}/{len(f)}, {(f <= 5).sum()}/{len(f)}, {np.median(ms):.0f} ms")
+        w = [sum(wins[e][i] for e in EVENTS) for i in range(3)] if ev == "total" else wins[ev]
+        print(f"{ev:20s}" + "".join(f"{c:>26s}" for c in cells) + f"{'%d / %d / %d' % tuple(w):>40s}")
+    print("\nno-swing marks, clip score per model:", neg)
+
+
 def main():
     if sys.argv[1:] == ["cv"]:
         cv()
@@ -314,6 +365,8 @@ def main():
         SEEDS = (0, 1, 2)
         print("experiment 7: 3 tuned seeds averaged, plus the tuned/SwingNet probability average")
         cv()
+    elif sys.argv[1:] == ["cv-blind"]:
+        blind()
     elif sys.argv[1:] == ["cv-steps"]:
         global STEPS
         STEPS = (100, 250, 500, 1000)
