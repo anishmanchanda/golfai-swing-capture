@@ -75,7 +75,7 @@ This settles whether the retrained model or SwingNet places events better. Nothi
 
 1. Open [review_events.html](../tools/review_events.html) in Chrome.
 2. Under **Run folder**, choose `data/blind`.
-3. For each swing, step through the clip and mark each event on its frame:
+3. For each swing, step through the clip and mark each event on its frame. Use the definitions in the first table. **Finish is the end of the hold:** the last frame before the golfer relaxes, not the first frame of the held pose. (The first blind round, 13 Nov, was marked at the start of the hold by mistake.)
 
 | Key | Does |
 |---|---|
