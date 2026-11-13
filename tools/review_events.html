@@ -19,7 +19,9 @@ figure.sel{border-color:var(--on)}
 figure.moved figcaption b{color:var(--on)}
 figure.none canvas{opacity:.15}
 canvas{width:100%;display:block;background:#000}
-#big{width:auto;max-width:100%;max-height:55vh;margin:0 auto 8px}
+#stage{display:flex;gap:8px;justify-content:center;align-items:flex-start;margin-bottom:8px}
+#big{width:auto;min-width:0;max-width:100%;max-height:55vh}
+#watch{min-width:0;max-width:40%;max-height:55vh}
 figcaption{padding:3px 6px;font:12px ui-monospace,monospace}
 figcaption i{float:right;font-style:normal;color:var(--dim)}
 figcaption i.low{color:var(--warn)}
@@ -36,15 +38,19 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font:12px ui-mo
   <span id="status">Choose a run folder holding swingnet.json, result.json and clips/</span>
 </header>
 <div id="note"></div>
-<canvas id="big" hidden></canvas>
+<div id="why" hidden></div>
+<div id="stage">
+  <canvas id="big" hidden></canvas>
+  <video id="watch" controls muted playsinline loop hidden></video>
+</div>
 <div id="grid"></div>
 <p id="blindhelp" hidden>
   <b>Blind marking:</b> no proposals are shown. <kbd>←</kbd> <kbd>→</kbd> step one frame (hold to run) · <kbd>Shift</kbd>+arrows 5 frames · <kbd>1</kbd>–<kbd>8</kbd> mark that event at the frame on screen<br>
   Click a small picture to jump back to it · <kbd>D</kbd> clear the selected event · <kbd>Enter</kbd> save and go on (needs address, top and impact) · <kbd>X</kbd> no swing · <kbd>U</kbd> can't judge · <kbd>Backspace</kbd> previous
 </p>
 <p id="help">
-  <kbd>1</kbd>–<kbd>8</kbd> pick an event · <kbd>←</kbd> <kbd>→</kbd> move it one frame · <kbd>Shift</kbd>+arrows 5 frames · <kbd>D</kbd> event didn't happen<br>
-  <kbd>Enter</kbd> accept and go on · <kbd>X</kbd> no swing in this clip · <kbd>U</kbd> can't judge · <kbd>Backspace</kbd> previous swing · <kbd>N</kbd> next swing without deciding · Least certain swings come first.
+  <kbd>1</kbd>–<kbd>8</kbd> pick an event (its frame shows large) · <kbd>←</kbd> <kbd>→</kbd> move it one frame · <kbd>Shift</kbd>+arrows 5 frames · <kbd>D</kbd> event didn't happen<br>
+  <kbd>Enter</kbd> accept and go on · <kbd>P</kbd> practice swing (no ball) · <kbd>X</kbd> no swing in this clip · <kbd>U</kbd> can't judge · <kbd>Backspace</kbd> previous swing · <kbd>N</kbd> next swing without deciding · Least certain swings come first.
 </p>
 <video id="v" muted playsinline hidden></video>
 <script>
@@ -63,7 +69,14 @@ async function drawBig() {
   await seek((cur + 0.5) / s.fps);
   c.width = v.videoWidth; c.height = v.videoHeight;
   c.getContext("2d").drawImage(v, 0, 0);
-  $("note").textContent = `Frame ${cur + 1} of ${last + 1} · ${EVENTS.filter(e => s.events_ms[e] !== null).length} of 8 marked`;
+  $("note").textContent = `Frame ${cur + 1} of ${last + 1} · ` + (blind ? `${EVENTS.filter(e => s.events_ms[e] !== null).length} of 8 marked` : `showing ${sel + 1} ${EVENTS[sel]}`);
+}
+// Review modes: the large picture is the selected event's frame, so arrows step it frame by frame.
+function showSel() {
+  const s = items[at], ms = s.events_ms[EVENTS[sel]];
+  if (blind || $("big").hidden || ms === null) return;
+  cur = Math.max(0, Math.min(last, frameOf(s, ms)));
+  queue(drawBig);
 }
 function step(frames) { cur = Math.max(0, Math.min(last, cur + frames)); queue(drawBig); }
 function mark(i) {
@@ -103,7 +116,8 @@ async function show() {
   const s = items[at];
   if (!s) { $("status").textContent = "Nothing to review"; return; }
   const done = items.filter(x => x.status !== "pending").length;
-  $("status").textContent = `${blind ? s.video + " " : ""}Swing ${s.swing_id} · ${at + 1} of ${items.length} · ${done} reviewed · ${s.status}`;
+  $("why").textContent = s.why ? `Why this clip: ${s.why}` : "";
+  $("status").textContent = `${blind || s.why ? s.video + " " : ""}Swing ${s.swing_id} · ${at + 1} of ${items.length} · ${done} reviewed · ${s.status}`;
   $("note").textContent = blind || s.in_order ? "" : "Times put in order automatically. Low-confidence events (orange numbers) may still be wrong.";
   $("grid").replaceChildren(...EVENTS.map((e, i) => {
     const f = document.createElement("figure");
@@ -113,11 +127,14 @@ async function show() {
     f.onclick = () => pick(i);
     return f;
   }));
+  if (s.why) $("watch").src = s.url;
   v.src = s.url;
   await new Promise(r => v.addEventListener("loadedmetadata", r, { once: true }));
-  if (blind) { cur = 0; last = Math.max(0, Math.round(v.duration * s.fps) - 1); }
+  last = Math.max(0, Math.round(v.duration * s.fps) - 1);
+  if (blind) cur = 0;
   for (let i = 0; i < 8 && mine === token; i++) await queue(() => draw(i));
   if (blind && mine === token) await queue(drawBig);
+  if (mine === token) showSel();
 }
 
 function pick(i) {
@@ -125,6 +142,7 @@ function pick(i) {
   document.querySelectorAll("figure").forEach((f, n) => f.classList.toggle("sel", n === i));
   const ms = items[at].events_ms[EVENTS[i]];
   if (blind && ms !== null) { cur = frameOf(items[at], ms); queue(drawBig); }
+  showSel();
 }
 
 function nudge(frames) {
@@ -133,7 +151,8 @@ function nudge(frames) {
   const frame = Math.round((base - s.start_ms) * s.fps / 1000) + frames;
   s.events_ms[e] = Math.max(s.start_ms, Math.round(s.start_ms + frame / s.fps * 1000));
   persist();
-  draw(sel);
+  queue(() => draw(sel));
+  showSel();
 }
 
 function finish(status) {
@@ -162,6 +181,22 @@ async function open(files) {
     sel = 0;
     return show();
   }
+  if (byName("recheck.json")) {
+    // Re-check mode: a mixed set from make_recheck_set.py. Proposals are Claude's AI-reviewed times; each clip says why it's here.
+    session = "recheck"; blind = false;
+    $("why").hidden = $("watch").hidden = $("big").hidden = $("help").hidden = false; $("blindhelp").hidden = true;
+    try { saved = JSON.parse(localStorage.getItem(key())) || []; } catch {}
+    items = JSON.parse(await byName("recheck.json").text()).swings.flatMap(n => {
+      const file = byName(n.clip), old = saved.find(x => x.video === n.video && x.swing_id === n.swing_id);
+      const reviewed = old && old.status !== "pending";
+      return file ? [{ ...n, url: URL.createObjectURL(file), events_ms: reviewed ? old.events_ms : { ...n.proposed_ms }, status: reviewed ? old.status : "pending" }] : [];
+    });
+    at = Math.max(0, items.findIndex(x => x.status === "pending"));
+    sel = 0;
+    return show();
+  }
+  blind = false;
+  $("big").hidden = $("help").hidden = false; $("blindhelp").hidden = $("why").hidden = $("watch").hidden = true;
   const net = JSON.parse(await byName("swingnet.json").text());
   const result = JSON.parse(await byName("result.json").text());
   session = result.video || "session";
@@ -184,7 +219,8 @@ function exportJson() {
     video: s.video, swing_id: s.swing_id, status: s.status, events_ms: s.events_ms, proposed_ms: s.proposed_ms,
     changed: EVENTS.filter(e => s.events_ms[e] !== s.proposed_ms[e]),
   }));
-  const data = { video: session, method: blind ? "Human, blind: no proposals or confidences shown" : "AI-proposed (SwingNet), human-reviewed; not blind", swings };
+  const data = { video: session, method: blind ? "Human, blind: no proposals or confidences shown"
+    : session === "recheck" ? "AI-proposed (SwingNet, with Claude's review), human-reviewed; not blind" : "AI-proposed (SwingNet), human-reviewed; not blind", swings };
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
   a.download = blind ? "blind_marks.json" : session.replace(/\.[^.]+$/, "") + ".reviewed.json";
@@ -201,9 +237,11 @@ addEventListener("keydown", e => {
   else if (e.code === "ArrowLeft") (blind ? step : nudge)(e.shiftKey ? -5 : -1);
   else if (e.code === "ArrowRight") (blind ? step : nudge)(e.shiftKey ? 5 : 1);
   else if (e.code === "KeyD") { items[at].events_ms[EVENTS[sel]] = null; persist(); queue(() => draw(sel)); }
+  else if (e.code === "Space" && !$("watch").hidden) { const w = $("watch"); w.paused ? w.play() : w.pause(); }
   else if (e.code === "Enter") finish("accepted");
   else if (e.code === "KeyX") finish("no_swing");
   else if (e.code === "KeyU") finish("unsure");
+  else if (e.code === "KeyP" && !blind) finish("practice");
   else if (e.code === "Backspace") go(-1);
   else if (e.code === "KeyN") go(1);
   else used = false;
