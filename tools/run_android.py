@@ -119,7 +119,8 @@ def fetch(names):
         video.parent.mkdir(parents=True, exist_ok=True)
         say(f"{name}: downloading")
         # H.264 only: the app can't cut clips from VP9. Video only, so no ffmpeg is needed.
-        subprocess.run([sys.executable, "-m", "yt_dlp", "-f", "bestvideo[vcodec^=avc1][height<=1080]",
+        # Both sides capped at 1920 so portrait videos (1080x1920) get full resolution; height<=1080 alone gave them 480p.
+        subprocess.run([sys.executable, "-m", "yt_dlp", "-f", "bestvideo[vcodec^=avc1][height<=1920][width<=1920]",
                         "-o", str(video), f"https://www.youtube.com/watch?v={SESSIONS[name][0]}"], check=True)
         expected = SESSIONS[name][2]
         if video.stat().st_size != expected:
