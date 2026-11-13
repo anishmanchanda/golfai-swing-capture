@@ -424,3 +424,11 @@ Full write-up: `results/swingnet_ft/rule_event_times.md`. The product's times co
 - **Constant corrections fitted on the old 18 blind swings only, tested on the new 56:** address −266 ms (4 → 16), top +34 ms (42 → 46), impact +33 ms (18 → 35), finish = rule's impact + 674 ms (0 → 27, median 56 ms; the old gap's middle half 573–830 ms, the new one's 646–780 ms).
 - **Nothing applied.** It would be a change to the phone code's reported times (not the clip bounds), so it's for the owner and Keshav.
 - **All 8 events from the rule's anchors (`tools/rule_offsets.py`; anchor and distance fitted on the old 18 only, scored once on the new 56):** toe-up 24/56, mid-backswing 31/53, top 46/56, mid-downswing 40/53, impact 35/56, mid-follow-through 18/56, address 7/56 (from the top; 16/56 from its own time −266 ms), finish 12/56. The earlier finish figure of 27/56 chose the impact anchor after seeing the new results, so it's flattered; the old-videos-only protocol gives 12/56.
+
+### Keshav's upright results, checked 14 Nov ~04:30 (`origin/results/android-upright`, `9dcdacc`)
+
+- **Verified** against `results/ipad_v4` with `compare_results.py`: johnnydtl29 39 in common (2 phone-only, 0 iPad-only), johnnyfo29 69 (3, 6), ye40 155 (3, 2), adam22 41 (25, 28), lefty16 39 of 39 (1 phone-only). All match his NOTES.md. Four portrait videos: 304 of 340 in common, from 0 on the landscape-only build.
+- His readings of johnnyfo29 (3 iPad-only swings with a phone clip about 1.7 s earlier) and adam22 (impact pairs 1.2–1.8 s apart) check out in the result files.
+- **Cross-check with my missed-swing list:** the phone has a clip, with no iPad clip beside it, for 11 of my 30 unclipped swings (adam22 9/15, ye40 2/5, johnnyfo29 0/10).
+- **Phone event times vs your blind marks (51 shared swings, within 2 frames):** address 1, top 41, impact 35, finish 0 (iPad rule: 3, 41, 18, 0). With the corrections fitted on the old iPad videos, not refitted: address 12, impact 42, finish 27, top 35 (the top correction hurts here: 41 → 35).
+- Not checked: the upright camera test and the heat test (need the phone and the owner); the second upright commit is reviewed by reading only.

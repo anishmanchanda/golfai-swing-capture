@@ -57,4 +57,4 @@ I looked at every extra clip at 0.6 in the frames (43 clips: johnnyfo29 4, johnn
 ## Not checked
 
 - Whether any of the 29 are practice swings. The event checklist says practice swings count; the Android test notes say small rehearsals don't.
-- Android: Keshav's upright build may differ from the iPad run; this only covers the iPad's pose.
+- Android: Keshav's upright build finds a clip near 11 of my 30 unclipped swings (adam22 9 of 15, ye40 2 of 5, johnnyfo29 0 of 10), so the phone and iPad rule miss different swings; this note itself covers the iPad's pose.

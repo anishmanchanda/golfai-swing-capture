@@ -28,20 +28,25 @@ I marked all 56 clips from frame sheets without seeing yours (50 are clean: 5 we
 
 Against your 56 new marks, within 2 frames: address 4, top 42, impact 18, finish 0. Top is better than SwingNet's. Address is about 0.3 s late and finish about 1 s late, every time. Constant corrections fitted on your 18 old blind swings only improve the new ones: address −266 ms (4 → 16), impact +33 ms (18 → 35), top +34 ms (42 → 46), finish as impact + 674 ms (0 → 27, but I chose the impact anchor after seeing the results; chosen on the old videos alone it's 12). A full 8-event set from the rule's three anchors scores well on the mid-swing events (31/53 and 40/53) and top, and poorly on toe-up (24) and mid-follow-through (18). Details and caveats: `rule_event_times.md`.
 
-## 5. Android
+## 5. Android (Keshav's upright build, `results/android-upright`, pushed ~04:15)
 
-Keshav's landscape-only results are verified: 0 swings in common with the iPad on all four videos (measured). **His upright-build results (reported 39/39 on johnnydtl29, 69/75 on johnnyfo29) were not pushed when I last looked, so they're unverified.** Both upright code commits are reviewed by reading only.
+- **Verified** (I re-ran `compare_results.py` on his result files against `results/ipad_v4`): johnnydtl29 39 in common (2 phone-only), johnnyfo29 69 (3 phone-only, 6 iPad-only), ye40 155 (3 and 2), adam22 41 (25 and 28), lefty16 39 of 39 (1 phone-only). Those match his NOTES.md. From the landscape-only build's 0, the four portrait videos go to 304 of 340 in common. His reading of johnnyfo29 and adam22 (3 iPad-only swings with a phone clip about 1.7 s earlier; adam22 pairs 1.2–1.8 s apart) also checks out in the files.
+- **The phone finds some swings the iPad rule missed** (measured): 11 of my 30 unclipped swings have a phone clip with no iPad clip beside it (adam22 9 of 15, ye40 2 of 5, johnnyfo29 0 of 10). Part of adam22's gap with the iPad is the two devices seeing different swings, not the phone missing them.
+- **The phone's own event times against your marks** (measured, the 51 of your 56 marked swings that the phone also clipped), within 2 frames: address 1/51 (+317 ms), top 41/51, impact 35/51 (−42 ms), finish 0/51 (+1299 ms). Same pattern as the iPad rule's (address 3, top 41, impact 18, finish 0), with a better impact.
+- **The same corrections, fitted on the old iPad videos and not refitted on the phone:** address −266 ms 1 → 12, impact +33 ms 35 → 42, finish as impact + 674 ms 0 → 27 (the anchor was chosen after seeing the iPad results). **The top correction (+34 ms) hurts on the phone: 41 → 35**, because the phone's top is already within a frame of yours.
+- **Not done:** the upright camera test and the unplugged heat test (need the phone and you). Keshav's runs were plugged in, so none of the heat numbers count towards M6. Dragging a hitting area on an upright phone isn't fixed.
+- Both upright code commits are reviewed by reading only; the second (`03391cd`) after his first run showed the first alone failed on 90°-rotated video.
 
 ## Decisions for you
 
 1. **Swings with a short finish:** the rule drops full swings whose hands don't rise again after impact. A lower threshold adds far more false clips than real ones, so the choice is whether to count these as swings, and how, with GolfAI's answer on what counts.
-2. **Phone event times:** whether to apply constant corrections to the reported times (address, impact, finish from impact, plus the missing events). It changes the phone's code, in the reported times and not the clip bounds. For you and Keshav.
+2. **Phone event times:** whether to apply constant corrections to the reported times (address, impact, finish from impact, plus the missing events; not top, which the phone already gets right). It changes the phone's code, in the reported times and not the clip bounds. For you and Keshav.
 3. **Top −33 ms in the proposals:** small gain, not built in.
 4. **Merge `events-v6`:** still only proposals and tools.
 5. **Address pre-roll:** unchanged, still your call.
 
 ## Not done / not verified
 
-- Keshav's upright-build results, and the upright camera and unplugged heat tests (they need the phone).
+- The upright camera test and the unplugged heat test (they need the phone and you).
 - Whether any of the 30 missed swings are practice swings (the event checklist says practice swings count; the Android notes say small rehearsals don't).
 - Everything above rests on your one pass of marks; marker error isn't measured.
