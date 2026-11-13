@@ -2,6 +2,8 @@ package golfai.capture
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Matrix
 import android.media.Image
 import android.media.ImageReader
 import android.os.Handler
@@ -33,7 +35,11 @@ class PoseAnalyzer(
 ) {
     private val minVisibility = 0.5f // same rule as tools/extract_pose.py
     private val sensorRoi = roi.inSensorFrame(rotation)
-    private val turn = ImageProcessingOptions.builder().setRotationDegrees(rotation).build()
+    // Frames are turned upright here (see upright()), not by MediaPipe: with a rotation option MediaPipe returned
+    // landmarks that didn't land on the golfer for a 90-degree file on the vivo V2040 (results/android-upright).
+    private val turn = ImageProcessingOptions.builder().setRotationDegrees(0).build()
+    private var uprightBitmap: Bitmap? = null
+    private val turnMatrix = Matrix()
     private val gate = MotionGate()
     private val scheduler = PoseScheduler(settings)
     private val detector = SwingDetector(settings)
@@ -74,7 +80,7 @@ class PoseAnalyzer(
         lastT = t
 
         val started = System.nanoTime()
-        val input = toBitmap(image)
+        val input = upright(toBitmap(image))
         val converted = System.nanoTime()
         val pose = landmarker.detectForVideo(BitmapImageBuilder(input).build(), turn, t).landmarks().firstOrNull()
         bitmapNs += converted - started
@@ -164,6 +170,25 @@ class PoseAnalyzer(
             }
         }
         return bitmap!!.apply { setPixels(pixels, 0, width, 0, 0, width, height) }
+    }
+
+    /** The hitting-area crop turned [rotation] degrees clockwise, so pose sees the golfer upright. */
+    private fun upright(crop: Bitmap): Bitmap {
+        if (rotation == 0) return crop
+        val quarter = rotation == 90 || rotation == 270
+        val w = if (quarter) crop.height else crop.width
+        val h = if (quarter) crop.width else crop.height
+        val out = uprightBitmap?.takeIf { it.width == w && it.height == h }
+            ?: Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { uprightBitmap = it }
+        turnMatrix.reset()
+        turnMatrix.postRotate(rotation.toFloat()) // clockwise on screen coordinates
+        when (rotation) {
+            90 -> turnMatrix.postTranslate(crop.height.toFloat(), 0f)
+            180 -> turnMatrix.postTranslate(crop.width.toFloat(), crop.height.toFloat())
+            270 -> turnMatrix.postTranslate(0f, crop.width.toFloat())
+        }
+        Canvas(out).drawBitmap(crop, turnMatrix, null)
+        return out
     }
 
     private val planeCopies = arrayOfNulls<ByteArray>(3)
