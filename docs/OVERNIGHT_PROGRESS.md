@@ -364,3 +364,29 @@ Each miss is sorted by my independent mark. If I'm within 3 frames of the owner,
 - **Address: v6 is early on adam22.** In 5 of adam22's misses, v6 is 9–20 frames *before* the owner, and my marks agree with the owner. adam22's address-to-toe-up gap is shorter than the others' (median 333 ms, against 384–500 ms for the other three videos). v6's prior pulls toward 490 ms before toe-up, too far back for this golfer. That's a limit of a fixed gap prior.
 - **Finish: mostly a matter of definition.** Only 1 of 7 big finish misses is clearly the model. In the rest, the "right" frame inside a long hold isn't well defined: the owner, v6 and I each pick a different point.
 - **Mid-backswing and mid-downswing:** no clear model errors. The few big misses lean toward the owner's mark being off.
+
+### Step 5: top and finish, fitted on the old videos, tested once on the held-out marks (measured)
+
+Script: `tools/test_top_finish.py`; output in `results/swingnet_ft/out_top_finish.txt`.
+
+*Counting note:* this script rounds errors to the nearest frame before testing "within 2". `score_blind_new.py` didn't round, and so missed marks that sat 2.01 frames away only because times are stored in whole ms. The counts here are therefore higher (SwingNet top 28 against 24; finish prior 31 against 25). Within each table, the methods compare fairly.
+
+- **Finish weight: confirmed.** Fitted on the old videos alone (23 blind and moved finishes), the best weight is 8, the shipped value. On the 56 held-out finishes:
+
+  | Finish | Within 2 frames | Median error |
+  |---|---|---|
+  | SwingNet | 11/56 | 167 ms |
+  | Prior, weight 8 | **31/56** | 50 ms |
+
+  The prior is closer on 40 swings, tied on 8 and worse on 8. Weight 4 ties it on the test (31/56, 42 ms). Weight 8 was the one chosen without seeing these marks, so it stays.
+- **Top: a small gain, not shipped.** The best fixed shift on the old videos is −33 ms. On the held-out tops:
+
+  | Top | Within 2 frames | Closer / tie / worse vs SwingNet |
+  |---|---|---|
+  | SwingNet | 28/56 | |
+  | Shifted −33 ms | 31/56 | 38 / 3 / 15 |
+  | Plateau start | 26/56 | 20 / 18 / 18 |
+
+  The plateau start is no better.
+  - The old blind tops gave almost nothing to fit on: SwingNet already got 17/18, with a median offset of −1 frame. The new videos are where it runs late.
+  - So the −33 ms shift is a weak, one-way result. It's recorded for the owner, not built in.
