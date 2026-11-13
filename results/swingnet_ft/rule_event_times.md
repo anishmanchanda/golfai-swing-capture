@@ -40,18 +40,19 @@ For each event, the anchor (address, top or impact) with the tightest spread on 
 |---|---|---|---|---|---|
 | Address | top − 900 ms | 7 | 166 ms | 4 | 23 |
 | (address, if anchored to its own rule time − 266 ms) | | 16 | 100 ms | | |
-| Toe-up | address + 167 ms | 24 | 67 ms | not reported | 38 |
-| Mid-backswing | top − 240 ms | 31/53 | 43 ms | 12/19 | 32/47 |
+| Toe-up | address + 167 ms | 24 | 67 ms | not reported | 43 |
+| Mid-backswing | top − 240 ms | 31/53 | 43 ms | 12/19 | 36/53 |
 | Top | top + 34 ms | 46 | 34 ms | 42 | 28 |
-| Mid-downswing | impact − 66 ms | 40/53 | 37 ms | 13/18 | 35/47 |
+| Mid-downswing | impact − 66 ms | 40/53 | 37 ms | 13/18 | 39/53 |
 | Impact | impact + 33 ms | 35 | 46 ms | 18 | 53 |
-| Mid-follow-through | impact + 114 ms | 18 | 90 ms | not reported | 42 |
+| Mid-follow-through | impact + 114 ms | 18 | 90 ms | not reported | 49 |
 | Finish | address + 1568 ms | 12 | 176 ms | 0 | 31 |
 
 - This gives the phone a **full set of 8 event times**, 4 of which it doesn't report today, with no SwingNet.
-- **It's best where the event sits right next to its anchor:** the two mid-swing events (31/53 and 40/53, as good as v6 on the same swings), top (46) and impact (35).
+- **It's best where the event sits right next to its anchor:** the two mid-swing events (31/53 and 40/53, against v6's 36/53 and 39/53 on the same swings) and top (46, against v6's 28). Impact (35 against v6's 53) is behind v6.
 - **It's weakest where the distance depends on the golfer's tempo:** address from the top fits tightly on the old videos (spread 91 ms) but scores only 7/56 on the new ones, so it isn't stable between golfers. Finish from the address is similar (12/56).
-- Counts for address are therefore 16 (own time −266 ms) or 7 (from the top); I'd quote the first, which comes from a single, stable distance.
+- Toe-up (24 against v6's 43) and mid-follow-through (18 against 49) are clearly worse than v6: nothing in the rule sits close to them.
+- Counts for address are therefore 16 (own time −266 ms) or 7 (from the top). I'd quote the first, but I picked it after seeing both on the new videos, so treat 16 as the better of two.
 
 ## Caveats
 
