@@ -108,8 +108,19 @@ The runner's heat stop (45 °C or critical thermal status) never triggered.
 5. Shared tests: 55 tests, 0 failures (`:shared:test`). Debug APK built and installed with `adb install -r -g`.
 6. Clips are in `data/sessions/<video>/android-v2040/clips/` (427 files) and are not committed.
 
+## Review by eye (partial, in progress)
+
+Keshav is watching the review videos (`tools/make_review.py <video> android-v2040`). Notes are in `<video>/review.txt`. So far only lefty16 and part of pro27 have been watched. This is the app's own output checked by eye, not blind labelling, and it can't measure timing error.
+
+| Video | False clips | Missed swings | Unsure | Notes |
+|---|---|---|---|---|
+| lefty16 | 0 so far | 0 so far | 1 | 03:43 in leftovers: a little movement right after clip 11 ends (03:43.7). Likely the tail of clip 11, not a separate swing; whether clip 11 is cut off is not yet checked |
+| pro27 | 1 so far (clip 1) | not yet checked | 0 | clip 1 (00:10.6 to 00:16.4): no swing. It's phone-only (the iPad has no swing there), with confidence 0.59 and no mid-backswing or mid-downswing events |
+
+The other four videos haven't been reviewed yet.
+
 ## Not done
 
 - Test 3, the 30-minute unplugged heat test for M6. It needs a person: unplugging and a stand.
 - Test 4, upload with no network.
-- Test 5, review by eye. Without it there's no count of real swings missed or false clips.
+- Test 5, review by eye: started (see above), not finished.
