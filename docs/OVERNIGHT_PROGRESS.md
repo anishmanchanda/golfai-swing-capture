@@ -390,3 +390,19 @@ Script: `tools/test_top_finish.py`; output in `results/swingnet_ft/out_top_finis
   The plateau start is no better.
   - The old blind tops gave almost nothing to fit on: SwingNet already got 17/18, with a median offset of −1 frame. The new videos are where it runs late.
   - So the −33 ms shift is a weak, one-way result. It's recorded for the owner, not built in.
+
+### Closer look: the three worst top misses, every frame from the owner's mark to v6's (14 Nov, ~03:45)
+
+- **adam22 #62** (owner 73, v6 85, 60 fps): the club is still at the top from about frame 70 to 79 and starts down at 80–81. By 85 the hands are at chest height. **v6 is in the downswing, not at the top.** The owner's mark sits inside the pause.
+- **adam22 #65** (owner 56, v6 68): the club is still from about 53 to 61 and starts down at 62. At 68 the hands are near the hips. **v6 is well into the downswing.**
+- **johnnyfo29 #37** (owner 25, v6 34, 30 fps): the hands are high and nearly still from 22 to 31, and the club starts down at about 33. **v6 sits at the end of the pause, where the downswing starts.** The owner's mark is at the start of the pause.
+- **Reading (seen in the frames, 3 clips):**
+  - These golfers pause at the top for 150–300 ms, so "where the club changes direction" covers a span of frames, not one frame.
+  - The owner marks the start or middle of the pause. SwingNet marks its end, and in the backlit adam22 clips it lands even later, inside the downswing.
+  - The −33 ms shift from step 5 moves the right way but is too small for the adam22 cases (−12 frames at 60 fps is −200 ms).
+
+### Closer look: adam22's early addresses (seen in the frames, 2 clips, ~03:50)
+
+- **adam22 #9** (v6 54, owner 70, 60 fps): frames 51–78 look nearly identical, with only small hand and club adjustments. The takeaway starts around 79–85.
+- **adam22 #21** (v6 38, owner 50): frames 35–62 are also nearly identical.
+- **Reading:** both v6's frame and the owner's sit inside one long still hold (0.4–0.5 s) with no visible "set" moment. The 200–270 ms gap is a choice of point inside stillness, not a missed motion. This softens the earlier finding "v6's prior is too far back on adam22": the owner marks later in the hold, v6 earlier, and both are defensible. It is unverified whether other adam22 addresses follow the same pattern.
