@@ -27,3 +27,13 @@ Reviewed `origin/android-upright` against `events-v6`: `MainActivity.kt`, plus `
 - The 4 upright videos, with no `--es analysis`: swings in common with `results/ipad_v4` should rise from about 0 (johnnydtl29 0/39, johnnyfo29 0/75 on the landscape-only build) to close to the iPad's counts.
 - lefty16: about 39 clips, as on 8 Nov.
 - The upright camera test: landmarks show head above hips, and clips play upright.
+
+## Second commit, `03391cd` (reviewed 14 Nov, code reading only)
+
+**Verdict: no blocking problems.** Only `PoseAnalyzer.kt` changed.
+
+- **The turn is right for all three angles.** 90 maps (x, y) to (H − y, x), 270 maps to (y, W − x), 180 maps to (W − x, H − y), and the output size swaps for quarter turns. These are clockwise turns, as the `rotation` field means.
+- **Landmark mapping needs no change.** `toFrame` already used the upright width and height for quarter turns, which is the space the turned bitmap is in.
+- **The reused bitmap is safe.** Each draw covers the whole bitmap with opaque pixels, so nothing is left from the last frame.
+- **Rotation 0 takes the old path**, so landscape shouldn't change. That's inferred; lefty16 confirms it.
+- **Cost:** one extra bitmap draw per pose frame on upright sources. The measured pose speed on the upright videos (about 6.3 fps in Keshav's report) is the number to compare with landscape runs.
