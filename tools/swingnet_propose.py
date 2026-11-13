@@ -174,7 +174,10 @@ def main():
 # v6 (third round, 13 Nov): hybrid probabilities (tuned model for address, toe-up, mid-backswing; SwingNet for the rest),
 # then address and finish re-picked with a timing prior: weight, typical gap (ms) and spread (ms) from the neighbouring event.
 # Fitted on the owner's blind marks plus the events moved in review; see docs/OVERNIGHT_PROGRESS.md (third round).
-HELD_PRIOR = {0: (4, 490, 104), 7: (8, 480, 128)}  # address: gap before toe-up; finish: gap after mid-follow-through
+# Address only. The finish prior (weight 8, 480 ms, 128 ms) made finish a near-fixed offset (412/489 clips within 1 frame of
+# mid-follow-through + 480 ms), its weight was unstable across folds (0.25-4), and the finish target itself is open
+# (owner marked start of hold; the spec says "just before the golfer relaxes"). Leaving finish out was decided after seeing results.
+HELD_PRIOR = {0: (4, 490, 104)}  # address: weight, gap before toe-up (ms), spread (ms); fitted on all labels (folds chose 8 in 6 of 7, 2 in 1)
 
 
 def held_prior(probs, best, fps):
@@ -218,7 +221,8 @@ def self_test():
     p = np.full((60, 9), 0.01)
     p[40, 7] = p[56, 7] = 0.5
     b = np.array([5, 15, 18, 20, 22, 24, 26, 56])
-    assert held_prior(p, b, 30.0)[7] == 40, held_prior(p, b, 30.0)
+    p[3, 0] = p[0, 0] = 0.5  # address: two equal peaks, the one ~490 ms before toe-up (frame 15) wins
+    assert held_prior(p, b, 30.0)[0] == 0, held_prior(p, b, 30.0)
 
 
 if __name__ == "__main__":
