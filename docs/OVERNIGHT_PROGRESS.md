@@ -346,3 +346,21 @@ Clean set: 50 clips, leaving out the 5-clip pilot and johnnyfo29 #28, whose owne
 - **Mid-downswing:** my marks run about 3 frames late, because the lead arm is hard to see when it passes level on the way down.
 - **Conclusion:** step 2, marking more clips myself to grow the test set, isn't justified. My marks would add noise, not a better answer key. Skipped, as the plan set out.
 - Saved as `labels/review/blind_new/claude_marks.json`, marked as AI marks. It records the pilot clips, the clip I'd seen, and the interim look after 21 clips.
+
+### Step 3: what v6's big misses are (over 5 frames from the owner), 50 clean clips
+
+Each miss is sorted by my independent mark. If I'm within 3 frames of the owner, the model is wrong. If I'm within 3 frames of v6, the owner's mark is questionable. Otherwise it's unclear. My marks are AI marks, so this is inferred, not measured truth.
+
+| Event | Model wrong | Mark questionable | Unclear |
+|---|---|---|---|
+| Top | **7** | 0 | 5 |
+| Address | **6** | 2 | 5 |
+| Toe-up | 3 | 0 | 0 |
+| Finish | 1 | 3 | 3 |
+| Mid-backswing | 0 | 3 | 1 |
+| Mid-downswing | 0 | 2 | 0 |
+
+- **Top: the model is late, not the marks.** Every big top miss has v6 6–12 frames *after* the owner. Where my mark is clear, it sides with the owner: the first frame the club stops going back. SwingNet seems to put top at the end of the pause, when the downswing starts. That's the median +66 ms seen on all 56.
+- **Address: v6 is early on adam22.** In 5 of adam22's misses, v6 is 9–20 frames *before* the owner, and my marks agree with the owner. adam22's address-to-toe-up gap is shorter than the others' (median 333 ms, against 384–500 ms for the other three videos). v6's prior pulls toward 490 ms before toe-up, too far back for this golfer. That's a limit of a fixed gap prior.
+- **Finish: mostly a matter of definition.** Only 1 of 7 big finish misses is clearly the model. In the rest, the "right" frame inside a long hold isn't well defined: the owner, v6 and I each pick a different point.
+- **Mid-backswing and mid-downswing:** no clear model errors. The few big misses lean toward the owner's mark being off.
