@@ -135,6 +135,7 @@ def main():
     parser.add_argument("session")
     parser.add_argument("label")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--v6", action="store_true", help="hybrid + timing prior (needs data/swingnet/swingnet_ft.pth); output goes to swingnet_v6.json")
     parser.add_argument("--model", help="fine-tuned weights (data/swingnet/swingnet_ft.pth); output goes to swingnet_ft.json")
     a = parser.parse_args()
     folder = ROOT / "data/sessions" / a.session / a.label
@@ -146,6 +147,7 @@ def main():
     full.release()
     device = "mps" if torch.backends.mps.is_available() else "cpu"
     model = load_model(device, a.model)
+    tuned = load_model(device, ROOT / "data/swingnet/swingnet_ft.pth") if a.v6 else None
     out = []
     swings = [s for s in result["swings"] if s.get("clip")][:a.limit]
     for s in swings:
@@ -155,7 +157,7 @@ def main():
         cap.release()
         box = golfer_box(pose, times, s["start_ms"], s["end_ms"], scale)
         frames, fps = read_frames(clip, box)
-        best, conf, free_in_order = propose(model, frames, device)
+        best, conf, free_in_order = propose_v6(model, tuned, frames, fps, device) if a.v6 else propose(model, frames, device)
         out.append({
             "swing_id": s["swing_id"],
             "fps": fps,
@@ -164,9 +166,43 @@ def main():
             "confidence": {e: round(float(c), 3) for e, c in zip(EVENTS, conf)},
             "in_order": free_in_order,  # False: SwingNet's own picks were out of order, so this clip is less trustworthy
         })
-    name, source = ("swingnet_ft.json", f"SwingNet fine-tuned ({a.model}), CC BY-NC 4.0") if a.model else ("swingnet.json", "SwingNet, CC BY-NC 4.0")
+    name, source = ("swingnet_v6.json", "SwingNet + fine-tuned LSTM (hybrid) with a timing prior on address and finish, CC BY-NC 4.0") if a.v6 else ("swingnet_ft.json", f"SwingNet fine-tuned ({a.model}), CC BY-NC 4.0") if a.model else ("swingnet.json", "SwingNet, CC BY-NC 4.0")
     (folder / name).write_text(json.dumps({"source": source + "; proposals, not ground truth", "swings": out}, indent=1))
     print(f"{a.session}/{a.label}: {len(out)} clips, {sum(o['in_order'] for o in out)} with events in order")
+
+
+# v6 (third round, 13 Nov): hybrid probabilities (tuned model for address, toe-up, mid-backswing; SwingNet for the rest),
+# then address and finish re-picked with a timing prior: weight, typical gap (ms) and spread (ms) from the neighbouring event.
+# Fitted on the owner's blind marks plus the events moved in review; see docs/OVERNIGHT_PROGRESS.md (third round).
+HELD_PRIOR = {0: (4, 490, 104), 7: (8, 480, 128)}  # address: gap before toe-up; finish: gap after mid-follow-through
+
+
+def held_prior(probs, best, fps):
+    best = best.copy()
+    for e, (lam, mu, sd) in HELD_PRIOR.items():
+        lo, hi = (0, best[1] - 1) if e == 0 else (best[6] + 1, len(probs) - 1)
+        if hi < lo:
+            continue
+        f = np.arange(lo, hi + 1)
+        gap = (best[1] - f if e == 0 else f - best[6]) * 1000 / fps
+        best[e] = lo + int(np.argmax(np.log(probs[lo:hi + 1, e] + 1e-4) - lam * 0.5 * ((gap - mu) / sd) ** 2))
+    return best
+
+
+def propose_v6(base, tuned, frames, fps, device):
+    """Both models share SwingNet's image layers, so the CNN runs once per 64-frame chunk."""
+    tensor = torch.from_numpy((frames / 255.0 - MEAN) / STD).float().permute(0, 3, 1, 2)
+    pb, pt = [], []
+    with torch.no_grad():
+        for i in range(0, len(tensor), 64):
+            feats = base.cnn(tensor[i:i + 64].to(device)).mean(3).mean(2)[None]
+            for m, out in ((base, pb), (tuned, pt)):
+                out.append(torch.softmax(m.lin(m.rnn(feats)[0])[0], dim=1).cpu().numpy())
+    probs = np.concatenate(pb)
+    probs[:, :3] = np.concatenate(pt)[:, :3]
+    free = probs[:, :8].argmax(axis=0)
+    best = held_prior(probs, ordered_frames(probs[:, :8]), fps)
+    return best, probs[best, range(8)], bool(np.all(free[:-1] <= free[1:]))
 
 
 def self_test():
@@ -178,6 +214,11 @@ def self_test():
     path = ordered_frames(probs)
     assert all(path[i] <= path[i + 1] for i in range(7)), path
     assert path[5] == 6 and path[2] == 2, path
+    # timing prior: two equal finish peaks, the one ~480 ms after mid-follow-through wins (30 fps: 14 frames, not 30)
+    p = np.full((60, 9), 0.01)
+    p[40, 7] = p[56, 7] = 0.5
+    b = np.array([5, 15, 18, 20, 22, 24, 26, 56])
+    assert held_prior(p, b, 30.0)[7] == 40, held_prior(p, b, 30.0)
 
 
 if __name__ == "__main__":
