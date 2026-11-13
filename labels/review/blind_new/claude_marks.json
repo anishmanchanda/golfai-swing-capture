@@ -1,0 +1,1361 @@
+{
+ "video": "blind_new",
+ "method": "Claude, by eye from frame sheets (tools/frame_sheet.py); owner's marks not seen while marking, except as noted. AI marks, not ground truth.",
+ "pilot_not_blind_to_convention": [
+  "adam22:32",
+  "johnnydtl29:3",
+  "johnnyfo29:68",
+  "ye40:1",
+  "ye40:123"
+ ],
+ "seen_owner_marks": [
+  "johnnyfo29:28"
+ ],
+ "interim_tally_seen_after": 21,
+ "swings": [
+  {
+   "video": "ye40",
+   "swing_id": 1,
+   "frames": [
+    22,
+    32,
+    41,
+    54,
+    62,
+    69,
+    73,
+    104
+   ],
+   "events_ms": {
+    "address": 43733,
+    "toe_up": 44067,
+    "mid_backswing": 44367,
+    "top": 44800,
+    "mid_downswing": 45067,
+    "impact": 45300,
+    "mid_follow_through": 45433,
+    "finish": 46467
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 3,
+   "frames": [
+    40,
+    54,
+    62,
+    85,
+    94,
+    100,
+    107,
+    142
+   ],
+   "events_ms": {
+    "address": 54667,
+    "toe_up": 54900,
+    "mid_backswing": 55033,
+    "top": 55417,
+    "mid_downswing": 55567,
+    "impact": 55667,
+    "mid_follow_through": 55783,
+    "finish": 56367
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 68,
+   "frames": [
+    17,
+    25,
+    28,
+    40,
+    46,
+    48,
+    51,
+    73
+   ],
+   "events_ms": {
+    "address": 1600064,
+    "toe_up": 1600331,
+    "mid_backswing": 1600431,
+    "top": 1600832,
+    "mid_downswing": 1601032,
+    "impact": 1601099,
+    "mid_follow_through": 1601199,
+    "finish": 1601933
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 123,
+   "frames": [
+    21,
+    32,
+    39,
+    54,
+    58,
+    61,
+    64,
+    92
+   ],
+   "events_ms": {
+    "address": 1878700,
+    "toe_up": 1879067,
+    "mid_backswing": 1879300,
+    "top": 1879800,
+    "mid_downswing": 1879933,
+    "impact": 1880033,
+    "mid_follow_through": 1880133,
+    "finish": 1881067
+   }
+  },
+  {
+   "video": "adam22",
+   "swing_id": 32,
+   "frames": [
+    114,
+    122,
+    129,
+    154,
+    163,
+    169,
+    173,
+    214
+   ],
+   "events_ms": {
+    "address": 512900,
+    "toe_up": 513033,
+    "mid_backswing": 513150,
+    "top": 513567,
+    "mid_downswing": 513717,
+    "impact": 513817,
+    "mid_follow_through": 513883,
+    "finish": 514567
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 127,
+   "frames": [
+    0,
+    11,
+    18,
+    30,
+    37,
+    41,
+    44,
+    53
+   ],
+   "events_ms": {
+    "address": 1950000,
+    "toe_up": 1950367,
+    "mid_backswing": 1950600,
+    "top": 1951000,
+    "mid_downswing": 1951233,
+    "impact": 1951367,
+    "mid_follow_through": 1951467,
+    "finish": 1951767
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 134,
+   "frames": [
+    0,
+    11,
+    17,
+    29,
+    38,
+    42,
+    45,
+    55
+   ],
+   "events_ms": {
+    "address": 2047000,
+    "toe_up": 2047367,
+    "mid_backswing": 2047567,
+    "top": 2047967,
+    "mid_downswing": 2048267,
+    "impact": 2048400,
+    "mid_follow_through": 2048500,
+    "finish": 2048833
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 36,
+   "frames": [
+    22,
+    63,
+    68,
+    79,
+    98,
+    104,
+    110,
+    128
+   ],
+   "events_ms": {
+    "address": 1543367,
+    "toe_up": 1544050,
+    "mid_backswing": 1544133,
+    "top": 1544317,
+    "mid_downswing": 1544633,
+    "impact": 1544733,
+    "mid_follow_through": 1544833,
+    "finish": 1545133
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 33,
+   "frames": [
+    3,
+    26,
+    29,
+    37,
+    51,
+    54,
+    57,
+    71
+   ],
+   "events_ms": {
+    "address": 970636,
+    "toe_up": 971404,
+    "mid_backswing": 971504,
+    "top": 971771,
+    "mid_downswing": 972238,
+    "impact": 972338,
+    "mid_follow_through": 972438,
+    "finish": 972905
+   }
+  },
+  {
+   "video": "adam22",
+   "swing_id": 63,
+   "frames": [
+    0,
+    24,
+    33,
+    36,
+    47,
+    53,
+    58,
+    78
+   ],
+   "events_ms": {
+    "address": 1229000,
+    "toe_up": 1229400,
+    "mid_backswing": 1229550,
+    "top": 1229600,
+    "mid_downswing": 1229783,
+    "impact": 1229883,
+    "mid_follow_through": 1229967,
+    "finish": 1230300
+   }
+  },
+  {
+   "video": "adam22",
+   "swing_id": 65,
+   "frames": [
+    17,
+    40,
+    47,
+    51,
+    66,
+    70,
+    76,
+    94
+   ],
+   "events_ms": {
+    "address": 1245283,
+    "toe_up": 1245667,
+    "mid_backswing": 1245783,
+    "top": 1245850,
+    "mid_downswing": 1246100,
+    "impact": 1246167,
+    "mid_follow_through": 1246267,
+    "finish": 1246567
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 26,
+   "frames": [
+    0,
+    16,
+    22,
+    35,
+    58,
+    64,
+    70,
+    96
+   ],
+   "events_ms": {
+    "address": 1326000,
+    "toe_up": 1326267,
+    "mid_backswing": 1326367,
+    "top": 1326583,
+    "mid_downswing": 1326967,
+    "impact": 1327067,
+    "mid_follow_through": 1327167,
+    "finish": 1327600
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 27,
+   "frames": [
+    60,
+    87,
+    92,
+    102,
+    120,
+    126,
+    132,
+    154
+   ],
+   "events_ms": {
+    "address": 1341000,
+    "toe_up": 1341450,
+    "mid_backswing": 1341533,
+    "top": 1341700,
+    "mid_downswing": 1342000,
+    "impact": 1342100,
+    "mid_follow_through": 1342200,
+    "finish": 1342567
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 12,
+   "frames": [
+    15,
+    35,
+    41,
+    54,
+    69,
+    77,
+    82,
+    105
+   ],
+   "events_ms": {
+    "address": 216250,
+    "toe_up": 216583,
+    "mid_backswing": 216683,
+    "top": 216900,
+    "mid_downswing": 217150,
+    "impact": 217283,
+    "mid_follow_through": 217367,
+    "finish": 217750
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 141,
+   "frames": [
+    24,
+    41,
+    47,
+    51,
+    60,
+    65,
+    69,
+    78
+   ],
+   "events_ms": {
+    "address": 2151800,
+    "toe_up": 2152367,
+    "mid_backswing": 2152567,
+    "top": 2152700,
+    "mid_downswing": 2153000,
+    "impact": 2153167,
+    "mid_follow_through": 2153300,
+    "finish": 2153600
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 24,
+   "frames": [
+    10,
+    29,
+    34,
+    42,
+    52,
+    56,
+    60,
+    68
+   ],
+   "events_ms": {
+    "address": 347333,
+    "toe_up": 347967,
+    "mid_backswing": 348133,
+    "top": 348400,
+    "mid_downswing": 348733,
+    "impact": 348867,
+    "mid_follow_through": 349000,
+    "finish": 349267
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 18,
+   "frames": [
+    3,
+    19,
+    22,
+    31,
+    47,
+    51,
+    54,
+    67
+   ],
+   "events_ms": {
+    "address": 696796,
+    "toe_up": 697330,
+    "mid_backswing": 697430,
+    "top": 697730,
+    "mid_downswing": 698264,
+    "impact": 698398,
+    "mid_follow_through": 698498,
+    "finish": 698932
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 43,
+   "frames": [
+    9,
+    26,
+    30,
+    37,
+    49,
+    52,
+    55,
+    68
+   ],
+   "events_ms": {
+    "address": 1195327,
+    "toe_up": 1195895,
+    "mid_backswing": 1196028,
+    "top": 1196262,
+    "mid_downswing": 1196662,
+    "impact": 1196762,
+    "mid_follow_through": 1196862,
+    "finish": 1197296
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 5,
+   "frames": [
+    30,
+    51,
+    56,
+    75,
+    93,
+    99,
+    103,
+    127
+   ],
+   "events_ms": {
+    "address": 84500,
+    "toe_up": 84850,
+    "mid_backswing": 84933,
+    "top": 85250,
+    "mid_downswing": 85550,
+    "impact": 85650,
+    "mid_follow_through": 85717,
+    "finish": 86117
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 37,
+   "frames": [
+    0,
+    12,
+    15,
+    23,
+    40,
+    43,
+    46,
+    57
+   ],
+   "events_ms": {
+    "address": 1074073,
+    "toe_up": 1074473,
+    "mid_backswing": 1074574,
+    "top": 1074840,
+    "mid_downswing": 1075408,
+    "impact": 1075508,
+    "mid_follow_through": 1075608,
+    "finish": 1075975
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 73,
+   "frames": [
+    10,
+    28,
+    31,
+    38,
+    50,
+    53,
+    56,
+    68
+   ],
+   "events_ms": {
+    "address": 1691757,
+    "toe_up": 1692357,
+    "mid_backswing": 1692457,
+    "top": 1692691,
+    "mid_downswing": 1693091,
+    "impact": 1693191,
+    "mid_follow_through": 1693292,
+    "finish": 1693692
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 16,
+   "frames": [
+    40,
+    56,
+    60,
+    80,
+    97,
+    102,
+    107,
+    125
+   ],
+   "events_ms": {
+    "address": 292667,
+    "toe_up": 292933,
+    "mid_backswing": 293000,
+    "top": 293333,
+    "mid_downswing": 293617,
+    "impact": 293700,
+    "mid_follow_through": 293783,
+    "finish": 294083
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 61,
+   "frames": [
+    0,
+    14,
+    17,
+    26,
+    40,
+    43,
+    46,
+    57
+   ],
+   "events_ms": {
+    "address": 1483381,
+    "toe_up": 1483848,
+    "mid_backswing": 1483948,
+    "top": 1484249,
+    "mid_downswing": 1484716,
+    "impact": 1484816,
+    "mid_follow_through": 1484916,
+    "finish": 1485283
+   }
+  },
+  {
+   "video": "adam22",
+   "swing_id": 62,
+   "frames": [
+    42,
+    58,
+    61,
+    72,
+    85,
+    90,
+    94,
+    112
+   ],
+   "events_ms": {
+    "address": 1216700,
+    "toe_up": 1216967,
+    "mid_backswing": 1217017,
+    "top": 1217200,
+    "mid_downswing": 1217417,
+    "impact": 1217500,
+    "mid_follow_through": 1217567,
+    "finish": 1217867
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 157,
+   "frames": [
+    0,
+    7,
+    11,
+    26,
+    33,
+    37,
+    39,
+    55
+   ],
+   "events_ms": {
+    "address": 2400000,
+    "toe_up": 2400233,
+    "mid_backswing": 2400367,
+    "top": 2400867,
+    "mid_downswing": 2401100,
+    "impact": 2401233,
+    "mid_follow_through": 2401300,
+    "finish": 2401833
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 25,
+   "frames": [
+    30,
+    52,
+    55,
+    70,
+    86,
+    92,
+    98,
+    118
+   ],
+   "events_ms": {
+    "address": 796500,
+    "toe_up": 796867,
+    "mid_backswing": 796917,
+    "top": 797167,
+    "mid_downswing": 797433,
+    "impact": 797533,
+    "mid_follow_through": 797633,
+    "finish": 797967
+   }
+  },
+  {
+   "video": "adam22",
+   "swing_id": 52,
+   "frames": [
+    55,
+    70,
+    74,
+    90,
+    103,
+    111,
+    117,
+    198
+   ],
+   "events_ms": {
+    "address": 985917,
+    "toe_up": 986167,
+    "mid_backswing": 986233,
+    "top": 986500,
+    "mid_downswing": 986717,
+    "impact": 986850,
+    "mid_follow_through": 986950,
+    "finish": 988300
+   }
+  },
+  {
+   "video": "adam22",
+   "swing_id": 21,
+   "frames": [
+    49,
+    67,
+    72,
+    87,
+    100,
+    105,
+    111,
+    186
+   ],
+   "events_ms": {
+    "address": 303817,
+    "toe_up": 304117,
+    "mid_backswing": 304200,
+    "top": 304450,
+    "mid_downswing": 304667,
+    "impact": 304750,
+    "mid_follow_through": 304850,
+    "finish": 306100
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 32,
+   "frames": [
+    12,
+    41,
+    45,
+    59,
+    79,
+    84,
+    88,
+    108
+   ],
+   "events_ms": {
+    "address": 1435200,
+    "toe_up": 1435683,
+    "mid_backswing": 1435750,
+    "top": 1435983,
+    "mid_downswing": 1436317,
+    "impact": 1436400,
+    "mid_follow_through": 1436467,
+    "finish": 1436800
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 31,
+   "frames": [
+    5,
+    33,
+    37,
+    51,
+    67,
+    72,
+    77,
+    99
+   ],
+   "events_ms": {
+    "address": 1416083,
+    "toe_up": 1416550,
+    "mid_backswing": 1416617,
+    "top": 1416850,
+    "mid_downswing": 1417117,
+    "impact": 1417200,
+    "mid_follow_through": 1417283,
+    "finish": 1417650
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 142,
+   "frames": [
+    0,
+    20,
+    22,
+    32,
+    39,
+    41,
+    44,
+    63
+   ],
+   "events_ms": {
+    "address": 2164000,
+    "toe_up": 2164667,
+    "mid_backswing": 2164733,
+    "top": 2165067,
+    "mid_downswing": 2165300,
+    "impact": 2165367,
+    "mid_follow_through": 2165467,
+    "finish": 2166100
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 10,
+   "frames": [
+    14,
+    35,
+    38,
+    49,
+    61,
+    64,
+    67,
+    81
+   ],
+   "events_ms": {
+    "address": 478477,
+    "toe_up": 479178,
+    "mid_backswing": 479278,
+    "top": 479645,
+    "mid_downswing": 480045,
+    "impact": 480145,
+    "mid_follow_through": 480246,
+    "finish": 480713
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 86,
+   "frames": [
+    6,
+    28,
+    31,
+    40,
+    51,
+    55,
+    59,
+    71
+   ],
+   "events_ms": {
+    "address": 1322200,
+    "toe_up": 1322933,
+    "mid_backswing": 1323033,
+    "top": 1323333,
+    "mid_downswing": 1323700,
+    "impact": 1323833,
+    "mid_follow_through": 1323967,
+    "finish": 1324367
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 23,
+   "frames": [
+    27,
+    45,
+    48,
+    55,
+    65,
+    68,
+    71,
+    80
+   ],
+   "events_ms": {
+    "address": 787586,
+    "toe_up": 788186,
+    "mid_backswing": 788287,
+    "top": 788520,
+    "mid_downswing": 788854,
+    "impact": 788954,
+    "mid_follow_through": 789054,
+    "finish": 789354
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 40,
+   "frames": [
+    22,
+    40,
+    42,
+    51,
+    63,
+    65,
+    68,
+    81
+   ],
+   "events_ms": {
+    "address": 1116415,
+    "toe_up": 1117016,
+    "mid_backswing": 1117082,
+    "top": 1117383,
+    "mid_downswing": 1117783,
+    "impact": 1117850,
+    "mid_follow_through": 1117950,
+    "finish": 1118384
+   }
+  },
+  {
+   "video": "adam22",
+   "swing_id": 9,
+   "frames": [
+    65,
+    87,
+    90,
+    95,
+    118,
+    122,
+    129,
+    147
+   ],
+   "events_ms": {
+    "address": 161083,
+    "toe_up": 161450,
+    "mid_backswing": 161500,
+    "top": 161583,
+    "mid_downswing": 161967,
+    "impact": 162033,
+    "mid_follow_through": 162150,
+    "finish": 162450
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 17,
+   "frames": [
+    15,
+    37,
+    43,
+    52,
+    75,
+    80,
+    85,
+    102
+   ],
+   "events_ms": {
+    "address": 461250,
+    "toe_up": 461617,
+    "mid_backswing": 461717,
+    "top": 461867,
+    "mid_downswing": 462250,
+    "impact": 462333,
+    "mid_follow_through": 462417,
+    "finish": 462700
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 69,
+   "frames": [
+    0,
+    13,
+    15,
+    23,
+    35,
+    37,
+    41,
+    53
+   ],
+   "events_ms": {
+    "address": 1632397,
+    "toe_up": 1632831,
+    "mid_backswing": 1632898,
+    "top": 1633164,
+    "mid_downswing": 1633565,
+    "impact": 1633632,
+    "mid_follow_through": 1633765,
+    "finish": 1634165
+   }
+  },
+  {
+   "video": "adam22",
+   "swing_id": 35,
+   "frames": [
+    66,
+    86,
+    89,
+    108,
+    122,
+    131,
+    136,
+    150
+   ],
+   "events_ms": {
+    "address": 555100,
+    "toe_up": 555433,
+    "mid_backswing": 555483,
+    "top": 555800,
+    "mid_downswing": 556033,
+    "impact": 556183,
+    "mid_follow_through": 556267,
+    "finish": 556500
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 103,
+   "frames": [
+    0,
+    20,
+    23,
+    36,
+    45,
+    49,
+    53,
+    63
+   ],
+   "events_ms": {
+    "address": 1616000,
+    "toe_up": 1616667,
+    "mid_backswing": 1616767,
+    "top": 1617200,
+    "mid_downswing": 1617500,
+    "impact": 1617633,
+    "mid_follow_through": 1617767,
+    "finish": 1618100
+   }
+  },
+  {
+   "video": "adam22",
+   "swing_id": 29,
+   "frames": [
+    55,
+    76,
+    79,
+    97,
+    108,
+    114,
+    119,
+    140
+   ],
+   "events_ms": {
+    "address": 437917,
+    "toe_up": 438267,
+    "mid_backswing": 438317,
+    "top": 438617,
+    "mid_downswing": 438800,
+    "impact": 438900,
+    "mid_follow_through": 438983,
+    "finish": 439333
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 114,
+   "frames": [
+    2,
+    24,
+    27,
+    37,
+    47,
+    51,
+    56,
+    66
+   ],
+   "events_ms": {
+    "address": 1759067,
+    "toe_up": 1759800,
+    "mid_backswing": 1759900,
+    "top": 1760233,
+    "mid_downswing": 1760567,
+    "impact": 1760700,
+    "mid_follow_through": 1760867,
+    "finish": 1761200
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 33,
+   "frames": [
+    0,
+    22,
+    25,
+    38,
+    55,
+    61,
+    66,
+    84
+   ],
+   "events_ms": {
+    "address": 1461000,
+    "toe_up": 1461367,
+    "mid_backswing": 1461417,
+    "top": 1461633,
+    "mid_downswing": 1461917,
+    "impact": 1462017,
+    "mid_follow_through": 1462100,
+    "finish": 1462400
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 53,
+   "frames": [
+    12,
+    37,
+    40,
+    49,
+    57,
+    61,
+    65,
+    76
+   ],
+   "events_ms": {
+    "address": 856400,
+    "toe_up": 857233,
+    "mid_backswing": 857333,
+    "top": 857633,
+    "mid_downswing": 857900,
+    "impact": 858033,
+    "mid_follow_through": 858167,
+    "finish": 858533
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 28,
+   "frames": [
+    3,
+    34,
+    36,
+    41,
+    52,
+    56,
+    60,
+    72
+   ],
+   "events_ms": {
+    "address": 885484,
+    "toe_up": 886518,
+    "mid_backswing": 886585,
+    "top": 886752,
+    "mid_downswing": 887119,
+    "impact": 887253,
+    "mid_follow_through": 887386,
+    "finish": 887786
+   }
+  },
+  {
+   "video": "adam22",
+   "swing_id": 42,
+   "frames": [
+    0,
+    17,
+    20,
+    45,
+    60,
+    65,
+    69,
+    90
+   ],
+   "events_ms": {
+    "address": 710000,
+    "toe_up": 710283,
+    "mid_backswing": 710333,
+    "top": 710750,
+    "mid_downswing": 711000,
+    "impact": 711083,
+    "mid_follow_through": 711150,
+    "finish": 711500
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 20,
+   "frames": [
+    15,
+    38,
+    41,
+    57,
+    77,
+    82,
+    85,
+    105
+   ],
+   "events_ms": {
+    "address": 576250,
+    "toe_up": 576633,
+    "mid_backswing": 576683,
+    "top": 576950,
+    "mid_downswing": 577283,
+    "impact": 577367,
+    "mid_follow_through": 577417,
+    "finish": 577750
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 19,
+   "frames": [
+    21,
+    36,
+    38,
+    48,
+    61,
+    63,
+    66,
+    80
+   ],
+   "events_ms": {
+    "address": 718684,
+    "toe_up": 719184,
+    "mid_backswing": 719251,
+    "top": 719585,
+    "mid_downswing": 720018,
+    "impact": 720085,
+    "mid_follow_through": 720185,
+    "finish": 720652
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 67,
+   "frames": [
+    12,
+    37,
+    40,
+    49,
+    57,
+    60,
+    64,
+    78
+   ],
+   "events_ms": {
+    "address": 1064400,
+    "toe_up": 1065233,
+    "mid_backswing": 1065333,
+    "top": 1065633,
+    "mid_downswing": 1065900,
+    "impact": 1066000,
+    "mid_follow_through": 1066133,
+    "finish": 1066600
+   }
+  },
+  {
+   "video": "johnnyfo29",
+   "swing_id": 21,
+   "frames": [
+    0,
+    14,
+    16,
+    25,
+    38,
+    42,
+    45,
+    57
+   ],
+   "events_ms": {
+    "address": 753786,
+    "toe_up": 754253,
+    "mid_backswing": 754320,
+    "top": 754620,
+    "mid_downswing": 755054,
+    "impact": 755187,
+    "mid_follow_through": 755288,
+    "finish": 755688
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 19,
+   "frames": [
+    2,
+    27,
+    30,
+    43,
+    61,
+    67,
+    71,
+    89
+   ],
+   "events_ms": {
+    "address": 498033,
+    "toe_up": 498450,
+    "mid_backswing": 498500,
+    "top": 498717,
+    "mid_downswing": 499017,
+    "impact": 499117,
+    "mid_follow_through": 499183,
+    "finish": 499483
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 4,
+   "frames": [
+    0,
+    15,
+    19,
+    33,
+    49,
+    53,
+    56,
+    72
+   ],
+   "events_ms": {
+    "address": 81000,
+    "toe_up": 81500,
+    "mid_backswing": 81633,
+    "top": 82100,
+    "mid_downswing": 82633,
+    "impact": 82767,
+    "mid_follow_through": 82867,
+    "finish": 83400
+   }
+  },
+  {
+   "video": "ye40",
+   "swing_id": 16,
+   "frames": [
+    0,
+    20,
+    23,
+    35,
+    51,
+    54,
+    58,
+    72
+   ],
+   "events_ms": {
+    "address": 233000,
+    "toe_up": 233667,
+    "mid_backswing": 233767,
+    "top": 234167,
+    "mid_downswing": 234700,
+    "impact": 234800,
+    "mid_follow_through": 234933,
+    "finish": 235400
+   }
+  },
+  {
+   "video": "adam22",
+   "swing_id": 57,
+   "frames": [
+    62,
+    83,
+    86,
+    107,
+    122,
+    125,
+    130,
+    150
+   ],
+   "events_ms": {
+    "address": 1087033,
+    "toe_up": 1087383,
+    "mid_backswing": 1087433,
+    "top": 1087783,
+    "mid_downswing": 1088033,
+    "impact": 1088083,
+    "mid_follow_through": 1088167,
+    "finish": 1088500
+   }
+  },
+  {
+   "video": "johnnydtl29",
+   "swing_id": 7,
+   "frames": [
+    18,
+    38,
+    42,
+    59,
+    79,
+    84,
+    88,
+    110
+   ],
+   "events_ms": {
+    "address": 118300,
+    "toe_up": 118633,
+    "mid_backswing": 118700,
+    "top": 118983,
+    "mid_downswing": 119317,
+    "impact": 119400,
+    "mid_follow_through": 119467,
+    "finish": 119833
+   }
+  },
+  {
+   "video": "adam22",
+   "swing_id": 10,
+   "frames": [
+    28,
+    44,
+    47,
+    62,
+    86,
+    93,
+    99,
+    118
+   ],
+   "events_ms": {
+    "address": 170467,
+    "toe_up": 170733,
+    "mid_backswing": 170783,
+    "top": 171033,
+    "mid_downswing": 171433,
+    "impact": 171550,
+    "mid_follow_through": 171650,
+    "finish": 171967
+   }
+  }
+ ]
+}

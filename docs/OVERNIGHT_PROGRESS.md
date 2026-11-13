@@ -325,3 +325,24 @@ Per-frame probabilities from both models came from one Colab run (`dump`). Each 
 - **Cause (seen by comparing the frames):** the owner marks the *start* of each still phase: first settled at address, first frame at the top, first frame of the final pose. I marked the end. SwingNet's top is also late (+66 ms on the 56), so it likely follows the end-of-pause reading too.
 - **For the other 51 clips** I use the owner's convention. These 5 are training examples, so they're reported apart from the test.
 - **Caveat on my marks:** after 21 clips (5 pilot plus 16 test) I looked at a running agreement tally: toe-up 21/21, impact 21/21, finish 0/21 with me 6 frames early. My rules are now fixed: address about 12–15 frames (0.25 s) before takeaway, top at the first frame of the pause, finish at the first frame of the settled pose. I made no changes after seeing the tally and won't look again until all 56 are marked. Clips 22–56 are still not fully blind to that one look.
+
+### My marks against the owner's, all 56 clips (measured, 14 Nov night)
+
+Clean set: 50 clips, leaving out the 5-clip pilot and johnnyfo29 #28, whose owner marks I'd seen. These are within-2-frames counts against the owner's marks, with v6 alongside on the same clips:
+
+| Event | Me | v6 |
+|---|---|---|
+| Address | 23/50 | 22/50 |
+| Toe-up | 39/50 | 40/50 |
+| Mid-backswing | 26/47 | **32/47** |
+| Top | **29/50** | 25/50 |
+| Mid-downswing | 21/47 | **35/47** |
+| Impact | 48/50 | 49/50 |
+| Mid-follow-through | 42/50 | 44/50 |
+| Finish | 10/50 | **28/50** |
+
+- **I'm no better than v6 on any event except top, and there only by 4 swings.** On the mid events and finish I'm clearly worse.
+- **Finish:** I mark the first settled frame, while the owner marks later in the hold. v6's "+480 ms" lands closer to the owner.
+- **Mid-downswing:** my marks run about 3 frames late, because the lead arm is hard to see when it passes level on the way down.
+- **Conclusion:** step 2, marking more clips myself to grow the test set, isn't justified. My marks would add noise, not a better answer key. Skipped, as the plan set out.
+- Saved as `labels/review/blind_new/claude_marks.json`, marked as AI marks. It records the pilot clips, the clip I'd seen, and the interim look after 21 clips.
