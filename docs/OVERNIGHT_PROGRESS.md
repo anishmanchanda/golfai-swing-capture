@@ -254,3 +254,37 @@ Hits within 2 / 5 frames, and median error. Each video is tested by a model that
 - **SwingNet's address was overrated before:** 6/18 within 2 frames here, against 54/92 on the reviewed labels. That old number came from labels that started as its own picks.
 - **The one no-swing clip** (ref09 #23, golfer barely visible) scores 0.33–0.44 on every model, so no reject cut-off would catch it. That footage is out of scope per the organisers' email.
 - Raw output: `results/swingnet_ft/out_cv-blind.txt`.
+
+## Third round: address and finish (13 Nov, branch `events-v6`, measured)
+Per-frame probabilities from both models came from one Colab run (`dump`). Each clip's probabilities come from a model that never saw its video. Decoding was then tried on the Mac (`tools/decode_events.py`). Every setting is fitted leave-one-video-out, so a swing is never scored by a setting fitted on its own video.
+
+**Two test sets:**
+- **Blind:** the owner's 18 blind swings.
+- **Moved:** the 40 addresses and 5 finishes the owner moved in normal review, with settings fitted on the other videos' blind swings.
+
+**Caveat:** I tried 6 decoder families and chose the one that held up on both sets, so the blind numbers are slightly optimistic. I had also seen the blind per-clip errors before choosing what to try.
+
+**Winner: a learned timing prior.** Each held pose is picked at the frame with the best (log probability − weight × gap penalty). The gap is the time from the address pick to the toe-up pick, or from the mid-follow-through pick to the finish pick. Its typical value and spread are learned from labels: about 490 ms before toe-up for address, and about 480 ms after mid-follow-through for finish. This is the data-derived version of the owner's "+22 frames" question; it's a soft pull, not a fixed offset.
+
+| | hybrid (current) | prior | other variants |
+|---|---|---|---|
+| address, blind: within 2 frames, median | 9/18, 74 ms | **11/18, 67 ms** (closer 10, tie 5, worse 3) | plateau 11/18 but no gain on moved; shift mixed |
+| address, moved: within 2, median | 14/40, 120 ms | **22/40, 80 ms** (closer 21, tie 11, worse 8) | plateau 12/40; hands-still 16/40 |
+| finish, blind: within 2, median | 7/18, 126 ms | 8/18, **90 ms** (closer 4, tie 9, worse 5) | plateau 9/18 · 100 ms; hands-still 7–8/18 · 80–90 ms (9 closer, 8 worse) |
+| finish, moved | 0/5, 767 ms | 1/5, 200 ms (closer 3, tie 2) | |
+
+- **Address: a real gain.** Both test sets agree, and on the 40 moved addresses within 2 frames goes from 14 to 22.
+- **Finish: median error down a third (126 to 90 ms), but closer and worse are about even (4 against 5).** Within noise; it doesn't make finish worse.
+- **By the rule written before scoring, the prior passes:** closer 14 against worse 8 over address and finish, and median ms better on both.
+- **Didn't work:**
+  - Hand stillness from pose alone (address 1–2/18). Pose is about 20 Hz and noisy.
+  - Prior plus hand stillness: no better than the prior alone.
+  - Probability-weighted mean frame.
+  - A fixed shift.
+- **Final settings, fitted on all blind and moved labels:**
+  - address: weight 4, gap 490 ms, spread 104 ms
+  - finish: weight 8, gap 480 ms, spread 128 ms
+- **Still unsolved:**
+  - Two blind addresses are at frame 0, so the true address may be before the clip starts. That needs pre-roll, which is not changed here.
+  - Finish misses where SwingNet has no signal at the true hold (lefty16 #23, pro27 #26) are only partly fixed.
+- Raw output: `results/swingnet_ft/out_decode.txt`.
