@@ -406,3 +406,11 @@ Script: `tools/test_top_finish.py`; output in `results/swingnet_ft/out_top_finis
 - **adam22 #9** (v6 54, owner 70, 60 fps): frames 51–78 look nearly identical, with only small hand and club adjustments. The takeaway starts around 79–85.
 - **adam22 #21** (v6 38, owner 50): frames 35–62 are also nearly identical.
 - **Reading:** both v6's frame and the owner's sit inside one long still hold (0.4–0.5 s) with no visible "set" moment. The 200–270 ms gap is a choice of point inside stillness, not a missed motion. This softens the earlier finding "v6's prior is too far back on adam22": the owner marks later in the hold, v6 earlier, and both are defensible. It is unverified whether other adam22 addresses follow the same pattern.
+
+### Missed swings (step 6), done 14 Nov ~05:00
+
+Full write-up: `results/swingnet_ft/missed_swings.md`. Tools: `tools/rule_trace.py` (Python port of the swing rule, validated against the iPad's clips) and `data/sheets/gap_strips.py` (not committed; data/ is ignored).
+- **Inferred:** at least 29 full swings with no iPad clip, against 340 clips (johnnyfo29 10, adam22 14, ye40 5, johnnydtl29 0). The iPad found at most about 92% of the swings in these videos.
+- **Measured:** 21 of the 29 reached impact and were then rejected because the hands didn't rise 0.80 torso lengths above address afterwards; 7 failed timing rules; 1 unexplained.
+- **Measured what-if, nothing applied:** lowering `minFollowRise` to 0.6 adds 4, 2, 1 and 33 clips on johnnyfo29, johnnydtl29, ye40 and adam22. No single threshold fixes it, and adam22 floods.
+- **A correction to myself:** my first explanation (comparing hand heights by eye) wrongly suggested the clipped swings differed from the missed ones. The port, which reproduces the iPad's clips exactly, is the evidence; the crude metric is dropped.
