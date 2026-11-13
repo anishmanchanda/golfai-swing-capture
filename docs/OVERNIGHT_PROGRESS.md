@@ -410,7 +410,8 @@ Script: `tools/test_top_finish.py`; output in `results/swingnet_ft/out_top_finis
 ### Missed swings (step 6), done 14 Nov ~05:00
 
 Full write-up: `results/swingnet_ft/missed_swings.md`. Tools: `tools/rule_trace.py` (Python port of the swing rule, validated against the iPad's clips) and `data/sheets/gap_strips.py` (not committed; data/ is ignored).
-- **Inferred:** at least 29 full swings with no iPad clip, against 340 clips (johnnyfo29 10, adam22 14, ye40 5, johnnydtl29 0). The iPad found at most about 92% of the swings in these videos.
+- **Inferred:** at least 30 full swings with no iPad clip, against 340 clips (johnnyfo29 10, adam22 15, ye40 5, johnnydtl29 0). The iPad found at most about 92% of the swings in these videos.
 - **Measured:** 21 of the 29 reached impact and were then rejected because the hands didn't rise 0.80 torso lengths above address afterwards; 7 failed timing rules; 1 unexplained.
 - **Measured what-if, nothing applied:** lowering `minFollowRise` to 0.6 adds 4, 2, 1 and 33 clips on johnnyfo29, johnnydtl29, ye40 and adam22. No single threshold fixes it, and adam22 floods.
 - **A correction to myself:** my first explanation (comparing hand heights by eye) wrongly suggested the clipped swings differed from the missed ones. The port, which reproduces the iPad's clips exactly, is the evidence; the crude metric is dropped.
+- **Checked in frames, 14 Nov ~04:30:** the 43 extra clips a lower `minFollowRise` (0.6) would add. 5 recover a real unclipped swing, 2 are second swings inside an existing clip, 36 are not swings (waggles, bending, walking). So 0.6 recovers 4 of the 29 and adds 36 false clips. Nothing applied.

@@ -14,16 +14,16 @@ Nobody has reviewed this but me. Counts come from my own reading of frame strips
 | johnnydtl29 | 39 | 0 | 2 (729.5 s, 731.9 s) |
 | johnnyfo29 | 75 | **10** (201, 236, 261, 284, 310, 330, 458, 732, 1193, 1598 s) | 2 uncertain |
 | ye40 | 157 | **5** (637, 1340, 1434, 1436, 1816 s) | 1 (1456 s) |
-| adam22 (backlit) | 69 | **14** (12.8, 45.6, 48.4, 69.9, 82.8, 105.8, 213.6, 248.2, 458.4, 466.5, 964.6, 1131.9, 1259.8, 1302.9 s) | about 5, hard to tell in silhouette |
-| **Total** | **340** | **29** | |
+| adam22 (backlit) | 69 | **15** (12.8, 45.6, 48.4, 69.9, 82.8, 105.8, 213.6, 248.2, 458.4, 466.5, 923.2, 964.6, 1131.9, 1259.8, 1302.9 s) | about 5, hard to tell in silhouette |
+| **Total** | **340** | **30** | |
 
-That's at least 29 swings on top of the 340 clipped, about 8.5% more. Put the other way round: the iPad found at most about 92% of the swings in these videos (340 of at least 369).
+That's at least 30 swings on top of the 340 clipped, about 9% more. Put the other way round: the iPad found at most about 92% of the swings in these videos (340 of at least 370). The 923.2 s one turned up late, while checking the what-if below, which tells me my strips missed some: treat 30 as a floor.
 
 An earlier note in `docs/OVERNIGHT_PROGRESS.md` listed adam22 at 69.5 s and 70.3 s as two swings; they're one. The 49.7 s one is the finish of the 48.4 s swing.
 
 ## Why the rule rejected them (measured, from the port)
 
-| Reason | Of the 29 |
+| Reason | Of the first 29 found |
 |---|---|
 | **"No second rise after impact"**: the hands reached impact, then rose less than 0.80 torso lengths above address afterwards (`minFollowRise`). Best rises were 0.06–0.76; several were 0.63–0.76. | **21** (johnnyfo29 10, ye40 4, adam22 7) |
 | Timing rules: backswing under 250 ms, downswing over 700 ms, or downswing too slow | 7 (adam22 6, ye40 1) |
@@ -42,12 +42,19 @@ So the main loss is the rehearsal filter. It's there on purpose (`docs/DETECTOR_
 | 0.6 | 79 | 41 | 158 | 105 |
 | 0.5 | 79 | 43 | 159 | 129, and 3 of the iPad's 69 swings lost |
 
-- On the three daylight videos a lower threshold recovers only a few of the misses: at 0.6, 4 more clips on johnnyfo29 against the 10 full swings I saw missing. Most of the missed swings rose only 0.06–0.5 afterwards, which would need a threshold so low it stops being a rehearsal filter.
-- On adam22 it adds 33 clips at 0.6, many probably waggles and bending in a backlit silhouette; I haven't checked those against frames.
+I looked at every extra clip at 0.6 in the frames (43 clips: johnnyfo29 4, johnnydtl29 2, ye40 1, adam22 36).
+
+| Extra clips at 0.6 | Count |
+|---|---|
+| A real swing that had no clip | 5 (johnnyfo29 262 s, ye40 1341 s, adam22 13.6, 49.7 and 923.2 s) |
+| A real second swing inside an iPad clip already (adam22 387.7 s, 420.1 s) | 2 |
+| Not a swing: waggle, bending to place a ball, walking, the end of the previous swing, standing | **36** |
+
+- **Lowering the threshold to 0.6 recovers 4 of the 29 swings I found missing, and adds 36 false clips.** Most missed swings rose only 0.06–0.5 afterwards; reaching them would take a threshold too low to be a rehearsal filter at all.
+- 0.5 also loses 3 of the iPad's own 69 adam22 clips.
 - **No single threshold fixes this.** Whether to count short-finish swings is a product decision, and it sits with the owner and GolfAI's answer on what counts as a swing.
 
 ## Not checked
 
-- Whether the extra clips at lower thresholds are real swings (only frames can tell).
 - Whether any of the 29 are practice swings. The event checklist says practice swings count; the Android test notes say small rehearsals don't.
 - Android: Keshav's upright build may differ from the iPad run; this only covers the iPad's pose.
