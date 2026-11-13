@@ -177,7 +177,11 @@ def main():
 # Address only. The finish prior (weight 8, 480 ms, 128 ms) made finish a near-fixed offset (412/489 clips within 1 frame of
 # mid-follow-through + 480 ms), its weight was unstable across folds (0.25-4), and the finish target itself is open
 # (owner marked start of hold; the spec says "just before the golfer relaxes"). Leaving finish out was decided after seeing results.
-HELD_PRIOR = {0: (4, 490, 104)}  # address: weight, gap before toe-up (ms), spread (ms); fitted on all labels (folds chose 8 in 6 of 7, 2 in 1)
+# 14 Nov: finish restored with its 13 Nov numbers unchanged, after a held-out test on 56 new blind swings marked at the end of the hold:
+# finish within 2 frames 7 -> 25 of 56, median 167 -> 50 ms (closer 40, tie 8, worse 8). It still acts close to a fixed
+# mid-follow-through + 480 ms (that rule alone gets 22/56). See results/swingnet_ft/held_out_summary.md.
+HELD_PRIOR = {0: (4, 490, 104),  # address: weight, gap before toe-up (ms), spread (ms); fitted on all labels (folds chose 8 in 6 of 7, 2 in 1)
+              7: (8, 480, 128)}  # finish: weight, gap after mid-follow-through (ms), spread (ms)
 
 
 def held_prior(probs, best, fps, prior=None):
@@ -227,6 +231,7 @@ def self_test():
     b = np.array([5, 15, 18, 20, 22, 24, 26, 56])
     p[3, 0] = p[0, 0] = 0.5  # address: two equal peaks, the one ~490 ms before toe-up (frame 15) wins
     assert held_prior(p, b, 30.0)[0] == 0, held_prior(p, b, 30.0)
+    assert held_prior(p, b, 30.0)[7] == 40, held_prior(p, b, 30.0)  # 14 frames after mid-follow-through (26), not 30
 
 
 if __name__ == "__main__":

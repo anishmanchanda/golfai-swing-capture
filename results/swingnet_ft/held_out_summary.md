@@ -50,3 +50,7 @@ Without adam22 (44 swings): address is 13 for SwingNet, 16 for the hybrid and 19
 - One marker, one pass. Marker error isn't measured, and at 60 fps "within 2 frames" is 33 ms.
 - ye40 is 30 fps; the other three are 60 fps.
 - These are iPad clips. Android clips weren't scored.
+
+## Decision, 14 Nov
+
+The owner chose to restore the finish prior. v6 now re-picks both address and finish, using the numbers from 13 Nov unchanged. On these 56 swings, v6 scores 20/56 on address and 25/56 on finish within 2 frames. These are the same marks that justified the change, so further held-out marks are needed to confirm it.

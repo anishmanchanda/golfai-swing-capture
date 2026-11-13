@@ -315,3 +315,4 @@ Per-frame probabilities from both models came from one Colab run (`dump`). Each 
 - **Landscape-only build, `origin/results/android-v2040-held` (`740b7d4`): verified.** I re-ran `compare_results.py` on his four `result.json` files against `results/ipad_v4`. Swings in common are 0 on all four; phone clips against iPad clips are 6/39, 2/75, 1/157 and 9/69. These match his NOTES.md.
 - **Upright build: not verified.** `results/android-upright` wasn't pushed when I checked. His reported 39/39 (johnnydtl29) and 69/75 (johnnyfo29) in common are his numbers, not checked by me.
 - Both upright code commits (`61945da`, `03391cd`) are reviewed by reading only: `results/android-upright-review.md`.
+- **14 Nov, owner's decision:** the finish prior is back in v6 (`HELD_PRIOR` in `tools/swingnet_propose.py`: weight 8, 480 ms, 128 ms). v6 is now 25/56 on finish on the held-out marks. The `swingnet_v6.json` files already on disk predate this change; rerun `--v6` to refresh them.

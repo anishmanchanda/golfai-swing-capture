@@ -8,7 +8,7 @@
   mid_downswing       swingnet 36/53   33    +0 | hybrid 36/53   33    +0 | v6 36/53   33    +0 | v6+fin 36/53   33    +0
   impact              swingnet 48/56   17    +0 | hybrid 48/56   17    +0 | v6 48/56   17    +0 | v6+fin 48/56   17    +0
   mid_follow_through  swingnet 42/56   17    +0 | hybrid 42/56   17    +0 | v6 42/56   17    +0 | v6+fin 42/56   17    +0
-  finish              swingnet  7/56  167   +66 | hybrid  7/56  167   +66 | v6  7/56  167   +66 | v6+fin 25/56   50    -0
+  finish              swingnet  7/56  167   +66 | hybrid  7/56  167   +66 | v6 25/56   50    -0 | v6+fin 25/56   50    -0
 
 == without adam22 (backlit) ==  within 2 frames / count, median |error| ms, median signed ms (+ = proposal later)
   address             swingnet 13/44  133  +133 | hybrid 16/44  117   +67 | v6 19/44   66    +0 | v6+fin 19/44   66    +0
@@ -18,7 +18,7 @@
   mid_downswing       swingnet 34/44   33    -9 | hybrid 34/44   33    -9 | v6 34/44   33    -9 | v6+fin 34/44   33    -9
   impact              swingnet 40/44   16    +0 | hybrid 40/44   16    +0 | v6 40/44   16    +0 | v6+fin 40/44   16    +0
   mid_follow_through  swingnet 34/44   33    +8 | hybrid 34/44   33    +8 | v6 34/44   33    +8 | v6+fin 34/44   33    +8
-  finish              swingnet  5/44  184   +75 | hybrid  5/44  184   +75 | v6  5/44  184   +75 | v6+fin 22/44   58    -0
+  finish              swingnet  5/44  184   +75 | hybrid  5/44  184   +75 | v6 22/44   58    -0 | v6+fin 22/44   58    -0
 
 == adam22 only ==  within 2 frames / count, median |error| ms, median signed ms (+ = proposal later)
   address             swingnet  1/12  142  +142 | hybrid  1/12  125  +125 | v6  1/12  167  -116 | v6+fin  1/12  167  -116
@@ -28,10 +28,10 @@
   mid_downswing       swingnet  2/9   67   +67 | hybrid  2/9   67   +67 | v6  2/9   67   +67 | v6+fin  2/9   67   +67
   impact              swingnet  8/12   17    +0 | hybrid  8/12   17    +0 | v6  8/12   17    +0 | v6+fin  8/12   17    +0
   mid_follow_through  swingnet  8/12   16    +0 | hybrid  8/12   16    +0 | v6  8/12   16    +0 | v6+fin  8/12   16    +0
-  finish              swingnet  2/12  108   -25 | hybrid  2/12  108   -25 | v6  2/12  108   -25 | v6+fin  3/12   50   +50
+  finish              swingnet  2/12  108   -25 | hybrid  2/12  108   -25 | v6  3/12   50   +50 | v6+fin  3/12   50   +50
 
 hybrid vs SwingNet on address/toe-up/mid-backswing: closer 49, tie 83, worse 33
 v6 vs SwingNet on address/toe-up/mid-backswing: closer 63, tie 69, worse 33
 v6 vs hybrid on address: closer 34, tie 9, worse 13
-v6+fin vs v6 on finish: closer 40, tie 8, worse 8
+v6+fin vs v6 on finish: closer 0, tie 56, worse 0
 owner's finish minus mid-follow-through: median 500 ms, middle half 434-566 ms
