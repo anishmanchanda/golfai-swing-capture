@@ -316,3 +316,11 @@ Per-frame probabilities from both models came from one Colab run (`dump`). Each 
 - **Upright build: not verified.** `results/android-upright` wasn't pushed when I checked. His reported 39/39 (johnnydtl29) and 69/75 (johnnyfo29) in common are his numbers, not checked by me.
 - Both upright code commits (`61945da`, `03391cd`) are reviewed by reading only: `results/android-upright-review.md`.
 - **14 Nov, owner's decision:** the finish prior is back in v6 (`HELD_PRIOR` in `tools/swingnet_propose.py`: weight 8, 480 ms, 128 ms). v6 is now 25/56 on finish on the held-out marks. The `swingnet_v6.json` files already on disk predate this change; rerun `--v6` to refresh them.
+
+## Night of 14 Nov: my own marks (owner does no more review)
+
+**Pilot, 5 clips** (ye40 #1 and #123, johnnydtl29 #3, johnnyfo29 #68, adam22 #32). I marked them by eye from `tools/frame_sheet.py` sheets, without seeing the owner's marks or any proposal, then compared them with `tools/compare_marks.py`.
+- **Close agreement (measured, 5 clips):** toe-up 5/5 within 2 frames, impact 5/5, mid-follow-through 4/5, mid-backswing 3/5.
+- **Systematic offsets, all with me later:** address +12 frames (1/5), top +6 (2/5), finish +17 (0/5).
+- **Cause (seen by comparing the frames):** the owner marks the *start* of each still phase: first settled at address, first frame at the top, first frame of the final pose. I marked the end. SwingNet's top is also late (+66 ms on the 56), so it likely follows the end-of-pause reading too.
+- **For the other 51 clips** I use the owner's convention. These 5 are training examples, so they're reported apart from the test.
