@@ -299,3 +299,13 @@ Per-frame probabilities from both models came from one Colab run (`dump`). Each 
 - **So v6 ships address only; finish stays SwingNet's.** This split was decided after seeing results. If the owner confirms start-of-hold is the target, the finish prior can come back. It would need a validated weight (about 2) rather than 8.
 - **Built in:** `tools/swingnet_propose.py <video> ipad_v4 --v6` writes `swingnet_v6.json` beside `swingnet.json`, which is left unchanged. It's the hybrid (`swingnet_ft.pth` for address, toe-up and mid-backswing) with the address prior: weight 4, 490 ms before toe-up, spread 104 ms. The image layers run once per chunk and feed both LSTMs. A self-test is included. All 7 videos took about 4 minutes on the Mac.
 - **Consistency check (in-sample, not a fair test):** on the 18 blind swings, `swingnet_v6.json` gets 127/144 within 2 frames, against 119/144 for `swingnet.json`. Address goes from 6 to 12 of 18 and toe-up from 16 to 18; no event gets worse. This is optimistic: `swingnet_ft.pth` saw all 7 videos' human labels, and the prior was fitted on these marks. The honest estimate is the leave-one-video-out address row: 9 → 11 of 18 on blind, and 14 → 22 of 40 on moved addresses.
+
+## Held-out test, 14 Nov
+
+- The owner blind-marked 60 clips from the 4 new videos: `labels/review/blind_new/blind_marks.json`. 56 marked, 3 unreadable, 1 not a swing.
+- Scored by `tools/score_blind_new.py`; summary in `results/swingnet_ft/held_out_summary.md`. Nothing was fitted on these videos.
+- **Address (measured):** within 2 frames is 14/56 for SwingNet, 17 for the hybrid and 20 for v6; median error 133, 125 and 67 ms. v6 against the hybrid: closer 34, tie 9, worse 13.
+- **Finish (measured):** SwingNet's is 7/56, 167 ms. The finish prior dropped on 13 Nov, with its numbers unchanged, gets 25/56, 50 ms (closer 40, tie 8, worse 8). A fixed +480 ms gets 22/56.
+- The owner's end-of-hold finish is a median 500 ms after mid-follow-through, about where the start-of-hold marks were (546 ms). The definition change didn't move the marks.
+- adam22 (backlit) is weak on address (1/12) and the two mid events. It's reported separately.
+- **Not changed:** v6 still ships address only. Restoring the finish prior is the owner's call.

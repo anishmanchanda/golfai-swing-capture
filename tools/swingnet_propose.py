@@ -180,9 +180,9 @@ def main():
 HELD_PRIOR = {0: (4, 490, 104)}  # address: weight, gap before toe-up (ms), spread (ms); fitted on all labels (folds chose 8 in 6 of 7, 2 in 1)
 
 
-def held_prior(probs, best, fps):
+def held_prior(probs, best, fps, prior=None):
     best = best.copy()
-    for e, (lam, mu, sd) in HELD_PRIOR.items():
+    for e, (lam, mu, sd) in (prior or HELD_PRIOR).items():
         lo, hi = (0, best[1] - 1) if e == 0 else (best[6] + 1, len(probs) - 1)
         if hi < lo:
             continue
@@ -192,8 +192,8 @@ def held_prior(probs, best, fps):
     return best
 
 
-def propose_v6(base, tuned, frames, fps, device):
-    """Both models share SwingNet's image layers, so the CNN runs once per 64-frame chunk."""
+def both_probs(base, tuned, frames, device):
+    """SwingNet's and the tuned model's per-frame probabilities. They share SwingNet's image layers, so the CNN runs once per 64-frame chunk."""
     tensor = torch.from_numpy((frames / 255.0 - MEAN) / STD).float().permute(0, 3, 1, 2)
     pb, pt = [], []
     with torch.no_grad():
@@ -201,8 +201,12 @@ def propose_v6(base, tuned, frames, fps, device):
             feats = base.cnn(tensor[i:i + 64].to(device)).mean(3).mean(2)[None]
             for m, out in ((base, pb), (tuned, pt)):
                 out.append(torch.softmax(m.lin(m.rnn(feats)[0])[0], dim=1).cpu().numpy())
-    probs = np.concatenate(pb)
-    probs[:, :3] = np.concatenate(pt)[:, :3]
+    return np.concatenate(pb), np.concatenate(pt)
+
+
+def propose_v6(base, tuned, frames, fps, device):
+    probs, pt = both_probs(base, tuned, frames, device)
+    probs[:, :3] = pt[:, :3]
     free = probs[:, :8].argmax(axis=0)
     best = held_prior(probs, ordered_frames(probs[:, :8]), fps)
     return best, probs[best, range(8)], bool(np.all(free[:-1] <= free[1:]))

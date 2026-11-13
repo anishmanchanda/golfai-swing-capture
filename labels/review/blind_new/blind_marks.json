@@ -1,0 +1,2077 @@
+{
+  "video": "blind",
+  "method": "Human, blind: no proposals or confidences shown",
+  "swings": [
+    {
+      "video": "ye40",
+      "swing_id": 1,
+      "status": "accepted",
+      "events_ms": {
+        "address": 43667,
+        "toe_up": 44133,
+        "mid_backswing": 44400,
+        "top": 44800,
+        "mid_downswing": 45067,
+        "impact": 45333,
+        "mid_follow_through": 45433,
+        "finish": 45867
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 3,
+      "status": "accepted",
+      "events_ms": {
+        "address": 54433,
+        "toe_up": 54883,
+        "mid_backswing": 55100,
+        "top": 55250,
+        "mid_downswing": 55467,
+        "impact": 55683,
+        "mid_follow_through": 55833,
+        "finish": 56050
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 4,
+      "status": "accepted",
+      "events_ms": {
+        "address": 81000,
+        "toe_up": 81467,
+        "mid_backswing": 81800,
+        "top": 82133,
+        "mid_downswing": 82500,
+        "impact": 82767,
+        "mid_follow_through": 82867,
+        "finish": 83467
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 5,
+      "status": "accepted",
+      "events_ms": {
+        "address": 84433,
+        "toe_up": 84850,
+        "mid_backswing": 85033,
+        "top": 85250,
+        "mid_downswing": 85500,
+        "impact": 85667,
+        "mid_follow_through": 85833,
+        "finish": 86167
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 6,
+      "status": "no_swing",
+      "events_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": []
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 7,
+      "status": "accepted",
+      "events_ms": {
+        "address": 118100,
+        "toe_up": 118533,
+        "mid_backswing": 118767,
+        "top": 118950,
+        "mid_downswing": 119167,
+        "impact": 119383,
+        "mid_follow_through": 119500,
+        "finish": 119933
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 9,
+      "status": "accepted",
+      "events_ms": {
+        "address": 161167,
+        "toe_up": 161433,
+        "mid_backswing": 161600,
+        "top": 161717,
+        "mid_downswing": 161850,
+        "impact": 162000,
+        "mid_follow_through": 162083,
+        "finish": 162500
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 10,
+      "status": "accepted",
+      "events_ms": {
+        "address": 170517,
+        "toe_up": 170700,
+        "mid_backswing": 170850,
+        "top": 171117,
+        "mid_downswing": 171250,
+        "impact": 171500,
+        "mid_follow_through": 171600,
+        "finish": 172033
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 10,
+      "status": "accepted",
+      "events_ms": {
+        "address": 478644,
+        "toe_up": 479178,
+        "mid_backswing": 479345,
+        "top": 479678,
+        "mid_downswing": 479945,
+        "impact": 480145,
+        "mid_follow_through": 480312,
+        "finish": 480779
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 12,
+      "status": "accepted",
+      "events_ms": {
+        "address": 216183,
+        "toe_up": 216567,
+        "mid_backswing": 216800,
+        "top": 216933,
+        "mid_downswing": 217050,
+        "impact": 217283,
+        "mid_follow_through": 217433,
+        "finish": 217833
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 13,
+      "status": "pending",
+      "events_ms": {
+        "address": 570670,
+        "toe_up": 571070,
+        "mid_backswing": 571204,
+        "top": 571571,
+        "mid_downswing": 571871,
+        "impact": 572005,
+        "mid_follow_through": 572172,
+        "finish": 572806
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 16,
+      "status": "accepted",
+      "events_ms": {
+        "address": 292517,
+        "toe_up": 292917,
+        "mid_backswing": 293100,
+        "top": 293300,
+        "mid_downswing": 293500,
+        "impact": 293683,
+        "mid_follow_through": 293817,
+        "finish": 294317
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 16,
+      "status": "accepted",
+      "events_ms": {
+        "address": 233033,
+        "toe_up": 233667,
+        "mid_backswing": 234000,
+        "top": 234333,
+        "mid_downswing": 234533,
+        "impact": 234767,
+        "mid_follow_through": 234900,
+        "finish": 235467
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 17,
+      "status": "accepted",
+      "events_ms": {
+        "address": 461133,
+        "toe_up": 461600,
+        "mid_backswing": 461800,
+        "top": 461933,
+        "mid_downswing": 462117,
+        "impact": 462317,
+        "mid_follow_through": 462450,
+        "finish": 462900
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 18,
+      "status": "accepted",
+      "events_ms": {
+        "address": 696829,
+        "toe_up": 697363,
+        "mid_backswing": 697530,
+        "top": 697830,
+        "mid_downswing": 698198,
+        "impact": 698398,
+        "mid_follow_through": 698531,
+        "finish": 699199
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 19,
+      "status": "accepted",
+      "events_ms": {
+        "address": 718684,
+        "toe_up": 719184,
+        "mid_backswing": 719351,
+        "top": 719651,
+        "mid_downswing": 719885,
+        "impact": 720052,
+        "mid_follow_through": 720219,
+        "finish": 720719
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 19,
+      "status": "accepted",
+      "events_ms": {
+        "address": 498000,
+        "toe_up": 498350,
+        "mid_backswing": 498517,
+        "top": 498667,
+        "mid_downswing": 498867,
+        "impact": 499067,
+        "mid_follow_through": 499233,
+        "finish": 499650
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 20,
+      "status": "accepted",
+      "events_ms": {
+        "address": 576183,
+        "toe_up": 576567,
+        "mid_backswing": 576683,
+        "top": 576983,
+        "mid_downswing": 577233,
+        "impact": 577383,
+        "mid_follow_through": 577500,
+        "finish": 577967
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 21,
+      "status": "accepted",
+      "events_ms": {
+        "address": 303833,
+        "toe_up": 304133,
+        "mid_backswing": 304317,
+        "top": 304467,
+        "mid_downswing": 304567,
+        "impact": 304733,
+        "mid_follow_through": 304817,
+        "finish": 305200
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 21,
+      "status": "accepted",
+      "events_ms": {
+        "address": 753819,
+        "toe_up": 754253,
+        "mid_backswing": 754353,
+        "top": 754687,
+        "mid_downswing": 755087,
+        "impact": 755187,
+        "mid_follow_through": 755321,
+        "finish": 755788
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 23,
+      "status": "accepted",
+      "events_ms": {
+        "address": 787786,
+        "toe_up": 788120,
+        "mid_backswing": 788220,
+        "top": 788487,
+        "mid_downswing": 788820,
+        "impact": 788954,
+        "mid_follow_through": 789054,
+        "finish": 789655
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 24,
+      "status": "accepted",
+      "events_ms": {
+        "address": 347367,
+        "toe_up": 347900,
+        "mid_backswing": 348200,
+        "top": 348433,
+        "mid_downswing": 348567,
+        "impact": 348867,
+        "mid_follow_through": 348967,
+        "finish": 349467
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 25,
+      "status": "accepted",
+      "events_ms": {
+        "address": 796350,
+        "toe_up": 796817,
+        "mid_backswing": 796950,
+        "top": 797200,
+        "mid_downswing": 797383,
+        "impact": 797517,
+        "mid_follow_through": 797600,
+        "finish": 798067
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 25,
+      "status": "pending",
+      "events_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": []
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 26,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1326000,
+        "toe_up": 1326267,
+        "mid_backswing": 1326400,
+        "top": 1326683,
+        "mid_downswing": 1326917,
+        "impact": 1327067,
+        "mid_follow_through": 1327167,
+        "finish": 1327733
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 27,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1341017,
+        "toe_up": 1341433,
+        "mid_backswing": 1341567,
+        "top": 1341767,
+        "mid_downswing": 1342000,
+        "impact": 1342117,
+        "mid_follow_through": 1342233,
+        "finish": 1342700
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 28,
+      "status": "accepted",
+      "events_ms": {
+        "address": 885918,
+        "toe_up": 886418,
+        "mid_backswing": 886485,
+        "top": 886819,
+        "mid_downswing": 887119,
+        "impact": 887253,
+        "mid_follow_through": 887386,
+        "finish": 887887
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 29,
+      "status": "accepted",
+      "events_ms": {
+        "address": 437917,
+        "toe_up": 438233,
+        "mid_backswing": 438367,
+        "top": 438600,
+        "mid_downswing": 438717,
+        "impact": 438900,
+        "mid_follow_through": 438967,
+        "finish": 439367
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 31,
+      "status": "pending",
+      "events_ms": {
+        "address": 504350,
+        "toe_up": 505383,
+        "mid_backswing": 505650,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing"
+      ]
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 31,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1416133,
+        "toe_up": 1416500,
+        "mid_backswing": 1416633,
+        "top": 1416883,
+        "mid_downswing": 1417067,
+        "impact": 1417183,
+        "mid_follow_through": 1417267,
+        "finish": 1417783
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 32,
+      "status": "accepted",
+      "events_ms": {
+        "address": 512600,
+        "toe_up": 513050,
+        "mid_backswing": 513150,
+        "top": 513433,
+        "mid_downswing": 513650,
+        "impact": 513800,
+        "mid_follow_through": 513867,
+        "finish": 514283
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 32,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1435283,
+        "toe_up": 1435650,
+        "mid_backswing": 1435783,
+        "top": 1436050,
+        "mid_downswing": 1436267,
+        "impact": 1436383,
+        "mid_follow_through": 1436467,
+        "finish": 1437033
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 33,
+      "status": "accepted",
+      "events_ms": {
+        "address": 970970,
+        "toe_up": 971404,
+        "mid_backswing": 971537,
+        "top": 971871,
+        "mid_downswing": 972204,
+        "impact": 972338,
+        "mid_follow_through": 972471,
+        "finish": 973105
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 33,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1461000,
+        "toe_up": 1461317,
+        "mid_backswing": 1461417,
+        "top": 1461700,
+        "mid_downswing": 1461883,
+        "impact": 1462000,
+        "mid_follow_through": 1462083,
+        "finish": 1462517
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 35,
+      "status": "accepted",
+      "events_ms": {
+        "address": 555067,
+        "toe_up": 555400,
+        "mid_backswing": 555500,
+        "top": 555833,
+        "mid_downswing": 556000,
+        "impact": 556167,
+        "mid_follow_through": 556233,
+        "finish": 556650
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnydtl29",
+      "swing_id": 36,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1543700,
+        "toe_up": 1544050,
+        "mid_backswing": 1544167,
+        "top": 1544400,
+        "mid_downswing": 1544617,
+        "impact": 1544717,
+        "mid_follow_through": 1544800,
+        "finish": 1545383
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 37,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1074073,
+        "toe_up": 1074507,
+        "mid_backswing": 1074640,
+        "top": 1074907,
+        "mid_downswing": 1075408,
+        "impact": 1075508,
+        "mid_follow_through": 1075641,
+        "finish": 1076175
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 40,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1116515,
+        "toe_up": 1116949,
+        "mid_backswing": 1117049,
+        "top": 1117383,
+        "mid_downswing": 1117716,
+        "impact": 1117850,
+        "mid_follow_through": 1117983,
+        "finish": 1118484
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 42,
+      "status": "accepted",
+      "events_ms": {
+        "address": 710000,
+        "toe_up": 710317,
+        "mid_backswing": 710417,
+        "top": 710767,
+        "mid_downswing": 710933,
+        "impact": 711100,
+        "mid_follow_through": 711150,
+        "finish": 711667
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 43,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1195194,
+        "toe_up": 1195861,
+        "mid_backswing": 1196061,
+        "top": 1196295,
+        "mid_downswing": 1196595,
+        "impact": 1196762,
+        "mid_follow_through": 1196929,
+        "finish": 1197429
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 52,
+      "status": "accepted",
+      "events_ms": {
+        "address": 985433,
+        "toe_up": 986150,
+        "mid_backswing": 986283,
+        "top": 986550,
+        "mid_downswing": 986700,
+        "impact": 986850,
+        "mid_follow_through": 986917,
+        "finish": 987267
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 53,
+      "status": "accepted",
+      "events_ms": {
+        "address": 856567,
+        "toe_up": 857067,
+        "mid_backswing": 857367,
+        "top": 857600,
+        "mid_downswing": 857800,
+        "impact": 858033,
+        "mid_follow_through": 858133,
+        "finish": 858667
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 57,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1087000,
+        "toe_up": 1087350,
+        "mid_backswing": 1087467,
+        "top": 1087733,
+        "mid_downswing": 1087967,
+        "impact": 1088100,
+        "mid_follow_through": 1088167,
+        "finish": 1088533
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 61,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1483448,
+        "toe_up": 1483882,
+        "mid_backswing": 1484015,
+        "top": 1484349,
+        "mid_downswing": 1484682,
+        "impact": 1484816,
+        "mid_follow_through": 1484949,
+        "finish": 1485516
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 62,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1216467,
+        "toe_up": 1216983,
+        "mid_backswing": null,
+        "top": 1217217,
+        "mid_downswing": null,
+        "impact": 1217483,
+        "mid_follow_through": 1217583,
+        "finish": 1218083
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "top",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 63,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1229083,
+        "toe_up": 1229383,
+        "mid_backswing": null,
+        "top": 1229650,
+        "mid_downswing": null,
+        "impact": 1229900,
+        "mid_follow_through": 1229983,
+        "finish": 1230617
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "top",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "adam22",
+      "swing_id": 65,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1245350,
+        "toe_up": 1245683,
+        "mid_backswing": null,
+        "top": 1245933,
+        "mid_downswing": null,
+        "impact": 1246183,
+        "mid_follow_through": 1246283,
+        "finish": 1246817
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "top",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 67,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1064500,
+        "toe_up": 1065033,
+        "mid_backswing": 1065367,
+        "top": 1065533,
+        "mid_downswing": 1065700,
+        "impact": 1065933,
+        "mid_follow_through": 1066033,
+        "finish": 1066600
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 68,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1599664,
+        "toe_up": 1600331,
+        "mid_backswing": 1600431,
+        "top": 1600765,
+        "mid_downswing": 1600999,
+        "impact": 1601132,
+        "mid_follow_through": 1601232,
+        "finish": 1601733
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 69,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1632397,
+        "toe_up": 1632797,
+        "mid_backswing": 1632931,
+        "top": 1633265,
+        "mid_downswing": 1633531,
+        "impact": 1633665,
+        "mid_follow_through": 1633798,
+        "finish": 1634299
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "johnnyfo29",
+      "swing_id": 73,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1691890,
+        "toe_up": 1692324,
+        "mid_backswing": 1692391,
+        "top": 1692758,
+        "mid_downswing": 1693058,
+        "impact": 1693191,
+        "mid_follow_through": 1693325,
+        "finish": 1694092
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 86,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1322400,
+        "toe_up": 1322867,
+        "mid_backswing": 1323167,
+        "top": 1323400,
+        "mid_downswing": 1323633,
+        "impact": 1323867,
+        "mid_follow_through": 1323933,
+        "finish": 1324400
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 103,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1616133,
+        "toe_up": 1616633,
+        "mid_backswing": 1616967,
+        "top": 1617167,
+        "mid_downswing": 1617433,
+        "impact": 1617633,
+        "mid_follow_through": 1617733,
+        "finish": 1618233
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 114,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1759033,
+        "toe_up": 1759700,
+        "mid_backswing": 1760100,
+        "top": 1760267,
+        "mid_downswing": 1760467,
+        "impact": 1760700,
+        "mid_follow_through": 1760767,
+        "finish": 1761267
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 123,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1878333,
+        "toe_up": 1879033,
+        "mid_backswing": 1879400,
+        "top": 1879600,
+        "mid_downswing": 1879800,
+        "impact": 1880033,
+        "mid_follow_through": 1880167,
+        "finish": 1880667
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 127,
+      "status": "accepted",
+      "events_ms": {
+        "address": 1950000,
+        "toe_up": 1950433,
+        "mid_backswing": 1950833,
+        "top": 1950967,
+        "mid_downswing": 1951167,
+        "impact": 1951367,
+        "mid_follow_through": 1951467,
+        "finish": 1952067
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 134,
+      "status": "accepted",
+      "events_ms": {
+        "address": 2047000,
+        "toe_up": 2047433,
+        "mid_backswing": 2047767,
+        "top": 2048000,
+        "mid_downswing": 2048200,
+        "impact": 2048433,
+        "mid_follow_through": 2048533,
+        "finish": 2049067
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 141,
+      "status": "accepted",
+      "events_ms": {
+        "address": 2151700,
+        "toe_up": 2152300,
+        "mid_backswing": 2152600,
+        "top": 2152800,
+        "mid_downswing": 2152933,
+        "impact": 2153200,
+        "mid_follow_through": 2153300,
+        "finish": 2153867
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 142,
+      "status": "accepted",
+      "events_ms": {
+        "address": 2164000,
+        "toe_up": 2164467,
+        "mid_backswing": 2164767,
+        "top": 2164967,
+        "mid_downswing": 2165167,
+        "impact": 2165400,
+        "mid_follow_through": 2165467,
+        "finish": 2166033
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    },
+    {
+      "video": "ye40",
+      "swing_id": 157,
+      "status": "accepted",
+      "events_ms": {
+        "address": 2400000,
+        "toe_up": 2400433,
+        "mid_backswing": 2400800,
+        "top": 2400833,
+        "mid_downswing": 2401033,
+        "impact": 2401267,
+        "mid_follow_through": 2401333,
+        "finish": 2402233
+      },
+      "proposed_ms": {
+        "address": null,
+        "toe_up": null,
+        "mid_backswing": null,
+        "top": null,
+        "mid_downswing": null,
+        "impact": null,
+        "mid_follow_through": null,
+        "finish": null
+      },
+      "changed": [
+        "address",
+        "toe_up",
+        "mid_backswing",
+        "top",
+        "mid_downswing",
+        "impact",
+        "mid_follow_through",
+        "finish"
+      ]
+    }
+  ]
+}
