@@ -415,3 +415,11 @@ Full write-up: `results/swingnet_ft/missed_swings.md`. Tools: `tools/rule_trace.
 - **Measured what-if, nothing applied:** lowering `minFollowRise` to 0.6 adds 4, 2, 1 and 33 clips on johnnyfo29, johnnydtl29, ye40 and adam22. No single threshold fixes it, and adam22 floods.
 - **A correction to myself:** my first explanation (comparing hand heights by eye) wrongly suggested the clipped swings differed from the missed ones. The port, which reproduces the iPad's clips exactly, is the evidence; the crude metric is dropped.
 - **Checked in frames, 14 Nov ~04:30:** the 43 extra clips a lower `minFollowRise` (0.6) would add. 5 recover a real unclipped swing, 2 are second swings inside an existing clip, 36 are not swings (waggles, bending, walking). So 0.6 recovers 4 of the 29 and adds 36 false clips. Nothing applied.
+
+### The phone rule's own event times against your blind marks (measured, 14 Nov ~04:30)
+
+Full write-up: `results/swingnet_ft/rule_event_times.md`. The product's times come from the pose rule, not SwingNet.
+- **On your 56 new marks, within 2 frames:** address 4, top 42, impact 18, finish 0. Top is better than SwingNet's (28); the other three are far worse than v6 (23, 53, 31).
+- **Systematic offsets:** address about +300 ms late, finish about +1050 ms late, impact about −80 ms early.
+- **Constant corrections fitted on the old 18 blind swings only, tested on the new 56:** address −266 ms (4 → 16), top +34 ms (42 → 46), impact +33 ms (18 → 35), finish = rule's impact + 674 ms (0 → 27, median 56 ms; the old gap's middle half 573–830 ms, the new one's 646–780 ms).
+- **Nothing applied.** It would be a change to the phone code's reported times (not the clip bounds), so it's for the owner and Keshav.
