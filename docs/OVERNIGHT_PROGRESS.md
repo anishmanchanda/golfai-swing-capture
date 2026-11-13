@@ -309,3 +309,9 @@ Per-frame probabilities from both models came from one Colab run (`dump`). Each 
 - The owner's end-of-hold finish is a median 500 ms after mid-follow-through, about where the start-of-hold marks were (546 ms). The definition change didn't move the marks.
 - adam22 (backlit) is weak on address (1/12) and the two mid events. It's reported separately.
 - **Not changed:** v6 still ships address only. Restoring the finish prior is the owner's call.
+
+## Keshav's Android results, checked 14 Nov
+
+- **Landscape-only build, `origin/results/android-v2040-held` (`740b7d4`): verified.** I re-ran `compare_results.py` on his four `result.json` files against `results/ipad_v4`. Swings in common are 0 on all four; phone clips against iPad clips are 6/39, 2/75, 1/157 and 9/69. These match his NOTES.md.
+- **Upright build: not verified.** `results/android-upright` wasn't pushed when I checked. His reported 39/39 (johnnydtl29) and 69/75 (johnnyfo29) in common are his numbers, not checked by me.
+- Both upright code commits (`61945da`, `03391cd`) are reviewed by reading only: `results/android-upright-review.md`.
