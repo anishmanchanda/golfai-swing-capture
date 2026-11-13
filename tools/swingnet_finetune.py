@@ -345,6 +345,26 @@ def blind():
     print("\nno-swing marks, clip score per model:", neg)
 
 
+def dump():
+    """Third round: per-frame probabilities (frames x 9) from SwingNet and from the tuned model, for every human-labelled clip
+    and every blind clip, each from a model that never saw that clip's video. Written to probs.npz so decoding can be tried locally."""
+    blind = json.loads((ROOT / "data/blind/blind.json").read_text())["swings"]
+    base = load_model(DEVICE)
+    base_head = Head(base).to(DEVICE)
+    everything = load_all(base)
+    out = {}
+    for held in VIDEOS:
+        head = train(base, [(o, f, y) for v, s, o, f, y, _, _ in everything if v != held])
+        ids = {s["swing_id"] for v, s, *_ in everything if v == held} | {s["swing_id"] for s in blind if s["video"] == held}
+        for i in sorted(ids):
+            orig, _, fps, start = features(base, held, i)
+            out[f"sn_{held}_{i}"] = probs(base_head, orig)
+            out[f"ft_{held}_{i}"] = probs(head, orig)
+        print(f"dumped {held}: {len(ids)} clips", flush=True)
+    np.savez_compressed(ROOT / "probs.npz", **out)
+    print("saved", len(out))
+
+
 def main():
     if sys.argv[1:] == ["cv"]:
         cv()
@@ -365,6 +385,8 @@ def main():
         SEEDS = (0, 1, 2)
         print("experiment 7: 3 tuned seeds averaged, plus the tuned/SwingNet probability average")
         cv()
+    elif sys.argv[1:] == ["dump"]:
+        dump()
     elif sys.argv[1:] == ["cv-blind"]:
         blind()
     elif sys.argv[1:] == ["cv-steps"]:

@@ -84,3 +84,23 @@ The same hard rules apply:
 
 ## Not tonight
 Don't port the event model to the phone, change the licence, change the swing rule, or touch iOS or Android code. Those need the owner.
+
+## Third round (13 Nov, 17:30–19:30, owner away)
+The owner asked me to improve both finish and address in 2 hours, on a branch (`events-v6`) so `swing-rule-v5` stays as the known-good version. Heavy runs go on Colab; the Mac only decodes saved probabilities. **Deadline: 19:30.** Leave 20 minutes for the write-up.
+
+**Baseline is the hybrid** on the owner's 18 blind swings: 120/144 within 2 frames, address median 74 ms, finish median 126 ms.
+
+**What I measured before choosing (blind marks, SwingNet's stored picks; I've seen these per-clip errors):**
+- Address: SwingNet is late on 13 of 18, usually by 2–7 frames.
+- Finish: SwingNet is late on 11 of 18, with big misses of +14, +22 and +30 frames (relaxed pose, club coming back).
+- Two blind addresses sit at frame 0 (hcp15 #20, pro27 #26), so the true address may be before the clip. No decoder can fix them.
+
+**Steps:**
+11. One Colab run (`dump`): per-frame probabilities from SwingNet and the tuned model for all human-labelled and blind clips, each from a model that never saw that clip's video. Saved to `data/swingnet/probs.npz`.
+12. Decode held poses at the **start of the plateau**, not the peak. Finish is the earliest frame after mid-follow-through whose finish probability reaches a fraction of its peak. Address is the earliest frame before toe-up whose address probability reaches a fraction of its peak. The fractions are set leave-one-video-out: on the blind marks, fit on 6 videos and score the 7th. Optionally, the human-moved events of the other videos are also used. Never pick a value from all 18.
+13. Only if 12 fails: a data-derived cap on finish − mid-follow-through, labelled as such.
+14. Only if both fail: pose-based hold detection.
+
+**Decision rule (written before scoring):** a variant replaces the hybrid only if it is closer to the blind mark more often than the hybrid on address and finish together, and its median ms isn't worse on either. Gains of 1–2 events out of 18 are reported as noise.
+
+Not this round: changing clip pre-roll (frame-0 addresses), `Settings.kt`, the swing rule, phone code.
