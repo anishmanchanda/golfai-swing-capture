@@ -74,7 +74,7 @@ for item in "$@"; do
     done
 
     echo "$(date +%H:%M:%S) $name: pulling"
-    for f in result.json telemetry.csv landmarks.csv; do
+    for f in result.json swings.json telemetry.csv landmarks.csv; do
         retry ctl copy from --source "Documents/sessions/$name/$f" --destination "$out/$f" || { echo "$name: couldn't pull $f"; exit 1; }
     done
     ctl copy from --source "Documents/sessions/$name/errors.txt" --destination "$out/errors.txt" >/dev/null 2>&1

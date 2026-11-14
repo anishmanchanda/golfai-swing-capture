@@ -22,6 +22,7 @@ final class Pipeline {
     private var poseBusy = false
     private var swingCount = 0, testClips = 0
     private var finished = false
+    private var frameMs: [Int64] = [] // every frame's time, for real frame numbers in swings.json
 
     private(set) var framesSeen = 0, framesDropped = 0, framesAnalysed = 0, poseRuns = 0, lostClips = 0, totalBytes = 0
     private var poseNs: UInt64 = 0
@@ -78,6 +79,7 @@ final class Pipeline {
         lock.lock()
         if finished { lock.unlock(); return }
         if firstPtsUs == nil { firstPtsUs = ptsUs }
+        frameMs.append((ptsUs - firstPtsUs!) / 1000)
         framesSeen += 1
         let takePose = !poseBusy
         if takePose { poseBusy = true } else { framesDropped += 1 }
@@ -259,6 +261,7 @@ final class Pipeline {
         let swings = results
         let seen = framesSeen, runs = poseRuns, bytes = totalBytes
         let used = startBattery.flatMap { start in batteryPct.map { start - $0 } }
+        let frames = frameMs.sorted()
         lock.unlock()
         let result = SessionResult(
             video: videoName,
@@ -269,6 +272,17 @@ final class Pipeline {
             swings: swings
         )
         try? result.toJson().write(to: dir.appendingPathComponent("result.json"), options: .atomic)
+        try? result.toSwingsJson { Pipeline.nearest(frames, $0) }.write(to: dir.appendingPathComponent("swings.json"), options: .atomic)
+    }
+
+    /// Zero-based index of the frame nearest t in sorted frame times, or nil before any frame.
+    static func nearest(_ frames: [Int64], _ t: Int64) -> Int64? {
+        guard !frames.isEmpty else { return nil }
+        var lo = 0, hi = frames.count
+        while lo < hi { let mid = (lo + hi) / 2; if frames[mid] < t { lo = mid + 1 } else { hi = mid } }
+        if lo == 0 { return 0 }
+        if lo == frames.count { return Int64(frames.count - 1) }
+        return Int64(t - frames[lo - 1] <= frames[lo] - t ? lo - 1 : lo)
     }
 
     private func logTelemetry() {
