@@ -24,7 +24,14 @@ Includes Keshav's upright build (`android-upright`, merged in).
 2. Push the results to a `results/...` branch. I'll compare clip counts with the replay above and check `swings.json` frames against the clips.
 3. Still needed for M6: the upright camera test and the 30-minute unplugged heat test.
 
+## iPhone / iPad (B4)
+
+The Swift copy has the same three changes (`ios/Core/SwingCore.swift`, `ios/App/Pipeline.swift`). The Swift replay gives exactly the same swings and event times as the Kotlin replay on the 4 videos (measured: 88/44/167/78 in common, 0 differences). An iPad run (`ipad_v5`) started on 15 Nov.
+
+## Blind check for the owner
+
+`python3 tools/make_swing_check.py <replay dir>` cuts 52 clips (the 37 short-finish swings plus 15 ordinary ones, shuffled) into `data/swing_check/`. Open `index.html` in Chrome, answer shot / practice / not a swing / can't tell, press Download, then score with `--score`.
+
 ## Not changed
 
-- The iPad's Swift copy (`ios/Core/SwingCore.swift`) doesn't have the short-finish path, the 750 ms pre-roll or `swings.json`, so the iPad and phone will now differ on short-finish swings.
 - No shot or practice detection: `classification` is always `"unknown"`, with a reason.
