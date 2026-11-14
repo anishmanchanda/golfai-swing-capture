@@ -63,6 +63,22 @@ class ResultFileTest {
         assertTrue(json.contains("\"start_ms\":12060"))
     }
 
+    @Test fun `swings json has all 8 events, real frames and nulls with a reason`() {
+        val json = SessionResult("a.mp4", fps = 30.0, swings = listOf(SwingResult(1, swing))).toSwingsJson { it / 10 }
+        for (e in listOf("address", "toe_up", "mid_backswing", "top", "mid_downswing", "impact", "mid_follow_through", "finish"))
+            assertTrue(e, json.contains("\"$e\":{\"t_ms\":"))
+        assertTrue(json, json.contains("\"video_id\":\"a\""))
+        assertTrue(json, json.contains("\"swing_id\":\"swing_001\",\"order\":1"))
+        assertTrue(json, json.contains("\"start_ms\":12060,\"end_ms\":14650,\"start_frame\":1206,\"end_frame\":1465"))
+        assertTrue(json, json.contains("\"impact\":{\"t_ms\":13593,\"frame\":1359,\"confidence\":0.63,\"status\":\"estimated\""))
+        assertTrue(json, json.contains("\"top\":{\"t_ms\":13300,\"frame\":1330,\"confidence\":0.75,\"status\":\"detected\""))
+        assertTrue(json, json.contains("\"clip_path\":null"))
+        assertTrue(json, json.contains("\"clip_path_reason\":"))
+        assertTrue(json, json.contains("\"camera_view\":null") && json.contains("\"camera_view_reason\":"))
+        assertTrue(json, json.contains("\"review\":{\"status\":\"unreviewed\""))
+        assertTrue(json, json.contains("\"x_short_finish\":false"))
+    }
+
     @Test fun `text is escaped and numbers use a dot`() {
         val json = SessionResult(
             "a\"b.mp4",

@@ -13,7 +13,11 @@ fun main(args: Array<String>) {
     val settings = args.getOrNull(2)?.split(",")?.let {
         Settings(speedWindowMs = it[0].toLong(), stillSpeed = it[1].toDouble())
     } ?: Settings()
-    File(args[1]).writeText(replay(session, settings).toJson())
+    val result = replay(session, settings)
+    File(args[1]).writeText(result.toJson())
+    // Cached pose has no list of decoded frames, so frames here assume a constant fps. The phone uses real frame times.
+    val fps = session.fps
+    File(File(args[1]).absoluteFile.parentFile, "swings.json").writeText(result.toSwingsJson { t -> fps?.let { Math.round(t * it / 1000) } })
 }
 
 class LandmarkSession(val video: String, val fps: Double?, val durationMs: Long?, val frames: List<PoseFrame>)

@@ -43,7 +43,7 @@ SESSIONS = {
     "ye40": ("vfRcFU3u5o0", None, 510737893),          # face-on, portrait, indoor bay
     "adam22": ("UJ1gZ2tkZhc", None, 241009786),        # backlit silhouette, 60 fps
 }
-SMALL_FILES = ["result.json", "telemetry.csv", "system_temps.csv", "landmarks.csv"]
+SMALL_FILES = ["result.json", "swings.json", "telemetry.csv", "system_temps.csv", "landmarks.csv"]
 
 
 def find_adb():

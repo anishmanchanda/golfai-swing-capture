@@ -37,6 +37,8 @@ data class DetectedSwing(
     val midDownswingMs: Long? = null,
     val view: String? = null,
     val handedness: String? = null,
+    /** Kept because the top was high although the hands never rose again after impact. */
+    val shortFinish: Boolean = false,
 ) {
     /** Bonus B3: time from address to top, divided by time from top to impact. */
     val tempo: Double? get() = (impactMs - topMs).takeIf { it > 0 }?.let { (topMs - addressMs).toDouble() / it }
@@ -228,7 +230,12 @@ class SwingDetector(private val s: Settings = Settings()) {
         val rise = height - addressHeight
         if (!followRisen) {
             if (rise >= s.minFollowRise) followRisen = true
-            else if (f.tMs - impactMs > s.followWaitMs) reset()
+            else if (f.tMs - impactMs > s.followWaitMs) {
+                // A full backswing with a short finish is a swing (GolfAI); a waggle or a bend never gets this high.
+                val swing = if (peakRise >= s.shortFinishTopRise) complete(f.tMs, finishSeen = false, shortFinish = true) else null
+                reset()
+                return swing
+            }
             return null
         }
         // Back down means it's over, and keeps a second swing straight after out of this clip.
@@ -252,10 +259,12 @@ class SwingDetector(private val s: Settings = Settings()) {
         return null
     }
 
-    private fun complete(finishMs: Long, finishSeen: Boolean): DetectedSwing {
+    private fun complete(finishMs: Long, finishSeen: Boolean, shortFinish: Boolean = false): DetectedSwing {
         val riseScore = (peakRise / 1.5).coerceAtMost(1.0)
         val speedScore = (peakDownSpeed / (2 * s.minDownSpeed)).coerceAtMost(1.0)
-        val confidence = (if (finishSeen) 1.0 else 0.7) * (0.5 + 0.25 * riseScore + 0.25 * speedScore)
+        // About half the short-finish swings on the held-out videos were real (short_finish_signal.md).
+        val pathScore = if (shortFinish) 0.5 else if (finishSeen) 1.0 else 0.7
+        val confidence = pathScore * (0.5 + 0.25 * riseScore + 0.25 * speedScore)
         val look = classifyView(addressFrame, topFrame, s)
         val lead = when (look.handedness) { "right" -> 0; "left" -> 1; else -> null } // the lead arm is the left for a right-hander
         return DetectedSwing(
@@ -267,6 +276,7 @@ class SwingDetector(private val s: Settings = Settings()) {
             midDownswingMs = lead?.let { armLevelDown[it] },
             view = look.view,
             handedness = look.handedness,
+            shortFinish = shortFinish,
         )
     }
 

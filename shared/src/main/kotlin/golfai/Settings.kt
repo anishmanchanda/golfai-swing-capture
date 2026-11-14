@@ -29,13 +29,19 @@ data class Settings(
     val speedWindowMs: Long = 200,
     val minFollowRise: Double = 0.8,     // torso above address; the hands must rise again after impact, or it was a rehearsal
     val followWaitMs: Long = 1200,       // how long after impact they may take to do that
+    // torso above address; a swing with no rise after impact still counts if its top was this high. GolfAI counts
+    // short-finish swings (reply of 11 Nov). Chosen on johnnyfo29 + ye40, tested on adam22 + johnnydtl29
+    // (results/swingnet_ft/short_finish_signal.md); waggles and bends top out near 0.66.
+    val shortFinishTopRise: Double = 0.95,
     val relaxedRise: Double = 0.3,       // torso above address; hands back down here means the swing is over
     val relaxedHoldMs: Long = 500,       // hands must stay down this long: a far-away golfer's pose flickers low during the finish
     val gapMinRise: Double = 1.0,        // torso; a swing this big still counts if pose is lost right after impact
     val finishStillMs: Long = 300,       // hands must hold this long after impact to count as the final pose
     val maxFinishHoldMs: Long = 1500,    // stop waiting for the golfer to relax after this
     val maxFollowMs: Long = 2500,
-    val prePadMs: Long = 250,            // the brief's example pads about 270 ms and 220 ms
+    // The rule's address is about 300 ms after a person's mark (rule_event_times.md), and two blind addresses fell on
+    // a clip's first frame with 250 ms, so the clip keeps 750 ms before the rule's address.
+    val prePadMs: Long = 750,
     val postPadMs: Long = 250,
     val faceOnShoulderSpan: Double = 0.55, // torso; shoulders at least this wide at address means face-on
     val downLineShoulderSpan: Double = 0.35, // torso; at most this means down-the-line; between is left out

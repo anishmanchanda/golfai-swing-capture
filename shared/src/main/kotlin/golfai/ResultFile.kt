@@ -17,6 +17,25 @@ data class SwingResult(
 )
 
 /**
+ * The 8 events, each a fixed distance from one of the rule's three anchors (address, top, impact). Anchors and
+ * distances were fitted on the owner's 18 old blind swings; confidence is the share within 2 frames of the owner's
+ * mark on 56 new ones (tools/rule_offsets.py, results/swingnet_ft/rule_event_times.md). Top is the rule's own.
+ * Finish uses impact + 674 ms, an anchor picked after seeing the new swings, so its 0.48 is optimistic.
+ */
+class EventRule(val name: String, val anchor: (DetectedSwing) -> Long, val offsetMs: Long, val confidence: Double, val method: String)
+
+val EVENTS = listOf(
+    EventRule("address", { it.addressMs }, -266, 0.29, "rule address - 266 ms"),
+    EventRule("toe_up", { it.addressMs }, 167, 0.43, "rule address + 167 ms"),
+    EventRule("mid_backswing", { it.topMs }, -240, 0.58, "rule top - 240 ms"),
+    EventRule("top", { it.topMs }, 0, 0.75, "rule top (hands highest)"),
+    EventRule("mid_downswing", { it.impactMs }, -66, 0.75, "rule impact - 66 ms"),
+    EventRule("impact", { it.impactMs }, 33, 0.63, "rule impact + 33 ms"),
+    EventRule("mid_follow_through", { it.impactMs }, 114, 0.32, "rule impact + 114 ms"),
+    EventRule("finish", { it.impactMs }, 674, 0.48, "rule impact + 674 ms"),
+)
+
+/**
  * The brief's result file. Anything unknown is left out, as the brief requires.
  * "toe_up" and "mid_follow_through" are never written yet: they depend on the club shaft,
  * which body pose can't see.
@@ -59,11 +78,72 @@ data class SessionResult(
         )),
     )
 
+    /**
+     * The curveball's manifest (swings.json): all 8 events with t_ms, frame, confidence and status, nulls with a reason,
+     * our own fields prefixed x_. result.json above stays the rule's raw times, for the comparison tools.
+     * [frameOf] gives the zero-based decoded frame nearest a time.
+     */
+    fun toSwingsJson(frameOf: (Long) -> Long?): String = full(*listOfNotNull(
+        "video_id" to video.substringBeforeLast('.'),
+        "source_video" to video,
+        "time_base" to "t_ms is milliseconds from the first frame of the source video, also for trimmed clips; " +
+            "frame is the zero-based index of the decoded frame nearest that time",
+        "fps" to fps, if (fps == null) "fps_reason" to "no video frames were recorded" else null,
+        "duration_ms" to durationMs, if (durationMs == null) "duration_ms_reason" to "no video frames were recorded" else null,
+        "calibration" to RawJson(full(
+            "swing_confidence" to "a 0-1 score from backswing height, downswing speed and how the swing ended; not a calibrated probability",
+            "event_confidence" to "share of swings whose event fell within 2 frames of one person's mark: 56 held-out swings, " +
+                "4 videos, iPad pose (results/swingnet_ft/rule_event_times.md); the same for every swing; finish is optimistic",
+        )),
+        "swings" to RawJson(swings.joinToString(",", "[", "]") { manifestSwing(it, frameOf) }),
+        "x_device" to device?.let { RawJson(obj("model" to it.model, "fps_processed" to it.fpsProcessed, "battery_used_pct" to it.batteryUsedPct, "uploaded_mb" to it.uploadedMb, "full_video_mb" to it.fullVideoMb)) },
+    ).toTypedArray())
+
+    private val NO_FRAMES = "frame times weren't available for this run (a replay of cached pose); t_ms is exact"
+
+    private fun manifestSwing(r: SwingResult, frameOf: (Long) -> Long?): String {
+        val s = r.swing
+        val view = r.view ?: s.view
+        val hand = r.handedness ?: s.handedness
+        val fields = mutableListOf<Pair<String, Any?>>(
+            "swing_id" to "swing_%03d".format(r.swingId), "order" to r.swingId,
+            "start_ms" to s.clipStartMs, "end_ms" to s.clipEndMs,
+            "start_frame" to frameOf(s.clipStartMs), "end_frame" to frameOf(s.clipEndMs),
+            "confidence" to s.confidence,
+            "classification" to "unknown",
+            "classification_reason" to "shot or practice needs ball contact, which body pose can't see",
+            "clip_path" to r.clip,
+            "camera_view" to view, "handedness" to hand,
+        )
+        if (frameOf(s.clipStartMs) == null) fields += "frames_reason" to NO_FRAMES
+        if (r.clip == null) fields += "clip_path_reason" to "clip not saved: its start had left the buffer, or writing it failed"
+        if (view == null) fields += "camera_view_reason" to "shoulder width at address was between face-on and down-the-line"
+        if (hand == null) fields += "handedness_reason" to "the hands were too close to the body's midline to tell"
+        fields += "review" to RawJson(full("status" to "unreviewed", "by" to null, "note" to "a person's accept or reject goes here; it never changes the AI fields"))
+        fields += "events" to RawJson(full(*EVENTS.map { e ->
+            val t = e.anchor(s) + e.offsetMs
+            val frame = frameOf(t)
+            e.name to RawJson(full(*listOfNotNull(
+                "t_ms" to t, "frame" to frame, if (frame == null) "frame_reason" to NO_FRAMES else null,
+                "confidence" to e.confidence,
+                "status" to if (e.offsetMs == 0L) "detected" else "estimated",
+                "x_method" to e.method,
+            ).toTypedArray()))
+        }.toTypedArray()))
+        fields += "x_tempo" to s.tempo
+        fields += "x_short_finish" to s.shortFinish
+        return full(*fields.toTypedArray())
+    }
+
     private class RawJson(val text: String)
 
     private fun obj(vararg fields: Pair<String, Any?>): String =
         fields.filter { it.second != null }
             .joinToString(",", "{", "}") { (key, value) -> "${quote(key)}:${render(value!!)}" }
+
+    /** Keeps nulls: the curveball wants missing values written as null, with a reason. */
+    private fun full(vararg fields: Pair<String, Any?>): String =
+        fields.joinToString(",", "{", "}") { (key, value) -> "${quote(key)}:${value?.let(::render) ?: "null"}" }
 
     private fun render(value: Any): String = when (value) {
         is RawJson -> value.text
