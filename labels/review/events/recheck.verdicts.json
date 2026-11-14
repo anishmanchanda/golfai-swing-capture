@@ -1,0 +1,325 @@
+{
+ "method": "Human verdict from the owner's written notes, 13 Nov. Event frames were NOT checked (the tool hid them), so this file has no event times.",
+ "statuses": {
+  "accepted": "real swing",
+  "practice": "complete practice swing, no ball",
+  "incomplete": "stops before impact or follow-through; not a swing per the organisers",
+  "flicks": "one or more quick flicks without address or finish",
+  "no_swing": "no swing",
+  "out_of_scope": "camera angle or framing outside the lane's scope"
+ },
+ "swings": [
+  {
+   "video": "hcp15",
+   "swing_id": 3,
+   "status": "practice",
+   "note": "Practice swing; moves into the backswing as the clip starts."
+  },
+  {
+   "video": "hcp15",
+   "swing_id": 40,
+   "status": "incomplete",
+   "note": "Practice swing: pauses at top, very slow downswing that stops at mid-downswing. Not finished."
+  },
+  {
+   "video": "hcp15",
+   "swing_id": 42,
+   "status": "incomplete",
+   "note": "Not even a proper practice swing; no rest at address."
+  },
+  {
+   "video": "hcp15",
+   "swing_id": 45,
+   "status": "incomplete",
+   "note": "Half practice swing: address, slow to toe-up, top, impact, stops before mid-follow-through."
+  },
+  {
+   "video": "hcp15",
+   "swing_id": 51,
+   "status": "incomplete",
+   "note": "Weird flick: two separate half swings. Doesn't need capturing."
+  },
+  {
+   "video": "hcp15",
+   "swing_id": 54,
+   "status": "flicks",
+   "note": "Weird flicks; address didn't happen. Whatever we build must not miss a real hit that follows a flick."
+  },
+  {
+   "video": "korda24",
+   "swing_id": 19,
+   "status": "accepted",
+   "note": "Short address hold, like lefty16 #21 and #11."
+  },
+  {
+   "video": "korda24",
+   "swing_id": 43,
+   "status": "accepted",
+   "note": "Address was decently long, right at the start of the clip."
+  },
+  {
+   "video": "lefty16",
+   "swing_id": 11,
+   "status": "accepted",
+   "note": "Address hold very short; he goes into the backswing quickly. May need the 2-3 frames before the clip."
+  },
+  {
+   "video": "lefty16",
+   "swing_id": 21,
+   "status": "accepted",
+   "note": "Address hold very short; he goes into the backswing quickly. May need the 2-3 frames before the clip."
+  },
+  {
+   "video": "pro27",
+   "swing_id": 3,
+   "status": "accepted",
+   "note": "Real swing; he stopped at the top for a bit (top got low confidence). Address was there but very short."
+  },
+  {
+   "video": "pro27",
+   "swing_id": 4,
+   "status": "accepted",
+   "note": "Listed with swing 3; owner's note describes swing 3. Verdict for 4 assumed the same: confirm."
+  },
+  {
+   "video": "pro27",
+   "swing_id": 29,
+   "status": "practice",
+   "note": "Practice swing. All events had decent confidence; should have been judged."
+  },
+  {
+   "video": "pro27",
+   "swing_id": 30,
+   "status": "practice",
+   "note": "Practice swing that starts from the previous swing's finish: no address, a flick."
+  },
+  {
+   "video": "pro27",
+   "swing_id": 36,
+   "status": "practice",
+   "note": "Normal practice swing; very short stop at finish before he returns. Swing should end at finish."
+  },
+  {
+   "video": "pro27",
+   "swing_id": 53,
+   "status": "practice",
+   "note": "Practice swing with a pause at the top. Finish hold is very short."
+  },
+  {
+   "video": "pro27",
+   "swing_id": 55,
+   "status": "practice",
+   "note": "Practice swing with a pause at the top. Finish hold is very short."
+  },
+  {
+   "video": "pro27",
+   "swing_id": 57,
+   "status": "flicks",
+   "note": "Two quick flicks, then he steps aside. Unclear where finish is; splitting into two swings would be harder (no address)."
+  },
+  {
+   "video": "pro27",
+   "swing_id": 59,
+   "status": "flicks",
+   "note": "Like 57."
+  },
+  {
+   "video": "pro27",
+   "swing_id": 61,
+   "status": "practice",
+   "note": "Good practice swing: clear address, pause at top; steps aside quickly, so finish hold is very short."
+  },
+  {
+   "video": "pro27",
+   "swing_id": 63,
+   "status": "flicks",
+   "note": "Practice flick; no address."
+  },
+  {
+   "video": "pro27",
+   "swing_id": 68,
+   "status": "practice",
+   "note": "Decent practice swing; held address for a while."
+  },
+  {
+   "video": "pro27",
+   "swing_id": 70,
+   "status": "practice",
+   "note": "Proper practice swing; finish clearly visible and held about a second. Model should have judged it."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 29,
+   "status": "accepted",
+   "note": "Address short but clearly there before the backswing; should have been detected. Check 2-3 frames before the clip."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 55,
+   "status": "accepted",
+   "note": "Finish hold very short."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 57,
+   "status": "accepted",
+   "note": "Finish hold very short."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 63,
+   "status": "accepted",
+   "note": "Valid swing. The clip also includes him bringing the club back from finish, which likely confused the model."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 65,
+   "status": "accepted",
+   "note": "Valid swing. The clip also includes him bringing the club back from finish, which likely confused the model."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 103,
+   "status": "accepted",
+   "note": "Valid swing. The clip also includes him bringing the club back from finish, which likely confused the model. (Owner wrote 105; the set has 103, not 105, so recorded as 103: confirm.)"
+  },
+  {
+   "video": "raw44",
+   "swing_id": 106,
+   "status": "accepted",
+   "note": "Valid swing. The clip also includes him bringing the club back from finish, which likely confused the model."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 110,
+   "status": "accepted",
+   "note": "Valid swing. The clip also includes him bringing the club back from finish, which likely confused the model."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 113,
+   "status": "accepted",
+   "note": "Valid swing. The clip also includes him bringing the club back from finish, which likely confused the model."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 115,
+   "status": "accepted",
+   "note": "Address short but clearly there before the backswing; should have been detected. Check 2-3 frames before the clip."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 117,
+   "status": "accepted",
+   "note": "Valid swing. The clip also includes him bringing the club back from finish, which likely confused the model."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 120,
+   "status": "accepted",
+   "note": "Valid swing. The clip also includes him bringing the club back from finish, which likely confused the model."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 124,
+   "status": "accepted",
+   "note": "Valid swing. The clip also includes him bringing the club back from finish, which likely confused the model."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 140,
+   "status": "accepted",
+   "note": "Valid swing. The clip also includes him bringing the club back from finish, which likely confused the model."
+  },
+  {
+   "video": "raw44",
+   "swing_id": 150,
+   "status": "accepted",
+   "note": "Valid swing. The clip also includes him bringing the club back from finish, which likely confused the model."
+  },
+  {
+   "video": "ref09",
+   "swing_id": 2,
+   "status": "out_of_scope",
+   "note": "Weird camera angle; ball not visible on the ground."
+  },
+  {
+   "video": "ref09",
+   "swing_id": 6,
+   "status": "out_of_scope",
+   "note": "Weird camera angle; ball not visible on the ground."
+  },
+  {
+   "video": "ref09",
+   "swing_id": 24,
+   "status": "out_of_scope",
+   "note": "Bad camera angle; organisers say this isn't the use case."
+  },
+  {
+   "video": "ref09",
+   "swing_id": 25,
+   "status": "out_of_scope",
+   "note": "Bad camera angle; organisers say this isn't the use case."
+  },
+  {
+   "video": "ref09",
+   "swing_id": 26,
+   "status": "out_of_scope",
+   "note": "Bad camera angle; organisers say this isn't the use case."
+  },
+  {
+   "video": "ref09",
+   "swing_id": 27,
+   "status": "out_of_scope",
+   "note": "Bad camera angle; organisers say this isn't the use case."
+  },
+  {
+   "video": "rory40",
+   "swing_id": 8,
+   "status": "out_of_scope",
+   "note": "Bad camera angle. Toe-up should still have had good confidence."
+  },
+  {
+   "video": "rory40",
+   "swing_id": 16,
+   "status": "no_swing",
+   "note": "Messing around: a one-handed backswing."
+  },
+  {
+   "video": "rory40",
+   "swing_id": 29,
+   "status": "out_of_scope",
+   "note": "Bad camera angle; ball on ground not visible at address."
+  },
+  {
+   "video": "rory40",
+   "swing_id": 31,
+   "status": "out_of_scope",
+   "note": "Bad camera angle; ball on ground not visible at address."
+  },
+  {
+   "video": "rory40",
+   "swing_id": 35,
+   "status": "no_swing",
+   "note": "No swing at all."
+  },
+  {
+   "video": "rory40",
+   "swing_id": 53,
+   "status": "practice",
+   "note": "Valid practice swing; camera a little too zoomed. Top and finish clear, long pause at top, short finish hold."
+  },
+  {
+   "video": "rory40",
+   "swing_id": 65,
+   "status": "flicks",
+   "note": "Three flicks; no address or finish. Skip."
+  },
+  {
+   "video": "rory40",
+   "swing_id": 68,
+   "status": "practice",
+   "note": "Odd practice swing with one hand; camera zoomed in."
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+tested on lefty16: 3 swings
+tested on ref09: 2 swings
+tested on korda24: 3 swings
+tested on hcp15: 2 swings
+tested on pro27: 3 swings
+tested on rory40: 3 swings
+tested on raw44: 2 swings
+
+Baseline frame equals swingnet.json's proposal: 144/144 events
+
+Blind marks, each video tested by a model that never saw it. Hits within 2 / 5 frames, and median error in ms.
+event                                 swingnet                     tuned                    hybrid   hybrid closer / tie / SwingNet closer
+address                    6/18, 11/18, 147 ms        9/18, 13/18, 74 ms        9/18, 13/18, 74 ms                               8 / 5 / 5
+toe_up                     16/18, 18/18, 33 ms       16/18, 18/18, 33 ms       16/18, 18/18, 33 ms                              2 / 15 / 1
+mid_backswing              18/18, 18/18, 33 ms       18/18, 18/18, 33 ms       18/18, 18/18, 33 ms                              4 / 13 / 1
+top                        16/18, 18/18, 34 ms       13/18, 18/18, 40 ms       16/18, 18/18, 34 ms                              0 / 18 / 0
+mid_downswing               18/18, 18/18, 0 ms       18/18, 18/18, 17 ms        18/18, 18/18, 0 ms                              0 / 18 / 0
+impact                      18/18, 18/18, 0 ms        18/18, 18/18, 0 ms        18/18, 18/18, 0 ms                              0 / 18 / 0
+mid_follow_through          18/18, 18/18, 0 ms        18/18, 18/18, 0 ms        18/18, 18/18, 0 ms                              0 / 18 / 0
+finish                     7/18, 13/18, 126 ms       6/18, 12/18, 133 ms       7/18, 13/18, 126 ms                              0 / 18 / 0
+total                  117/144, 132/144, 33 ms   116/144, 133/144, 34 ms   120/144, 134/144, 33 ms                            14 / 123 / 7
+
+no-swing marks, clip score per model: [('ref09', 23, {'swingnet': 0.326, 'tuned': 0.436, 'hybrid': 0.373})]
+

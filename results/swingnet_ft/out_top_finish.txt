@@ -1,0 +1,18 @@
+TOP: fit on 18 old blind tops (all 7 videos), test once on the 56 held-out tops
+  SwingNet top          train 17/18   test 28/56, median 67 ms
+  shift   a=-33         train 18/18   test 31/56, median 66 ms; closer/tie/worse vs SwingNet 38/3/15
+  plateau a=0.6         train 17/18   test 26/56, median 67 ms; closer/tie/worse vs SwingNet 20/18/18
+  old blind tops, owner minus SwingNet (frames): median -1.0
+
+FINISH: weight fitted on old blind + moved finishes (decode_events.load), test once on the 56 held-out finishes
+  SwingNet finish                     test 11/56, median 167 ms
+  weight 8     fitted on old videos  train 14/23   test 31/56, median 50 ms; closer/tie/worse vs SwingNet 40/8/8
+  weight 8     shipped (8)           train 14/23   test 31/56, median 50 ms; closer/tie/worse vs SwingNet 40/8/8
+  every weight, for reference only (not a selection):
+    w=0.0   train  8/23   test 11/56, median 167 ms
+    w=0.25  train 11/23   test 14/56, median 100 ms
+    w=0.5   train 11/23   test 17/56, median 100 ms
+    w=1     train 12/23   test 20/56, median 100 ms
+    w=2     train 13/23   test 27/56, median 67 ms
+    w=4     train 13/23   test 31/56, median 42 ms
+    w=8     train 14/23   test 31/56, median 50 ms

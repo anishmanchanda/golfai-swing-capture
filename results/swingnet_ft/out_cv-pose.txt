@@ -1,0 +1,38 @@
+experiment 9: wrist positions and speeds from pose join the image features as LSTM inputs
+tested on lefty16
+tested on ref09
+tested on korda24
+tested on hcp15
+tested on pro27
+tested on rory40
+tested on raw44
+
+Baseline frame equals the original proposal: address 92/92, toe_up 107/107, mid_backswing 107/107, top 107/107, mid_downswing 107/107, impact 101/101, mid_follow_through 107/107, finish 106/106
+
+Within 2 frames of the reviewed label, each video tested by a model that never saw it.
+'all' mostly measures agreement with SwingNet (unmoved labels are its picks); 'moved' is the independent test.
+event                all: swingnet    all: tuned   all: hybrid  all: average moved: swingnet    moved: tuned   moved: hybrid  moved: average
+address                      54/92         46/92         46/92         50/92            2/40           18/40           18/40           16/40
+toe_up                      93/107        91/107        91/107        91/107            9/23           12/23           12/23            8/23
+mid_backswing              105/107       105/107       105/107       105/107             5/7             6/7             6/7             6/7
+top                        104/107        97/107       104/107       102/107             0/3             1/3             0/3             1/3
+mid_downswing              107/107       107/107       107/107       107/107             2/2             2/2             2/2             2/2
+impact                     101/101       101/101       101/101       101/101             0/0             0/0             0/0             0/0
+mid_follow_through         106/107       104/107       106/107       106/107             1/2             1/2             1/2             1/2
+finish                     101/106        52/106       101/106        63/106             0/5             1/5             0/5             0/5
+total                      771/834       703/834       761/834       725/834           19/82           41/82           39/82           34/82
+
+Held poses, a looser test (this changes the test, not the model). 'still' = the picture barely changed between pick and label.
+address  swingnet  pick-label median +0 frames (quartiles +0, +4); within 2: 54, within 5: 68, within 10: 83; within 2 or still: 55; of 92
+address  tuned     pick-label median +0 frames (quartiles -2, +4); within 2: 46, within 5: 81, within 10: 91; within 2 or still: 47; of 92
+address  hybrid    pick-label median +0 frames (quartiles -2, +4); within 2: 46, within 5: 81, within 10: 91; within 2 or still: 47; of 92
+address  average   pick-label median +0 frames (quartiles -1, +3); within 2: 50, within 5: 80, within 10: 91; within 2 or still: 52; of 92
+finish   swingnet  pick-label median +0 frames (quartiles +0, +0); within 2: 101, within 5: 101, within 10: 103; within 2 or still: 101; of 106
+finish   tuned     pick-label median +0 frames (quartiles -8, +1); within 2: 52, within 5: 60, within 10: 70; within 2 or still: 52; of 106
+finish   hybrid    pick-label median +0 frames (quartiles +0, +0); within 2: 101, within 5: 101, within 10: 103; within 2 or still: 101; of 106
+finish   average   pick-label median +0 frames (quartiles +0, +0); within 2: 63, within 5: 70, within 10: 75; within 2 or still: 63; of 106
+swingnet: clip score median accepted 0.64, no-swing 0.04; <0.05: rejects 13/25 no-swing, 0/107 swings; <0.1: rejects 17/25 no-swing, 0/107 swings; <0.2: rejects 22/25 no-swing, 0/107 swings
+tuned: clip score median accepted 0.71, no-swing 0.01; <0.05: rejects 22/25 no-swing, 0/107 swings; <0.1: rejects 22/25 no-swing, 1/107 swings; <0.2: rejects 23/25 no-swing, 4/107 swings
+hybrid: clip score median accepted 0.68, no-swing 0.02; <0.05: rejects 18/25 no-swing, 0/107 swings; <0.1: rejects 18/25 no-swing, 0/107 swings; <0.2: rejects 22/25 no-swing, 1/107 swings
+average: clip score median accepted 0.65, no-swing 0.03; <0.05: rejects 15/25 no-swing, 0/107 swings; <0.1: rejects 22/25 no-swing, 0/107 swings; <0.2: rejects 22/25 no-swing, 1/107 swings
+

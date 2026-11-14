@@ -1,0 +1,50 @@
+experiment 11: the tuned model scored part-way through training (atN = after N of 1500 steps)
+tested on lefty16
+tested on ref09
+tested on korda24
+tested on hcp15
+tested on pro27
+tested on rory40
+tested on raw44
+
+Baseline frame equals the original proposal: address 92/92, toe_up 107/107, mid_backswing 107/107, top 107/107, mid_downswing 107/107, impact 101/101, mid_follow_through 107/107, finish 106/106
+
+Within 2 frames of the reviewed label, each video tested by a model that never saw it.
+'all' mostly measures agreement with SwingNet (unmoved labels are its picks); 'moved' is the independent test.
+event                all: swingnet    all: tuned   all: hybrid  all: average    all: at100    all: at250    all: at500   all: at1000 moved: swingnet    moved: tuned   moved: hybrid  moved: average    moved: at100    moved: at250    moved: at500   moved: at1000
+address                      54/92         39/92         39/92         47/92         49/92         39/92         37/92         43/92            2/40           15/40           15/40           15/40            7/40            6/40            8/40           13/40
+toe_up                      93/107        92/107        92/107        91/107        93/107        94/107        91/107        97/107            9/23           13/23           13/23            8/23            9/23           10/23            9/23           14/23
+mid_backswing              105/107       105/107       104/107       105/107       106/107       105/107       106/107       106/107             5/7             7/7             6/7             6/7             7/7             6/7             7/7             7/7
+top                        104/107        96/107       104/107       101/107       101/107        98/107        96/107        98/107             0/3             1/3             0/3             1/3             1/3             1/3             1/3             1/3
+mid_downswing              107/107       106/107       107/107       107/107       107/107       106/107       106/107       105/107             2/2             2/2             2/2             2/2             2/2             2/2             2/2             2/2
+impact                     101/101       100/101       101/101       101/101       101/101       101/101       101/101       100/101             0/0             0/0             0/0             0/0             0/0             0/0             0/0             0/0
+mid_follow_through         106/107       103/107       106/107       106/107       104/107       102/107       103/107       103/107             1/2             1/2             1/2             1/2             1/2             1/2             1/2             1/2
+finish                     101/106        53/106       101/106        60/106        84/106        75/106        66/106        65/106             0/5             1/5             0/5             0/5             0/5             0/5             1/5             1/5
+total                      771/834       694/834       754/834       718/834       745/834       720/834       706/834       717/834           19/82           40/82           37/82           33/82           27/82           26/82           29/82           39/82
+
+Held poses, a looser test (this changes the test, not the model). 'still' = the picture barely changed between pick and label.
+address  swingnet  pick-label median +0 frames (quartiles +0, +4); within 2: 54, within 5: 68, within 10: 83; within 2 or still: 55; of 92
+address  tuned     pick-label median +0 frames (quartiles -3, +4); within 2: 39, within 5: 78, within 10: 91; within 2 or still: 41; of 92
+address  hybrid    pick-label median +0 frames (quartiles -3, +4); within 2: 39, within 5: 78, within 10: 91; within 2 or still: 41; of 92
+address  average   pick-label median +0 frames (quartiles -1, +4); within 2: 47, within 5: 79, within 10: 91; within 2 or still: 49; of 92
+address  at100     pick-label median +0 frames (quartiles -1, +3); within 2: 49, within 5: 71, within 10: 85; within 2 or still: 51; of 92
+address  at250     pick-label median +0 frames (quartiles -3, +4); within 2: 39, within 5: 69, within 10: 87; within 2 or still: 41; of 92
+address  at500     pick-label median +0 frames (quartiles -3, +4); within 2: 37, within 5: 69, within 10: 86; within 2 or still: 38; of 92
+address  at1000    pick-label median +0 frames (quartiles -2, +4); within 2: 43, within 5: 75, within 10: 89; within 2 or still: 44; of 92
+finish   swingnet  pick-label median +0 frames (quartiles +0, +0); within 2: 101, within 5: 101, within 10: 103; within 2 or still: 101; of 106
+finish   tuned     pick-label median +0 frames (quartiles -7, +0); within 2: 53, within 5: 61, within 10: 71; within 2 or still: 53; of 106
+finish   hybrid    pick-label median +0 frames (quartiles +0, +0); within 2: 101, within 5: 101, within 10: 103; within 2 or still: 101; of 106
+finish   average   pick-label median +0 frames (quartiles -2, +0); within 2: 60, within 5: 68, within 10: 76; within 2 or still: 60; of 106
+finish   at100     pick-label median +0 frames (quartiles +0, +0); within 2: 84, within 5: 89, within 10: 92; within 2 or still: 84; of 106
+finish   at250     pick-label median +0 frames (quartiles +0, +0); within 2: 75, within 5: 81, within 10: 84; within 2 or still: 75; of 106
+finish   at500     pick-label median +0 frames (quartiles -6, +0); within 2: 66, within 5: 73, within 10: 81; within 2 or still: 66; of 106
+finish   at1000    pick-label median +0 frames (quartiles -3, +0); within 2: 65, within 5: 71, within 10: 80; within 2 or still: 65; of 106
+swingnet: clip score median accepted 0.64, no-swing 0.04; <0.05: rejects 13/25 no-swing, 0/107 swings; <0.1: rejects 17/25 no-swing, 0/107 swings; <0.2: rejects 22/25 no-swing, 0/107 swings
+tuned: clip score median accepted 0.72, no-swing 0.01; <0.05: rejects 20/25 no-swing, 0/107 swings; <0.1: rejects 22/25 no-swing, 1/107 swings; <0.2: rejects 22/25 no-swing, 4/107 swings
+hybrid: clip score median accepted 0.67, no-swing 0.02; <0.05: rejects 15/25 no-swing, 0/107 swings; <0.1: rejects 18/25 no-swing, 0/107 swings; <0.2: rejects 22/25 no-swing, 1/107 swings
+average: clip score median accepted 0.64, no-swing 0.04; <0.05: rejects 14/25 no-swing, 0/107 swings; <0.1: rejects 21/25 no-swing, 0/107 swings; <0.2: rejects 22/25 no-swing, 1/107 swings
+at100: clip score median accepted 0.78, no-swing 0.05; <0.05: rejects 13/25 no-swing, 0/107 swings; <0.1: rejects 21/25 no-swing, 0/107 swings; <0.2: rejects 22/25 no-swing, 0/107 swings
+at250: clip score median accepted 0.78, no-swing 0.02; <0.05: rejects 16/25 no-swing, 0/107 swings; <0.1: rejects 19/25 no-swing, 0/107 swings; <0.2: rejects 22/25 no-swing, 0/107 swings
+at500: clip score median accepted 0.76, no-swing 0.02; <0.05: rejects 17/25 no-swing, 0/107 swings; <0.1: rejects 21/25 no-swing, 0/107 swings; <0.2: rejects 22/25 no-swing, 1/107 swings
+at1000: clip score median accepted 0.72, no-swing 0.01; <0.05: rejects 16/25 no-swing, 0/107 swings; <0.1: rejects 22/25 no-swing, 0/107 swings; <0.2: rejects 23/25 no-swing, 4/107 swings
+

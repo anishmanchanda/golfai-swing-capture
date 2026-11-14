@@ -37,6 +37,11 @@ SESSIONS = {
     "hcp15": ("xBk0gLUZ3UQ", None, 546157819),
     "raw44": ("yV8u6ViwBTA", None, 577833776),
     "pro27": ("SnhkvJe5RI8", None, 614197479),
+    # held-out test videos, added 13 Nov: no model or setting was fitted on them
+    "johnnydtl29": ("GkmKZveFD8M", None, 631934439),   # down the line, portrait, 60 fps
+    "johnnyfo29": ("U1yf9pn80Zo", None, 419000627),    # same golfer, face-on, portrait, 30 fps
+    "ye40": ("vfRcFU3u5o0", None, 510737893),          # face-on, portrait, indoor bay
+    "adam22": ("UJ1gZ2tkZhc", None, 241009786),        # backlit silhouette, 60 fps
 }
 SMALL_FILES = ["result.json", "telemetry.csv", "system_temps.csv", "landmarks.csv"]
 
@@ -114,7 +119,8 @@ def fetch(names):
         video.parent.mkdir(parents=True, exist_ok=True)
         say(f"{name}: downloading")
         # H.264 only: the app can't cut clips from VP9. Video only, so no ffmpeg is needed.
-        subprocess.run([sys.executable, "-m", "yt_dlp", "-f", "bestvideo[vcodec^=avc1][height<=1080]",
+        # Both sides capped at 1920 so portrait videos (1080x1920) get full resolution; height<=1080 alone gave them 480p.
+        subprocess.run([sys.executable, "-m", "yt_dlp", "-f", "bestvideo[vcodec^=avc1][height<=1920][width<=1920]",
                         "-o", str(video), f"https://www.youtube.com/watch?v={SESSIONS[name][0]}"], check=True)
         expected = SESSIONS[name][2]
         if video.stat().st_size != expected:

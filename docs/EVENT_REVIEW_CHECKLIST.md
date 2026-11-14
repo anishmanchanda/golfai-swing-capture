@@ -68,3 +68,25 @@ This is the review. Each clip shows 8 frames, one per event, with the generated 
 - **Part 1** is the headline: marked by hand, without seeing proposals.
 - **Part 2** is reported as AI-proposed and human-reviewed, not hand-marked. A reviewer tends to accept what's shown, so its errors can look smaller than they are.
 - These videos also shaped the swing rule, so missed-swing and false-clip scores from them are tuning results, not a clean test.
+
+## Part 3: Blind marking (21 swings)
+
+This settles whether the retrained model or SwingNet places events better. Nothing is proposed, so your marks can't lean toward either model. The 21 swings are 3 from each video that no person has reviewed.
+
+1. Open [review_events.html](../tools/review_events.html) in Chrome.
+2. Under **Run folder**, choose `data/blind`.
+3. For each swing, step through the clip and mark each event on its frame. Use the definitions in the first table. **Finish is the end of the hold:** the last frame before the golfer relaxes, not the first frame of the held pose. (The first blind round, 13 Nov, was marked at the start of the hold by mistake.)
+
+| Key | Does |
+|---|---|
+| `←` `→` | Step one frame (`Shift` for 5; hold to run) |
+| `1`–`8` | Mark that event at the frame on screen |
+| Click a small picture | Jump back to that event |
+| `D` | Clear the selected event |
+| `Enter` | Save and go to the next swing. Needs address, top and impact |
+| `X` | No swing in this clip |
+| `U` | Can't judge |
+
+4. Press **Save JSON** at the end. Move `blind_marks.json` to `labels/review/blind/`.
+
+If `data/blind` is missing, run `.venv/bin/python tools/make_blind_set.py`.

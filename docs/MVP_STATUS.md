@@ -140,9 +140,41 @@ The rule was redesigned after the owner reviewed the first iPad run. On the five
 - **Not built:** heat-based slowdown (D14), and a persistent upload queue across sessions is only tested in unit tests. HTTP is plain for the mock server; a real server must use HTTPS.
 - **GolfDB and SwingNet aren't used yet.** GolfDB's CC BY-NC licence needs disclosing if they are.
 
-## Next, in order
+## Open work (updated 11 Nov)
 
-1. **Run on a real mid-range Android** (README has the steps). This is the biggest unknown: pose speed, heat, battery, three camera streams at once, clip orientation.
-2. **Label sessions blind,** starting with the two here, then choose unedited sessions and hold two out.
-3. **Sound-based impact and audio in clips,** which also unlocks shot vs practice.
-4. **SwingNet conversion** for toe-up and mid-follow-through, and the GolfDB report.
+**Overnight 10–11 Nov:** fine-tune results, the AI review and what needs the owner are in [OVERNIGHT_PROGRESS.md](OVERNIGHT_PROGRESS.md) (summary at the top). Raw outputs are in `results/swingnet_ft/`.
+
+**This section is current. Older sections above may be out of date:** P3 has started, SwingNet is now used for review proposals on the Mac, and the iPad's latest run is `results/ipad_v4/`. Dates: curveball about 11 Nov, deadline 21 Nov. Submission write-up is on hold; the product comes first.
+
+### In progress
+
+| Item | Who | State | Done when |
+|---|---|---|---|
+| Event review | Owner + Claude | Done. Owner: 107 accepted, 25 no swing, 25 unsure (`*.reviewed.json`). Claude: 357 clips (`*.ai_reviewed.json`; not for scoring or event training) | — |
+| Overnight Android run | Keshav | Prompt given, not started as far as we know. Branch `swing-rule-v5`, guide [ANDROID_TESTS.md](ANDROID_TESTS.md) | `results/<label>` branch pushed; compared with `results/ipad_v4` |
+| Unplugged 30-minute heat test (M6) | Keshav | Not started. Includes checking one camera clip is upright and starts before the swing (M3) | Numbers in `results/<label>/NOTES.md` |
+
+### Decisions to keep
+
+- **Yesterday's hand marks (`labels/review/events/test_swings.labels.json`) are not to be used.** The owner was working from a wrong event illustration. Don't train on them or report them. The owner may redo them later; if so, they become the blind test.
+- **Event definitions:** the corrected illustration, which matches GolfDB. Toe-up and mid-follow-through: club shaft level with the ground. Mid-backswing and mid-downswing: lead arm level with the ground.
+- **A swing needs address, top and impact.** The other 5 events can be "didn't happen".
+- **Reviews are labels for fine-tuning.** They only improve the product if training happens and wins the test below.
+- **GolfPose's detector is not usable without fine-tuning:** club found in 34% of real and 25% of false-clip frames.
+- **Branch name:** `swing-rule-v5` holds the v4 rule. Merging to `main` waits on the Android results.
+
+### Next, in order
+
+1. **Blind labels, about 20 swings marked without proposals.** The fine-tuned model doubles accuracy on corrected events (41/82 against 19/82, leave-one-video-out), but scores lower on SwingNet-anchored labels. Only blind labels can settle which is better.
+2. **Reject filter.** The fine-tuned clip score below 0.05 rejects 19–20/25 non-swings with 0/107 swings lost in every run; SwingNet rejects 13/25. To ship it, the model has to run on the phone (item 3).
+3. **Get event times onto the phone (M4).** The app still gives 6 of 8 events, and SwingNet runs only on the Mac. Needs conversion to Core ML and LiteRT. Check the licence first: SwingNet is CC BY-NC.
+4. **Review iPad v4 clip changes.** Build `new`, `dropped` and `ref09` review videos.
+5. **Fresh videos for a clean test.** The current 7 have been used for tuning.
+6. **Remaining swing-rule problems,** from iPad v4: 18 of 25 known misses and 13 of 17 false clips remain, 4 other clips lost, 8 new clips unverified. Don't tune `Settings.kt` to improve a number.
+7. **GolfDB report (P5).** Needs the owner's OK to download clips from YouTube.
+8. **Smaller checks:** viewer playback and whether it draws the events (R2), and how much motion blur matters (unmeasured; see whether toe-up and follow-through are corrected most).
+
+### Waiting on others
+
+- GolfAI's reply to the email about what counts as a swing, and the WhatsApp to Mohit Gupta.
+- Owner's answers: why rory40 swings 23 and 31 were unclear, and whether hcp15 swing 14 was a short swing. These matter only if the hand marks are redone.

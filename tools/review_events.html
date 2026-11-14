@@ -19,6 +19,9 @@ figure.sel{border-color:var(--on)}
 figure.moved figcaption b{color:var(--on)}
 figure.none canvas{opacity:.15}
 canvas{width:100%;display:block;background:#000}
+#stage{display:flex;gap:8px;justify-content:center;align-items:flex-start;margin-bottom:8px}
+#big{width:auto;min-width:0;max-width:100%;max-height:55vh}
+#watch{min-width:0;max-width:40%;max-height:55vh}
 figcaption{padding:3px 6px;font:12px ui-monospace,monospace}
 figcaption i{float:right;font-style:normal;color:var(--dim)}
 figcaption i.low{color:var(--warn)}
@@ -29,14 +32,25 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font:12px ui-mo
 <header>
   <h1>Event Review</h1>
   <label>Run folder <input type="file" id="folder" webkitdirectory multiple></label>
+  <button id="prev">← Prev</button>
+  <button id="next">Next →</button>
   <button id="save">Save JSON</button>
   <span id="status">Choose a run folder holding swingnet.json, result.json and clips/</span>
 </header>
 <div id="note"></div>
+<div id="why" hidden></div>
+<div id="stage">
+  <canvas id="big" hidden></canvas>
+  <video id="watch" controls muted playsinline loop hidden></video>
+</div>
 <div id="grid"></div>
+<p id="blindhelp" hidden>
+  <b>Blind marking:</b> no proposals are shown. <kbd>←</kbd> <kbd>→</kbd> step one frame (hold to run) · <kbd>Shift</kbd>+arrows 5 frames · <kbd>1</kbd>–<kbd>8</kbd> mark that event at the frame on screen<br>
+  Click a small picture to jump back to it · <kbd>D</kbd> clear the selected event · <kbd>Enter</kbd> save and go on (needs address, top and impact) · <kbd>X</kbd> no swing · <kbd>U</kbd> can't judge · <kbd>Backspace</kbd> previous
+</p>
 <p id="help">
-  <kbd>1</kbd>–<kbd>8</kbd> pick an event · <kbd>←</kbd> <kbd>→</kbd> move it one frame · <kbd>Shift</kbd>+arrows 5 frames · <kbd>D</kbd> event didn't happen<br>
-  <kbd>Enter</kbd> accept and go on · <kbd>X</kbd> no swing in this clip · <kbd>U</kbd> can't judge · <kbd>Backspace</kbd> previous swing · Least certain swings come first.
+  <kbd>1</kbd>–<kbd>8</kbd> pick an event (its frame shows large) · <kbd>←</kbd> <kbd>→</kbd> move it one frame · <kbd>Shift</kbd>+arrows 5 frames · <kbd>D</kbd> event didn't happen<br>
+  <kbd>Enter</kbd> accept and go on · <kbd>P</kbd> practice swing (no ball) · <kbd>X</kbd> no swing in this clip · <kbd>U</kbd> can't judge · <kbd>Backspace</kbd> previous swing · <kbd>N</kbd> next swing without deciding · Least certain swings come first.
 </p>
 <video id="v" muted playsinline hidden></video>
 <script>
@@ -45,10 +59,38 @@ const EVENTS = ["address", "toe_up", "mid_backswing", "top", "mid_downswing", "i
 const $ = id => document.getElementById(id);
 const v = $("v");
 let session = "", items = [], at = 0, sel = 0, token = 0;
+// Blind mode: the folder holds blind.json (from make_blind_set.py). Nothing is proposed; the person steps through the clip and marks each event.
+let blind = false, cur = 0, last = 0, chain = Promise.resolve();
+const queue = fn => (chain = chain.then(fn, fn)); // one seek at a time on the shared video
+const frameOf = (s, ms) => Math.round((ms - s.start_ms) * s.fps / 1000);
+
+async function drawBig() {
+  const s = items[at], c = $("big");
+  await seek((cur + 0.5) / s.fps);
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext("2d").drawImage(v, 0, 0);
+  $("note").textContent = `Frame ${cur + 1} of ${last + 1} · ` + (blind ? `${EVENTS.filter(e => s.events_ms[e] !== null).length} of 8 marked` : `showing ${sel + 1} ${EVENTS[sel]}`);
+}
+// Review modes: the large picture is the selected event's frame, so arrows step it frame by frame.
+function showSel() {
+  const s = items[at], ms = s.events_ms[EVENTS[sel]];
+  if (blind || $("big").hidden || ms === null) return;
+  cur = Math.max(0, Math.min(last, frameOf(s, ms)));
+  queue(drawBig);
+}
+function step(frames) { cur = Math.max(0, Math.min(last, cur + frames)); queue(drawBig); }
+function mark(i) {
+  const s = items[at];
+  s.events_ms[EVENTS[i]] = Math.round(s.start_ms + cur / s.fps * 1000);
+  persist();
+  sel = i;
+  document.querySelectorAll("figure").forEach((f, n) => f.classList.toggle("sel", n === i));
+  queue(() => draw(i)); queue(drawBig);
+}
 
 const certainty = s => EVENTS.reduce((m, e) => Math.min(m, s.confidence[e]), 1) + (s.in_order ? 1 : 0);
 const key = () => "event-review:" + session;
-function persist() { try { localStorage.setItem(key(), JSON.stringify(items.map(({ swing_id, status, events_ms }) => ({ swing_id, status, events_ms })))); } catch {} }
+function persist() { try { localStorage.setItem(key(), JSON.stringify(items.map(({ video, swing_id, status, events_ms }) => ({ video, swing_id, status, events_ms })))); } catch {} }
 
 function seek(t) {
   return new Promise(resolve => {
@@ -58,11 +100,11 @@ function seek(t) {
 }
 
 async function draw(i) {
-  const s = items[at], c = document.querySelectorAll("canvas")[i], ms = s.events_ms[EVENTS[i]];
+  const s = items[at], c = document.querySelectorAll("figure canvas")[i], ms = s.events_ms[EVENTS[i]];
   const fig = c.parentElement;
   fig.classList.toggle("none", ms === null);
   fig.classList.toggle("moved", ms !== s.proposed_ms[EVENTS[i]]);
-  fig.querySelector("b").textContent = ms === null ? "didn't happen" : `${(ms - s.start_ms) / 1000}s`;
+  fig.querySelector("b").textContent = ms === null ? (blind ? "not marked" : "didn't happen") : `${(ms - s.start_ms) / 1000}s`;
   if (ms === null) return;
   await seek((Math.round((ms - s.start_ms) * s.fps / 1000) + 0.5) / s.fps);
   c.width = v.videoWidth; c.height = v.videoHeight;
@@ -74,24 +116,33 @@ async function show() {
   const s = items[at];
   if (!s) { $("status").textContent = "Nothing to review"; return; }
   const done = items.filter(x => x.status !== "pending").length;
-  $("status").textContent = `Swing ${s.swing_id} · ${at + 1} of ${items.length} · ${done} reviewed · ${s.status}`;
-  $("note").textContent = s.in_order ? "" : "Times put in order automatically. Low-confidence events (orange numbers) may still be wrong.";
+  $("why").textContent = s.why ? `Why this clip: ${s.why}` : "";
+  $("status").textContent = `${blind || s.why ? s.video + " " : ""}Swing ${s.swing_id} · ${at + 1} of ${items.length} · ${done} reviewed · ${s.status}`;
+  $("note").textContent = blind || s.in_order ? "" : "Times put in order automatically. Low-confidence events (orange numbers) may still be wrong.";
   $("grid").replaceChildren(...EVENTS.map((e, i) => {
     const f = document.createElement("figure");
-    const conf = s.confidence[e];
-    f.innerHTML = `<canvas></canvas><figcaption>${i + 1} ${e}<i class="${conf < 0.3 ? "low" : ""}">${conf.toFixed(2)}</i><br><b></b></figcaption>`;
+    const conf = blind ? null : s.confidence[e];
+    f.innerHTML = `<canvas></canvas><figcaption>${i + 1} ${e}${blind ? "" : `<i class="${conf < 0.3 ? "low" : ""}">${conf.toFixed(2)}</i>`}<br><b></b></figcaption>`;
     f.className = i === sel ? "sel" : "";
     f.onclick = () => pick(i);
     return f;
   }));
+  if (s.why) $("watch").src = s.url;
   v.src = s.url;
   await new Promise(r => v.addEventListener("loadedmetadata", r, { once: true }));
-  for (let i = 0; i < 8 && mine === token; i++) await draw(i);
+  last = Math.max(0, Math.round(v.duration * s.fps) - 1);
+  if (blind) cur = 0;
+  for (let i = 0; i < 8 && mine === token; i++) await queue(() => draw(i));
+  if (blind && mine === token) await queue(drawBig);
+  if (mine === token) showSel();
 }
 
 function pick(i) {
   sel = i;
   document.querySelectorAll("figure").forEach((f, n) => f.classList.toggle("sel", n === i));
+  const ms = items[at].events_ms[EVENTS[i]];
+  if (blind && ms !== null) { cur = frameOf(items[at], ms); queue(drawBig); }
+  showSel();
 }
 
 function nudge(frames) {
@@ -100,10 +151,15 @@ function nudge(frames) {
   const frame = Math.round((base - s.start_ms) * s.fps / 1000) + frames;
   s.events_ms[e] = Math.max(s.start_ms, Math.round(s.start_ms + frame / s.fps * 1000));
   persist();
-  draw(sel);
+  queue(() => draw(sel));
+  showSel();
 }
 
 function finish(status) {
+  if (blind && status === "accepted" && ["address", "top", "impact"].some(e => items[at].events_ms[e] === null)) {
+    $("note").textContent = "Mark address, top and impact first, or press X (no swing) or U (can't judge).";
+    return;
+  }
   items[at].status = status;
   persist();
   if (at < items.length - 1) { at++; sel = 0; show(); } else { $("status").textContent = "All reviewed. Press Save JSON."; }
@@ -111,11 +167,40 @@ function finish(status) {
 
 async function open(files) {
   const byName = name => files.find(f => (f.webkitRelativePath || f.name).endsWith(name));
+  let saved = [];
+  if (byName("blind.json")) {
+    blind = true; session = "blind";
+    $("big").hidden = $("blindhelp").hidden = false; $("help").hidden = true;
+    try { saved = JSON.parse(localStorage.getItem(key())) || []; } catch {}
+    const none = Object.fromEntries(EVENTS.map(e => [e, null]));
+    items = JSON.parse(await byName("blind.json").text()).swings.flatMap(n => {
+      const file = byName(n.clip), old = saved.find(x => x.video === n.video && x.swing_id === n.swing_id);
+      return file ? [{ ...n, url: URL.createObjectURL(file), proposed_ms: none, events_ms: old ? old.events_ms : { ...none }, status: old ? old.status : "pending" }] : [];
+    });
+    at = Math.max(0, items.findIndex(x => x.status === "pending"));
+    sel = 0;
+    return show();
+  }
+  if (byName("recheck.json")) {
+    // Re-check mode: a mixed set from make_recheck_set.py. Proposals are Claude's AI-reviewed times; each clip says why it's here.
+    session = "recheck"; blind = false;
+    $("why").hidden = $("watch").hidden = $("big").hidden = $("help").hidden = false; $("blindhelp").hidden = true;
+    try { saved = JSON.parse(localStorage.getItem(key())) || []; } catch {}
+    items = JSON.parse(await byName("recheck.json").text()).swings.flatMap(n => {
+      const file = byName(n.clip), old = saved.find(x => x.video === n.video && x.swing_id === n.swing_id);
+      const reviewed = old && old.status !== "pending";
+      return file ? [{ ...n, url: URL.createObjectURL(file), events_ms: reviewed ? old.events_ms : { ...n.proposed_ms }, status: reviewed ? old.status : "pending" }] : [];
+    });
+    at = Math.max(0, items.findIndex(x => x.status === "pending"));
+    sel = 0;
+    return show();
+  }
+  blind = false;
+  $("big").hidden = $("help").hidden = false; $("blindhelp").hidden = $("why").hidden = $("watch").hidden = true;
   const net = JSON.parse(await byName("swingnet.json").text());
   const result = JSON.parse(await byName("result.json").text());
   session = result.video || "session";
   const clips = Object.fromEntries(result.swings.map(s => [s.swing_id, s]));
-  let saved = [];
   try { saved = JSON.parse(localStorage.getItem(key())) || []; } catch {}
   items = net.swings.flatMap(n => {
     const r = clips[n.swing_id], file = r && byName(r.clip);
@@ -131,13 +216,14 @@ async function open(files) {
 
 function exportJson() {
   const swings = items.slice().sort((a, b) => a.swing_id - b.swing_id).map(s => ({
-    swing_id: s.swing_id, status: s.status, events_ms: s.events_ms, proposed_ms: s.proposed_ms,
+    video: s.video, swing_id: s.swing_id, status: s.status, events_ms: s.events_ms, proposed_ms: s.proposed_ms,
     changed: EVENTS.filter(e => s.events_ms[e] !== s.proposed_ms[e]),
   }));
-  const data = { video: session, method: "AI-proposed (SwingNet), human-reviewed; not blind", swings };
+  const data = { video: session, method: blind ? "Human, blind: no proposals or confidences shown"
+    : session === "recheck" ? "AI-proposed (SwingNet, with Claude's review), human-reviewed; not blind" : "AI-proposed (SwingNet), human-reviewed; not blind", swings };
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
-  a.download = session.replace(/\.[^.]+$/, "") + ".reviewed.json";
+  a.download = blind ? "blind_marks.json" : session.replace(/\.[^.]+$/, "") + ".reviewed.json";
   a.click();
   URL.revokeObjectURL(a.href);
   return data;
@@ -147,19 +233,26 @@ addEventListener("keydown", e => {
   if (!items.length || e.target.tagName === "INPUT" && e.target.type !== "file") return;
   const digit = /^Digit([1-8])$/.exec(e.code);
   let used = true;
-  if (digit) pick(digit[1] - 1);
-  else if (e.code === "ArrowLeft") nudge(e.shiftKey ? -5 : -1);
-  else if (e.code === "ArrowRight") nudge(e.shiftKey ? 5 : 1);
-  else if (e.code === "KeyD") { items[at].events_ms[EVENTS[sel]] = null; persist(); draw(sel); }
+  if (digit) blind ? mark(digit[1] - 1) : pick(digit[1] - 1);
+  else if (e.code === "ArrowLeft") (blind ? step : nudge)(e.shiftKey ? -5 : -1);
+  else if (e.code === "ArrowRight") (blind ? step : nudge)(e.shiftKey ? 5 : 1);
+  else if (e.code === "KeyD") { items[at].events_ms[EVENTS[sel]] = null; persist(); queue(() => draw(sel)); }
+  else if (e.code === "Space" && !$("watch").hidden) { const w = $("watch"); w.paused ? w.play() : w.pause(); }
   else if (e.code === "Enter") finish("accepted");
   else if (e.code === "KeyX") finish("no_swing");
   else if (e.code === "KeyU") finish("unsure");
-  else if (e.code === "Backspace" && at > 0) { at--; sel = 0; show(); }
+  else if (e.code === "KeyP" && !blind) finish("practice");
+  else if (e.code === "Backspace") go(-1);
+  else if (e.code === "KeyN") go(1);
   else used = false;
   if (used) e.preventDefault();
 });
 
 $("folder").onchange = e => open([...e.target.files]);
 $("save").onclick = exportJson;
+// Move without changing status, so glanced-at swings stay pending.
+function go(step) { const n = at + step; if (n < 0 || n >= items.length) return; at = n; sel = 0; show(); }
+$("prev").onclick = () => go(-1);
+$("next").onclick = () => go(1);
 window.reviewTest = { open, exportJson, get items() { return items; }, get at() { return at; } };
 </script>

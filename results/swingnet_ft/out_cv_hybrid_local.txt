@@ -1,0 +1,25 @@
+tested on lefty16
+tested on ref09
+tested on korda24
+tested on hcp15
+tested on pro27
+tested on rory40
+tested on raw44
+
+Baseline frame equals the original proposal: address 92/92, toe_up 107/107, mid_backswing 107/107, top 107/107, mid_downswing 107/107, impact 101/101, mid_follow_through 107/107, finish 106/106
+
+Within 2 frames of the reviewed label, each video tested by a model that never saw it.
+'all' mostly measures agreement with SwingNet (unmoved labels are its picks); 'moved' is the independent test.
+event                all: swingnet    all: tuned   all: hybrid moved: swingnet    moved: tuned   moved: hybrid
+address                      54/92         42/92         42/92            2/40           16/40           16/40
+toe_up                      93/107        92/107        91/107            9/23           13/23           13/23
+mid_backswing              105/107       106/107       105/107             5/7             7/7             6/7
+top                        104/107        96/107       104/107             0/3             1/3             0/3
+mid_downswing              107/107       106/107       107/107             2/2             2/2             2/2
+impact                     101/101       100/101       101/101             0/0             0/0             0/0
+mid_follow_through         106/107       104/107       106/107             1/2             1/2             1/2
+finish                     101/106        54/106       101/106             0/5             1/5             0/5
+total                      771/834       700/834       757/834           19/82           41/82           38/82
+swingnet: clip score median accepted 0.64, no-swing 0.04; <0.05: rejects 13/25 no-swing, 0/107 swings; <0.1: rejects 17/25 no-swing, 0/107 swings; <0.2: rejects 22/25 no-swing, 0/107 swings
+tuned: clip score median accepted 0.71, no-swing 0.01; <0.05: rejects 20/25 no-swing, 0/107 swings; <0.1: rejects 22/25 no-swing, 1/107 swings; <0.2: rejects 22/25 no-swing, 4/107 swings
+hybrid: clip score median accepted 0.67, no-swing 0.02; <0.05: rejects 16/25 no-swing, 0/107 swings; <0.1: rejects 18/25 no-swing, 0/107 swings; <0.2: rejects 22/25 no-swing, 1/107 swings

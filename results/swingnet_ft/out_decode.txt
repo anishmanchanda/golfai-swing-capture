@@ -1,0 +1,44 @@
+18 blind swings; 45 moved human events also usable for fitting
+
+address: hybrid within 2 9/18, within 5 13, median 74 ms
+  plateau  fit blind        within 2 11, within 5 13, median   73 ms; closer/tie/worse than hybrid 11/4/3; 
+  plateau  fit blind+moved  within 2 11, within 5 14, median   73 ms; closer/tie/worse than hybrid 12/2/4; 
+  mean     fit blind        within 2  8, within 5 14, median   67 ms; closer/tie/worse than hybrid 6/9/3; 
+  mean     fit blind+moved  within 2  9, within 5 14, median   67 ms; closer/tie/worse than hybrid 8/7/3; 
+  shift    fit blind        within 2 11, within 5 15, median   60 ms; closer/tie/worse than hybrid 13/1/4; 
+  shift    fit blind+moved  within 2  9, within 5 15, median   74 ms; closer/tie/worse than hybrid 10/3/5; 
+  prior    fit blind        within 2  8, within 5 13, median   90 ms; closer/tie/worse than hybrid 5/7/6; 
+  prior    fit blind+moved  within 2 11, within 5 15, median   67 ms; closer/tie/worse than hybrid 10/5/3; 
+  still    fit blind        within 2  2, within 5 12, median  133 ms; closer/tie/worse than hybrid 5/2/11; 
+  still    fit blind+moved  within 2  1, within 5 12, median  133 ms; closer/tie/worse than hybrid 3/2/13; 
+  prior+still fit blind        within 2  9, within 5 13, median   90 ms; closer/tie/worse than hybrid 6/6/6; 
+  prior+still fit blind+moved  within 2  9, within 5 14, median   80 ms; closer/tie/worse than hybrid 10/2/6; 
+  second test, on events the owner moved in normal review (fit on the other videos' blind swings):
+    hybrid   within 2 14/40, median  120 ms
+    plateau  within 2 12/40, median  126 ms; closer/tie/worse 14/12/14
+    prior    within 2 22/40, median   80 ms; closer/tie/worse 21/11/8
+    still    within 2 16/40, median  100 ms; closer/tie/worse 15/8/17
+    shift    within 2 16/40, median  100 ms; closer/tie/worse 22/2/16
+    prior+still within 2 22/40, median   80 ms; closer/tie/worse 21/11/8
+
+finish: hybrid within 2 7/18, within 5 13, median 126 ms
+  plateau  fit blind        within 2  9, within 5 12, median  100 ms; closer/tie/worse than hybrid 3/12/3; 
+  plateau  fit blind+moved  within 2  9, within 5 13, median  100 ms; closer/tie/worse than hybrid 3/13/2; 
+  mean     fit blind        within 2  3, within 5  8, median  200 ms; closer/tie/worse than hybrid 5/5/8; 
+  mean     fit blind+moved  within 2  5, within 5  9, median  200 ms; closer/tie/worse than hybrid 5/8/5; 
+  shift    fit blind        within 2  4, within 5 12, median  160 ms; closer/tie/worse than hybrid 3/9/6; 
+  shift    fit blind+moved  within 2  4, within 5 12, median  163 ms; closer/tie/worse than hybrid 5/8/5; 
+  prior    fit blind        within 2  9, within 5 13, median   80 ms; closer/tie/worse than hybrid 5/10/3; 
+  prior    fit blind+moved  within 2  8, within 5 12, median   90 ms; closer/tie/worse than hybrid 4/9/5; 
+  still    fit blind        within 2  8, within 5 12, median   80 ms; closer/tie/worse than hybrid 9/1/8; 
+  still    fit blind+moved  within 2  7, within 5 13, median   90 ms; closer/tie/worse than hybrid 9/1/8; 
+  prior+still fit blind        within 2  7, within 5 11, median  110 ms; closer/tie/worse than hybrid 8/4/6; 
+  prior+still fit blind+moved  within 2  8, within 5 12, median  100 ms; closer/tie/worse than hybrid 9/3/6; 
+  second test, on events the owner moved in normal review (fit on the other videos' blind swings):
+    hybrid   within 2  0/5, median  767 ms
+    plateau  within 2  0/5, median  334 ms; closer/tie/worse 1/4/0
+    prior    within 2  1/5, median  200 ms; closer/tie/worse 3/2/0
+    still    within 2  0/5, median  334 ms; closer/tie/worse 2/2/1
+    shift    within 2  0/5, median  667 ms; closer/tie/worse 4/1/0
+    prior+still within 2  1/5, median  300 ms; closer/tie/worse 2/1/2
+
