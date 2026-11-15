@@ -18,6 +18,12 @@ data class Settings(
     val minAddressHeight: Double = -1.0, // torso above hips; hands lower than this at the start are bending to the ground
     val impactBand: Double = 0.2,        // torso above address; hands often stop short of address height
     val reversalFraction: Double = 0.6,  // hands reversing below this share of peak height counts as impact
+    // Reported impact moves earlier by lag x (frame gap - fullRateGapMs). Fitted without labels so that thinning the
+    // 11 ipad_v4 sessions' pose to 8 fps gives the same impact as full rate (median over 530 band and 143 reversal
+    // swings); the same values predict the 15 fps shift. results/golfdb/README.md.
+    val bandImpactLag: Double = 0.33,
+    val reversalImpactLag: Double = 0.57,
+    val fullRateGapMs: Long = 33,
     val minBackswingMs: Long = 250,      // faster than this is a tracking glitch
     val maxBackswingMs: Long = 4000,      // includes holding the club up at the top
     val maxDownswingMs: Long = 700,

@@ -14,6 +14,9 @@ public struct Settings {
     public var minAddressHeight = -1.0
     public var impactBand = 0.2
     public var reversalFraction = 0.6
+    public var bandImpactLag = 0.33 // see Settings.kt
+    public var reversalImpactLag = 0.57
+    public var fullRateGapMs: Int64 = 33
     public var minBackswingMs: Int64 = 250
     public var maxBackswingMs: Int64 = 4000
     public var maxDownswingMs: Int64 = 700
@@ -108,6 +111,7 @@ public final class SwingDetector {
     private var nearTopMs: Int64 = 0
     private var peakDownSpeed = 0.0
     private var impactMs: Int64 = 0
+    private var reportedImpactMs: Int64 = 0
     private var followRisen = false
     private var followStillSince: Int64 = -1
     private var relaxedSince: Int64 = -1
@@ -248,6 +252,9 @@ public final class SwingDetector {
         } else {
             impactMs = min(prev.tMs + Int64(max(prevRise, 0) / peakDownSpeed * 1000), f.tMs)
         }
+        // See SwingDetector.kt: only the reported time moves, so detection is unchanged.
+        let lag = reachedBand ? s.bandImpactLag : s.reversalImpactLag
+        reportedImpactMs = impactMs - Int64(lag * Double(max(f.tMs - prev.tMs - s.fullRateGapMs, 0)))
         followRisen = false
         followStillSince = -1
         relaxedSince = -1
@@ -298,7 +305,7 @@ public final class SwingDetector {
         let look = classifyView(addressFrame, topFrame, s)
         let lead: Int? = look.handedness == "right" ? 0 : look.handedness == "left" ? 1 : nil
         return DetectedSwing(
-            addressMs: addressMs, topMs: topMs, impactMs: impactMs, finishMs: finishMs,
+            addressMs: addressMs, topMs: topMs, impactMs: reportedImpactMs, finishMs: finishMs,
             clipStartMs: max(0, addressMs - s.prePadMs), clipEndMs: finishMs + s.postPadMs,
             confidence: confidence,
             midBackswingMs: lead.flatMap { armLevelUp[$0] },
