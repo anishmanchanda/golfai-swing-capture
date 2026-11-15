@@ -226,7 +226,8 @@ class MainActivity : Activity() {
         outbox = box
 
         startBattery = batteryPercent()
-        val current = CaptureSession(id, dir, box, videoName, { (startBattery - batteryPercent()).toDouble() }, rotation)
+        val current = CaptureSession(id, dir, box, videoName, { (startBattery - batteryPercent()).toDouble() }, rotation,
+            net = SwingNetRunner.create(this).also { android.util.Log.i("SwingCapture", if (it == null) "SwingNet: not in this build" else "SwingNet: on") })
         val thread = HandlerThread("analysis").also { it.start(); worker = it }
         val handler = Handler(thread.looper)
         val size = intent.getStringExtra("analysis")?.split("x")?.mapNotNull { it.toIntOrNull() }

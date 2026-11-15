@@ -14,7 +14,11 @@ data class SwingResult(
     val clip: String? = null,
     val view: String? = null,
     val handedness: String? = null,
+    val net: NetEvents? = null,
 )
+
+/** Experimental: SwingNet v6 run on the saved clip on the phone, and what it cost. [eventsMs] follows [EVENTS]' order. */
+data class NetEvents(val eventsMs: List<Long>?, val frames: Int, val decodeMs: Long, val cnnMs: Long, val seqMs: Long, val error: String? = null)
 
 /**
  * The 8 events, each a fixed distance from one of the rule's three anchors (address, top, impact). Anchors and
@@ -132,6 +136,14 @@ data class SessionResult(
         }.toTypedArray()))
         fields += "x_tempo" to s.tempo
         fields += "x_short_finish" to s.shortFinish
+        r.net?.let { n ->
+            fields += "x_swingnet" to RawJson(full(
+                "note" to "experimental: SwingNet v6 on the saved clip, on the phone (CC BY-NC 4.0); the events above are still the rule's",
+                "events_ms" to n.eventsMs?.let { t -> RawJson(full(*EVENTS.mapIndexed { i, e -> e.name to t[i] }.toTypedArray())) },
+                "error" to n.error,
+                "frames" to n.frames, "decode_ms" to n.decodeMs, "cnn_ms" to n.cnnMs, "seq_ms" to n.seqMs,
+            ))
+        }
         return full(*fields.toTypedArray())
     }
 

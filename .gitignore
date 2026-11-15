@@ -9,3 +9,4 @@ swing-capture-debug.apk
 ios/*.xcodeproj/
 /*.pdf
 .DS_Store
+app/src/main/assets/swingnet_*

@@ -31,8 +31,13 @@ class CaptureSession(
     private val batteryUsedPct: () -> Double?,
     private val rotation: Int = 0, // written into each clip so it plays upright
     private val settings: Settings = Settings(),
+    private val net: SwingNetRunner? = null, // experimental; null in a normal build
 ) {
     private val lock = Any()
+    // SwingNet runs on its own thread so a slow clip never holds up saving the next one.
+    private val netWorker = Executors.newSingleThreadExecutor()
+    // Recent pose (time, hips x, hips y, torso length; in units of the upright frame's width) for SwingNet's crop.
+    private val poses = ArrayDeque<DoubleArray>()
     private val buffer = RollingBuffer(settings.bufferMs * 1000)
     private val clipsDir = File(dir, "clips").apply { mkdirs() }
     private val writer = Executors.newSingleThreadExecutor()
@@ -95,6 +100,33 @@ class CaptureSession(
 
     fun onSwing(swing: DetectedSwing) = synchronized(lock) { waiting.add(swing to false); Unit }
 
+    fun onPose(tMs: Long, hipsX: Double, hipsY: Double, torso: Double) {
+        if (net == null) return
+        synchronized(lock) {
+            poses.addLast(doubleArrayOf(tMs.toDouble(), hipsX, hipsY, torso))
+            while (poses.first()[0] < tMs - 60_000) poses.removeFirst()
+        }
+    }
+
+    /** The square tools/swingnet_propose.py cuts: 5.5 torsos wide around the median hips during the clip. */
+    private fun golferBox(startMs: Long, endMs: Long): DoubleArray? {
+        val window = synchronized(lock) { poses.filter { it[0] >= startMs && it[0] <= endMs && it[3] > 0 } }
+        if (window.isEmpty()) return null
+        fun median(i: Int) = window.map { it[i] }.sorted().let { (it[(it.size - 1) / 2] + it[it.size / 2]) / 2 }
+        val side = 5.5 * median(3)
+        return doubleArrayOf(median(1) - side / 2, median(2) - 0.6 * side, side)
+    }
+
+    private fun runNet(runner: SwingNetRunner, swingId: Int, file: File, timesMs: List<Long>, box: DoubleArray?) {
+        val found = runner.run(file, timesMs, box, rotation)
+        Log.i("SwingCapture", "SwingNet ${file.name}: ${found.frames} frames, decode ${found.decodeMs} ms, cnn ${found.cnnMs} ms, seq ${found.seqMs} ms ${found.error ?: ""}")
+        synchronized(lock) {
+            val i = results.indexOfFirst { it.swingId == swingId }
+            if (i >= 0) results[i] = results[i].copy(net = found)
+        }
+        runCatching { writer.execute { writeResult() } } // the writer may already be closed; close() writes the final result
+    }
+
     /** The buffer test: saves the last 3 seconds on demand. Kept out of the results. */
     fun saveTestClip() = synchronized(lock) {
         val now = durationMs
@@ -107,9 +139,11 @@ class CaptureSession(
     fun close() {
         val remaining = synchronized(lock) { waiting.toList().also { waiting.clear() } }
         remaining.forEach { (swing, test) -> writer.execute { writeClip(swing, test) } }
-        writer.execute { writeResult() }
         writer.shutdown()
         writer.awaitTermination(60, TimeUnit.SECONDS)
+        netWorker.shutdown() // every clip has been handed over by now; wait for SwingNet's backlog
+        if (!netWorker.awaitTermination(15, TimeUnit.MINUTES)) Log.w("SwingCapture", "SwingNet was still running at close")
+        writeResult()
     }
 
     /** Refreshes the numbers in the result file during a long session. */
@@ -157,9 +191,14 @@ class CaptureSession(
             clipStartMs = (samples.minOf { it.ptsUs } - first) / 1000,
             clipEndMs = (samples.maxOf { it.ptsUs } - first) / 1000,
         )
-        synchronized(lock) { results.add(SwingResult(++swingCount, actual, clip = "clips/$name")) }
+        val swingId = synchronized(lock) { results.add(SwingResult(++swingCount, actual, clip = "clips/$name")); swingCount }
         outbox.enqueue(file, "${id}__$name")
         writeResult()
+        net?.let { runner ->
+            val times = samples.map { (it.ptsUs - first) / 1000 }.sorted()
+            val box = golferBox(actual.clipStartMs, actual.clipEndMs)
+            netWorker.execute { runNet(runner, swingId, file, times, box) }
+        }
     }
 
     private fun writeMp4(file: File, videoFormat: MediaFormat, samples: List<EncodedSample>) {

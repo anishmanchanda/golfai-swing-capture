@@ -90,6 +90,7 @@ class PoseAnalyzer(
         val frame = pose?.let {
             toFrame(t, it, if (quarterTurn) image.height else image.width, if (quarterTurn) image.width else image.height)
         } ?: return
+        (if (quarterTurn) image.height else image.width).toDouble().let { w -> session.onPose(t, frame.hips.x / w, frame.hips.y / w, frame.torso / w) }
         poseLog?.appendLine(
             listOf(frame.leftWrist, frame.rightWrist, frame.leftShoulder, frame.rightShoulder, frame.leftHip, frame.rightHip)
                 .joinToString(",", "$t,") { "${it.x},${it.y}" },

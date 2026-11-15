@@ -25,4 +25,5 @@ android {
 dependencies {
     implementation(project(":shared"))
     implementation("com.google.mediapipe:tasks-vision:1.2.2")
+    implementation("com.google.ai.edge.litert:litert:1.0.1") // experimental SwingNet step (SwingNetRunner); unused without its asset files
 }
