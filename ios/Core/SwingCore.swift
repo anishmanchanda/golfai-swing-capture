@@ -23,13 +23,14 @@ public struct Settings {
     public var speedWindowMs: Int64 = 200
     public var minFollowRise = 0.8
     public var followWaitMs: Int64 = 1200
+    public var shortFinishTopRise = 0.95 // see Settings.kt
     public var relaxedRise = 0.3
     public var relaxedHoldMs: Int64 = 500
     public var gapMinRise = 1.0
     public var finishStillMs: Int64 = 300
     public var maxFinishHoldMs: Int64 = 1500
     public var maxFollowMs: Int64 = 2500
-    public var prePadMs: Int64 = 250
+    public var prePadMs: Int64 = 750 // see Settings.kt
     public var postPadMs: Int64 = 250
     public var faceOnShoulderSpan = 0.55
     public var downLineShoulderSpan = 0.35
@@ -74,6 +75,7 @@ public struct DetectedSwing {
     public var confidence: Double
     public var midBackswingMs, midDownswingMs: Int64?
     public var view, handedness: String?
+    public var shortFinish = false
     public var tempo: Double? { impactMs > topMs ? Double(topMs - addressMs) / Double(impactMs - topMs) : nil }
 }
 
@@ -258,7 +260,10 @@ public final class SwingDetector {
             if rise >= s.minFollowRise {
                 followRisen = true
             } else if f.tMs - impactMs > s.followWaitMs {
+                // A full backswing with a short finish is a swing (GolfAI); a waggle or a bend never gets this high.
+                let swing = peakRise >= s.shortFinishTopRise ? complete(f.tMs, finishSeen: false, shortFinish: true) : nil
                 reset()
+                return swing
             }
             return nil
         }
@@ -285,10 +290,11 @@ public final class SwingDetector {
         return swing
     }
 
-    private func complete(_ finishMs: Int64, finishSeen: Bool) -> DetectedSwing {
+    private func complete(_ finishMs: Int64, finishSeen: Bool, shortFinish: Bool = false) -> DetectedSwing {
         let riseScore = min(peakRise / 1.5, 1)
         let speedScore = min(peakDownSpeed / (2 * s.minDownSpeed), 1)
-        let confidence = (finishSeen ? 1.0 : 0.7) * (0.5 + 0.25 * riseScore + 0.25 * speedScore)
+        let pathScore = shortFinish ? 0.5 : finishSeen ? 1.0 : 0.7
+        let confidence = pathScore * (0.5 + 0.25 * riseScore + 0.25 * speedScore)
         let look = classifyView(addressFrame, topFrame, s)
         let lead: Int? = look.handedness == "right" ? 0 : look.handedness == "left" ? 1 : nil
         return DetectedSwing(
@@ -297,7 +303,7 @@ public final class SwingDetector {
             confidence: confidence,
             midBackswingMs: lead.flatMap { armLevelUp[$0] },
             midDownswingMs: lead.flatMap { armLevelDown[$0] },
-            view: look.view, handedness: look.handedness
+            view: look.view, handedness: look.handedness, shortFinish: shortFinish
         )
     }
 
@@ -405,6 +411,22 @@ public struct SwingResult {
     }
 }
 
+/// The 8 events from the rule's anchors; same table as EVENTS in ResultFile.kt.
+public struct EventRule {
+    public let name: String, anchor: (DetectedSwing) -> Int64, offsetMs: Int64, confidence: Double, method: String
+}
+
+public let eventRules: [EventRule] = [
+    EventRule(name: "address", anchor: { $0.addressMs }, offsetMs: -266, confidence: 0.29, method: "rule address - 266 ms"),
+    EventRule(name: "toe_up", anchor: { $0.addressMs }, offsetMs: 167, confidence: 0.43, method: "rule address + 167 ms"),
+    EventRule(name: "mid_backswing", anchor: { $0.topMs }, offsetMs: -240, confidence: 0.58, method: "rule top - 240 ms"),
+    EventRule(name: "top", anchor: { $0.topMs }, offsetMs: 0, confidence: 0.75, method: "rule top (hands highest)"),
+    EventRule(name: "mid_downswing", anchor: { $0.impactMs }, offsetMs: -66, confidence: 0.75, method: "rule impact - 66 ms"),
+    EventRule(name: "impact", anchor: { $0.impactMs }, offsetMs: 33, confidence: 0.63, method: "rule impact + 33 ms"),
+    EventRule(name: "mid_follow_through", anchor: { $0.impactMs }, offsetMs: 114, confidence: 0.32, method: "rule impact + 114 ms"),
+    EventRule(name: "finish", anchor: { $0.impactMs }, offsetMs: 674, confidence: 0.48, method: "rule impact + 674 ms"),
+]
+
 /// The brief's result file. Anything unknown is left out, as the brief requires.
 public struct SessionResult {
     public var video: String
@@ -428,6 +450,60 @@ public struct SessionResult {
             d["uploaded_mb"] = device.uploadedMb
             d["full_video_mb"] = device.fullVideoMb
             out["device"] = d
+        }
+        return try JSONSerialization.data(withJSONObject: out, options: [.sortedKeys])
+    }
+
+    /// The curveball's manifest; see toSwingsJson in ResultFile.kt. Keep the two in step.
+    public func toSwingsJson(frameOf: (Int64) -> Int64?) throws -> Data {
+        let noFrames = "frame times weren't available for this run (a replay of cached pose); t_ms is exact"
+        func value(_ v: Any?) -> Any { v ?? NSNull() }
+        var out: [String: Any] = [
+            "video_id": (video as NSString).deletingPathExtension, "source_video": video,
+            "time_base": "t_ms is milliseconds from the first frame of the source video, also for trimmed clips; frame is the zero-based index of the decoded frame nearest that time",
+            "fps": value(fps), "duration_ms": value(durationMs),
+            "calibration": [
+                "swing_confidence": "a 0-1 score from backswing height, downswing speed and how the swing ended; not a calibrated probability",
+                "event_confidence": "share of swings whose event fell within 2 frames of one person's mark: 56 held-out swings, 4 videos, iPad pose (results/swingnet_ft/rule_event_times.md); the same for every swing; finish is optimistic",
+            ],
+            "x_device": NSNull(),
+        ]
+        if fps == nil { out["fps_reason"] = "no video frames were recorded" }
+        if durationMs == nil { out["duration_ms_reason"] = "no video frames were recorded" }
+        if let device {
+            var d: [String: Any] = ["model": device.model]
+            d["fps_processed"] = device.fpsProcessed
+            d["battery_used_pct"] = device.batteryUsedPct
+            d["full_video_mb"] = device.fullVideoMb
+            out["x_device"] = d
+        }
+        out["swings"] = swings.map { r -> [String: Any] in
+            let s = r.swing
+            var o: [String: Any] = [
+                "swing_id": String(format: "swing_%03d", r.swingId), "order": r.swingId,
+                "start_ms": s.clipStartMs, "end_ms": s.clipEndMs,
+                "start_frame": value(frameOf(s.clipStartMs)), "end_frame": value(frameOf(s.clipEndMs)),
+                "confidence": s.confidence,
+                "classification": "unknown",
+                "classification_reason": "shot or practice needs ball contact, which body pose can't see",
+                "clip_path": value(r.clip), "camera_view": value(s.view), "handedness": value(s.handedness),
+                "review": ["status": "unreviewed", "by": NSNull(), "note": "a person's accept or reject goes here; it never changes the AI fields"],
+                "x_tempo": value(s.tempo), "x_short_finish": s.shortFinish,
+            ]
+            if frameOf(s.clipStartMs) == nil { o["frames_reason"] = noFrames }
+            if r.clip == nil { o["clip_path_reason"] = "clip not saved: its start had left the buffer, or writing it failed" }
+            if s.view == nil { o["camera_view_reason"] = "shoulder width at address was between face-on and down-the-line" }
+            if s.handedness == nil { o["handedness_reason"] = "the hands were too close to the body's midline to tell" }
+            var events: [String: Any] = [:]
+            for e in eventRules {
+                let t = e.anchor(s) + e.offsetMs
+                var ev: [String: Any] = ["t_ms": t, "frame": value(frameOf(t)), "confidence": e.confidence,
+                                         "status": e.offsetMs == 0 ? "detected" : "estimated", "x_method": e.method]
+                if frameOf(t) == nil { ev["frame_reason"] = noFrames }
+                events[e.name] = ev
+            }
+            o["events"] = events
+            return o
         }
         return try JSONSerialization.data(withJSONObject: out, options: [.sortedKeys])
     }

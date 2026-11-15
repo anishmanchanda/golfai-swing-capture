@@ -83,9 +83,20 @@ class SwingDetectorTest {
         assertEquals(emptyList<DetectedSwing>(), run(sequence(low, 30)))
     }
 
-    @Test fun `rehearsing the backswing without following through is not a swing`() {
-        val rehearsal = listOf(0L to 0.0, 1000L to 0.0, 1800L to 1.5, 2200L to 0.0, 5000L to 0.0)
-        assertEquals(emptyList<DetectedSwing>(), run(sequence(rehearsal, 30)))
+    /** GolfAI counts short-finish swings; a full-height top is what separates them from waggles (short_finish_signal.md). */
+    @Test fun `a full backswing with no follow through is kept as a short finish, with lower confidence`() {
+        val shortFinish = listOf(0L to 0.0, 1000L to 0.0, 1800L to 1.5, 2200L to 0.0, 5000L to 0.0)
+        val swing = run(sequence(shortFinish, 30)).single()
+        assertTrue(swing.shortFinish)
+        assertTrue("confidence ${swing.confidence}", swing.confidence <= 0.5)
+        assertNear("impact", 2200, swing.impactMs, 100)
+        assertTrue("clip must start before address", swing.clipStartMs < swing.addressMs)
+        assertEquals(false, run(sequence(fullSwing, 30)).single().shortFinish)
+    }
+
+    @Test fun `a low backswing with no follow through is still not a swing`() {
+        val waggle = listOf(0L to 0.0, 1000L to 0.0, 1500L to 0.8, 1800L to 0.0, 5000L to 0.0)
+        assertEquals(emptyList<DetectedSwing>(), run(sequence(waggle, 30)))
     }
 
     @Test fun `a small dip in hand height on the way up is not the top`() {

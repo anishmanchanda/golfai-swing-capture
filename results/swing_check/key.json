@@ -1,0 +1,418 @@
+[
+ {
+  "n": 1,
+  "video": "johnnyfo29",
+  "start_ms": 460510,
+  "end_ms": 463713,
+  "impact_ms": 462293,
+  "short_finish": true
+ },
+ {
+  "n": 2,
+  "video": "ye40",
+  "start_ms": 1087583,
+  "end_ms": 1092116,
+  "impact_ms": 1089377,
+  "short_finish": false
+ },
+ {
+  "n": 3,
+  "video": "johnnyfo29",
+  "start_ms": 1192041,
+  "end_ms": 1195444,
+  "impact_ms": 1193996,
+  "short_finish": true
+ },
+ {
+  "n": 4,
+  "video": "johnnyfo29",
+  "start_ms": 260110,
+  "end_ms": 263512,
+  "impact_ms": 262084,
+  "short_finish": true
+ },
+ {
+  "n": 5,
+  "video": "ye40",
+  "start_ms": 1814083,
+  "end_ms": 1817183,
+  "impact_ms": 1815733,
+  "short_finish": true
+ },
+ {
+  "n": 6,
+  "video": "ye40",
+  "start_ms": 142383,
+  "end_ms": 146050,
+  "impact_ms": 144285,
+  "short_finish": false
+ },
+ {
+  "n": 7,
+  "video": "ye40",
+  "start_ms": 25550,
+  "end_ms": 29783,
+  "impact_ms": 28359,
+  "short_finish": true
+ },
+ {
+  "n": 8,
+  "video": "johnnyfo29",
+  "start_ms": 456306,
+  "end_ms": 459675,
+  "impact_ms": 458243,
+  "short_finish": true
+ },
+ {
+  "n": 9,
+  "video": "johnnyfo29",
+  "start_ms": 1580396,
+  "end_ms": 1583965,
+  "impact_ms": 1582526,
+  "short_finish": true
+ },
+ {
+  "n": 10,
+  "video": "johnnyfo29",
+  "start_ms": 464114,
+  "end_ms": 467683,
+  "impact_ms": 465972,
+  "short_finish": false
+ },
+ {
+  "n": 11,
+  "video": "ye40",
+  "start_ms": 1432916,
+  "end_ms": 1436083,
+  "impact_ms": 1434662,
+  "short_finish": true
+ },
+ {
+  "n": 12,
+  "video": "johnnydtl29",
+  "start_ms": 1434883,
+  "end_ms": 1438683,
+  "impact_ms": 1436368,
+  "short_finish": false
+ },
+ {
+  "n": 13,
+  "video": "johnnyfo29",
+  "start_ms": 214665,
+  "end_ms": 217800,
+  "impact_ms": 216375,
+  "short_finish": true
+ },
+ {
+  "n": 14,
+  "video": "johnnyfo29",
+  "start_ms": 1464914,
+  "end_ms": 1469417,
+  "impact_ms": 1466699,
+  "short_finish": false
+ },
+ {
+  "n": 15,
+  "video": "ye40",
+  "start_ms": 444316,
+  "end_ms": 447383,
+  "impact_ms": 446143,
+  "short_finish": false
+ },
+ {
+  "n": 16,
+  "video": "adam22",
+  "start_ms": 471916,
+  "end_ms": 475466,
+  "impact_ms": 474017,
+  "short_finish": true
+ },
+ {
+  "n": 17,
+  "video": "johnnyfo29",
+  "start_ms": 730547,
+  "end_ms": 734550,
+  "impact_ms": 733119,
+  "short_finish": true
+ },
+ {
+  "n": 18,
+  "video": "adam22",
+  "start_ms": 129566,
+  "end_ms": 132433,
+  "impact_ms": 130983,
+  "short_finish": true
+ },
+ {
+  "n": 19,
+  "video": "adam22",
+  "start_ms": 1130433,
+  "end_ms": 1133466,
+  "impact_ms": 1132016,
+  "short_finish": true
+ },
+ {
+  "n": 20,
+  "video": "johnnydtl29",
+  "start_ms": 1578300,
+  "end_ms": 1581900,
+  "impact_ms": 1580450,
+  "short_finish": true
+ },
+ {
+  "n": 21,
+  "video": "johnnyfo29",
+  "start_ms": 282933,
+  "end_ms": 286302,
+  "impact_ms": 284873,
+  "short_finish": true
+ },
+ {
+  "n": 22,
+  "video": "johnnyfo29",
+  "start_ms": 328378,
+  "end_ms": 331681,
+  "impact_ms": 330232,
+  "short_finish": true
+ },
+ {
+  "n": 23,
+  "video": "johnnyfo29",
+  "start_ms": 200050,
+  "end_ms": 203219,
+  "impact_ms": 201782,
+  "short_finish": true
+ },
+ {
+  "n": 24,
+  "video": "johnnydtl29",
+  "start_ms": 728150,
+  "end_ms": 731550,
+  "impact_ms": 730131,
+  "short_finish": true
+ },
+ {
+  "n": 25,
+  "video": "johnnyfo29",
+  "start_ms": 235118,
+  "end_ms": 238354,
+  "impact_ms": 236912,
+  "short_finish": true
+ },
+ {
+  "n": 26,
+  "video": "ye40",
+  "start_ms": 1542616,
+  "end_ms": 1546016,
+  "impact_ms": 1544594,
+  "short_finish": true
+ },
+ {
+  "n": 27,
+  "video": "johnnyfo29",
+  "start_ms": 1596478,
+  "end_ms": 1599747,
+  "impact_ms": 1598312,
+  "short_finish": true
+ },
+ {
+  "n": 28,
+  "video": "johnnyfo29",
+  "start_ms": 717968,
+  "end_ms": 721303,
+  "impact_ms": 720043,
+  "short_finish": false
+ },
+ {
+  "n": 29,
+  "video": "ye40",
+  "start_ms": 2336450,
+  "end_ms": 2339950,
+  "impact_ms": 2338166,
+  "short_finish": false
+ },
+ {
+  "n": 30,
+  "video": "ye40",
+  "start_ms": 1169650,
+  "end_ms": 1173450,
+  "impact_ms": 1171366,
+  "short_finish": false
+ },
+ {
+  "n": 31,
+  "video": "adam22",
+  "start_ms": 921333,
+  "end_ms": 924700,
+  "impact_ms": 923266,
+  "short_finish": true
+ },
+ {
+  "n": 32,
+  "video": "johnnydtl29",
+  "start_ms": 22316,
+  "end_ms": 26716,
+  "impact_ms": 23998,
+  "short_finish": false
+ },
+ {
+  "n": 33,
+  "video": "adam22",
+  "start_ms": 11683,
+  "end_ms": 15100,
+  "impact_ms": 13649,
+  "short_finish": true
+ },
+ {
+  "n": 34,
+  "video": "ye40",
+  "start_ms": 1514850,
+  "end_ms": 1518116,
+  "impact_ms": 1516695,
+  "short_finish": true
+ },
+ {
+  "n": 35,
+  "video": "johnnyfo29",
+  "start_ms": 373624,
+  "end_ms": 378260,
+  "impact_ms": 375526,
+  "short_finish": false
+ },
+ {
+  "n": 36,
+  "video": "johnnyfo29",
+  "start_ms": 308358,
+  "end_ms": 311827,
+  "impact_ms": 310383,
+  "short_finish": true
+ },
+ {
+  "n": 37,
+  "video": "adam22",
+  "start_ms": 293683,
+  "end_ms": 296516,
+  "impact_ms": 295097,
+  "short_finish": true
+ },
+ {
+  "n": 38,
+  "video": "johnnydtl29",
+  "start_ms": 99950,
+  "end_ms": 104183,
+  "impact_ms": 101436,
+  "short_finish": false
+ },
+ {
+  "n": 39,
+  "video": "adam22",
+  "start_ms": 47816,
+  "end_ms": 51150,
+  "impact_ms": 49699,
+  "short_finish": true
+ },
+ {
+  "n": 40,
+  "video": "adam22",
+  "start_ms": 1159500,
+  "end_ms": 1162050,
+  "impact_ms": 1160615,
+  "short_finish": true
+ },
+ {
+  "n": 41,
+  "video": "johnnyfo29",
+  "start_ms": 899549,
+  "end_ms": 902751,
+  "impact_ms": 901344,
+  "short_finish": false
+ },
+ {
+  "n": 42,
+  "video": "ye40",
+  "start_ms": 1611383,
+  "end_ms": 1614750,
+  "impact_ms": 1613322,
+  "short_finish": true
+ },
+ {
+  "n": 43,
+  "video": "adam22",
+  "start_ms": 456616,
+  "end_ms": 460183,
+  "impact_ms": 458733,
+  "short_finish": true
+ },
+ {
+  "n": 44,
+  "video": "ye40",
+  "start_ms": 822316,
+  "end_ms": 825650,
+  "impact_ms": 824231,
+  "short_finish": true
+ },
+ {
+  "n": 45,
+  "video": "ye40",
+  "start_ms": 965583,
+  "end_ms": 968716,
+  "impact_ms": 967334,
+  "short_finish": false
+ },
+ {
+  "n": 46,
+  "video": "ye40",
+  "start_ms": 1338450,
+  "end_ms": 1342316,
+  "impact_ms": 1340866,
+  "short_finish": true
+ },
+ {
+  "n": 47,
+  "video": "ye40",
+  "start_ms": 1922683,
+  "end_ms": 1925650,
+  "impact_ms": 1924307,
+  "short_finish": false
+ },
+ {
+  "n": 48,
+  "video": "johnnydtl29",
+  "start_ms": 132083,
+  "end_ms": 135183,
+  "impact_ms": 133762,
+  "short_finish": true
+ },
+ {
+  "n": 49,
+  "video": "johnnydtl29",
+  "start_ms": 341216,
+  "end_ms": 344716,
+  "impact_ms": 343278,
+  "short_finish": true
+ },
+ {
+  "n": 50,
+  "video": "ye40",
+  "start_ms": 1455016,
+  "end_ms": 1458016,
+  "impact_ms": 1456566,
+  "short_finish": true
+ },
+ {
+  "n": 51,
+  "video": "johnnydtl29",
+  "start_ms": 730750,
+  "end_ms": 733783,
+  "impact_ms": 732335,
+  "short_finish": true
+ },
+ {
+  "n": 52,
+  "video": "ye40",
+  "start_ms": 1547016,
+  "end_ms": 1550383,
+  "impact_ms": 1548945,
+  "short_finish": true
+ }
+]

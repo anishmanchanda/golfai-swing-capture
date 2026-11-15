@@ -38,6 +38,8 @@ class CaptureSession(
     private val writer = Executors.newSingleThreadExecutor()
     private val waiting = ArrayList<Pair<DetectedSwing, Boolean>>()
     private val results = ArrayList<SwingResult>()
+    // Every frame's time, so swings.json can give real frame numbers at a variable frame rate. ~1 MB for 30 min at 60 fps.
+    private val frameMs = ArrayList<Long>()
 
     private var format: MediaFormat? = null
     private var firstPtsUs: Long? = null
@@ -64,6 +66,7 @@ class CaptureSession(
         val due = synchronized(lock) {
             if (firstPtsUs == null) firstPtsUs = ptsUs
             buffer.add(EncodedSample(ptsUs, isKey, data))
+            frameMs.add((ptsUs - firstPtsUs!!) / 1000)
             newestPtsUs = maxOf(newestPtsUs, ptsUs)
             samplesSeen++
             totalBytes += data.size
@@ -181,8 +184,9 @@ class CaptureSession(
             val ms = firstPtsUs?.let { (newestPtsUs - it) / 1000 } ?: 0
             Triple(results.toList(), ms, if (ms > 0) poseRuns * 1000.0 / ms else null)
         }
+        val frames = synchronized(lock) { frameMs.toLongArray() }.apply { sort() }
         val fps = if (duration > 0) samplesSeen * 1000.0 / duration else null
-        val json = SessionResult(
+        val result = SessionResult(
             video = videoName,
             fps = fps,
             durationMs = duration,
@@ -194,11 +198,28 @@ class CaptureSession(
                 fullVideoMb = totalBytes / 1e6,
             ),
             swings = swings,
-        ).toJson()
-        val temp = File(dir, "result.json.tmp")
-        temp.writeText(json)
-        val target = File(dir, "result.json")
+        )
+        write("result.json", result.toJson())
+        write("swings.json", result.toSwingsJson { t -> nearestFrame(frames, t) })
+    }
+
+    private fun write(name: String, text: String) {
+        val temp = File(dir, "$name.tmp")
+        temp.writeText(text)
+        val target = File(dir, name)
         temp.renameTo(target)
-        outbox.enqueue(target, "${id}__result.json")
+        outbox.enqueue(target, "${id}__$name")
+    }
+
+    /** Zero-based index of the frame nearest [t] in sorted frame times, or null before any frame. */
+    private fun nearestFrame(frames: LongArray, t: Long): Long? {
+        if (frames.isEmpty()) return null
+        val i = frames.binarySearch(t).let { if (it >= 0) it else -it - 1 }
+        return when {
+            i == 0 -> 0L
+            i == frames.size -> frames.size - 1L
+            t - frames[i - 1] <= frames[i] - t -> i - 1L
+            else -> i.toLong()
+        }
     }
 }

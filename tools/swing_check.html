@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swing check</title>
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 0 auto; max-width: 760px; padding: 16px; background: #fafafa; color: #222; }
+  video { width: 100%; max-height: 62vh; background: #000; border-radius: 6px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  button { font: inherit; padding: 10px 14px; border: 1px solid #999; border-radius: 6px; background: #fff; cursor: pointer; }
+  button.on { background: #1f6f43; color: #fff; border-color: #1f6f43; }
+  .muted { color: #666; font-size: 14px; }
+</style></head><body>
+<h1>Swing check</h1>
+<p class="muted">For each clip: did the golfer swing through the impact zone? A shot hits a ball; a practice swing doesn't.
+Pick "not a swing" for waggles, bending, walking or stopping before impact. Keys 1–4 pick, ←/→ move, space replays.
+Your marks stay in this browser until you press Download.</p>
+<p><b id="pos"></b> <span class="muted" id="done"></span></p>
+<video id="v" controls autoplay muted playsinline></video>
+<div class="row" id="choices"></div>
+<div class="row"><button id="prev">← Previous</button><button id="slow">Play at ¼ speed</button><button id="next">Next →</button>
+<button id="dl">Download marks</button></div>
+<script>
+const N = __N__, CHOICES = __CHOICES__, KEY = "swing_check_marks";
+let marks = {}; try { marks = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+let i = 1;
+const v = document.getElementById("v"), box = document.getElementById("choices");
+CHOICES.forEach((c, k) => { const b = document.createElement("button"); b.textContent = `${k + 1}. ${c}`; b.onclick = () => pick(c); box.appendChild(b); });
+function save() { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} }
+function show() {
+  v.src = `clips/${String(i).padStart(2, "0")}.mp4`; v.playbackRate = 1;
+  document.getElementById("pos").textContent = `Clip ${i} of ${N}`;
+  document.getElementById("done").textContent = `${Object.keys(marks).length} marked`;
+  [...box.children].forEach((b, k) => b.classList.toggle("on", marks[i] === CHOICES[k]));
+}
+function pick(c) { marks[i] = c; save(); if (i < N) i++; show(); }
+function go(d) { i = Math.min(N, Math.max(1, i + d)); show(); }
+document.getElementById("prev").onclick = () => go(-1);
+document.getElementById("next").onclick = () => go(1);
+document.getElementById("slow").onclick = () => { v.currentTime = 0; v.playbackRate = 0.25; v.play(); };
+document.getElementById("dl").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ reviewer: "owner", marks }, null, 1)], { type: "application/json" }));
+  a.download = "swing_check_marks.json"; a.click();
+};
+document.addEventListener("keydown", e => {
+  if (e.key >= "1" && e.key <= "4") pick(CHOICES[+e.key - 1]);
+  else if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1);
+  else if (e.key === " ") { e.preventDefault(); v.currentTime = 0; v.play(); }
+});
+show();
+</script></body></html>

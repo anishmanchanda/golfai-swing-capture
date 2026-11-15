@@ -38,3 +38,6 @@ let result = SessionResult(
     swings: swings.enumerated().map { SwingResult(swingId: $0.offset + 1, swing: $0.element) }
 )
 try result.toJson().write(to: URL(fileURLWithPath: args[2]))
+let fps = result.fps
+try result.toSwingsJson { t in fps.map { Int64((Double(t) * $0 / 1000).rounded()) } }
+    .write(to: URL(fileURLWithPath: args[2]).deletingLastPathComponent().appendingPathComponent("swings.json"))

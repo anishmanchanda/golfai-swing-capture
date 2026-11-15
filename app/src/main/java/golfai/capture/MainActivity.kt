@@ -12,8 +12,13 @@ import android.graphics.Color
 import android.graphics.ImageFormat
 import android.graphics.Paint
 import android.hardware.camera2.CameraCharacteristics
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.hardware.camera2.CameraManager
 import android.media.ImageReader
+import android.media.MediaMetadataRetriever
 import android.os.BatteryManager
 import android.os.Bundle
 import android.os.Handler
@@ -38,6 +43,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.math.atan2
 import kotlin.math.max
 import kotlin.math.min
 
@@ -47,7 +53,8 @@ import kotlin.math.min
  *  - adb starts the brief's file test:
  *    adb shell am start -n golfai.capture/.MainActivity --es video <path> --es server <url> --es roi x,y,w,h
  *
- * ponytail: landscape only. Upright phones need analysis rotation and a clip orientation hint (DESIGN.md D19).
+ * Upright phones and videos (DESIGN.md D19): the screen stays locked to landscape, but files get their analysis
+ * size and rotation from the video's metadata, and the camera gets the phone's orientation from gravity at Start.
  */
 class MainActivity : Activity() {
     private lateinit var preview: TextureView
@@ -73,6 +80,15 @@ class MainActivity : Activity() {
     private var lastLogAt = -1L
     private var startBattery = 0
     private var lastMessage = ""
+    private val gravity = FloatArray(3) // latest accelerometer reading, in the phone's natural (portrait) axes
+    @Volatile private var gravitySeen = false
+    private val gravityListener = object : SensorEventListener {
+        override fun onSensorChanged(event: SensorEvent) {
+            event.values.copyInto(gravity, endIndex = 3)
+            gravitySeen = true
+        }
+        override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
+    }
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -120,6 +136,20 @@ class MainActivity : Activity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // The screen is locked to landscape, so display rotation can't see an upright phone; gravity can.
+        val sensors = getSystemService(SensorManager::class.java)
+        sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let {
+            sensors.registerListener(gravityListener, it, SensorManager.SENSOR_DELAY_UI)
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        getSystemService(SensorManager::class.java).unregisterListener(gravityListener)
+    }
+
     override fun onStop() {
         super.onStop()
         // The camera stops in the background, so the session ends rather than silently recording nothing.
@@ -141,20 +171,48 @@ class MainActivity : Activity() {
             requestPermissions(arrayOf(Manifest.permission.CAMERA), 1)
             return
         }
-        val current = begin("camera", area.roi(), cameraRotation())
+        val current = begin("camera", area.roi(), cameraRotation(), analysisWidth to analysisHeight)
         camera = CameraSource(
             this, current.first, current.second, preview.surfaceTexture,
         ) { message -> ui.post { finishSession(message) } }.also { it.start() }
     }
 
     private fun startFile(path: String, roi: Roi) {
-        val current = begin(File(path).name, roi, rotation = 0)
+        val (size, rotation) = videoShape(path)
+        val current = begin(File(path).name, roi, rotation, size)
         file = FileSource(path, current.first, current.second.surface) { error ->
             ui.post { finishSession(error?.let { "File test failed: $it" } ?: "File test finished.") }
         }.also { it.start() }
     }
 
-    private fun begin(videoName: String, roi: Roi, rotation: Int): Triple<CaptureSession, ImageReader, Handler> {
+    /**
+     * Analysis size and rotation for a video file. The decoder hands over frames as stored, so the size keeps the
+     * stored frame's shape with the long side 960 (1080x1920 gives 540x960), and the rotation tag says how far to
+     * turn them clockwise to stand upright.
+     */
+    private fun videoShape(path: String): Pair<Pair<Int, Int>, Int> {
+        val meta = MediaMetadataRetriever()
+        try {
+            meta.setDataSource(path)
+            val w = meta.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull()
+            val h = meta.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull()
+            val rotation = meta.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull()
+                ?.let { ((it % 360) + 360) % 360 }?.takeIf { it % 90 == 0 } ?: 0
+            val size = if (w == null || h == null || w <= 0 || h <= 0) analysisWidth to analysisHeight else {
+                val short = (960.0 * min(w, h) / max(w, h)).toInt() and 1.inv() // even, for YUV 4:2:0
+                if (w >= h) 960 to short else short to 960
+            }
+            android.util.Log.i("SwingCapture", "video ${w}x$h rotation=$rotation analysis=${size.first}x${size.second}")
+            return size to rotation
+        } catch (e: RuntimeException) {
+            android.util.Log.w("SwingCapture", "no video metadata, using ${analysisWidth}x$analysisHeight rotation 0: $e")
+            return (analysisWidth to analysisHeight) to 0
+        } finally {
+            meta.release()
+        }
+    }
+
+    private fun begin(videoName: String, roi: Roi, rotation: Int, defaultSize: Pair<Int, Int>): Triple<CaptureSession, ImageReader, Handler> {
         val root = getExternalFilesDir(null)!!
         val id = intent.getStringExtra("session")
             ?: "s" + SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(Date())
@@ -173,7 +231,7 @@ class MainActivity : Activity() {
         val handler = Handler(thread.looper)
         val size = intent.getStringExtra("analysis")?.split("x")?.mapNotNull { it.toIntOrNull() }
         val images = ImageReader.newInstance(
-            size?.getOrNull(0) ?: analysisWidth, size?.getOrNull(1) ?: analysisHeight, ImageFormat.YUV_420_888, 4,
+            size?.getOrNull(0) ?: defaultSize.first, size?.getOrNull(1) ?: defaultSize.second, ImageFormat.YUV_420_888, 4,
         )
         // The file test also saves its pose, so it can be compared with the laptop's on the same video.
         val poseLog = if (intent.getStringExtra("video") != null) {
@@ -203,9 +261,27 @@ class MainActivity : Activity() {
             manager.getCameraCharacteristics(it).get(CameraCharacteristics.LENS_FACING) == CameraCharacteristics.LENS_FACING_BACK
         } ?: return 0
         val sensor = manager.getCameraCharacteristics(back).get(CameraCharacteristics.SENSOR_ORIENTATION) ?: 0
-        val rotation = captureRotation(sensor, display!!.rotation * 90)
-        android.util.Log.i("SwingCapture", "sensor=$sensor display=${display!!.rotation * 90} rotation=$rotation")
+        val displayDegrees = display!!.rotation * 90
+        val device = deviceOrientation()
+        // captureRotation takes the display's rotation; a phone turned d degrees clockwise is a display at 360 - d.
+        val rotation = captureRotation(sensor, if (device == null) displayDegrees else (360 - device) % 360)
+        android.util.Log.i("SwingCapture", "sensor=$sensor display=$displayDegrees device=${device ?: "unknown"} rotation=$rotation")
         return rotation
+    }
+
+    /**
+     * How far the phone is turned clockwise from upright portrait, to the nearest 90 degrees, from gravity.
+     * Same formula as Android's OrientationEventListener. Null if there's no reading yet or the phone lies flat.
+     */
+    private fun deviceOrientation(): Int? {
+        if (!gravitySeen) return null
+        val x = -gravity[0]
+        val y = -gravity[1]
+        val z = -gravity[2]
+        if ((x * x + y * y) * 4 < z * z) return null // too flat to tell
+        val degrees = 90 - Math.round(Math.toDegrees(atan2(-y, x).toDouble())).toInt()
+        val clockwise = ((degrees % 360) + 360) % 360
+        return ((clockwise + 45) / 90 % 4) * 90
     }
 
     private fun finishSession(message: String) {
