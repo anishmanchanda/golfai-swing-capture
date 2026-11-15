@@ -73,6 +73,7 @@ class SwingDetector(private val s: Settings = Settings()) {
     private var nearTopMs = 0L
     private var peakDownSpeed = 0.0
     private var impactMs = 0L
+    private var reportedImpactMs = 0L
     private var followRisen = false
     private var followStillSince = -1L
     private var relaxedSince = -1L
@@ -220,6 +221,10 @@ class SwingDetector(private val s: Settings = Settings()) {
         } else {
             minOf(prev.tMs + (prevRise.coerceAtLeast(0.0) / peakDownSpeed * 1000).toLong(), f.tMs)
         }
+        // Wider frame gaps land later (the hands slow before impact, so the straight line between frames crosses
+        // late). Only the reported time moves; the follow-through timing below keeps impactMs, so detection is unchanged.
+        val lag = if (reachedBand) s.bandImpactLag else s.reversalImpactLag
+        reportedImpactMs = impactMs - (lag * (f.tMs - prev.tMs - s.fullRateGapMs).coerceAtLeast(0)).toLong()
         followRisen = false
         followStillSince = -1
         relaxedSince = -1
@@ -268,7 +273,7 @@ class SwingDetector(private val s: Settings = Settings()) {
         val look = classifyView(addressFrame, topFrame, s)
         val lead = when (look.handedness) { "right" -> 0; "left" -> 1; else -> null } // the lead arm is the left for a right-hander
         return DetectedSwing(
-            addressMs, topMs, impactMs, finishMs,
+            addressMs, topMs, reportedImpactMs, finishMs,
             clipStartMs = max(0, addressMs - s.prePadMs),
             clipEndMs = finishMs + s.postPadMs,
             confidence = confidence,

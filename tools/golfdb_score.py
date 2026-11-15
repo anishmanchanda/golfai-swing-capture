@@ -4,7 +4,7 @@
   python3 tools/golfdb_score.py <colab out dir> <work dir>   -> prints the tables for results/golfdb/README.md
 
 Each clip's landmarks.csv goes through the Swift replay (the app's own rule and event offsets) twice: with pose
-on every frame, and thinned to 15 pose fps (about the iPad Air 4) and to 8 (about the vivo V2040, 6.2 to 8.4). The swing scored
+on every frame, and thinned to 15 pose fps (a mid-range phone; the iPad Air 4 ran about 30 during swings) and to 8 (about the vivo V2040, 6.2 to 8.4). The swing scored
 is the detection that overlaps GolfDB's labelled window most, decided without looking at the event labels;
 a clip with no overlapping detection scores 0 of 8. Scoring copies util.correct_preds: an event is right
 if it is within max(round((impact - address) / 30), 1) frames of the label. Frames count from 1, as in
@@ -100,7 +100,7 @@ def main(out, work):
     for slow, name in ((0, "real-time"), (1, "slow motion")):
         rows = [r for r in res.values() if r["slow"] == slow]
         table([r["full"] for r in rows], f"Rule, every frame, {name}")
-        table([r["mid"] for r in rows], f"Rule, 15 pose fps (iPad), {name}")
+        table([r["mid"] for r in rows], f"Rule, 15 pose fps, {name}")
         table([r["low"] for r in rows], f"Rule, 8 pose fps, {name}")
         table([dict(found=True, **r["sn"]) for r in rows if r["sn"]], f"SwingNet, {name}")
     table([dict(found=True, **r["sn"]) for r in res.values() if r["sn"]], "SwingNet, all downloaded")

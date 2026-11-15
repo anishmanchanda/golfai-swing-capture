@@ -12,8 +12,8 @@ The shipped swing rule, scored the GolfDB way on GolfDB's test split. SwingNet, 
   - Each clip keeps 3 s before GolfDB's first frame and 2 s after its last.
   - 4.4% of the 150,572 pose rows came out blank (torso not visible).
 - **Rule:** [`tools/golfdb_score.py`](../../tools/golfdb_score.py) runs the Swift replay (`ios/.build/release/replay`), with the same rule, settings and event offsets as the apps, at three pose rates:
-  - every frame (30 fps);
-  - thinned to 15 fps (about the iPad Air 4);
+  - every frame (30 fps), which is what the iPad Air 4 delivered during swings (mean gap 33–35 ms in its `ipad_v4` pose);
+  - thinned to 15 fps, a mid-range phone;
   - thinned to 8 fps (about the vivo V2040, which ran 6.2 to 8.4).
 - **Scoring** is GolfDB's `util.correct_preds`.
   - An event is right if it is within max(round((impact − address) / 30), 1) frames of the label.
@@ -32,13 +32,15 @@ Files:
 
 ## Results
 
+The tables below are the rule **before** the impact fix in the next section. That fix changes only the 15 and 8 fps rows; `scores.json` holds the results after it.
+
 PCE and each event's hit rate in %. "Swing found" counts the clips where the rule detected a swing overlapping the labelled window.
 
 | Clips | n | Swing found | PCE | address | toe-up | mid-backswing | top | mid-downswing | impact | mid-follow-through | finish |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **Real-time** | | | | | | | | | | | |
 | Rule, every frame | 191 | 188 | **54.5%** | 19 | 21 | 56 | 63 | 85 | 86 | 81 | 25 |
-| Rule, 15 pose fps (iPad) | 191 | 187 | **51.6%** | 18 | 21 | 53 | 67 | 73 | 82 | 74 | 24 |
+| Rule, 15 pose fps | 191 | 187 | **51.6%** | 18 | 21 | 53 | 67 | 73 | 82 | 74 | 24 |
 | Rule, 8 pose fps (vivo) | 191 | 188 | **42.0%** | 25 | 30 | 51 | 63 | 46 | 54 | 43 | 24 |
 | SwingNet | 191 | 191 | **72.4%** | 20 | 87 | 86 | 76 | 98 | 97 | 95 | 18 |
 | **Slow motion** | | | | | | | | | | | |
@@ -71,17 +73,53 @@ The rule answers face-on, down the line, or nothing ("between face-on and down-t
 - **When it answers on face-on or down-the-line clips, it is right 116 times out of 118.** This is the first measurement of view on face-on footage. Before this, only down-the-line test videos had been checked.
 - It gives no answer on 22 of 80 down-the-line clips. GolfDB's "other" covers angles in between, so no single answer is right for those.
 
+## Fix: impact at low pose rates (15 Nov)
+
+Before the fix, impact came out later the wider the gap between pose frames. The rule already estimated impact between frames, so the cause was elsewhere. Measured on the owner's 67 marked swings, 8 fps against full rate on the same pose:
+
+| Part of the impact estimate | Shift at 8 fps |
+|---|---|
+| Total | +35 ms |
+| Straight-line interpolation of the band crossing | +20 ms |
+| Peak speed averaged over 125 ms, so the extrapolation runs long | +10 ms |
+| Swings switching to the reversal path | the rest |
+
+The interpolation runs late because the hands slow down before impact, so a straight line between samples crosses the band late. A parameter-free quadratic through three samples recovered only 8 ms of the shift.
+
+**The fix:** the reported impact moves earlier by lag × (frame gap − 33 ms).
+- lag is 0.33 for a band crossing and 0.57 for a reversal (`Settings.kt`, `SwingCore.swift`).
+- **Fitted without labels or GolfDB.** The target was that thinning the 11 `ipad_v4` sessions' pose to 8 fps gives the same impact as full rate, using 530 band and 143 reversal swings.
+- **Checked at a second rate.** The same values predict the 15 fps shift: 12 ms predicted, 11 ms measured over 764 swings.
+- **Detection is unchanged.** The follow-through timing keeps the uncorrected time. Old and new replays give identical swings, with the same address, top and finish, on all 11 iPad sessions and all 5 vivo runs. Mid-downswing, mid-follow-through and finish are fixed offsets from impact, so they move with it.
+
+**On the real phone (measured).** I compared the vivo's own landmarks (`results/android-curveball`) with the iPad's 30 fps pose on 365 matched swings from 5 videos:
+- before: vivo impact a median **+40 ms** later than the iPad, median gap 40 ms;
+- after: **+13 ms**, median gap 22 ms.
+
+That's agreement between two devices, not accuracy. It shows the phone's answer now depends less on its frame rate.
+
+**On GolfDB (real-time clips, scored once after the fix):**
+
+| Pose rate | PCE before → after | Impact | Mid-downswing | Mid-follow-through | Median impact error |
+|---|---|---|---|---|---|
+| Every frame | 54.5% → 54.5% | 86 → 86 | 85 → 85 | 81 → 81 | +3 → +3 ms |
+| 15 fps | 51.6% → **55.1%** | 82 → 86 | 73 → 85 | 74 → 83 | +17 → +3 ms |
+| 8 fps | 42.0% → **48.6%** | 54 → 65 | 46 → 61 | 43 → 62 | +45 → +10 ms |
+
+- Slow-motion clips got slightly worse (8 fps: 23.3% → 22.9%; impact 61 → 47%). The correction assumes real-time hand speeds, and slow motion is outside what the rule is for.
+- At 8 fps, impact still misses ±1 frame in 35% of clips. The remaining error is spread across clips more than it is a bias: median |error| is 34 ms with a +10 ms bias.
+- **A disagreement between labellers, not fixed here.** The owner's marks put impact about 33 ms later than GolfDB's (median error −33 ms on owner swings, +3 on GolfDB, at full rate, same `+33` event offset). The offset stays as fitted.
+
 ## What it means
 
 - **Impact, the swing's most important moment, is right in 86% of real-time clips** at full pose rate, within ±1 frame, versus SwingNet's 97%. Its median error is 18 ms.
-- **The phone's low pose rate costs the most.** At 8 fps, impact falls to 54% and PCE to 42%. Impact, mid-downswing and mid-follow-through come out a median ~45 to 55 ms late, because the rule takes the first pose sample after the event instead of estimating the moment between samples. At 15 fps (iPad) the loss is small: 51.6% versus 54.5%.
-  - Estimating the moment between samples would be the next fix, but it is **not done**.
+- **The phone's low pose rate costs the most.** Before the fix, at 8 fps, impact fell to 54% and PCE to 42%, with impact, mid-downswing and mid-follow-through a median ~45 to 55 ms late. After the fix: 65% and 48.6%, with impact +10 ms (previous section). Below full rate, more pose frames per second is still the biggest lever.
 - **Address, toe-up and finish are weak (19 to 25%)** even with pose on every frame. Address and toe-up come out about 100 to 135 ms late.
   - GolfDB marks address and finish as single frames inside long still periods, and SwingNet also scores only 16 to 20% on them. Address and finish are hard to place by any method, not just ours.
   - Toe-up, though, is our own weakness. SwingNet gets 87%. Our toe-up is the rule's address + 167 ms, so it inherits the late address. The club itself, which defines toe-up, isn't in our pose. All 8 events are fixed offsets from the rule's address, top and impact, fitted on the owner's swings (`shared/.../ResultFile.kt`). These results show how they carry over to other golfers.
 - **Slow motion (about 25%) is outside what the rule is for.** Its speed thresholds assume real time, and a phone filming a range records in real time.
 - **SwingNet is better on every event except finish.** It is a trained network on the GPU that sees each labelled clip with the club. Our rule sees six joints at a few frames a second on a phone CPU. The comparison shows what a heavier model would gain, not a like-for-like contest.
-- **Inferred:** the 8 fps rows are thinned from 30 fps pose, not run on the phone. The vivo's own pose timing (uneven gaps, dropped frames) could make it somewhat worse.
+- **Inferred:** the 8 fps rows are thinned from 30 fps pose, not run on the phone. The vivo's own uneven gaps leave its impact +13 ms from the iPad's after the fix, against +10 ms on thinned GolfDB pose, so the thinned rows look close to the phone's behaviour.
 
 ## Licence
 
