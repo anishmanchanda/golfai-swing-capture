@@ -32,6 +32,8 @@ The Swift copy has the same three changes (`ios/Core/SwingCore.swift`, `ios/App/
 
 `python3 tools/make_swing_check.py <replay dir>` cuts 52 clips (the 37 short-finish swings plus 15 ordinary ones, shuffled) into `data/swing_check/`. Open `index.html` in Chrome, answer shot / practice / not a swing / can't tell, press Download, then score with `--score`.
 
+**Result (15 Nov, measured):** 31 of the 37 short-finish swings are real (8 shots, 23 practice swings) and 6 are not swings, 4 of them on adam22. All 15 ordinary swings were shots. Details: `results/swing_check/README.md`.
+
 ## Not changed
 
 - No shot or practice detection: `classification` is always `"unknown"`, with a reason.
