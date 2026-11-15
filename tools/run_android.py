@@ -39,7 +39,7 @@ SESSIONS = {
     "pro27": ("SnhkvJe5RI8", None, 614197479),
     # held-out test videos, added 13 Nov: no model or setting was fitted on them
     "johnnydtl29": ("GkmKZveFD8M", None, 631934439),   # down the line, portrait, 60 fps
-    "johnnyfo29": ("U1yf9pn80Zo", None, 419000627),    # same golfer, face-on, portrait, 30 fps
+    "johnnyfo29": ("U1yf9pn80Zo", None, 419000627),    # same golfer, also down the line despite the "fo" name (checked by eye 16 Nov), portrait, 30 fps
     "ye40": ("vfRcFU3u5o0", None, 510737893),          # face-on, portrait, indoor bay
     "adam22": ("UJ1gZ2tkZhc", None, 241009786),        # backlit silhouette, 60 fps
 }
