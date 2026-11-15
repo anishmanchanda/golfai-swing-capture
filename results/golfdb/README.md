@@ -139,6 +139,10 @@ Real-time clips (191), PCE and each event's hit rate in %. The offsets rows are 
 - **Finish doesn't improve on the offsets** (25% against 31% at 8 fps). v6's finish is a median 100 ms earlier than GolfDB's label.
 - **Slow motion: v6 is worse than plain SwingNet** (rule's 8 fps clips: 48.3% against 53.6%; GolfDB's window: 58.6% against 65.8%). The timing priors are in real milliseconds, so they put address and finish in the wrong place (0–1%). A phone at the range doesn't record slow motion.
 
+**A second scoring of the test clips (15 Nov), disclosed so the "scored once" claim stays honest.** I refitted v6's address and finish timing priors on GolfDB's training labels (567 real-time and 483 slow-motion clips with split ≠ 1, labels only, no test labels used) and rescored the saved test probabilities. This is a disclosed experiment. Its numbers aren't adopted, and no other variant will be picked on these clips.
+- **Real-time: no gain.** On the rule's 8 fps clips, 73.6% → 73.2%; address 35 → 30%, finish 25 → 27%. GolfDB's typical gaps are address 433 ms before toe-up and finish 600 ms after mid-follow-through, against the owner's 490 and 480 ms.
+- **Slow motion: 48.3% → 52.6%** with slow-motion-specific priors (address 1633 ms, finish 2133 ms). This needs GolfDB's slow-motion flag, which a phone never has.
+
 **Not measured:** how long SwingNet takes on a phone, and its heat. It hasn't been converted to LiteRT or Core ML. **Licence:** SwingNet's weights, and so v6, are CC BY-NC 4.0.
 
 ## What it means
