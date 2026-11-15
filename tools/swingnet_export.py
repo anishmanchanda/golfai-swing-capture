@@ -46,4 +46,10 @@ with open(OUT / "fixture_expected.txt", "w") as f:
     f.write(f"{fps}\n" + " ".join(str(int(b)) for b in best) + "\n")
     for a, b in zip(pb, pt):
         f.write(" ".join(f"{v:.7g}" for v in list(a) + list(b)) + "\n")
+# One random image through the image layers, to check a converted copy (LiteRT, Core ML) against PyTorch.
+torch.manual_seed(0)
+image = torch.randn(1, 3, 160, 160)
+image.numpy().astype("<f4").tofile(OUT / "fixture_image.bin")
+with torch.no_grad():
+    base.cnn(image).mean(3).mean(2).numpy().astype("<f4").tofile(OUT / "fixture_features.bin")
 print(len(feats), "frames at", fps, "fps; v6 frames", best, "; bytes", (OUT / "swingnet_seq.bin").stat().st_size)

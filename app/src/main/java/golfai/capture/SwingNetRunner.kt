@@ -13,6 +13,7 @@ import org.tensorflow.lite.Interpreter
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /**
@@ -115,49 +116,53 @@ class SwingNetRunner private constructor(private val interpreter: Interpreter, p
         val quarter = rotation == 90 || rotation == 270
         val wu = if (quarter) hs else ws // the upright frame
         val hu = if (quarter) ws else hs
-        // One output pixel covers stepX by stepY upright pixels; average up to 4x4 samples of it, as area resizing does.
-        val left = (box?.get(0) ?: 0.0) * wu
-        val top = (box?.get(1) ?: 0.0) * wu
+        // Sampled exactly as tools/swingnet_propose.py does, because the fine-tune was trained on those crops: OpenCV's
+        // warpAffine, which is bilinear at the mapped point (no averaging), with SwingNet's grey outside the picture.
+        // Area averaging instead moved events by several frames (checked with the Swift twin on 12 iPad clips).
+        // With no box it is cv2.resize, which is bilinear at pixel centres.
         val stepX = (box?.get(2)?.times(wu) ?: wu.toDouble()) / SIZE
         val stepY = (box?.get(2)?.times(wu) ?: hu.toDouble()) / SIZE
-        val k = maxOf(stepX, stepY).roundToInt().coerceIn(1, 4)
+        val left = box?.let { it[0] * wu } ?: (0.5 * stepX - 0.5)
+        val top = box?.let { it[1] * wu } ?: (0.5 * stepY - 0.5)
         val plane = SIZE * SIZE
-        for (oy in 0 until SIZE) for (ox in 0 until SIZE) {
-            var sy = 0
-            var su = 0
-            var sv = 0
-            var count = 0
-            for (j in 0 until k) for (i in 0 until k) {
-                val ux = (left + (ox + (i + 0.5) / k) * stepX).toInt()
-                val uy = (top + (oy + (j + 0.5) / k) * stepY).toInt()
-                if (ux < 0 || uy < 0 || ux >= wu || uy >= hu) continue
-                val x: Int
-                val yy: Int
-                when (rotation) { // upright pixel back to the stored frame
-                    90 -> { x = uy; yy = hs - 1 - ux }
-                    180 -> { x = ws - 1 - ux; yy = hs - 1 - uy }
-                    270 -> { x = ws - 1 - uy; yy = ux }
-                    else -> { x = ux; yy = uy }
-                }
-                sy += y[yy * yP.rowStride + x * yP.pixelStride].toInt() and 0xFF
-                su += u[(yy / 2) * uP.rowStride + (x / 2) * uP.pixelStride].toInt() and 0xFF
-                sv += v[(yy / 2) * vP.rowStride + (x / 2) * vP.pixelStride].toInt() and 0xFF
-                count++
+        /** Red, green and blue of an upright pixel packed into an Int; the padding grey outside the picture. */
+        fun rgb(ux: Int, uy: Int): Int {
+            if (ux < 0 || uy < 0 || ux >= wu || uy >= hu) return GREY
+            val x: Int
+            val yy: Int
+            when (rotation) { // upright pixel back to the stored frame
+                90 -> { x = uy; yy = hs - 1 - ux }
+                180 -> { x = ws - 1 - ux; yy = hs - 1 - uy }
+                270 -> { x = ws - 1 - uy; yy = ux }
+                else -> { x = ux; yy = uy }
             }
-            val at = oy * SIZE + ox
-            if (count == 0) { // outside the picture: the grey the Mac pads with, which is 0 after normalising
-                floats.put(at, 0f); floats.put(plane + at, 0f); floats.put(2 * plane + at, 0f)
-                continue
-            }
-            val luma = sy / count
-            val cb = su / count - 128
-            val cr = sv / count - 128
+            val luma = y[yy * yP.rowStride + x * yP.pixelStride].toInt() and 0xFF
+            val cb = (u[(yy / 2) * uP.rowStride + (x / 2) * uP.pixelStride].toInt() and 0xFF) - 128
+            val cr = (v[(yy / 2) * vP.rowStride + (x / 2) * vP.pixelStride].toInt() and 0xFF) - 128
             val r = (luma + (1436 * cr shr 10)).coerceIn(0, 255) // same conversion as PoseAnalyzer.toBitmap
             val g = (luma - (352 * cb + 731 * cr shr 10)).coerceIn(0, 255)
             val b = (luma + (1815 * cb shr 10)).coerceIn(0, 255)
-            floats.put(at, (r / 255f - 0.485f) / 0.229f)
-            floats.put(plane + at, (g / 255f - 0.456f) / 0.224f)
-            floats.put(2 * plane + at, (b / 255f - 0.406f) / 0.225f)
+            return (r shl 16) or (g shl 8) or b
+        }
+        for (oy in 0 until SIZE) {
+            val sy = top + oy * stepY
+            val y0 = floor(sy).toInt()
+            val fy = sy - y0
+            for (ox in 0 until SIZE) {
+                val sx = left + ox * stepX
+                val x0 = floor(sx).toInt()
+                val fx = sx - x0
+                val a = rgb(x0, y0)
+                val b = rgb(x0 + 1, y0)
+                val c = rgb(x0, y0 + 1)
+                val d = rgb(x0 + 1, y0 + 1)
+                for (ch in 0 until 3) {
+                    val shift = 16 - 8 * ch
+                    val value = ((a shr shift and 0xFF) * (1 - fx) + (b shr shift and 0xFF) * fx) * (1 - fy) +
+                        ((c shr shift and 0xFF) * (1 - fx) + (d shr shift and 0xFF) * fx) * fy
+                    floats.put(ch * plane + oy * SIZE + ox, (value.roundToInt() / 255f - MEAN[ch]) / STD[ch])
+                }
+            }
         }
     }
 
@@ -170,6 +175,9 @@ class SwingNetRunner private constructor(private val interpreter: Interpreter, p
 
     companion object {
         private const val SIZE = 160
+        private const val GREY = (124 shl 16) or (116 shl 8) or 104 // SwingNet's mean colour, which is 0 after normalising
+        private val MEAN = floatArrayOf(0.485f, 0.456f, 0.406f)
+        private val STD = floatArrayOf(0.229f, 0.224f, 0.225f)
         private const val CNN = "swingnet_cnn.tflite"
         private const val SEQ = "swingnet_seq.bin"
 

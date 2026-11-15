@@ -9,5 +9,6 @@ let package = Package(
         .target(name: "SwingCore", path: "Core"),
         .executableTarget(name: "replay", dependencies: ["SwingCore"], path: "Replay"),
         .executableTarget(name: "visionpose", dependencies: ["SwingCore"], path: "VisionPoseTool"),
+        .executableTarget(name: "swingnetcheck", dependencies: ["SwingCore"], path: "SwingNetCheck"),
     ]
 )

@@ -413,6 +413,7 @@ public struct SwingResult {
     public var swingId: Int
     public var swing: DetectedSwing
     public var clip: String?
+    public var net: NetEvents? // experimental: SwingNet on the saved clip
     public init(swingId: Int, swing: DetectedSwing, clip: String? = nil) {
         self.swingId = swingId; self.swing = swing; self.clip = clip
     }
@@ -510,6 +511,15 @@ public struct SessionResult {
                 events[e.name] = ev
             }
             o["events"] = events
+            if let n = r.net {
+                var x: [String: Any] = [
+                    "note": "experimental: SwingNet v6 on the saved clip, on the device (CC BY-NC 4.0); the events above are still the rule's",
+                    "events_ms": NSNull(), "error": value(n.error),
+                    "frames": n.frames, "decode_ms": n.decodeMs, "cnn_ms": n.cnnMs, "seq_ms": n.seqMs,
+                ]
+                if let t = n.eventsMs { x["events_ms"] = Dictionary(uniqueKeysWithValues: zip(eventRules.map(\.name), t)) }
+                o["x_swingnet"] = x
+            }
             return o
         }
         return try JSONSerialization.data(withJSONObject: out, options: [.sortedKeys])

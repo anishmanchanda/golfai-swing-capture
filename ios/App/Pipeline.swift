@@ -31,6 +31,10 @@ final class Pipeline {
 
     private let poseQueue = DispatchQueue(label: "pose", qos: .userInitiated)
     private let writer = DispatchQueue(label: "clip-writer")
+    // Experimental SwingNet step: nil unless the app was built with ios/Models. Its own queue, so a slow clip never holds up saving the next.
+    private let net = SwingNetRunner(modelsDir: Bundle.main.bundleURL.appendingPathComponent("Models"))
+    private let netQueue = DispatchQueue(label: "swingnet", qos: .utility)
+    private var poses: [(t: Int64, x: Double, y: Double, torso: Double)] = [] // recent hips and torso, in units of the frame's width
     private let pose: VisionPose
     private let gate = MotionGate()
     private let scheduler: PoseScheduler
@@ -157,6 +161,13 @@ final class Pipeline {
         poseRuns += 1
         lock.unlock()
         guard let frame else { return }
+        if net != nil {
+            let w = Double(CVPixelBufferGetWidth(pixels))
+            lock.lock()
+            poses.append((t, frame.hips.x / w, frame.hips.y / w, frame.torso / w))
+            if let first = poses.first, first.t < t - 60_000 { poses.removeAll { $0.t < t - 30_000 } }
+            lock.unlock()
+        }
         if let log = poseLog {
             // The old FileHandle.write raises an exception that ends the app (iPad, pro27, 10:40). The log is for checking only: lose it, keep filming.
             do { try log.write(contentsOf: Data((frame.csvRow + "\n").utf8)) } catch {
@@ -230,8 +241,24 @@ final class Pipeline {
         lock.lock()
         swingCount += 1
         results.append(SwingResult(swingId: swingCount, swing: actual, clip: "clips/\(name)"))
+        let swingId = swingCount
+        // The square tools/swingnet_propose.py cuts: 5.5 torsos wide around the median hips during the clip.
+        let window = poses.filter { $0.t >= actual.clipStartMs && $0.t <= actual.clipEndMs && $0.torso > 0 }
         lock.unlock()
         writeResult()
+        guard let net else { return }
+        func median(_ v: [Double]) -> Double { let s = v.sorted(); return (s[(s.count - 1) / 2] + s[s.count / 2]) / 2 }
+        let side = window.isEmpty ? 0 : 5.5 * median(window.map(\.torso))
+        let box = window.isEmpty ? nil : [median(window.map(\.x)) - side / 2, median(window.map(\.y)) - 0.6 * side, side]
+        let times = entries.map { ($0.ptsUs - base) / 1000 }
+        netQueue.async { [self] in
+            let found = net.run(clip: file, timesMs: times, box: box)
+            NSLog("SwingCapture: SwingNet \(name): \(found.frames) frames, decode \(found.decodeMs) ms, cnn \(found.cnnMs) ms, seq \(found.seqMs) ms \(found.error ?? "")")
+            lock.lock()
+            if let i = results.firstIndex(where: { $0.swingId == swingId }) { results[i].net = found }
+            lock.unlock()
+            writer.async { self.writeResult() }
+        }
     }
 
     private func writeMp4(_ file: URL, _ entries: [RollingBuffer<CMSampleBuffer>.Entry]) -> Bool {
@@ -338,6 +365,7 @@ final class Pipeline {
             lock.unlock()
             writer.async { [self] in
                 remaining.forEach { writeClip($0.swing, test: $0.test) }
+                netQueue.sync {} // every clip has been handed over by now; wait for SwingNet's backlog
                 logTelemetry()
                 writeResult()
                 if let encoder { VTCompressionSessionInvalidate(encoder) }
