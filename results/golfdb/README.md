@@ -110,6 +110,37 @@ That's agreement between two devices, not accuracy. It shows the phone's answer 
 - At 8 fps, impact still misses ±1 frame in 35% of clips. The remaining error is spread across clips more than it is a bias: median |error| is 34 ms with a +10 ms bias.
 - **A disagreement between labellers, not fixed here.** The owner's marks put impact about 33 ms later than GolfDB's (median error −33 ms on owner swings, +3 on GolfDB, at full rate, same `+33` event offset). The offset stays as fitted.
 
+## The v6 SwingNet pipeline on the same clips (15 Nov)
+
+The multistep pipeline from branch `events-v6`: the rule cuts the clip, SwingNet scores every video frame of it, and each event takes its most likely frame. **It runs on the Mac and Colab only, not on the phone.** [`tools/golfdb_v6.py`](../../tools/golfdb_v6.py); per-clip results in `scores_v6.json`. **Measured**, scored once, nothing refitted on GolfDB.
+
+- **v6** is SwingNet plus our fine-tuned sequence layers for address, toe-up and mid-backswing, events forced into order, and a timing prior on address and finish (`tools/swingnet_propose.py --v6`, unchanged).
+- The fine-tune and the priors were trained on our 7 range videos and the owner's marks only. Neither saw a GolfDB test clip. SwingNet's own weights were trained on GolfDB's split 1 training videos.
+- **The clip is the rule's**, cropped around the golfer from pose, as the phone would cut it. The clip keeps every video frame even when pose ran at 8 fps. A clip the rule didn't find scores 0 of 8.
+- **Alignment check:** plain SwingNet on GolfDB's own window and crop gives 72.4%, the same as the first run.
+
+Real-time clips (191), PCE and each event's hit rate in %. The offsets rows are after the impact fix.
+
+| Clip from | Events from | PCE | address | toe-up | mid-backswing | top | mid-downswing | impact | mid-follow-through | finish |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Rule, 8 fps pose | **Shipped offsets** | **48.6%** | 25 | 30 | 51 | 63 | 61 | 65 | 62 | 31 |
+| Rule, every frame | Shipped offsets | 54.5% | 19 | 21 | 56 | 63 | 85 | 86 | 81 | 25 |
+| Rule, 8 fps pose | SwingNet | 70.4% | 21 | 83 | 86 | 76 | 96 | 96 | 94 | 12 |
+| Rule, 8 fps pose | **v6** | **73.6%** | 35 | 83 | 84 | 76 | 96 | 96 | 94 | 25 |
+| Rule, every frame | SwingNet | 70.4% | 23 | 81 | 81 | 80 | 95 | 95 | 92 | 15 |
+| Rule, every frame | v6 | 73.2% | 32 | 80 | 83 | 80 | 96 | 95 | 93 | 25 |
+| GolfDB's window | SwingNet | 72.4% | 20 | 87 | 86 | 76 | 98 | 97 | 95 | 18 |
+| GolfDB's window | v6 | 75.0% | 35 | 86 | 86 | 77 | 98 | 98 | 96 | 24 |
+
+- **On the phone's own clips at 8 fps pose, v6 scores 73.6% against 48.6% for the shipped offsets.** Impact goes from 65% to 96% and toe-up from 30% to 83%.
+- **The phone's low pose rate stops mattering for event times.** v6 scores 73.6% on 8 fps clips and 73.2% on full-rate clips, because SwingNet reads the video frames, not the pose.
+- **v6 beats plain SwingNet by about 3 points**, all of it on address (21 → 35%) and finish (12 → 25%). Its median address error is 0 ms against SwingNet's +67 ms.
+- **The owner's marking style carried over.** The fine-tune was trained on the owner's marks, yet toe-up, mid-backswing and impact didn't lose accuracy on GolfDB's labels.
+- **Finish doesn't improve on the offsets** (25% against 31% at 8 fps). v6's finish is a median 100 ms earlier than GolfDB's label.
+- **Slow motion: v6 is worse than plain SwingNet** (rule's 8 fps clips: 48.3% against 53.6%; GolfDB's window: 58.6% against 65.8%). The timing priors are in real milliseconds, so they put address and finish in the wrong place (0–1%). A phone at the range doesn't record slow motion.
+
+**Not measured:** how long SwingNet takes on a phone, and its heat. It hasn't been converted to LiteRT or Core ML. **Licence:** SwingNet's weights, and so v6, are CC BY-NC 4.0.
+
 ## What it means
 
 - **Impact, the swing's most important moment, is right in 86% of real-time clips** at full pose rate, within ±1 frame, versus SwingNet's 97%. Its median error is 18 ms.
