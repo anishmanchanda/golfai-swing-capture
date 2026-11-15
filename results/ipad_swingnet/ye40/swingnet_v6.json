@@ -1,0 +1,4399 @@
+{
+ "source": "SwingNet + fine-tuned LSTM (hybrid) with a timing prior on address and finish, CC BY-NC 4.0; proposals, not ground truth",
+ "swings": [
+  {
+   "swing_id": 1,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 26633,
+    "toe_up": 27100,
+    "mid_backswing": 27100,
+    "top": 27133,
+    "mid_downswing": 27133,
+    "impact": 27133,
+    "mid_follow_through": 28167,
+    "finish": 28633
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.01,
+    "mid_backswing": 0.001,
+    "top": 0.0,
+    "mid_downswing": 0.001,
+    "impact": 0.14,
+    "mid_follow_through": 0.047,
+    "finish": 0.0
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 2,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 43567,
+    "toe_up": 44033,
+    "mid_backswing": 44433,
+    "top": 44900,
+    "mid_downswing": 45033,
+    "impact": 45333,
+    "mid_follow_through": 45433,
+    "finish": 45967
+   },
+   "confidence": {
+    "address": 0.021,
+    "toe_up": 0.179,
+    "mid_backswing": 0.056,
+    "top": 0.301,
+    "mid_downswing": 0.387,
+    "impact": 0.692,
+    "mid_follow_through": 0.709,
+    "finish": 0.016
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 3,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 58367,
+    "toe_up": 58900,
+    "mid_backswing": 59067,
+    "top": 59367,
+    "mid_downswing": 59467,
+    "impact": 59833,
+    "mid_follow_through": 59967,
+    "finish": 60467
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.342,
+    "mid_backswing": 0.372,
+    "top": 0.1,
+    "mid_downswing": 0.825,
+    "impact": 0.913,
+    "mid_follow_through": 0.79,
+    "finish": 0.013
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 4,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 70233,
+    "toe_up": 70700,
+    "mid_backswing": 71167,
+    "top": 71433,
+    "mid_downswing": 71700,
+    "impact": 72000,
+    "mid_follow_through": 72167,
+    "finish": 72667
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.116,
+    "mid_backswing": 0.177,
+    "top": 0.282,
+    "mid_downswing": 0.906,
+    "impact": 0.913,
+    "mid_follow_through": 0.555,
+    "finish": 0.043
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 5,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 80933,
+    "toe_up": 81400,
+    "mid_backswing": 82167,
+    "top": 82167,
+    "mid_downswing": 82467,
+    "impact": 82800,
+    "mid_follow_through": 82900,
+    "finish": 83400
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.107,
+    "mid_backswing": 0.129,
+    "top": 0.155,
+    "mid_downswing": 0.954,
+    "impact": 0.579,
+    "mid_follow_through": 0.85,
+    "finish": 0.059
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 6,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 92933,
+    "toe_up": 93433,
+    "mid_backswing": 94167,
+    "top": 94300,
+    "mid_downswing": 94633,
+    "impact": 94933,
+    "mid_follow_through": 95100,
+    "finish": 95567
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.25,
+    "mid_backswing": 0.291,
+    "top": 0.152,
+    "mid_downswing": 0.737,
+    "impact": 0.894,
+    "mid_follow_through": 0.685,
+    "finish": 0.004
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 7,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 106800,
+    "toe_up": 107300,
+    "mid_backswing": 107867,
+    "top": 108100,
+    "mid_downswing": 108367,
+    "impact": 108633,
+    "mid_follow_through": 108833,
+    "finish": 109333
+   },
+   "confidence": {
+    "address": 0.01,
+    "toe_up": 0.236,
+    "mid_backswing": 0.265,
+    "top": 0.051,
+    "mid_downswing": 0.807,
+    "impact": 0.86,
+    "mid_follow_through": 0.659,
+    "finish": 0.01
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 8,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 116433,
+    "toe_up": 116933,
+    "mid_backswing": 117400,
+    "top": 117900,
+    "mid_downswing": 118067,
+    "impact": 118367,
+    "mid_follow_through": 118500,
+    "finish": 118967
+   },
+   "confidence": {
+    "address": 0.014,
+    "toe_up": 0.213,
+    "mid_backswing": 0.199,
+    "top": 0.465,
+    "mid_downswing": 0.808,
+    "impact": 0.54,
+    "mid_follow_through": 0.892,
+    "finish": 0.038
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 9,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 128600,
+    "toe_up": 129100,
+    "mid_backswing": 129667,
+    "top": 130033,
+    "mid_downswing": 130200,
+    "impact": 130467,
+    "mid_follow_through": 130633,
+    "finish": 131133
+   },
+   "confidence": {
+    "address": 0.008,
+    "toe_up": 0.072,
+    "mid_backswing": 0.104,
+    "top": 0.185,
+    "mid_downswing": 0.819,
+    "impact": 0.888,
+    "mid_follow_through": 0.547,
+    "finish": 0.016
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 10,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 142733,
+    "toe_up": 143233,
+    "mid_backswing": 143633,
+    "top": 143800,
+    "mid_downswing": 144133,
+    "impact": 144367,
+    "mid_follow_through": 144533,
+    "finish": 145067
+   },
+   "confidence": {
+    "address": 0.013,
+    "toe_up": 0.096,
+    "mid_backswing": 0.191,
+    "top": 0.028,
+    "mid_downswing": 0.818,
+    "impact": 0.836,
+    "mid_follow_through": 0.891,
+    "finish": 0.02
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 11,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 152167,
+    "toe_up": 152667,
+    "mid_backswing": 153300,
+    "top": 153500,
+    "mid_downswing": 153833,
+    "impact": 154033,
+    "mid_follow_through": 154233,
+    "finish": 154700
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.169,
+    "mid_backswing": 0.376,
+    "top": 0.229,
+    "mid_downswing": 0.793,
+    "impact": 0.794,
+    "mid_follow_through": 0.912,
+    "finish": 0.019
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 12,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 162367,
+    "toe_up": 162867,
+    "mid_backswing": 163500,
+    "top": 163633,
+    "mid_downswing": 163867,
+    "impact": 164100,
+    "mid_follow_through": 164300,
+    "finish": 164800
+   },
+   "confidence": {
+    "address": 0.009,
+    "toe_up": 0.161,
+    "mid_backswing": 0.16,
+    "top": 0.23,
+    "mid_downswing": 0.821,
+    "impact": 0.82,
+    "mid_follow_through": 0.465,
+    "finish": 0.003
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 13,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 187300,
+    "toe_up": 187833,
+    "mid_backswing": 188100,
+    "top": 188267,
+    "mid_downswing": 188267,
+    "impact": 188567,
+    "mid_follow_through": 188700,
+    "finish": 189233
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.125,
+    "mid_backswing": 0.139,
+    "top": 0.011,
+    "mid_downswing": 0.526,
+    "impact": 0.851,
+    "mid_follow_through": 0.588,
+    "finish": 0.007
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 14,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 200133,
+    "toe_up": 200667,
+    "mid_backswing": 200800,
+    "top": 201100,
+    "mid_downswing": 201200,
+    "impact": 201467,
+    "mid_follow_through": 201700,
+    "finish": 202167
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.391,
+    "mid_backswing": 0.655,
+    "top": 0.042,
+    "mid_downswing": 0.279,
+    "impact": 0.556,
+    "mid_follow_through": 0.703,
+    "finish": 0.014
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 15,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 209133,
+    "toe_up": 209567,
+    "mid_backswing": 209733,
+    "top": 209967,
+    "mid_downswing": 210167,
+    "impact": 210433,
+    "mid_follow_through": 210633,
+    "finish": 211167
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.235,
+    "mid_backswing": 0.054,
+    "top": 0.142,
+    "mid_downswing": 0.532,
+    "impact": 0.651,
+    "mid_follow_through": 0.35,
+    "finish": 0.136
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 16,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 219367,
+    "toe_up": 219833,
+    "mid_backswing": 220033,
+    "top": 220400,
+    "mid_downswing": 220567,
+    "impact": 220800,
+    "mid_follow_through": 220967,
+    "finish": 221500
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.296,
+    "mid_backswing": 0.319,
+    "top": 0.12,
+    "mid_downswing": 0.218,
+    "impact": 0.373,
+    "mid_follow_through": 0.528,
+    "finish": 0.004
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 17,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 233367,
+    "toe_up": 233833,
+    "mid_backswing": 234133,
+    "top": 234333,
+    "mid_downswing": 234500,
+    "impact": 234733,
+    "mid_follow_through": 234933,
+    "finish": 235467
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.21,
+    "mid_backswing": 0.514,
+    "top": 0.234,
+    "mid_downswing": 0.844,
+    "impact": 0.503,
+    "mid_follow_through": 0.637,
+    "finish": 0.032
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 18,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 246667,
+    "toe_up": 247167,
+    "mid_backswing": 247333,
+    "top": 247600,
+    "mid_downswing": 247733,
+    "impact": 248000,
+    "mid_follow_through": 248200,
+    "finish": 248700
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.408,
+    "mid_backswing": 0.428,
+    "top": 0.001,
+    "mid_downswing": 0.055,
+    "impact": 0.193,
+    "mid_follow_through": 0.339,
+    "finish": 0.014
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 19,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 256533,
+    "toe_up": 257000,
+    "mid_backswing": 257100,
+    "top": 257600,
+    "mid_downswing": 257733,
+    "impact": 257933,
+    "mid_follow_through": 258133,
+    "finish": 258600
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.266,
+    "mid_backswing": 0.359,
+    "top": 0.265,
+    "mid_downswing": 0.583,
+    "impact": 0.878,
+    "mid_follow_through": 0.774,
+    "finish": 0.016
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 20,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 266967,
+    "toe_up": 267400,
+    "mid_backswing": 268100,
+    "top": 268100,
+    "mid_downswing": 268133,
+    "impact": 268300,
+    "mid_follow_through": 268433,
+    "finish": 268900
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.111,
+    "mid_backswing": 0.05,
+    "top": 0.009,
+    "mid_downswing": 0.288,
+    "impact": 0.444,
+    "mid_follow_through": 0.762,
+    "finish": 0.009
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 21,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 276167,
+    "toe_up": 276667,
+    "mid_backswing": 277100,
+    "top": 277200,
+    "mid_downswing": 277300,
+    "impact": 277633,
+    "mid_follow_through": 277700,
+    "finish": 278200
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.095,
+    "mid_backswing": 0.009,
+    "top": 0.05,
+    "mid_downswing": 0.718,
+    "impact": 0.449,
+    "mid_follow_through": 0.614,
+    "finish": 0.006
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 22,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 285600,
+    "toe_up": 286100,
+    "mid_backswing": 286533,
+    "top": 286867,
+    "mid_downswing": 287000,
+    "impact": 287267,
+    "mid_follow_through": 287367,
+    "finish": 287900
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.146,
+    "mid_backswing": 0.02,
+    "top": 0.352,
+    "mid_downswing": 0.553,
+    "impact": 0.326,
+    "mid_follow_through": 0.713,
+    "finish": 0.014
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 23,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 320833,
+    "toe_up": 321333,
+    "mid_backswing": 321733,
+    "top": 322133,
+    "mid_downswing": 322233,
+    "impact": 322467,
+    "mid_follow_through": 322600,
+    "finish": 323100
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.165,
+    "mid_backswing": 0.309,
+    "top": 0.06,
+    "mid_downswing": 0.776,
+    "impact": 0.756,
+    "mid_follow_through": 0.759,
+    "finish": 0.008
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 24,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 331467,
+    "toe_up": 331967,
+    "mid_backswing": 332467,
+    "top": 332867,
+    "mid_downswing": 333000,
+    "impact": 333233,
+    "mid_follow_through": 333300,
+    "finish": 333767
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.369,
+    "mid_backswing": 0.085,
+    "top": 0.601,
+    "mid_downswing": 0.782,
+    "impact": 0.822,
+    "mid_follow_through": 0.801,
+    "finish": 0.005
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 25,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 347200,
+    "toe_up": 347700,
+    "mid_backswing": 348233,
+    "top": 348433,
+    "mid_downswing": 348533,
+    "impact": 348867,
+    "mid_follow_through": 349000,
+    "finish": 349500
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.251,
+    "mid_backswing": 0.441,
+    "top": 0.041,
+    "mid_downswing": 0.822,
+    "impact": 0.968,
+    "mid_follow_through": 0.897,
+    "finish": 0.069
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 26,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 368533,
+    "toe_up": 369067,
+    "mid_backswing": 369467,
+    "top": 369833,
+    "mid_downswing": 369967,
+    "impact": 370100,
+    "mid_follow_through": 370333,
+    "finish": 370833
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.177,
+    "mid_backswing": 0.262,
+    "top": 0.334,
+    "mid_downswing": 0.858,
+    "impact": 0.679,
+    "mid_follow_through": 0.612,
+    "finish": 0.003
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 27,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 388300,
+    "toe_up": 388800,
+    "mid_backswing": 388933,
+    "top": 389267,
+    "mid_downswing": 389400,
+    "impact": 389633,
+    "mid_follow_through": 389733,
+    "finish": 390267
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.425,
+    "mid_backswing": 0.203,
+    "top": 0.34,
+    "mid_downswing": 0.914,
+    "impact": 0.864,
+    "mid_follow_through": 0.848,
+    "finish": 0.028
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 28,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 402533,
+    "toe_up": 403067,
+    "mid_backswing": 403467,
+    "top": 403833,
+    "mid_downswing": 403933,
+    "impact": 404167,
+    "mid_follow_through": 404300,
+    "finish": 404800
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.273,
+    "mid_backswing": 0.029,
+    "top": 0.451,
+    "mid_downswing": 0.958,
+    "impact": 0.605,
+    "mid_follow_through": 0.786,
+    "finish": 0.015
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 29,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 415500,
+    "toe_up": 416000,
+    "mid_backswing": 416267,
+    "top": 416600,
+    "mid_downswing": 416733,
+    "impact": 417033,
+    "mid_follow_through": 417133,
+    "finish": 417633
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.121,
+    "mid_backswing": 0.525,
+    "top": 0.154,
+    "mid_downswing": 0.643,
+    "impact": 0.764,
+    "mid_follow_through": 0.934,
+    "finish": 0.011
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 30,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 427600,
+    "toe_up": 428100,
+    "mid_backswing": 428300,
+    "top": 428600,
+    "mid_downswing": 428733,
+    "impact": 429000,
+    "mid_follow_through": 429200,
+    "finish": 429733
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.138,
+    "mid_backswing": 0.103,
+    "top": 0.112,
+    "mid_downswing": 0.428,
+    "impact": 0.518,
+    "mid_follow_through": 0.53,
+    "finish": 0.033
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 31,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 444500,
+    "toe_up": 445000,
+    "mid_backswing": 445500,
+    "top": 445800,
+    "mid_downswing": 446000,
+    "impact": 446233,
+    "mid_follow_through": 446300,
+    "finish": 446767
+   },
+   "confidence": {
+    "address": 0.008,
+    "toe_up": 0.244,
+    "mid_backswing": 0.1,
+    "top": 0.182,
+    "mid_downswing": 0.849,
+    "impact": 0.902,
+    "mid_follow_through": 0.928,
+    "finish": 0.001
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 32,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 458033,
+    "toe_up": 458600,
+    "mid_backswing": 458733,
+    "top": 459200,
+    "mid_downswing": 459200,
+    "impact": 459500,
+    "mid_follow_through": 459667,
+    "finish": 460167
+   },
+   "confidence": {
+    "address": 0.004,
+    "toe_up": 0.181,
+    "mid_backswing": 0.128,
+    "top": 0.049,
+    "mid_downswing": 0.335,
+    "impact": 0.505,
+    "mid_follow_through": 0.828,
+    "finish": 0.003
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 33,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 494433,
+    "toe_up": 494900,
+    "mid_backswing": 495233,
+    "top": 495500,
+    "mid_downswing": 495800,
+    "impact": 496100,
+    "mid_follow_through": 496233,
+    "finish": 496700
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.356,
+    "mid_backswing": 0.151,
+    "top": 0.127,
+    "mid_downswing": 0.81,
+    "impact": 0.577,
+    "mid_follow_through": 0.836,
+    "finish": 0.005
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 34,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 507267,
+    "toe_up": 507733,
+    "mid_backswing": 508000,
+    "top": 508300,
+    "mid_downswing": 508467,
+    "impact": 508733,
+    "mid_follow_through": 508900,
+    "finish": 509367
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.243,
+    "mid_backswing": 0.181,
+    "top": 0.129,
+    "mid_downswing": 0.512,
+    "impact": 0.642,
+    "mid_follow_through": 0.71,
+    "finish": 0.004
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 35,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 525367,
+    "toe_up": 525900,
+    "mid_backswing": 526367,
+    "top": 526533,
+    "mid_downswing": 526933,
+    "impact": 527100,
+    "mid_follow_through": 527300,
+    "finish": 527800
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.338,
+    "mid_backswing": 0.371,
+    "top": 0.255,
+    "mid_downswing": 0.941,
+    "impact": 0.771,
+    "mid_follow_through": 0.841,
+    "finish": 0.017
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 36,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 537500,
+    "toe_up": 538000,
+    "mid_backswing": 538667,
+    "top": 538967,
+    "mid_downswing": 539133,
+    "impact": 539267,
+    "mid_follow_through": 539533,
+    "finish": 540033
+   },
+   "confidence": {
+    "address": 0.009,
+    "toe_up": 0.137,
+    "mid_backswing": 0.4,
+    "top": 0.055,
+    "mid_downswing": 0.429,
+    "impact": 0.465,
+    "mid_follow_through": 0.462,
+    "finish": 0.007
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 37,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 551433,
+    "toe_up": 551933,
+    "mid_backswing": 552433,
+    "top": 552733,
+    "mid_downswing": 552833,
+    "impact": 553133,
+    "mid_follow_through": 553267,
+    "finish": 553767
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.495,
+    "mid_backswing": 0.035,
+    "top": 0.027,
+    "mid_downswing": 0.474,
+    "impact": 0.31,
+    "mid_follow_through": 0.509,
+    "finish": 0.006
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 38,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 565667,
+    "toe_up": 566133,
+    "mid_backswing": 567100,
+    "top": 567100,
+    "mid_downswing": 567167,
+    "impact": 567533,
+    "mid_follow_through": 567667,
+    "finish": 568133
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.133,
+    "mid_backswing": 0.006,
+    "top": 0.01,
+    "mid_downswing": 0.402,
+    "impact": 0.308,
+    "mid_follow_through": 0.332,
+    "finish": 0.001
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 39,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 575867,
+    "toe_up": 576367,
+    "mid_backswing": 576667,
+    "top": 577133,
+    "mid_downswing": 577267,
+    "impact": 577500,
+    "mid_follow_through": 577667,
+    "finish": 578167
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.394,
+    "mid_backswing": 0.078,
+    "top": 0.265,
+    "mid_downswing": 0.702,
+    "impact": 0.972,
+    "mid_follow_through": 0.805,
+    "finish": 0.017
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 40,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 588433,
+    "toe_up": 588933,
+    "mid_backswing": 589433,
+    "top": 589767,
+    "mid_downswing": 589967,
+    "impact": 590167,
+    "mid_follow_through": 590333,
+    "finish": 590767
+   },
+   "confidence": {
+    "address": 0.007,
+    "toe_up": 0.468,
+    "mid_backswing": 0.016,
+    "top": 0.149,
+    "mid_downswing": 0.394,
+    "impact": 0.76,
+    "mid_follow_through": 0.903,
+    "finish": 0.032
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 41,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 603600,
+    "toe_up": 604133,
+    "mid_backswing": 604167,
+    "top": 604800,
+    "mid_downswing": 604900,
+    "impact": 605167,
+    "mid_follow_through": 605300,
+    "finish": 605767
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.016,
+    "mid_backswing": 0.3,
+    "top": 0.438,
+    "mid_downswing": 0.668,
+    "impact": 0.926,
+    "mid_follow_through": 0.89,
+    "finish": 0.029
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 42,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 649767,
+    "toe_up": 650267,
+    "mid_backswing": 650700,
+    "top": 651000,
+    "mid_downswing": 651267,
+    "impact": 651567,
+    "mid_follow_through": 651633,
+    "finish": 652100
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.444,
+    "mid_backswing": 0.07,
+    "top": 0.049,
+    "mid_downswing": 0.727,
+    "impact": 0.834,
+    "mid_follow_through": 0.887,
+    "finish": 0.006
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 43,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 661133,
+    "toe_up": 661667,
+    "mid_backswing": 661800,
+    "top": 662133,
+    "mid_downswing": 662300,
+    "impact": 662533,
+    "mid_follow_through": 662667,
+    "finish": 663167
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.377,
+    "mid_backswing": 0.545,
+    "top": 0.046,
+    "mid_downswing": 0.705,
+    "impact": 0.946,
+    "mid_follow_through": 0.77,
+    "finish": 0.007
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 44,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 677067,
+    "toe_up": 677533,
+    "mid_backswing": 677667,
+    "top": 678133,
+    "mid_downswing": 678233,
+    "impact": 678433,
+    "mid_follow_through": 678600,
+    "finish": 679100
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.09,
+    "mid_backswing": 0.006,
+    "top": 0.042,
+    "mid_downswing": 0.799,
+    "impact": 0.864,
+    "mid_follow_through": 0.788,
+    "finish": 0.013
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 45,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 692133,
+    "toe_up": 692667,
+    "mid_backswing": 692967,
+    "top": 693267,
+    "mid_downswing": 693367,
+    "impact": 693633,
+    "mid_follow_through": 693767,
+    "finish": 694267
+   },
+   "confidence": {
+    "address": 0.007,
+    "toe_up": 0.135,
+    "mid_backswing": 0.879,
+    "top": 0.014,
+    "mid_downswing": 0.883,
+    "impact": 0.756,
+    "mid_follow_through": 0.909,
+    "finish": 0.005
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 46,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 709267,
+    "toe_up": 709833,
+    "mid_backswing": 709933,
+    "top": 710200,
+    "mid_downswing": 710300,
+    "impact": 710567,
+    "mid_follow_through": 710733,
+    "finish": 711233
+   },
+   "confidence": {
+    "address": 0.015,
+    "toe_up": 0.269,
+    "mid_backswing": 0.169,
+    "top": 0.274,
+    "mid_downswing": 0.393,
+    "impact": 0.392,
+    "mid_follow_through": 0.847,
+    "finish": 0.027
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 47,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 726900,
+    "toe_up": 727433,
+    "mid_backswing": 727733,
+    "top": 728000,
+    "mid_downswing": 728133,
+    "impact": 728233,
+    "mid_follow_through": 728500,
+    "finish": 729000
+   },
+   "confidence": {
+    "address": 0.014,
+    "toe_up": 0.296,
+    "mid_backswing": 0.372,
+    "top": 0.007,
+    "mid_downswing": 0.808,
+    "impact": 0.565,
+    "mid_follow_through": 0.411,
+    "finish": 0.043
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 48,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 742300,
+    "toe_up": 742833,
+    "mid_backswing": 743100,
+    "top": 743367,
+    "mid_downswing": 743467,
+    "impact": 743733,
+    "mid_follow_through": 743867,
+    "finish": 744367
+   },
+   "confidence": {
+    "address": 0.037,
+    "toe_up": 0.125,
+    "mid_backswing": 0.288,
+    "top": 0.023,
+    "mid_downswing": 0.118,
+    "impact": 0.147,
+    "mid_follow_through": 0.741,
+    "finish": 0.025
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 49,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 760400,
+    "toe_up": 760900,
+    "mid_backswing": 761067,
+    "top": 761367,
+    "mid_downswing": 761433,
+    "impact": 761733,
+    "mid_follow_through": 761800,
+    "finish": 762267
+   },
+   "confidence": {
+    "address": 0.036,
+    "toe_up": 0.168,
+    "mid_backswing": 0.37,
+    "top": 0.044,
+    "mid_downswing": 0.363,
+    "impact": 0.373,
+    "mid_follow_through": 0.247,
+    "finish": 0.002
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 50,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 775500,
+    "toe_up": 776000,
+    "mid_backswing": 776333,
+    "top": 776700,
+    "mid_downswing": 776767,
+    "impact": 776967,
+    "mid_follow_through": 777167,
+    "finish": 777667
+   },
+   "confidence": {
+    "address": 0.009,
+    "toe_up": 0.256,
+    "mid_backswing": 0.012,
+    "top": 0.013,
+    "mid_downswing": 0.059,
+    "impact": 0.795,
+    "mid_follow_through": 0.765,
+    "finish": 0.146
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 51,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 811600,
+    "toe_up": 812067,
+    "mid_backswing": 812567,
+    "top": 812833,
+    "mid_downswing": 812867,
+    "impact": 813133,
+    "mid_follow_through": 813233,
+    "finish": 813733
+   },
+   "confidence": {
+    "address": 0.015,
+    "toe_up": 0.396,
+    "mid_backswing": 0.027,
+    "top": 0.016,
+    "mid_downswing": 0.24,
+    "impact": 0.779,
+    "mid_follow_through": 0.659,
+    "finish": 0.005
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 52,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 822900,
+    "toe_up": 823367,
+    "mid_backswing": 823600,
+    "top": 823900,
+    "mid_downswing": 823900,
+    "impact": 824100,
+    "mid_follow_through": 824100,
+    "finish": 824533
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.697,
+    "mid_backswing": 0.503,
+    "top": 0.018,
+    "mid_downswing": 0.155,
+    "impact": 0.124,
+    "mid_follow_through": 0.002,
+    "finish": 0.0
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 53,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 827033,
+    "toe_up": 827567,
+    "mid_backswing": 827867,
+    "top": 828033,
+    "mid_downswing": 828200,
+    "impact": 828433,
+    "mid_follow_through": 828600,
+    "finish": 829100
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.172,
+    "mid_backswing": 0.356,
+    "top": 0.085,
+    "mid_downswing": 0.657,
+    "impact": 0.388,
+    "mid_follow_through": 0.764,
+    "finish": 0.023
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 54,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 843267,
+    "toe_up": 843800,
+    "mid_backswing": 844033,
+    "top": 844267,
+    "mid_downswing": 844267,
+    "impact": 844600,
+    "mid_follow_through": 844767,
+    "finish": 845233
+   },
+   "confidence": {
+    "address": 0.05,
+    "toe_up": 0.514,
+    "mid_backswing": 0.69,
+    "top": 0.042,
+    "mid_downswing": 0.197,
+    "impact": 0.639,
+    "mid_follow_through": 0.51,
+    "finish": 0.008
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 55,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 856500,
+    "toe_up": 857000,
+    "mid_backswing": 857500,
+    "top": 857700,
+    "mid_downswing": 857767,
+    "impact": 858000,
+    "mid_follow_through": 858133,
+    "finish": 858600
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.197,
+    "mid_backswing": 0.022,
+    "top": 0.011,
+    "mid_downswing": 0.258,
+    "impact": 0.92,
+    "mid_follow_through": 0.828,
+    "finish": 0.017
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 56,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 866567,
+    "toe_up": 867100,
+    "mid_backswing": 867367,
+    "top": 867767,
+    "mid_downswing": 867833,
+    "impact": 868000,
+    "mid_follow_through": 868200,
+    "finish": 868600
+   },
+   "confidence": {
+    "address": 0.01,
+    "toe_up": 0.339,
+    "mid_backswing": 0.037,
+    "top": 0.004,
+    "mid_downswing": 0.085,
+    "impact": 0.392,
+    "mid_follow_through": 0.553,
+    "finish": 0.057
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 57,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 882400,
+    "toe_up": 882933,
+    "mid_backswing": 883267,
+    "top": 883400,
+    "mid_downswing": 883533,
+    "impact": 883833,
+    "mid_follow_through": 884000,
+    "finish": 884500
+   },
+   "confidence": {
+    "address": 0.004,
+    "toe_up": 0.061,
+    "mid_backswing": 0.015,
+    "top": 0.013,
+    "mid_downswing": 0.102,
+    "impact": 0.294,
+    "mid_follow_through": 0.338,
+    "finish": 0.018
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 58,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 896967,
+    "toe_up": 897467,
+    "mid_backswing": 897833,
+    "top": 898200,
+    "mid_downswing": 898333,
+    "impact": 898600,
+    "mid_follow_through": 898667,
+    "finish": 899167
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.247,
+    "mid_backswing": 0.153,
+    "top": 0.198,
+    "mid_downswing": 0.96,
+    "impact": 0.939,
+    "mid_follow_through": 0.895,
+    "finish": 0.004
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 59,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 910567,
+    "toe_up": 911033,
+    "mid_backswing": 911367,
+    "top": 911567,
+    "mid_downswing": 911767,
+    "impact": 911967,
+    "mid_follow_through": 912133,
+    "finish": 912600
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.18,
+    "mid_backswing": 0.056,
+    "top": 0.019,
+    "mid_downswing": 0.381,
+    "impact": 0.826,
+    "mid_follow_through": 0.615,
+    "finish": 0.03
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 60,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 923700,
+    "toe_up": 924200,
+    "mid_backswing": 925033,
+    "top": 925100,
+    "mid_downswing": 925133,
+    "impact": 925467,
+    "mid_follow_through": 925533,
+    "finish": 926033
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.219,
+    "mid_backswing": 0.228,
+    "top": 0.02,
+    "mid_downswing": 0.493,
+    "impact": 0.806,
+    "mid_follow_through": 0.518,
+    "finish": 0.01
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 61,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 935400,
+    "toe_up": 935933,
+    "mid_backswing": 936267,
+    "top": 936833,
+    "mid_downswing": 936933,
+    "impact": 937133,
+    "mid_follow_through": 937267,
+    "finish": 937767
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.227,
+    "mid_backswing": 0.076,
+    "top": 0.03,
+    "mid_downswing": 0.13,
+    "impact": 0.769,
+    "mid_follow_through": 0.757,
+    "finish": 0.002
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 62,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 965933,
+    "toe_up": 966433,
+    "mid_backswing": 966800,
+    "top": 967100,
+    "mid_downswing": 967133,
+    "impact": 967400,
+    "mid_follow_through": 967533,
+    "finish": 968033
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.218,
+    "mid_backswing": 0.083,
+    "top": 0.038,
+    "mid_downswing": 0.649,
+    "impact": 0.818,
+    "mid_follow_through": 0.854,
+    "finish": 0.017
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 63,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 978600,
+    "toe_up": 979067,
+    "mid_backswing": 979400,
+    "top": 979667,
+    "mid_downswing": 979867,
+    "impact": 980100,
+    "mid_follow_through": 980267,
+    "finish": 980767
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.382,
+    "mid_backswing": 0.127,
+    "top": 0.036,
+    "mid_downswing": 0.636,
+    "impact": 0.889,
+    "mid_follow_through": 0.915,
+    "finish": 0.002
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 64,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 993200,
+    "toe_up": 993667,
+    "mid_backswing": 994067,
+    "top": 994400,
+    "mid_downswing": 994600,
+    "impact": 994767,
+    "mid_follow_through": 994967,
+    "finish": 995433
+   },
+   "confidence": {
+    "address": 0.021,
+    "toe_up": 0.414,
+    "mid_backswing": 0.063,
+    "top": 0.053,
+    "mid_downswing": 0.525,
+    "impact": 0.961,
+    "mid_follow_through": 0.887,
+    "finish": 0.045
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 65,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1007567,
+    "toe_up": 1008033,
+    "mid_backswing": 1008100,
+    "top": 1008500,
+    "mid_downswing": 1008633,
+    "impact": 1008900,
+    "mid_follow_through": 1009000,
+    "finish": 1009500
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.216,
+    "mid_backswing": 0.434,
+    "top": 0.097,
+    "mid_downswing": 0.867,
+    "impact": 0.682,
+    "mid_follow_through": 0.429,
+    "finish": 0.007
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 66,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1024333,
+    "toe_up": 1024833,
+    "mid_backswing": 1025300,
+    "top": 1025600,
+    "mid_downswing": 1025600,
+    "impact": 1025867,
+    "mid_follow_through": 1026067,
+    "finish": 1026500
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.29,
+    "mid_backswing": 0.111,
+    "top": 0.014,
+    "mid_downswing": 0.25,
+    "impact": 0.776,
+    "mid_follow_through": 0.616,
+    "finish": 0.057
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 67,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1036367,
+    "toe_up": 1036833,
+    "mid_backswing": 1037200,
+    "top": 1037567,
+    "mid_downswing": 1037667,
+    "impact": 1037967,
+    "mid_follow_through": 1038133,
+    "finish": 1038567
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.342,
+    "mid_backswing": 0.279,
+    "top": 0.054,
+    "mid_downswing": 0.752,
+    "impact": 0.716,
+    "mid_follow_through": 0.728,
+    "finish": 0.079
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 68,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1048567,
+    "toe_up": 1049067,
+    "mid_backswing": 1049467,
+    "top": 1049600,
+    "mid_downswing": 1049767,
+    "impact": 1050067,
+    "mid_follow_through": 1050167,
+    "finish": 1050633
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.406,
+    "mid_backswing": 0.405,
+    "top": 0.02,
+    "mid_downswing": 0.508,
+    "impact": 0.965,
+    "mid_follow_through": 0.822,
+    "finish": 0.018
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 69,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1064633,
+    "toe_up": 1065133,
+    "mid_backswing": 1065433,
+    "top": 1065633,
+    "mid_downswing": 1065633,
+    "impact": 1065933,
+    "mid_follow_through": 1066067,
+    "finish": 1066533
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.15,
+    "mid_backswing": 0.017,
+    "top": 0.004,
+    "mid_downswing": 0.025,
+    "impact": 0.148,
+    "mid_follow_through": 0.064,
+    "finish": 0.015
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 70,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1079167,
+    "toe_up": 1079700,
+    "mid_backswing": 1079900,
+    "top": 1080167,
+    "mid_downswing": 1080400,
+    "impact": 1080633,
+    "mid_follow_through": 1080800,
+    "finish": 1081267
+   },
+   "confidence": {
+    "address": 0.021,
+    "toe_up": 0.211,
+    "mid_backswing": 0.061,
+    "top": 0.106,
+    "mid_downswing": 0.562,
+    "impact": 0.884,
+    "mid_follow_through": 0.696,
+    "finish": 0.034
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 71,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1088067,
+    "toe_up": 1088600,
+    "mid_backswing": 1088833,
+    "top": 1089133,
+    "mid_downswing": 1089200,
+    "impact": 1089433,
+    "mid_follow_through": 1089600,
+    "finish": 1090067
+   },
+   "confidence": {
+    "address": 0.007,
+    "toe_up": 0.248,
+    "mid_backswing": 0.183,
+    "top": 0.01,
+    "mid_downswing": 0.481,
+    "impact": 0.585,
+    "mid_follow_through": 0.484,
+    "finish": 0.002
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 72,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1117700,
+    "toe_up": 1118167,
+    "mid_backswing": 1118300,
+    "top": 1118633,
+    "mid_downswing": 1118733,
+    "impact": 1118933,
+    "mid_follow_through": 1119133,
+    "finish": 1119633
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.291,
+    "mid_backswing": 0.402,
+    "top": 0.028,
+    "mid_downswing": 0.374,
+    "impact": 0.933,
+    "mid_follow_through": 0.86,
+    "finish": 0.033
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 73,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1129400,
+    "toe_up": 1129900,
+    "mid_backswing": 1130033,
+    "top": 1130267,
+    "mid_downswing": 1130333,
+    "impact": 1130600,
+    "mid_follow_through": 1130700,
+    "finish": 1131167
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.088,
+    "mid_backswing": 0.293,
+    "top": 0.02,
+    "mid_downswing": 0.603,
+    "impact": 0.952,
+    "mid_follow_through": 0.763,
+    "finish": 0.003
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 74,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1135167,
+    "toe_up": 1135667,
+    "mid_backswing": 1135833,
+    "top": 1136133,
+    "mid_downswing": 1136267,
+    "impact": 1136667,
+    "mid_follow_through": 1137000,
+    "finish": 1137500
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.489,
+    "mid_backswing": 0.8,
+    "top": 0.02,
+    "mid_downswing": 0.65,
+    "impact": 0.886,
+    "mid_follow_through": 0.487,
+    "finish": 0.0
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 75,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1142200,
+    "toe_up": 1142700,
+    "mid_backswing": 1142900,
+    "top": 1143100,
+    "mid_downswing": 1143300,
+    "impact": 1143567,
+    "mid_follow_through": 1143700,
+    "finish": 1144167
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.237,
+    "mid_backswing": 0.481,
+    "top": 0.062,
+    "mid_downswing": 0.565,
+    "impact": 0.926,
+    "mid_follow_through": 0.896,
+    "finish": 0.078
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 76,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1156367,
+    "toe_up": 1156867,
+    "mid_backswing": 1157033,
+    "top": 1157300,
+    "mid_downswing": 1157467,
+    "impact": 1157733,
+    "mid_follow_through": 1157867,
+    "finish": 1158400
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.188,
+    "mid_backswing": 0.608,
+    "top": 0.226,
+    "mid_downswing": 0.664,
+    "impact": 0.729,
+    "mid_follow_through": 0.784,
+    "finish": 0.069
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 77,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1169967,
+    "toe_up": 1170467,
+    "mid_backswing": 1170833,
+    "top": 1171100,
+    "mid_downswing": 1171133,
+    "impact": 1171433,
+    "mid_follow_through": 1171567,
+    "finish": 1172033
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.177,
+    "mid_backswing": 0.411,
+    "top": 0.046,
+    "mid_downswing": 0.654,
+    "impact": 0.673,
+    "mid_follow_through": 0.701,
+    "finish": 0.003
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 78,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1184067,
+    "toe_up": 1184600,
+    "mid_backswing": 1185067,
+    "top": 1185067,
+    "mid_downswing": 1185133,
+    "impact": 1185433,
+    "mid_follow_through": 1185600,
+    "finish": 1186067
+   },
+   "confidence": {
+    "address": 0.009,
+    "toe_up": 0.196,
+    "mid_backswing": 0.124,
+    "top": 0.004,
+    "mid_downswing": 0.841,
+    "impact": 0.553,
+    "mid_follow_through": 0.724,
+    "finish": 0.007
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 79,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1193833,
+    "toe_up": 1194333,
+    "mid_backswing": 1194633,
+    "top": 1194967,
+    "mid_downswing": 1195133,
+    "impact": 1195367,
+    "mid_follow_through": 1195433,
+    "finish": 1195933
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.063,
+    "mid_backswing": 0.037,
+    "top": 0.041,
+    "mid_downswing": 0.797,
+    "impact": 0.968,
+    "mid_follow_through": 0.823,
+    "finish": 0.016
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 80,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1202267,
+    "toe_up": 1202767,
+    "mid_backswing": 1202900,
+    "top": 1203167,
+    "mid_downswing": 1203333,
+    "impact": 1203600,
+    "mid_follow_through": 1203767,
+    "finish": 1204300
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.199,
+    "mid_backswing": 0.473,
+    "top": 0.029,
+    "mid_downswing": 0.736,
+    "impact": 0.895,
+    "mid_follow_through": 0.712,
+    "finish": 0.008
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 81,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1210300,
+    "toe_up": 1210800,
+    "mid_backswing": 1211267,
+    "top": 1211500,
+    "mid_downswing": 1211733,
+    "impact": 1212033,
+    "mid_follow_through": 1212167,
+    "finish": 1212667
+   },
+   "confidence": {
+    "address": 0.011,
+    "toe_up": 0.379,
+    "mid_backswing": 0.044,
+    "top": 0.085,
+    "mid_downswing": 0.629,
+    "impact": 0.873,
+    "mid_follow_through": 0.855,
+    "finish": 0.008
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 82,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1219333,
+    "toe_up": 1219800,
+    "mid_backswing": 1220067,
+    "top": 1220267,
+    "mid_downswing": 1220267,
+    "impact": 1220833,
+    "mid_follow_through": 1220967,
+    "finish": 1221433
+   },
+   "confidence": {
+    "address": 0.004,
+    "toe_up": 0.111,
+    "mid_backswing": 0.046,
+    "top": 0.023,
+    "mid_downswing": 0.03,
+    "impact": 0.161,
+    "mid_follow_through": 0.397,
+    "finish": 0.003
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 83,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1244633,
+    "toe_up": 1245133,
+    "mid_backswing": 1245467,
+    "top": 1245667,
+    "mid_downswing": 1245733,
+    "impact": 1245900,
+    "mid_follow_through": 1246100,
+    "finish": 1246600
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.272,
+    "mid_backswing": 0.303,
+    "top": 0.006,
+    "mid_downswing": 0.188,
+    "impact": 0.067,
+    "mid_follow_through": 0.005,
+    "finish": 0.0
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 84,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1251367,
+    "toe_up": 1251867,
+    "mid_backswing": 1252167,
+    "top": 1252267,
+    "mid_downswing": 1252433,
+    "impact": 1252667,
+    "mid_follow_through": 1252833,
+    "finish": 1253333
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.139,
+    "mid_backswing": 0.108,
+    "top": 0.045,
+    "mid_downswing": 0.641,
+    "impact": 0.855,
+    "mid_follow_through": 0.846,
+    "finish": 0.018
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 85,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1262367,
+    "toe_up": 1262833,
+    "mid_backswing": 1262967,
+    "top": 1263200,
+    "mid_downswing": 1263367,
+    "impact": 1263633,
+    "mid_follow_through": 1263800,
+    "finish": 1264267
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.098,
+    "mid_backswing": 0.36,
+    "top": 0.02,
+    "mid_downswing": 0.915,
+    "impact": 0.752,
+    "mid_follow_through": 0.825,
+    "finish": 0.003
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 86,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1278667,
+    "toe_up": 1279167,
+    "mid_backswing": 1279567,
+    "top": 1279800,
+    "mid_downswing": 1279900,
+    "impact": 1280167,
+    "mid_follow_through": 1280333,
+    "finish": 1280833
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.227,
+    "mid_backswing": 0.264,
+    "top": 0.055,
+    "mid_downswing": 0.68,
+    "impact": 0.871,
+    "mid_follow_through": 0.415,
+    "finish": 0.005
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 87,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1292467,
+    "toe_up": 1293000,
+    "mid_backswing": 1293200,
+    "top": 1293367,
+    "mid_downswing": 1293567,
+    "impact": 1293800,
+    "mid_follow_through": 1293933,
+    "finish": 1294433
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.116,
+    "mid_backswing": 0.262,
+    "top": 0.012,
+    "mid_downswing": 0.597,
+    "impact": 0.788,
+    "mid_follow_through": 0.868,
+    "finish": 0.019
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 88,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1306767,
+    "toe_up": 1307200,
+    "mid_backswing": 1307367,
+    "top": 1307600,
+    "mid_downswing": 1307733,
+    "impact": 1308000,
+    "mid_follow_through": 1308133,
+    "finish": 1308667
+   },
+   "confidence": {
+    "address": 0.004,
+    "toe_up": 0.156,
+    "mid_backswing": 0.475,
+    "top": 0.013,
+    "mid_downswing": 0.478,
+    "impact": 0.897,
+    "mid_follow_through": 0.862,
+    "finish": 0.043
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 89,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1322300,
+    "toe_up": 1322800,
+    "mid_backswing": 1323133,
+    "top": 1323367,
+    "mid_downswing": 1323533,
+    "impact": 1323833,
+    "mid_follow_through": 1323933,
+    "finish": 1324400
+   },
+   "confidence": {
+    "address": 0.015,
+    "toe_up": 0.118,
+    "mid_backswing": 0.263,
+    "top": 0.028,
+    "mid_downswing": 0.856,
+    "impact": 0.936,
+    "mid_follow_through": 0.889,
+    "finish": 0.046
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 90,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1337733,
+    "toe_up": 1338233,
+    "mid_backswing": 1338867,
+    "top": 1338967,
+    "mid_downswing": 1339033,
+    "impact": 1339267,
+    "mid_follow_through": 1339433,
+    "finish": 1339933
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.182,
+    "mid_backswing": 0.044,
+    "top": 0.096,
+    "mid_downswing": 0.1,
+    "impact": 0.741,
+    "mid_follow_through": 0.599,
+    "finish": 0.02
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 91,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1352400,
+    "toe_up": 1352900,
+    "mid_backswing": 1353100,
+    "top": 1353333,
+    "mid_downswing": 1353600,
+    "impact": 1353867,
+    "mid_follow_through": 1354000,
+    "finish": 1354533
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.232,
+    "mid_backswing": 0.611,
+    "top": 0.067,
+    "mid_downswing": 0.909,
+    "impact": 0.915,
+    "mid_follow_through": 0.858,
+    "finish": 0.003
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 92,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1365533,
+    "toe_up": 1366033,
+    "mid_backswing": 1366467,
+    "top": 1366800,
+    "mid_downswing": 1366900,
+    "impact": 1367200,
+    "mid_follow_through": 1367333,
+    "finish": 1367767
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.211,
+    "mid_backswing": 0.036,
+    "top": 0.018,
+    "mid_downswing": 0.629,
+    "impact": 0.304,
+    "mid_follow_through": 0.599,
+    "finish": 0.007
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 93,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1378400,
+    "toe_up": 1378900,
+    "mid_backswing": 1379300,
+    "top": 1379533,
+    "mid_downswing": 1379733,
+    "impact": 1380000,
+    "mid_follow_through": 1380200,
+    "finish": 1380700
+   },
+   "confidence": {
+    "address": 0.006,
+    "toe_up": 0.253,
+    "mid_backswing": 0.473,
+    "top": 0.01,
+    "mid_downswing": 0.652,
+    "impact": 0.604,
+    "mid_follow_through": 0.702,
+    "finish": 0.009
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 94,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1393267,
+    "toe_up": 1393800,
+    "mid_backswing": 1394100,
+    "top": 1394400,
+    "mid_downswing": 1394500,
+    "impact": 1394800,
+    "mid_follow_through": 1394967,
+    "finish": 1395467
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.028,
+    "mid_backswing": 0.067,
+    "top": 0.008,
+    "mid_downswing": 0.365,
+    "impact": 0.87,
+    "mid_follow_through": 0.82,
+    "finish": 0.006
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 95,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1397133,
+    "toe_up": 1397633,
+    "mid_backswing": 1398100,
+    "top": 1398100,
+    "mid_downswing": 1398267,
+    "impact": 1398700,
+    "mid_follow_through": 1398867,
+    "finish": 1399367
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.334,
+    "mid_backswing": 0.73,
+    "top": 0.002,
+    "mid_downswing": 0.299,
+    "impact": 0.877,
+    "mid_follow_through": 0.709,
+    "finish": 0.008
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 96,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1408900,
+    "toe_up": 1409400,
+    "mid_backswing": 1409733,
+    "top": 1409867,
+    "mid_downswing": 1410167,
+    "impact": 1410233,
+    "mid_follow_through": 1410467,
+    "finish": 1410933
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.06,
+    "mid_backswing": 0.057,
+    "top": 0.013,
+    "mid_downswing": 0.365,
+    "impact": 0.777,
+    "mid_follow_through": 0.275,
+    "finish": 0.0
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 97,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1422733,
+    "toe_up": 1423200,
+    "mid_backswing": 1423367,
+    "top": 1423600,
+    "mid_downswing": 1423733,
+    "impact": 1424133,
+    "mid_follow_through": 1424200,
+    "finish": 1424700
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.243,
+    "mid_backswing": 0.014,
+    "top": 0.021,
+    "mid_downswing": 0.596,
+    "impact": 0.773,
+    "mid_follow_through": 0.301,
+    "finish": 0.022
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 98,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1433567,
+    "toe_up": 1434000,
+    "mid_backswing": 1434100,
+    "top": 1434133,
+    "mid_downswing": 1434433,
+    "impact": 1434567,
+    "mid_follow_through": 1436067,
+    "finish": 1436067
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.022,
+    "mid_backswing": 0.043,
+    "top": 0.003,
+    "mid_downswing": 0.231,
+    "impact": 0.022,
+    "mid_follow_through": 0.013,
+    "finish": 0.0
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 99,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1438900,
+    "toe_up": 1439400,
+    "mid_backswing": 1439633,
+    "top": 1439867,
+    "mid_downswing": 1439967,
+    "impact": 1440100,
+    "mid_follow_through": 1440367,
+    "finish": 1440800
+   },
+   "confidence": {
+    "address": 0.004,
+    "toe_up": 0.303,
+    "mid_backswing": 0.154,
+    "top": 0.046,
+    "mid_downswing": 0.584,
+    "impact": 0.446,
+    "mid_follow_through": 0.674,
+    "finish": 0.009
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 100,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1455400,
+    "toe_up": 1455900,
+    "mid_backswing": 1456233,
+    "top": 1456400,
+    "mid_downswing": 1456500,
+    "impact": 1456667,
+    "mid_follow_through": 1458000,
+    "finish": 1458000
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.124,
+    "mid_backswing": 0.027,
+    "top": 0.007,
+    "mid_downswing": 0.071,
+    "impact": 0.156,
+    "mid_follow_through": 0.006,
+    "finish": 0.001
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 101,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1458400,
+    "toe_up": 1458900,
+    "mid_backswing": 1459433,
+    "top": 1459667,
+    "mid_downswing": 1459767,
+    "impact": 1459967,
+    "mid_follow_through": 1460033,
+    "finish": 1460500
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.423,
+    "mid_backswing": 0.05,
+    "top": 0.042,
+    "mid_downswing": 0.551,
+    "impact": 0.577,
+    "mid_follow_through": 0.443,
+    "finish": 0.09
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 102,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1482733,
+    "toe_up": 1483233,
+    "mid_backswing": 1483733,
+    "top": 1484100,
+    "mid_downswing": 1484167,
+    "impact": 1484400,
+    "mid_follow_through": 1484533,
+    "finish": 1485033
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.062,
+    "mid_backswing": 0.03,
+    "top": 0.024,
+    "mid_downswing": 0.551,
+    "impact": 0.483,
+    "mid_follow_through": 0.422,
+    "finish": 0.014
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 103,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1504133,
+    "toe_up": 1504633,
+    "mid_backswing": 1504733,
+    "top": 1505200,
+    "mid_downswing": 1505333,
+    "impact": 1505600,
+    "mid_follow_through": 1505700,
+    "finish": 1506167
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.004,
+    "mid_backswing": 0.064,
+    "top": 0.149,
+    "mid_downswing": 0.754,
+    "impact": 0.4,
+    "mid_follow_through": 0.728,
+    "finish": 0.01
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 104,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1515367,
+    "toe_up": 1515900,
+    "mid_backswing": 1516100,
+    "top": 1516133,
+    "mid_downswing": 1516133,
+    "impact": 1516900,
+    "mid_follow_through": 1518100,
+    "finish": 1518100
+   },
+   "confidence": {
+    "address": 0.005,
+    "toe_up": 0.055,
+    "mid_backswing": 0.316,
+    "top": 0.006,
+    "mid_downswing": 0.143,
+    "impact": 0.037,
+    "mid_follow_through": 0.003,
+    "finish": 0.001
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 105,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1529033,
+    "toe_up": 1529533,
+    "mid_backswing": 1530067,
+    "top": 1530067,
+    "mid_downswing": 1530133,
+    "impact": 1530233,
+    "mid_follow_through": 1530533,
+    "finish": 1531033
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.288,
+    "mid_backswing": 0.314,
+    "top": 0.003,
+    "mid_downswing": 0.42,
+    "impact": 0.341,
+    "mid_follow_through": 0.305,
+    "finish": 0.001
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 106,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1543167,
+    "toe_up": 1543667,
+    "mid_backswing": 1543800,
+    "top": 1544133,
+    "mid_downswing": 1544267,
+    "impact": 1544367,
+    "mid_follow_through": 1546000,
+    "finish": 1546000
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.153,
+    "mid_backswing": 0.211,
+    "top": 0.041,
+    "mid_downswing": 0.851,
+    "impact": 0.024,
+    "mid_follow_through": 0.029,
+    "finish": 0.001
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 107,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1547600,
+    "toe_up": 1548100,
+    "mid_backswing": 1548300,
+    "top": 1548533,
+    "mid_downswing": 1548667,
+    "impact": 1549133,
+    "mid_follow_through": 1550367,
+    "finish": 1550367
+   },
+   "confidence": {
+    "address": 0.006,
+    "toe_up": 0.125,
+    "mid_backswing": 0.007,
+    "top": 0.026,
+    "mid_downswing": 0.13,
+    "impact": 0.22,
+    "mid_follow_through": 0.008,
+    "finish": 0.001
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 108,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1552767,
+    "toe_up": 1553233,
+    "mid_backswing": 1553333,
+    "top": 1553700,
+    "mid_downswing": 1553800,
+    "impact": 1554133,
+    "mid_follow_through": 1554267,
+    "finish": 1554733
+   },
+   "confidence": {
+    "address": 0.004,
+    "toe_up": 0.388,
+    "mid_backswing": 0.018,
+    "top": 0.006,
+    "mid_downswing": 0.723,
+    "impact": 0.87,
+    "mid_follow_through": 0.473,
+    "finish": 0.004
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 109,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1580867,
+    "toe_up": 1581367,
+    "mid_backswing": 1581533,
+    "top": 1581900,
+    "mid_downswing": 1581967,
+    "impact": 1582200,
+    "mid_follow_through": 1582300,
+    "finish": 1582833
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.117,
+    "mid_backswing": 0.018,
+    "top": 0.022,
+    "mid_downswing": 0.35,
+    "impact": 0.908,
+    "mid_follow_through": 0.847,
+    "finish": 0.022
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 110,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1592733,
+    "toe_up": 1593233,
+    "mid_backswing": 1594100,
+    "top": 1594100,
+    "mid_downswing": 1594167,
+    "impact": 1594500,
+    "mid_follow_through": 1594633,
+    "finish": 1595133
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.213,
+    "mid_backswing": 0.541,
+    "top": 0.01,
+    "mid_downswing": 0.488,
+    "impact": 0.931,
+    "mid_follow_through": 0.755,
+    "finish": 0.006
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 111,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1604400,
+    "toe_up": 1604867,
+    "mid_backswing": 1605267,
+    "top": 1605533,
+    "mid_downswing": 1605667,
+    "impact": 1605933,
+    "mid_follow_through": 1606067,
+    "finish": 1606567
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.098,
+    "mid_backswing": 0.28,
+    "top": 0.016,
+    "mid_downswing": 0.896,
+    "impact": 0.796,
+    "mid_follow_through": 0.548,
+    "finish": 0.053
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 112,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1611800,
+    "toe_up": 1612300,
+    "mid_backswing": 1612633,
+    "top": 1612867,
+    "mid_downswing": 1613167,
+    "impact": 1613267,
+    "mid_follow_through": 1614767,
+    "finish": 1614767
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.091,
+    "mid_backswing": 0.054,
+    "top": 0.09,
+    "mid_downswing": 0.282,
+    "impact": 0.022,
+    "mid_follow_through": 0.018,
+    "finish": 0.001
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 113,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1616000,
+    "toe_up": 1616500,
+    "mid_backswing": 1616967,
+    "top": 1617200,
+    "mid_downswing": 1617333,
+    "impact": 1617633,
+    "mid_follow_through": 1617800,
+    "finish": 1618300
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.117,
+    "mid_backswing": 0.329,
+    "top": 0.06,
+    "mid_downswing": 0.628,
+    "impact": 0.742,
+    "mid_follow_through": 0.888,
+    "finish": 0.013
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 114,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1628167,
+    "toe_up": 1628667,
+    "mid_backswing": 1629100,
+    "top": 1629200,
+    "mid_downswing": 1629367,
+    "impact": 1629633,
+    "mid_follow_through": 1629700,
+    "finish": 1630167
+   },
+   "confidence": {
+    "address": 0.005,
+    "toe_up": 0.264,
+    "mid_backswing": 0.409,
+    "top": 0.03,
+    "mid_downswing": 0.252,
+    "impact": 0.129,
+    "mid_follow_through": 0.189,
+    "finish": 0.003
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 115,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1639500,
+    "toe_up": 1640000,
+    "mid_backswing": 1640267,
+    "top": 1640400,
+    "mid_downswing": 1640533,
+    "impact": 1640833,
+    "mid_follow_through": 1640967,
+    "finish": 1641400
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.224,
+    "mid_backswing": 0.073,
+    "top": 0.025,
+    "mid_downswing": 0.61,
+    "impact": 0.66,
+    "mid_follow_through": 0.65,
+    "finish": 0.031
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 116,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1648533,
+    "toe_up": 1649033,
+    "mid_backswing": 1649867,
+    "top": 1649933,
+    "mid_downswing": 1650033,
+    "impact": 1650200,
+    "mid_follow_through": 1650333,
+    "finish": 1650867
+   },
+   "confidence": {
+    "address": 0.006,
+    "toe_up": 0.487,
+    "mid_backswing": 0.166,
+    "top": 0.111,
+    "mid_downswing": 0.501,
+    "impact": 0.612,
+    "mid_follow_through": 0.67,
+    "finish": 0.017
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 117,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1658433,
+    "toe_up": 1658967,
+    "mid_backswing": 1659367,
+    "top": 1659767,
+    "mid_downswing": 1659867,
+    "impact": 1660067,
+    "mid_follow_through": 1660267,
+    "finish": 1660767
+   },
+   "confidence": {
+    "address": 0.023,
+    "toe_up": 0.141,
+    "mid_backswing": 0.09,
+    "top": 0.006,
+    "mid_downswing": 0.356,
+    "impact": 0.84,
+    "mid_follow_through": 0.509,
+    "finish": 0.018
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 118,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1671433,
+    "toe_up": 1671967,
+    "mid_backswing": 1672100,
+    "top": 1672233,
+    "mid_downswing": 1672400,
+    "impact": 1672633,
+    "mid_follow_through": 1672833,
+    "finish": 1673300
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.122,
+    "mid_backswing": 0.166,
+    "top": 0.075,
+    "mid_downswing": 0.463,
+    "impact": 0.389,
+    "mid_follow_through": 0.346,
+    "finish": 0.009
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 119,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1683500,
+    "toe_up": 1683967,
+    "mid_backswing": 1684333,
+    "top": 1684633,
+    "mid_downswing": 1684800,
+    "impact": 1685067,
+    "mid_follow_through": 1685233,
+    "finish": 1685700
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.252,
+    "mid_backswing": 0.206,
+    "top": 0.13,
+    "mid_downswing": 0.597,
+    "impact": 0.697,
+    "mid_follow_through": 0.755,
+    "finish": 0.003
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 120,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1695633,
+    "toe_up": 1696133,
+    "mid_backswing": 1696167,
+    "top": 1696167,
+    "mid_downswing": 1696533,
+    "impact": 1696867,
+    "mid_follow_through": 1697067,
+    "finish": 1697567
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.019,
+    "mid_backswing": 0.084,
+    "top": 0.029,
+    "mid_downswing": 0.573,
+    "impact": 0.866,
+    "mid_follow_through": 0.522,
+    "finish": 0.022
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 121,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1707200,
+    "toe_up": 1707733,
+    "mid_backswing": 1708100,
+    "top": 1708167,
+    "mid_downswing": 1708167,
+    "impact": 1708600,
+    "mid_follow_through": 1708733,
+    "finish": 1709267
+   },
+   "confidence": {
+    "address": 0.016,
+    "toe_up": 0.317,
+    "mid_backswing": 0.201,
+    "top": 0.007,
+    "mid_downswing": 0.537,
+    "impact": 0.572,
+    "mid_follow_through": 0.31,
+    "finish": 0.013
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 122,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1720633,
+    "toe_up": 1721133,
+    "mid_backswing": 1721967,
+    "top": 1721967,
+    "mid_downswing": 1721967,
+    "impact": 1722267,
+    "mid_follow_through": 1722433,
+    "finish": 1722933
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.064,
+    "mid_backswing": 0.045,
+    "top": 0.024,
+    "mid_downswing": 0.143,
+    "impact": 0.73,
+    "mid_follow_through": 0.729,
+    "finish": 0.074
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 123,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1748300,
+    "toe_up": 1748800,
+    "mid_backswing": 1749067,
+    "top": 1749267,
+    "mid_downswing": 1749433,
+    "impact": 1749833,
+    "mid_follow_through": 1749933,
+    "finish": 1750400
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.132,
+    "mid_backswing": 0.032,
+    "top": 0.002,
+    "mid_downswing": 0.635,
+    "impact": 0.888,
+    "mid_follow_through": 0.803,
+    "finish": 0.013
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 124,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1759400,
+    "toe_up": 1759867,
+    "mid_backswing": 1760100,
+    "top": 1760400,
+    "mid_downswing": 1760400,
+    "impact": 1760700,
+    "mid_follow_through": 1760800,
+    "finish": 1761333
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.381,
+    "mid_backswing": 0.733,
+    "top": 0.01,
+    "mid_downswing": 0.197,
+    "impact": 0.957,
+    "mid_follow_through": 0.698,
+    "finish": 0.012
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 125,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1771033,
+    "toe_up": 1771533,
+    "mid_backswing": 1772000,
+    "top": 1772233,
+    "mid_downswing": 1772300,
+    "impact": 1772567,
+    "mid_follow_through": 1772667,
+    "finish": 1773133
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.235,
+    "mid_backswing": 0.703,
+    "top": 0.023,
+    "mid_downswing": 0.605,
+    "impact": 0.729,
+    "mid_follow_through": 0.724,
+    "finish": 0.001
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 126,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1782600,
+    "toe_up": 1783100,
+    "mid_backswing": 1783700,
+    "top": 1783900,
+    "mid_downswing": 1784000,
+    "impact": 1784267,
+    "mid_follow_through": 1784300,
+    "finish": 1784800
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.049,
+    "mid_backswing": 0.828,
+    "top": 0.05,
+    "mid_downswing": 0.471,
+    "impact": 0.915,
+    "mid_follow_through": 0.619,
+    "finish": 0.007
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 127,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1793733,
+    "toe_up": 1794233,
+    "mid_backswing": 1795000,
+    "top": 1795100,
+    "mid_downswing": 1795133,
+    "impact": 1795367,
+    "mid_follow_through": 1795500,
+    "finish": 1795933
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.106,
+    "mid_backswing": 0.517,
+    "top": 0.027,
+    "mid_downswing": 0.557,
+    "impact": 0.943,
+    "mid_follow_through": 0.895,
+    "finish": 0.008
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 128,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1807633,
+    "toe_up": 1808133,
+    "mid_backswing": 1808500,
+    "top": 1808700,
+    "mid_downswing": 1808833,
+    "impact": 1809133,
+    "mid_follow_through": 1809233,
+    "finish": 1809700
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.148,
+    "mid_backswing": 0.091,
+    "top": 0.008,
+    "mid_downswing": 0.371,
+    "impact": 0.874,
+    "mid_follow_through": 0.817,
+    "finish": 0.005
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 129,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1814300,
+    "toe_up": 1814800,
+    "mid_backswing": 1815200,
+    "top": 1815500,
+    "mid_downswing": 1815600,
+    "impact": 1816100,
+    "mid_follow_through": 1817167,
+    "finish": 1817167
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.078,
+    "mid_backswing": 0.742,
+    "top": 0.115,
+    "mid_downswing": 0.572,
+    "impact": 0.295,
+    "mid_follow_through": 0.004,
+    "finish": 0.001
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 130,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1819367,
+    "toe_up": 1819833,
+    "mid_backswing": 1820100,
+    "top": 1820233,
+    "mid_downswing": 1820333,
+    "impact": 1820667,
+    "mid_follow_through": 1820833,
+    "finish": 1821300
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.128,
+    "mid_backswing": 0.492,
+    "top": 0.009,
+    "mid_downswing": 0.817,
+    "impact": 0.94,
+    "mid_follow_through": 0.616,
+    "finish": 0.013
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 131,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1830967,
+    "toe_up": 1831467,
+    "mid_backswing": 1832000,
+    "top": 1832233,
+    "mid_downswing": 1832233,
+    "impact": 1832633,
+    "mid_follow_through": 1832733,
+    "finish": 1833200
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.128,
+    "mid_backswing": 0.652,
+    "top": 0.015,
+    "mid_downswing": 0.34,
+    "impact": 0.953,
+    "mid_follow_through": 0.736,
+    "finish": 0.004
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 132,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1844467,
+    "toe_up": 1844967,
+    "mid_backswing": 1845300,
+    "top": 1845467,
+    "mid_downswing": 1845533,
+    "impact": 1845900,
+    "mid_follow_through": 1846000,
+    "finish": 1846567
+   },
+   "confidence": {
+    "address": 0.006,
+    "toe_up": 0.087,
+    "mid_backswing": 0.12,
+    "top": 0.027,
+    "mid_downswing": 0.508,
+    "impact": 0.77,
+    "mid_follow_through": 0.676,
+    "finish": 0.261
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 133,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1854633,
+    "toe_up": 1855100,
+    "mid_backswing": 1855100,
+    "top": 1855133,
+    "mid_downswing": 1855133,
+    "impact": 1855567,
+    "mid_follow_through": 1855800,
+    "finish": 1856267
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.007,
+    "mid_backswing": 0.002,
+    "top": 0.0,
+    "mid_downswing": 0.007,
+    "impact": 0.025,
+    "mid_follow_through": 0.015,
+    "finish": 0.0
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 134,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1867433,
+    "toe_up": 1867933,
+    "mid_backswing": 1868433,
+    "top": 1868567,
+    "mid_downswing": 1868733,
+    "impact": 1869033,
+    "mid_follow_through": 1869200,
+    "finish": 1869733
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.271,
+    "mid_backswing": 0.73,
+    "top": 0.022,
+    "mid_downswing": 0.385,
+    "impact": 0.735,
+    "mid_follow_through": 0.845,
+    "finish": 0.048
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 135,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1878667,
+    "toe_up": 1879200,
+    "mid_backswing": 1879400,
+    "top": 1879600,
+    "mid_downswing": 1879733,
+    "impact": 1880067,
+    "mid_follow_through": 1880233,
+    "finish": 1880700
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.309,
+    "mid_backswing": 0.688,
+    "top": 0.004,
+    "mid_downswing": 0.801,
+    "impact": 0.621,
+    "mid_follow_through": 0.19,
+    "finish": 0.005
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 136,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1909700,
+    "toe_up": 1910200,
+    "mid_backswing": 1910733,
+    "top": 1910833,
+    "mid_downswing": 1910933,
+    "impact": 1911200,
+    "mid_follow_through": 1911333,
+    "finish": 1911900
+   },
+   "confidence": {
+    "address": 0.008,
+    "toe_up": 0.107,
+    "mid_backswing": 0.099,
+    "top": 0.02,
+    "mid_downswing": 0.698,
+    "impact": 0.919,
+    "mid_follow_through": 0.699,
+    "finish": 0.022
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 137,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1923067,
+    "toe_up": 1923633,
+    "mid_backswing": 1923867,
+    "top": 1924100,
+    "mid_downswing": 1924167,
+    "impact": 1924400,
+    "mid_follow_through": 1924533,
+    "finish": 1925033
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.381,
+    "mid_backswing": 0.884,
+    "top": 0.009,
+    "mid_downswing": 0.817,
+    "impact": 0.827,
+    "mid_follow_through": 0.873,
+    "finish": 0.002
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 138,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1937200,
+    "toe_up": 1937700,
+    "mid_backswing": 1938233,
+    "top": 1938467,
+    "mid_downswing": 1938667,
+    "impact": 1938867,
+    "mid_follow_through": 1938933,
+    "finish": 1939433
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.089,
+    "mid_backswing": 0.121,
+    "top": 0.034,
+    "mid_downswing": 0.531,
+    "impact": 0.868,
+    "mid_follow_through": 0.67,
+    "finish": 0.01
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 139,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1949800,
+    "toe_up": 1950300,
+    "mid_backswing": 1951033,
+    "top": 1951033,
+    "mid_downswing": 1951167,
+    "impact": 1951367,
+    "mid_follow_through": 1951467,
+    "finish": 1952000
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.163,
+    "mid_backswing": 0.496,
+    "top": 0.002,
+    "mid_downswing": 0.757,
+    "impact": 0.854,
+    "mid_follow_through": 0.717,
+    "finish": 0.007
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 140,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1963533,
+    "toe_up": 1964067,
+    "mid_backswing": 1964533,
+    "top": 1964667,
+    "mid_downswing": 1964767,
+    "impact": 1965067,
+    "mid_follow_through": 1965200,
+    "finish": 1965667
+   },
+   "confidence": {
+    "address": 0.021,
+    "toe_up": 0.124,
+    "mid_backswing": 0.153,
+    "top": 0.009,
+    "mid_downswing": 0.313,
+    "impact": 0.901,
+    "mid_follow_through": 0.765,
+    "finish": 0.067
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 141,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1978500,
+    "toe_up": 1979000,
+    "mid_backswing": 1979400,
+    "top": 1979600,
+    "mid_downswing": 1979733,
+    "impact": 1980033,
+    "mid_follow_through": 1980200,
+    "finish": 1980700
+   },
+   "confidence": {
+    "address": 0.017,
+    "toe_up": 0.315,
+    "mid_backswing": 0.025,
+    "top": 0.004,
+    "mid_downswing": 0.514,
+    "impact": 0.902,
+    "mid_follow_through": 0.765,
+    "finish": 0.071
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 142,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 1990867,
+    "toe_up": 1991367,
+    "mid_backswing": 1991867,
+    "top": 1991967,
+    "mid_downswing": 1992133,
+    "impact": 1992333,
+    "mid_follow_through": 1992467,
+    "finish": 1993000
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.033,
+    "mid_backswing": 0.069,
+    "top": 0.014,
+    "mid_downswing": 0.045,
+    "impact": 0.763,
+    "mid_follow_through": 0.676,
+    "finish": 0.022
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 143,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2003567,
+    "toe_up": 2004067,
+    "mid_backswing": 2004567,
+    "top": 2004667,
+    "mid_downswing": 2004667,
+    "impact": 2005000,
+    "mid_follow_through": 2005167,
+    "finish": 2005667
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.155,
+    "mid_backswing": 0.063,
+    "top": 0.002,
+    "mid_downswing": 0.181,
+    "impact": 0.868,
+    "mid_follow_through": 0.875,
+    "finish": 0.029
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 144,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2019767,
+    "toe_up": 2020267,
+    "mid_backswing": 2020767,
+    "top": 2020967,
+    "mid_downswing": 2020967,
+    "impact": 2021267,
+    "mid_follow_through": 2021433,
+    "finish": 2021933
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.042,
+    "mid_backswing": 0.46,
+    "top": 0.007,
+    "mid_downswing": 0.063,
+    "impact": 0.896,
+    "mid_follow_through": 0.825,
+    "finish": 0.004
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 145,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2034333,
+    "toe_up": 2034833,
+    "mid_backswing": 2035300,
+    "top": 2035333,
+    "mid_downswing": 2035333,
+    "impact": 2035667,
+    "mid_follow_through": 2035833,
+    "finish": 2036300
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.102,
+    "mid_backswing": 0.067,
+    "top": 0.002,
+    "mid_downswing": 0.165,
+    "impact": 0.953,
+    "mid_follow_through": 0.603,
+    "finish": 0.06
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 146,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2047000,
+    "toe_up": 2047533,
+    "mid_backswing": 2048100,
+    "top": 2048100,
+    "mid_downswing": 2048133,
+    "impact": 2048400,
+    "mid_follow_through": 2048533,
+    "finish": 2049000
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.218,
+    "mid_backswing": 0.204,
+    "top": 0.014,
+    "mid_downswing": 0.729,
+    "impact": 0.914,
+    "mid_follow_through": 0.753,
+    "finish": 0.025
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 147,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2062700,
+    "toe_up": 2063233,
+    "mid_backswing": 2063500,
+    "top": 2063733,
+    "mid_downswing": 2063833,
+    "impact": 2064133,
+    "mid_follow_through": 2064233,
+    "finish": 2064767
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.178,
+    "mid_backswing": 0.03,
+    "top": 0.009,
+    "mid_downswing": 0.171,
+    "impact": 0.878,
+    "mid_follow_through": 0.31,
+    "finish": 0.009
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 148,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2075167,
+    "toe_up": 2075633,
+    "mid_backswing": 2075967,
+    "top": 2076133,
+    "mid_downswing": 2076133,
+    "impact": 2076533,
+    "mid_follow_through": 2076700,
+    "finish": 2077167
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.184,
+    "mid_backswing": 0.148,
+    "top": 0.008,
+    "mid_downswing": 0.397,
+    "impact": 0.419,
+    "mid_follow_through": 0.399,
+    "finish": 0.002
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 149,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2087433,
+    "toe_up": 2087933,
+    "mid_backswing": 2088300,
+    "top": 2088500,
+    "mid_downswing": 2088500,
+    "impact": 2088833,
+    "mid_follow_through": 2088900,
+    "finish": 2089367
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.028,
+    "mid_backswing": 0.025,
+    "top": 0.005,
+    "mid_downswing": 0.229,
+    "impact": 0.416,
+    "mid_follow_through": 0.289,
+    "finish": 0.051
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 150,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2114133,
+    "toe_up": 2114600,
+    "mid_backswing": 2115100,
+    "top": 2115133,
+    "mid_downswing": 2115133,
+    "impact": 2115433,
+    "mid_follow_through": 2115667,
+    "finish": 2116200
+   },
+   "confidence": {
+    "address": 0.011,
+    "toe_up": 0.386,
+    "mid_backswing": 0.784,
+    "top": 0.008,
+    "mid_downswing": 0.691,
+    "impact": 0.924,
+    "mid_follow_through": 0.583,
+    "finish": 0.033
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 151,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2127733,
+    "toe_up": 2128233,
+    "mid_backswing": 2128500,
+    "top": 2128633,
+    "mid_downswing": 2128633,
+    "impact": 2129000,
+    "mid_follow_through": 2129133,
+    "finish": 2129667
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.013,
+    "mid_backswing": 0.01,
+    "top": 0.005,
+    "mid_downswing": 0.17,
+    "impact": 0.403,
+    "mid_follow_through": 0.435,
+    "finish": 0.491
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 152,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2140633,
+    "toe_up": 2141100,
+    "mid_backswing": 2141100,
+    "top": 2141133,
+    "mid_downswing": 2141133,
+    "impact": 2141467,
+    "mid_follow_through": 2141633,
+    "finish": 2142100
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.004,
+    "mid_backswing": 0.035,
+    "top": 0.006,
+    "mid_downswing": 0.124,
+    "impact": 0.426,
+    "mid_follow_through": 0.667,
+    "finish": 0.02
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 153,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2151800,
+    "toe_up": 2152300,
+    "mid_backswing": 2152733,
+    "top": 2152867,
+    "mid_downswing": 2152967,
+    "impact": 2153167,
+    "mid_follow_through": 2153300,
+    "finish": 2153800
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.203,
+    "mid_backswing": 0.184,
+    "top": 0.006,
+    "mid_downswing": 0.126,
+    "impact": 0.311,
+    "mid_follow_through": 0.822,
+    "finish": 0.095
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 154,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2164033,
+    "toe_up": 2164567,
+    "mid_backswing": 2165067,
+    "top": 2165067,
+    "mid_downswing": 2165133,
+    "impact": 2165400,
+    "mid_follow_through": 2165533,
+    "finish": 2166033
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.209,
+    "mid_backswing": 0.306,
+    "top": 0.006,
+    "mid_downswing": 0.73,
+    "impact": 0.549,
+    "mid_follow_through": 0.777,
+    "finish": 0.128
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 155,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2177433,
+    "toe_up": 2177933,
+    "mid_backswing": 2178500,
+    "top": 2178500,
+    "mid_downswing": 2178700,
+    "impact": 2179067,
+    "mid_follow_through": 2179200,
+    "finish": 2179733
+   },
+   "confidence": {
+    "address": 0.003,
+    "toe_up": 0.161,
+    "mid_backswing": 0.308,
+    "top": 0.018,
+    "mid_downswing": 0.322,
+    "impact": 0.658,
+    "mid_follow_through": 0.455,
+    "finish": 0.095
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 156,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2189933,
+    "toe_up": 2190433,
+    "mid_backswing": 2190867,
+    "top": 2190967,
+    "mid_downswing": 2191133,
+    "impact": 2191300,
+    "mid_follow_through": 2191467,
+    "finish": 2191967
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.1,
+    "mid_backswing": 0.222,
+    "top": 0.013,
+    "mid_downswing": 0.051,
+    "impact": 0.694,
+    "mid_follow_through": 0.636,
+    "finish": 0.001
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 157,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2204400,
+    "toe_up": 2204967,
+    "mid_backswing": 2205633,
+    "top": 2205633,
+    "mid_downswing": 2205733,
+    "impact": 2205967,
+    "mid_follow_through": 2206133,
+    "finish": 2206667
+   },
+   "confidence": {
+    "address": 0.012,
+    "toe_up": 0.077,
+    "mid_backswing": 0.01,
+    "top": 0.003,
+    "mid_downswing": 0.149,
+    "impact": 0.674,
+    "mid_follow_through": 0.772,
+    "finish": 0.2
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 158,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2218833,
+    "toe_up": 2219300,
+    "mid_backswing": 2219800,
+    "top": 2219800,
+    "mid_downswing": 2219900,
+    "impact": 2220200,
+    "mid_follow_through": 2220267,
+    "finish": 2220733
+   },
+   "confidence": {
+    "address": 0.034,
+    "toe_up": 0.095,
+    "mid_backswing": 0.111,
+    "top": 0.003,
+    "mid_downswing": 0.14,
+    "impact": 0.38,
+    "mid_follow_through": 0.071,
+    "finish": 0.01
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 159,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2231600,
+    "toe_up": 2232100,
+    "mid_backswing": 2232533,
+    "top": 2232667,
+    "mid_downswing": 2232800,
+    "impact": 2233100,
+    "mid_follow_through": 2233200,
+    "finish": 2233700
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.162,
+    "mid_backswing": 0.09,
+    "top": 0.008,
+    "mid_downswing": 0.532,
+    "impact": 0.87,
+    "mid_follow_through": 0.779,
+    "finish": 0.005
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 160,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2263367,
+    "toe_up": 2263833,
+    "mid_backswing": 2264333,
+    "top": 2264467,
+    "mid_downswing": 2264467,
+    "impact": 2264767,
+    "mid_follow_through": 2264933,
+    "finish": 2265400
+   },
+   "confidence": {
+    "address": 0.004,
+    "toe_up": 0.206,
+    "mid_backswing": 0.046,
+    "top": 0.009,
+    "mid_downswing": 0.102,
+    "impact": 0.958,
+    "mid_follow_through": 0.595,
+    "finish": 0.046
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 161,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2279767,
+    "toe_up": 2280267,
+    "mid_backswing": 2280933,
+    "top": 2281000,
+    "mid_downswing": 2281133,
+    "impact": 2281333,
+    "mid_follow_through": 2281400,
+    "finish": 2281933
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.179,
+    "mid_backswing": 0.57,
+    "top": 0.022,
+    "mid_downswing": 0.073,
+    "impact": 0.346,
+    "mid_follow_through": 0.882,
+    "finish": 0.022
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 162,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2293800,
+    "toe_up": 2294267,
+    "mid_backswing": 2294367,
+    "top": 2294767,
+    "mid_downswing": 2294767,
+    "impact": 2295133,
+    "mid_follow_through": 2295267,
+    "finish": 2295800
+   },
+   "confidence": {
+    "address": 0.019,
+    "toe_up": 0.033,
+    "mid_backswing": 0.003,
+    "top": 0.003,
+    "mid_downswing": 0.008,
+    "impact": 0.855,
+    "mid_follow_through": 0.224,
+    "finish": 0.007
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 163,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2307667,
+    "toe_up": 2308167,
+    "mid_backswing": 2308633,
+    "top": 2308633,
+    "mid_downswing": 2308700,
+    "impact": 2309000,
+    "mid_follow_through": 2309133,
+    "finish": 2309633
+   },
+   "confidence": {
+    "address": 0.001,
+    "toe_up": 0.188,
+    "mid_backswing": 0.058,
+    "top": 0.003,
+    "mid_downswing": 0.245,
+    "impact": 0.626,
+    "mid_follow_through": 0.657,
+    "finish": 0.131
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 164,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2322733,
+    "toe_up": 2323200,
+    "mid_backswing": 2323433,
+    "top": 2323733,
+    "mid_downswing": 2323733,
+    "impact": 2324067,
+    "mid_follow_through": 2324133,
+    "finish": 2324633
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.166,
+    "mid_backswing": 0.119,
+    "top": 0.002,
+    "mid_downswing": 0.477,
+    "impact": 0.798,
+    "mid_follow_through": 0.752,
+    "finish": 0.009
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 165,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2336867,
+    "toe_up": 2337367,
+    "mid_backswing": 2337700,
+    "top": 2337933,
+    "mid_downswing": 2338033,
+    "impact": 2338267,
+    "mid_follow_through": 2338433,
+    "finish": 2338933
+   },
+   "confidence": {
+    "address": 0.005,
+    "toe_up": 0.176,
+    "mid_backswing": 0.2,
+    "top": 0.026,
+    "mid_downswing": 0.028,
+    "impact": 0.305,
+    "mid_follow_through": 0.328,
+    "finish": 0.008
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 166,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2353633,
+    "toe_up": 2354100,
+    "mid_backswing": 2354400,
+    "top": 2354600,
+    "mid_downswing": 2354600,
+    "impact": 2354867,
+    "mid_follow_through": 2355033,
+    "finish": 2355533
+   },
+   "confidence": {
+    "address": 0.002,
+    "toe_up": 0.074,
+    "mid_backswing": 0.076,
+    "top": 0.003,
+    "mid_downswing": 0.054,
+    "impact": 0.926,
+    "mid_follow_through": 0.645,
+    "finish": 0.028
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 167,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2367667,
+    "toe_up": 2368167,
+    "mid_backswing": 2368600,
+    "top": 2368600,
+    "mid_downswing": 2368600,
+    "impact": 2368967,
+    "mid_follow_through": 2369167,
+    "finish": 2369633
+   },
+   "confidence": {
+    "address": 0.008,
+    "toe_up": 0.408,
+    "mid_backswing": 0.067,
+    "top": 0.002,
+    "mid_downswing": 0.041,
+    "impact": 0.754,
+    "mid_follow_through": 0.83,
+    "finish": 0.014
+   },
+   "in_order": false
+  },
+  {
+   "swing_id": 168,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2382567,
+    "toe_up": 2383067,
+    "mid_backswing": 2383467,
+    "top": 2383600,
+    "mid_downswing": 2383633,
+    "impact": 2383933,
+    "mid_follow_through": 2384033,
+    "finish": 2384500
+   },
+   "confidence": {
+    "address": 0.0,
+    "toe_up": 0.043,
+    "mid_backswing": 0.04,
+    "top": 0.003,
+    "mid_downswing": 0.063,
+    "impact": 0.083,
+    "mid_follow_through": 0.224,
+    "finish": 0.081
+   },
+   "in_order": true
+  },
+  {
+   "swing_id": 169,
+   "fps": 30.0,
+   "cropped": true,
+   "events_ms": {
+    "address": 2400033,
+    "toe_up": 2400500,
+    "mid_backswing": 2400900,
+    "top": 2401000,
+    "mid_downswing": 2401133,
+    "impact": 2401267,
+    "mid_follow_through": 2401433,
+    "finish": 2401933
+   },
+   "confidence": {
+    "address": 0.011,
+    "toe_up": 0.154,
+    "mid_backswing": 0.328,
+    "top": 0.003,
+    "mid_downswing": 0.016,
+    "impact": 0.204,
+    "mid_follow_through": 0.443,
+    "finish": 0.008
+   },
+   "in_order": true
+  }
+ ]
+}
