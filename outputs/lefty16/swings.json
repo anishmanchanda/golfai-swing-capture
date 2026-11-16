@@ -1,0 +1,4569 @@
+{
+ "schema_version": "0.1.0",
+ "kind": "swing_manifest",
+ "lane": "1A",
+ "video_id": "lefty16",
+ "session_id": "android-curveball_lefty16",
+ "swing_id": null,
+ "source_video": {
+  "type": "video",
+  "file": "lefty16.mp4",
+  "sha256": null,
+  "duration_ms": 999433,
+  "fps": 30.001,
+  "real_time_factor": 1.0,
+  "x_youtube_id": "M4uSoyRvSKg",
+  "x_size_bytes": 200293496,
+  "x_played": "the file was decoded on the device at normal speed and fed to the app in place of the camera"
+ },
+ "view": "down_the_line",
+ "view_conf": null,
+ "view_source": "detected",
+ "x_view_note": "the most common per-swing view (0.97 of swings); view_conf is null because the rule gives no score",
+ "handedness": "left",
+ "handedness_conf": null,
+ "handedness_source": "detected",
+ "x_handedness_note": "the most common per-swing value (1.0 of swings)",
+ "x_time_base": "t_ms is milliseconds from the first frame of the source video, also for trimmed clips; frame is the zero-based index of the decoded frame nearest that time",
+ "created_at": "2026-11-16T19:24:06Z",
+ "producer": {
+  "team": "Notfound",
+  "method": "on-device body pose (6 joints) + a hand-height and hand-speed swing rule; events are fixed offsets from the rule's address, top and impact",
+  "code": {
+   "repo": "https://github.com/anishmanchanda/golfai-swing-capture",
+   "commit": "178228d"
+  },
+  "models": [
+   {
+    "name": "MediaPipe Pose Landmarker Lite",
+    "task": "person_pose"
+   }
+  ],
+  "confidence_calibrated": false,
+  "x_confidence": {
+   "swing_confidence": "a 0-1 score from backswing height, downswing speed and how the swing ended; not a calibrated probability",
+   "event_confidence": "share of swings whose event fell within 2 frames of one person's mark: 56 held-out swings, 4 videos, iPad pose (results/swingnet_ft/rule_event_times.md); the same for every swing; finish is optimistic"
+  },
+  "x_t_uncertainty": "median |error| of that event on GolfDB's 191 real-time test clips with pose at 8 fps (results/golfdb/README.md); the same for every swing, not a per-swing estimate",
+  "x_packaged_by": "tools/package_outputs.py from results/android-curveball/lefty16/swings.json"
+ },
+ "inputs": [
+  {
+   "kind": "source_video",
+   "path": "../../samples/lefty16.mp4",
+   "sha256": null
+  }
+ ],
+ "artifacts": [],
+ "data": {
+  "swings": [
+   {
+    "swing_id": "sw_001",
+    "order": 1,
+    "start_ms": 13067,
+    "end_ms": 15040,
+    "start_frame": 392,
+    "end_frame": 451,
+    "conf": 0.988,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_001.mp4",
+     "start_ms": 11600,
+     "end_ms": 16433,
+     "start_frame": 348,
+     "end_frame": 493,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 13067,
+      "frame": 392,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 13500,
+      "frame": 405,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 13693,
+      "frame": 411,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 13933,
+      "frame": 418,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 14300,
+      "frame": 429,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 14399,
+      "frame": 432,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 14480,
+      "frame": 434,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 15040,
+      "frame": 451,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.386,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_002",
+    "order": 2,
+    "start_ms": 17067,
+    "end_ms": 18886,
+    "start_frame": 512,
+    "end_frame": 567,
+    "conf": 0.7,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_002.mp4",
+     "start_ms": 11600,
+     "end_ms": 21066,
+     "start_frame": 348,
+     "end_frame": 632,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 17067,
+      "frame": 512,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 17500,
+      "frame": 525,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 17660,
+      "frame": 530,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 17900,
+      "frame": 537,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 18146,
+      "frame": 544,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 18245,
+      "frame": 547,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 18326,
+      "frame": 550,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 18886,
+      "frame": 567,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.817,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_003",
+    "order": 3,
+    "start_ms": 37267,
+    "end_ms": 39058,
+    "start_frame": 1118,
+    "end_frame": 1172,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_003.mp4",
+     "start_ms": 34800,
+     "end_ms": 39966,
+     "start_frame": 1044,
+     "end_frame": 1199,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 37267,
+      "frame": 1118,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 37700,
+      "frame": 1131,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 37826,
+      "frame": 1135,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 38066,
+      "frame": 1142,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 38318,
+      "frame": 1150,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 38417,
+      "frame": 1153,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 38498,
+      "frame": 1155,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 39058,
+      "frame": 1172,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.676,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_004",
+    "order": 4,
+    "start_ms": 53900,
+    "end_ms": 55695,
+    "start_frame": 1617,
+    "end_frame": 1671,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_004.mp4",
+     "start_ms": 52200,
+     "end_ms": 56466,
+     "start_frame": 1566,
+     "end_frame": 1694,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 53900,
+      "frame": 1617,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 54333,
+      "frame": 1630,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 54560,
+      "frame": 1637,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 54800,
+      "frame": 1644,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 54955,
+      "frame": 1649,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 55054,
+      "frame": 1652,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 55135,
+      "frame": 1654,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 55695,
+      "frame": 1671,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.869,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_005",
+    "order": 5,
+    "start_ms": 83367,
+    "end_ms": 85216,
+    "start_frame": 2501,
+    "end_frame": 2556,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_005.mp4",
+     "start_ms": 81200,
+     "end_ms": 85633,
+     "start_frame": 2436,
+     "end_frame": 2569,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 83367,
+      "frame": 2501,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 83800,
+      "frame": 2514,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 84026,
+      "frame": 2521,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 84266,
+      "frame": 2528,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 84476,
+      "frame": 2534,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 84575,
+      "frame": 2537,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 84656,
+      "frame": 2540,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 85216,
+      "frame": 2556,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.293,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_006",
+    "order": 6,
+    "start_ms": 100434,
+    "end_ms": 102186,
+    "start_frame": 3013,
+    "end_frame": 3066,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_006.mp4",
+     "start_ms": 98600,
+     "end_ms": 102766,
+     "start_frame": 2958,
+     "end_frame": 3083,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 100434,
+      "frame": 3013,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 100867,
+      "frame": 3026,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 100993,
+      "frame": 3030,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 101233,
+      "frame": 3037,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 101446,
+      "frame": 3043,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 101545,
+      "frame": 3046,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 101626,
+      "frame": 3049,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 102186,
+      "frame": 3066,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.91,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_007",
+    "order": 7,
+    "start_ms": 122834,
+    "end_ms": 124741,
+    "start_frame": 3685,
+    "end_frame": 3742,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_007.mp4",
+     "start_ms": 121800,
+     "end_ms": 125866,
+     "start_frame": 3654,
+     "end_frame": 3776,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 122834,
+      "frame": 3685,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 123267,
+      "frame": 3698,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 123593,
+      "frame": 3708,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 123833,
+      "frame": 3715,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 124001,
+      "frame": 3720,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 124100,
+      "frame": 3723,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 124181,
+      "frame": 3725,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 124741,
+      "frame": 3742,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 3.132,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_008",
+    "order": 8,
+    "start_ms": 141167,
+    "end_ms": 142885,
+    "start_frame": 4235,
+    "end_frame": 4287,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_008.mp4",
+     "start_ms": 139200,
+     "end_ms": 144033,
+     "start_frame": 4176,
+     "end_frame": 4321,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 141167,
+      "frame": 4235,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 141600,
+      "frame": 4248,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 141760,
+      "frame": 4253,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 142000,
+      "frame": 4260,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 142145,
+      "frame": 4264,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 142244,
+      "frame": 4267,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 142325,
+      "frame": 4270,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 142885,
+      "frame": 4287,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.687,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_009",
+    "order": 9,
+    "start_ms": 179167,
+    "end_ms": 181178,
+    "start_frame": 5375,
+    "end_frame": 5435,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_009.mp4",
+     "start_ms": 174000,
+     "end_ms": 181866,
+     "start_frame": 5220,
+     "end_frame": 5456,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 179167,
+      "frame": 5375,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 179600,
+      "frame": 5388,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 179893,
+      "frame": 5397,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 180133,
+      "frame": 5404,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 180438,
+      "frame": 5413,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 180537,
+      "frame": 5416,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 180618,
+      "frame": 5419,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 181178,
+      "frame": 5435,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.887,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_010",
+    "order": 10,
+    "start_ms": 194967,
+    "end_ms": 196723,
+    "start_frame": 5849,
+    "end_frame": 5902,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_010.mp4",
+     "start_ms": 191400,
+     "end_ms": 199533,
+     "start_frame": 5742,
+     "end_frame": 5986,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 194967,
+      "frame": 5849,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 195400,
+      "frame": 5862,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 195526,
+      "frame": 5866,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 195766,
+      "frame": 5873,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 195983,
+      "frame": 5879,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 196082,
+      "frame": 5882,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 196163,
+      "frame": 5885,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 196723,
+      "frame": 5902,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.883,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_011",
+    "order": 11,
+    "start_ms": 221167,
+    "end_ms": 223024,
+    "start_frame": 6635,
+    "end_frame": 6691,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_011.mp4",
+     "start_ms": 220400,
+     "end_ms": 223666,
+     "start_frame": 6612,
+     "end_frame": 6710,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 221167,
+      "frame": 6635,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 221600,
+      "frame": 6648,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 221826,
+      "frame": 6655,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 222066,
+      "frame": 6662,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 222284,
+      "frame": 6669,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 222383,
+      "frame": 6671,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 222464,
+      "frame": 6674,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 223024,
+      "frame": 6691,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.229,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_012",
+    "order": 12,
+    "start_ms": 248467,
+    "end_ms": 250336,
+    "start_frame": 7454,
+    "end_frame": 7510,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_012.mp4",
+     "start_ms": 243600,
+     "end_ms": 250966,
+     "start_frame": 7308,
+     "end_frame": 7529,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 248467,
+      "frame": 7454,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 248900,
+      "frame": 7467,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 249126,
+      "frame": 7474,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 249366,
+      "frame": 7481,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 249596,
+      "frame": 7488,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 249695,
+      "frame": 7491,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 249776,
+      "frame": 7493,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 250336,
+      "frame": 7510,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.139,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_013",
+    "order": 13,
+    "start_ms": 270334,
+    "end_ms": 272122,
+    "start_frame": 8110,
+    "end_frame": 8164,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_013.mp4",
+     "start_ms": 266800,
+     "end_ms": 272833,
+     "start_frame": 8004,
+     "end_frame": 8185,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 270334,
+      "frame": 8110,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 270767,
+      "frame": 8123,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 270960,
+      "frame": 8129,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 271200,
+      "frame": 8136,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 271382,
+      "frame": 8141,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 271481,
+      "frame": 8144,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 271562,
+      "frame": 8147,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 272122,
+      "frame": 8164,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.419,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_014",
+    "order": 14,
+    "start_ms": 294300,
+    "end_ms": 296172,
+    "start_frame": 8829,
+    "end_frame": 8885,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_014.mp4",
+     "start_ms": 290000,
+     "end_ms": 298866,
+     "start_frame": 8700,
+     "end_frame": 8966,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 294300,
+      "frame": 8829,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 294733,
+      "frame": 8842,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 294926,
+      "frame": 8848,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 295166,
+      "frame": 8855,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 295432,
+      "frame": 8863,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 295531,
+      "frame": 8866,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 295612,
+      "frame": 8868,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 296172,
+      "frame": 8885,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.807,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_015",
+    "order": 15,
+    "start_ms": 330434,
+    "end_ms": 332284,
+    "start_frame": 9913,
+    "end_frame": 9969,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_015.mp4",
+     "start_ms": 324800,
+     "end_ms": 332866,
+     "start_frame": 9744,
+     "end_frame": 9986,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 330434,
+      "frame": 9913,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 330867,
+      "frame": 9926,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 330926,
+      "frame": 9928,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 331166,
+      "frame": 9935,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 331544,
+      "frame": 9946,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 331643,
+      "frame": 9949,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 331724,
+      "frame": 9952,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 332284,
+      "frame": 9969,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.05,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_016",
+    "order": 16,
+    "start_ms": 350434,
+    "end_ms": 352283,
+    "start_frame": 10513,
+    "end_frame": 10568,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_016.mp4",
+     "start_ms": 348000,
+     "end_ms": 355200,
+     "start_frame": 10440,
+     "end_frame": 10656,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 350434,
+      "frame": 10513,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 350867,
+      "frame": 10526,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 350960,
+      "frame": 10529,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 351200,
+      "frame": 10536,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 351543,
+      "frame": 10546,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 351642,
+      "frame": 10549,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 351723,
+      "frame": 10552,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 352283,
+      "frame": 10568,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.222,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_017",
+    "order": 17,
+    "start_ms": 380434,
+    "end_ms": 382196,
+    "start_frame": 11413,
+    "end_frame": 11466,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_017.mp4",
+     "start_ms": 377000,
+     "end_ms": 383200,
+     "start_frame": 11310,
+     "end_frame": 11496,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 380434,
+      "frame": 11413,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 380867,
+      "frame": 11426,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 381060,
+      "frame": 11432,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 381300,
+      "frame": 11439,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 381456,
+      "frame": 11444,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 381555,
+      "frame": 11447,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 381636,
+      "frame": 11449,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 382196,
+      "frame": 11466,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.703,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_018",
+    "order": 18,
+    "start_ms": 410100,
+    "end_ms": 411891,
+    "start_frame": 12303,
+    "end_frame": 12357,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_018.mp4",
+     "start_ms": 406000,
+     "end_ms": 414133,
+     "start_frame": 12180,
+     "end_frame": 12424,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 410100,
+      "frame": 12303,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 410533,
+      "frame": 12316,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 410626,
+      "frame": 12319,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 410866,
+      "frame": 12326,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 411151,
+      "frame": 12335,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 411250,
+      "frame": 12338,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 411331,
+      "frame": 12340,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 411891,
+      "frame": 12357,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.425,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_019",
+    "order": 19,
+    "start_ms": 440700,
+    "end_ms": 442591,
+    "start_frame": 13221,
+    "end_frame": 13278,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_019.mp4",
+     "start_ms": 435000,
+     "end_ms": 444833,
+     "start_frame": 13050,
+     "end_frame": 13345,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 440700,
+      "frame": 13221,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 441133,
+      "frame": 13234,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 441360,
+      "frame": 13241,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 441600,
+      "frame": 13248,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 441851,
+      "frame": 13256,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 441950,
+      "frame": 13259,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 442031,
+      "frame": 13261,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 442591,
+      "frame": 13278,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_020",
+    "order": 20,
+    "start_ms": 459434,
+    "end_ms": 461258,
+    "start_frame": 13783,
+    "end_frame": 13838,
+    "conf": 0.7,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_020.mp4",
+     "start_ms": 458200,
+     "end_ms": 463333,
+     "start_frame": 13746,
+     "end_frame": 13900,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 459434,
+      "frame": 13783,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 459867,
+      "frame": 13796,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 460060,
+      "frame": 13802,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 460300,
+      "frame": 13809,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 460518,
+      "frame": 13816,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 460617,
+      "frame": 13819,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 460698,
+      "frame": 13821,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 461258,
+      "frame": 13838,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.113,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_021",
+    "order": 21,
+    "start_ms": 483034,
+    "end_ms": 484754,
+    "start_frame": 14491,
+    "end_frame": 14543,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_021.mp4",
+     "start_ms": 481400,
+     "end_ms": 485366,
+     "start_frame": 14442,
+     "end_frame": 14561,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 483034,
+      "frame": 14491,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 483467,
+      "frame": 14504,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 483593,
+      "frame": 14508,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 483833,
+      "frame": 14515,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 484014,
+      "frame": 14520,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 484113,
+      "frame": 14523,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 484194,
+      "frame": 14526,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 484754,
+      "frame": 14543,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.158,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_022",
+    "order": 22,
+    "start_ms": 511434,
+    "end_ms": 513340,
+    "start_frame": 15343,
+    "end_frame": 15400,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_022.mp4",
+     "start_ms": 510400,
+     "end_ms": 514066,
+     "start_frame": 15312,
+     "end_frame": 15422,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 511434,
+      "frame": 15343,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 511867,
+      "frame": 15356,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 512126,
+      "frame": 15364,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 512366,
+      "frame": 15371,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 512600,
+      "frame": 15378,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 512699,
+      "frame": 15381,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 512780,
+      "frame": 15383,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 513340,
+      "frame": 15400,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.22,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_023",
+    "order": 23,
+    "start_ms": 552334,
+    "end_ms": 554067,
+    "start_frame": 16570,
+    "end_frame": 16622,
+    "conf": 0.7,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_023.mp4",
+     "start_ms": 551000,
+     "end_ms": 556233,
+     "start_frame": 16530,
+     "end_frame": 16687,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 552334,
+      "frame": 16570,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 552767,
+      "frame": 16583,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 552960,
+      "frame": 16589,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 553200,
+      "frame": 16596,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 553327,
+      "frame": 16600,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 553426,
+      "frame": 16603,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 553507,
+      "frame": 16605,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 554067,
+      "frame": 16622,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 3.109,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_024",
+    "order": 24,
+    "start_ms": 571467,
+    "end_ms": 573214,
+    "start_frame": 17144,
+    "end_frame": 17196,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_024.mp4",
+     "start_ms": 568400,
+     "end_ms": 575333,
+     "start_frame": 17052,
+     "end_frame": 17260,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 571467,
+      "frame": 17144,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 571900,
+      "frame": 17157,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 572026,
+      "frame": 17161,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 572266,
+      "frame": 17168,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 572474,
+      "frame": 17174,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 572573,
+      "frame": 17177,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 572654,
+      "frame": 17180,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 573214,
+      "frame": 17196,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.945,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_025",
+    "order": 25,
+    "start_ms": 593334,
+    "end_ms": 594981,
+    "start_frame": 17800,
+    "end_frame": 17849,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_025.mp4",
+     "start_ms": 591600,
+     "end_ms": 595600,
+     "start_frame": 17748,
+     "end_frame": 17868,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 593334,
+      "frame": 17800,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 593767,
+      "frame": 17813,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 593826,
+      "frame": 17815,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 594066,
+      "frame": 17822,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 594241,
+      "frame": 17827,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 594340,
+      "frame": 17830,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 594421,
+      "frame": 17833,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 594981,
+      "frame": 17849,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.934,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_026",
+    "order": 26,
+    "start_ms": 615034,
+    "end_ms": 616768,
+    "start_frame": 18451,
+    "end_frame": 18503,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_026.mp4",
+     "start_ms": 609000,
+     "end_ms": 617200,
+     "start_frame": 18270,
+     "end_frame": 18516,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 615034,
+      "frame": 18451,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 615467,
+      "frame": 18464,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 615593,
+      "frame": 18468,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 615833,
+      "frame": 18475,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 616028,
+      "frame": 18481,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 616127,
+      "frame": 18484,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 616208,
+      "frame": 18486,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 616768,
+      "frame": 18503,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.042,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_027",
+    "order": 27,
+    "start_ms": 648867,
+    "end_ms": 650630,
+    "start_frame": 19466,
+    "end_frame": 19519,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_027.mp4",
+     "start_ms": 643800,
+     "end_ms": 652766,
+     "start_frame": 19314,
+     "end_frame": 19583,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 648867,
+      "frame": 19466,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 649300,
+      "frame": 19479,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 649493,
+      "frame": 19485,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 649733,
+      "frame": 19492,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 649890,
+      "frame": 19497,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 649989,
+      "frame": 19500,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 650070,
+      "frame": 19502,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 650630,
+      "frame": 19519,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.691,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_028",
+    "order": 28,
+    "start_ms": 671100,
+    "end_ms": 672889,
+    "start_frame": 20133,
+    "end_frame": 20187,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_028.mp4",
+     "start_ms": 667000,
+     "end_ms": 675166,
+     "start_frame": 20010,
+     "end_frame": 20255,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 671100,
+      "frame": 20133,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 671533,
+      "frame": 20146,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 671660,
+      "frame": 20150,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 671900,
+      "frame": 20157,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 672149,
+      "frame": 20164,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 672248,
+      "frame": 20167,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 672329,
+      "frame": 20170,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 672889,
+      "frame": 20187,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.695,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_029",
+    "order": 29,
+    "start_ms": 693900,
+    "end_ms": 695550,
+    "start_frame": 20817,
+    "end_frame": 20867,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_029.mp4",
+     "start_ms": 690200,
+     "end_ms": 696033,
+     "start_frame": 20706,
+     "end_frame": 20881,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "needs_review",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 693900,
+      "frame": 20817,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 694333,
+      "frame": 20830,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 694326,
+      "frame": 20830,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 694566,
+      "frame": 20837,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 694810,
+      "frame": 20844,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 694909,
+      "frame": 20847,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 694990,
+      "frame": 20850,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 695550,
+      "frame": 20867,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.29,
+    "x_short_finish": false,
+    "x_issues": [
+     "toe_up is after mid_backswing"
+    ]
+   },
+   {
+    "swing_id": "sw_030",
+    "order": 30,
+    "start_ms": 711567,
+    "end_ms": 713910,
+    "start_frame": 21347,
+    "end_frame": 21417,
+    "conf": 0.446,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_030.mp4",
+     "start_ms": 707600,
+     "end_ms": 714700,
+     "start_frame": 21228,
+     "end_frame": 21441,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 711567,
+      "frame": 21347,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 712000,
+      "frame": 21360,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 712493,
+      "frame": 21375,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 712733,
+      "frame": 21382,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 713170,
+      "frame": 21395,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 713269,
+      "frame": 21398,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 713350,
+      "frame": 21401,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 713910,
+      "frame": 21417,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.789,
+    "x_short_finish": true
+   },
+   {
+    "swing_id": "sw_031",
+    "order": 31,
+    "start_ms": 727400,
+    "end_ms": 729235,
+    "start_frame": 21822,
+    "end_frame": 21877,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_031.mp4",
+     "start_ms": 725000,
+     "end_ms": 729600,
+     "start_frame": 21750,
+     "end_frame": 21888,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 727400,
+      "frame": 21822,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 727833,
+      "frame": 21835,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 728060,
+      "frame": 21842,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 728300,
+      "frame": 21849,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 728495,
+      "frame": 21855,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 728594,
+      "frame": 21858,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 728675,
+      "frame": 21860,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 729235,
+      "frame": 21877,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.429,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_032",
+    "order": 32,
+    "start_ms": 746234,
+    "end_ms": 747994,
+    "start_frame": 22387,
+    "end_frame": 22440,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_032.mp4",
+     "start_ms": 742400,
+     "end_ms": 750166,
+     "start_frame": 22272,
+     "end_frame": 22505,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 746234,
+      "frame": 22387,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 746667,
+      "frame": 22400,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 746860,
+      "frame": 22406,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 747100,
+      "frame": 22413,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 747254,
+      "frame": 22418,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 747353,
+      "frame": 22421,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 747434,
+      "frame": 22423,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 747994,
+      "frame": 22440,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.727,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_033",
+    "order": 33,
+    "start_ms": 779700,
+    "end_ms": 781537,
+    "start_frame": 23391,
+    "end_frame": 23446,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_033.mp4",
+     "start_ms": 777200,
+     "end_ms": 782033,
+     "start_frame": 23316,
+     "end_frame": 23461,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 779700,
+      "frame": 23391,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 780133,
+      "frame": 23404,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 780293,
+      "frame": 23409,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 780533,
+      "frame": 23416,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 780797,
+      "frame": 23424,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 780896,
+      "frame": 23427,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 780977,
+      "frame": 23429,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 781537,
+      "frame": 23446,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.718,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_034",
+    "order": 34,
+    "start_ms": 798800,
+    "end_ms": 800636,
+    "start_frame": 23964,
+    "end_frame": 24019,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_034.mp4",
+     "start_ms": 794600,
+     "end_ms": 802466,
+     "start_frame": 23838,
+     "end_frame": 24074,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 798800,
+      "frame": 23964,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 799233,
+      "frame": 23977,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 799460,
+      "frame": 23984,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 799700,
+      "frame": 23991,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 799896,
+      "frame": 23997,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 799995,
+      "frame": 24000,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 800076,
+      "frame": 24002,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 800636,
+      "frame": 24019,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.42,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_035",
+    "order": 35,
+    "start_ms": 818234,
+    "end_ms": 820040,
+    "start_frame": 24547,
+    "end_frame": 24601,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_035.mp4",
+     "start_ms": 812000,
+     "end_ms": 821833,
+     "start_frame": 24360,
+     "end_frame": 24655,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 818234,
+      "frame": 24547,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 818667,
+      "frame": 24560,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 818826,
+      "frame": 24565,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 819066,
+      "frame": 24572,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 819300,
+      "frame": 24579,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 819399,
+      "frame": 24582,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 819480,
+      "frame": 24584,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 820040,
+      "frame": 24601,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.887,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_036",
+    "order": 36,
+    "start_ms": 837867,
+    "end_ms": 839740,
+    "start_frame": 25136,
+    "end_frame": 25192,
+    "conf": 0.876,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": null,
+    "x_handedness": null,
+    "clip": {
+     "path": "clips/sw_036.mp4",
+     "start_ms": 835200,
+     "end_ms": 840333,
+     "start_frame": 25056,
+     "end_frame": 25210,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 837867,
+      "frame": 25136,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 838300,
+      "frame": 25149,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 838393,
+      "frame": 25152,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 838633,
+      "frame": 25159,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 839000,
+      "frame": 25170,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 839099,
+      "frame": 25173,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 839180,
+      "frame": 25175,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 839740,
+      "frame": 25192,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_camera_view_reason": "shoulder width at address was between face-on and down-the-line",
+    "x_handedness_reason": "the hands were too close to the body's midline to tell",
+    "x_tempo": 1.155,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_037",
+    "order": 37,
+    "start_ms": 842567,
+    "end_ms": 844040,
+    "start_frame": 25277,
+    "end_frame": 25321,
+    "conf": 0.897,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "face_on",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_037.mp4",
+     "start_ms": 841000,
+     "end_ms": 844833,
+     "start_frame": 25230,
+     "end_frame": 25345,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "needs_review",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 842567,
+      "frame": 25277,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 843000,
+      "frame": 25290,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 842960,
+      "frame": 25289,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 843200,
+      "frame": 25296,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 843300,
+      "frame": 25299,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 843399,
+      "frame": 25302,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 843480,
+      "frame": 25304,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 844040,
+      "frame": 25321,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.211,
+    "x_short_finish": false,
+    "x_issues": [
+     "toe_up is after mid_backswing"
+    ]
+   },
+   {
+    "swing_id": "sw_038",
+    "order": 38,
+    "start_ms": 880934,
+    "end_ms": 882897,
+    "start_frame": 26428,
+    "end_frame": 26487,
+    "conf": 0.399,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": null,
+    "x_handedness": null,
+    "clip": {
+     "path": "clips/sw_038.mp4",
+     "start_ms": 875800,
+     "end_ms": 883700,
+     "start_frame": 26274,
+     "end_frame": 26511,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 880934,
+      "frame": 26428,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 881367,
+      "frame": 26441,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 881426,
+      "frame": 26443,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 881666,
+      "frame": 26450,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 882157,
+      "frame": 26465,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 882256,
+      "frame": 26468,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 882337,
+      "frame": 26470,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 882897,
+      "frame": 26487,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_camera_view_reason": "shoulder width at address was between face-on and down-the-line",
+    "x_handedness_reason": "the hands were too close to the body's midline to tell",
+    "x_tempo": 0.837,
+    "x_short_finish": true
+   },
+   {
+    "swing_id": "sw_039",
+    "order": 39,
+    "start_ms": 885400,
+    "end_ms": 887215,
+    "start_frame": 26562,
+    "end_frame": 26616,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_039.mp4",
+     "start_ms": 881600,
+     "end_ms": 889466,
+     "start_frame": 26448,
+     "end_frame": 26684,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 885400,
+      "frame": 26562,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 885833,
+      "frame": 26575,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 885993,
+      "frame": 26580,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 886233,
+      "frame": 26587,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 886475,
+      "frame": 26594,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 886574,
+      "frame": 26597,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 886655,
+      "frame": 26600,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 887215,
+      "frame": 26616,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.841,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_040",
+    "order": 40,
+    "start_ms": 906934,
+    "end_ms": 908724,
+    "start_frame": 27208,
+    "end_frame": 27262,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": null,
+    "x_handedness": null,
+    "clip": {
+     "path": "clips/sw_040.mp4",
+     "start_ms": 904800,
+     "end_ms": 910433,
+     "start_frame": 27144,
+     "end_frame": 27313,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 906934,
+      "frame": 27208,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 907367,
+      "frame": 27221,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 907493,
+      "frame": 27225,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 907733,
+      "frame": 27232,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 907984,
+      "frame": 27240,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 908083,
+      "frame": 27242,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 908164,
+      "frame": 27245,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 908724,
+      "frame": 27262,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_camera_view_reason": "shoulder width at address was between face-on and down-the-line",
+    "x_handedness_reason": "the hands were too close to the body's midline to tell",
+    "x_tempo": 1.681,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_041",
+    "order": 41,
+    "start_ms": 930267,
+    "end_ms": 931917,
+    "start_frame": 27908,
+    "end_frame": 27958,
+    "conf": 0.7,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": null,
+    "x_handedness": null,
+    "clip": {
+     "path": "clips/sw_041.mp4",
+     "start_ms": 928000,
+     "end_ms": 934000,
+     "start_frame": 27840,
+     "end_frame": 28020,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 930267,
+      "frame": 27908,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 930700,
+      "frame": 27921,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 930760,
+      "frame": 27923,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 931000,
+      "frame": 27930,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 931177,
+      "frame": 27935,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 931276,
+      "frame": 27938,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 931357,
+      "frame": 27941,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 931917,
+      "frame": 27958,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_camera_view_reason": "shoulder width at address was between face-on and down-the-line",
+    "x_handedness_reason": "the hands were too close to the body's midline to tell",
+    "x_tempo": 1.922,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_042",
+    "order": 42,
+    "start_ms": 950634,
+    "end_ms": 952378,
+    "start_frame": 28519,
+    "end_frame": 28571,
+    "conf": 0.7,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_042.mp4",
+     "start_ms": 945400,
+     "end_ms": 954800,
+     "start_frame": 28362,
+     "end_frame": 28644,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 950634,
+      "frame": 28519,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 951067,
+      "frame": 28532,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 951193,
+      "frame": 28536,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 951433,
+      "frame": 28543,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 951638,
+      "frame": 28549,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 951737,
+      "frame": 28552,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 951818,
+      "frame": 28555,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 952378,
+      "frame": 28571,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 1.967,
+    "x_short_finish": false
+   },
+   {
+    "swing_id": "sw_043",
+    "order": 43,
+    "start_ms": 975134,
+    "end_ms": 976826,
+    "start_frame": 29254,
+    "end_frame": 29305,
+    "conf": 1,
+    "type": null,
+    "type_conf": null,
+    "type_reason": "shot or practice needs ball contact, which body pose can't see",
+    "x_view": "down_the_line",
+    "x_handedness": "left",
+    "clip": {
+     "path": "clips/sw_043.mp4",
+     "start_ms": 974400,
+     "end_ms": 979366,
+     "start_frame": 29232,
+     "end_frame": 29381,
+     "frames_preserved": true
+    },
+    "review": {
+     "status": "unreviewed",
+     "type": null,
+     "by": null,
+     "at": null,
+     "note": null
+    },
+    "events": {
+     "address": {
+      "t_ms": 975134,
+      "frame": 29254,
+      "t_uncertainty_ms": 101.2,
+      "conf": 0.29,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address - 266 ms"
+     },
+     "toe_up": {
+      "t_ms": 975567,
+      "frame": 29267,
+      "t_uncertainty_ms": 83.4,
+      "conf": 0.43,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule address + 167 ms"
+     },
+     "mid_backswing": {
+      "t_ms": 975693,
+      "frame": 29271,
+      "t_uncertainty_ms": 50.1,
+      "conf": 0.58,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule top - 240 ms"
+     },
+     "top": {
+      "t_ms": 975933,
+      "frame": 29278,
+      "t_uncertainty_ms": 33.4,
+      "conf": 0.75,
+      "status": "ok",
+      "x_method": "rule top (hands highest)"
+     },
+     "mid_downswing": {
+      "t_ms": 976086,
+      "frame": 29283,
+      "t_uncertainty_ms": 35.5,
+      "conf": 0.75,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact - 66 ms"
+     },
+     "impact": {
+      "t_ms": 976185,
+      "frame": 29286,
+      "t_uncertainty_ms": 34.3,
+      "conf": 0.63,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 33 ms"
+     },
+     "mid_follow_through": {
+      "t_ms": 976266,
+      "frame": 29288,
+      "t_uncertainty_ms": 37.3,
+      "conf": 0.32,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 114 ms"
+     },
+     "finish": {
+      "t_ms": 976826,
+      "frame": 29305,
+      "t_uncertainty_ms": 97.5,
+      "conf": 0.48,
+      "status": "estimated",
+      "reason": "x_fixed_offset",
+      "x_method": "rule impact + 674 ms"
+     }
+    },
+    "x_tempo": 2.434,
+    "x_short_finish": false
+   }
+  ],
+  "candidates_rejected": [],
+  "device": {
+   "model": "vivo V2040",
+   "on_device": true,
+   "fps_processed": 6.3,
+   "battery_used_pct": 0,
+   "uploaded_mb": 0,
+   "full_video_mb": 199.9,
+   "session_ms": 999433,
+   "max_temp_c": 34.6,
+   "x_frames_dropped": 14255,
+   "x_lost_clips": 0,
+   "x_pose_runs": 6299
+  }
+ },
+ "issues": [
+  "type is null for every swing: the app doesn't tell a shot from a practice swing (body pose can't see ball contact)",
+  "candidates_rejected is empty: the app doesn't record the movements it turned down",
+  "source_video.sha256 is null: the video is fetched from YouTube (samples/README.md), and a re-download may not be byte-identical",
+  "clips are not in git; see outputs/README.md for where they are",
+  "2 of 43 swings have events out of order or outside the clip (x_issues on each): the events are fixed offsets from three different anchors, and on a short backswing two of them cross"
+ ]
+}

@@ -11,3 +11,7 @@ ios/*.xcodeproj/
 .DS_Store
 app/src/main/assets/swingnet_*
 ios/Models/
+
+# Submission clips live on Drive, not in git
+outputs/**/clips/
+samples/*.mp4

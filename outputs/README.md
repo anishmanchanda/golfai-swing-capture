@@ -1,0 +1,55 @@
+# Outputs
+
+One folder per test video, in GolfAI's recommended layout:
+
+```text
+outputs/<video_id>/swings.json          the vivo V2040 run (Android, the target phone)
+outputs/<video_id>/clips/sw_001.mp4     its clips (not in git, see below)
+outputs/<video_id>/x_ipad/swings.json   the same video on an iPad Air 4 (the iOS port)
+```
+
+Every `swings.json` is a `swing_manifest` for Lane 1A in the pack's envelope: all 8 events for every swing, with `t_ms`, `frame`, `t_uncertainty_ms`, `conf` and `status`.
+
+## How they are made
+
+The app writes its own `swings.json` on the device. [`tools/package_outputs.py`](../tools/package_outputs.py) wraps that file in the envelope without changing any detection or time:
+
+```bash
+python tools/package_outputs.py results/android-curveball outputs --commit 178228d
+```
+
+```bash
+python tools/package_outputs.py results/ipad_v5 outputs --sub x_ipad --commit 178228d
+```
+
+`ye40/x_ipad` comes from `results/ipad_swingnet` (commit `e64d9f5`), the one run with SwingNet on the device.
+
+## Field mapping
+
+| In the manifest | From the device's file | Note |
+|---|---|---|
+| `swing_id` `sw_001` | `swing_001` | Renamed to the pack's form |
+| `start_ms`, `end_ms`, `start_frame`, `end_frame` | The swing's address and finish | The swing itself |
+| `clip.start_ms` … `clip.end_frame` | `start_ms` … `end_frame` | The saved clip, which starts 750 ms before the rule's address |
+| `conf` | `confidence` | 0 to 1, not a calibrated probability |
+| `type`: null, `type_reason` | `classification: "unknown"` | The app can't tell a shot from a practice swing |
+| `events.<name>.status` `ok` | `detected` | Only `top` is found directly |
+| `events.<name>.status` `estimated`, `reason: "x_fixed_offset"` | `estimated` | A fixed offset from the rule's address, top or impact; `x_method` says which |
+| `events.<name>.t_uncertainty_ms` | Not on the device | Median error of that event on GolfDB's 191 real-time test clips at the nearest pose rate. The same for every swing |
+| `view`, `handedness` (top level) | `camera_view`, `handedness` per swing | The most common value; each swing keeps its own as `x_view`, `x_handedness` |
+| `data.device` | `x_device` and `telemetry.csv` | `battery_used_pct` is null when the device was charging |
+| `x_tempo`, `x_short_finish`, `x_swingnet` | The same | Our own fields |
+
+## What is honestly missing
+
+Each manifest lists these under `issues`:
+
+- **Shot or practice swing** is not detected (`type` is null).
+- **Rejected candidates** are not recorded.
+- **Events out of order.** On 31 of the vivo's 422 swings and 52 of the iPad's 381, toe-up comes after mid-backswing or top after mid-downswing. The events are fixed offsets from three anchors, and on a short backswing two of them cross. These swings carry `x_issues` and `review.status: "needs_review"`. They are reported as the device wrote them, not repaired.
+- **Battery** is null for every run here: the devices were plugged in.
+- **`view_conf` and `handedness_conf`** are null: the rule gives no score.
+
+## Clips
+
+The clips are too large for git (about 0.2 to 0.8 GB per video). They are on Google Drive: **link to be added before submission**. Each device clip `swing_NNN.mp4` is `clips/sw_NNN.mp4` here. With the clips on disk, `--clips "data/sessions/{video}/<run>/clips"` copies and renames them into place.

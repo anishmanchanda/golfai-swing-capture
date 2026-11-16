@@ -10,6 +10,15 @@ Records a range session on a phone and keeps only the swings. **MVP: works end t
 - [Test plan](docs/TEST_PLAN.md)
 - [Plan, risks and open decisions](docs/PLAN.md)
 
+## Submission layout
+
+| Path | What it is |
+|---|---|
+| [`outputs/<video_id>/swings.json`](outputs/README.md) | One manifest per test video in GolfAI's `swing_manifest` format: every swing with all 8 events. The field mapping and what is missing are in `outputs/README.md` |
+| [`samples/`](samples/README.md) | How to fetch the test videos |
+| [`docs/MODEL_COMPARISON.md`](docs/MODEL_COMPARISON.md) | The approaches considered for event timing: accuracy, phone speed, licences |
+| [`results/golfdb/README.md`](results/golfdb/README.md) | GolfDB test-split scores, at its own tolerance and within ±100 ms |
+
 ## Layout
 
 | Path | What it does |
