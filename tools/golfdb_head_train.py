@@ -161,7 +161,7 @@ def main(src, dst):
         if "gdb_f" not in z:
             continue
         clips.append(dict(z=z, ev=[int(e) for e in z["events"]], id=Path(f).stem))
-    yt = {i: y for y, v in json.load(open(f"{src}/videos.json")).items() for i in v["ids"]}
+    yt = {i: y for y, v in json.load(open(f"{src}/videos.json")).items() for i in v.get("ids", [])}
     clips = [c for c in clips if int(c["id"]) in yt]  # a video still being written has clips but no entry yet
     test = [c for c in clips if int(c["z"]["split"]) == 1]
     rest = [c for c in clips if int(c["z"]["split"]) != 1]

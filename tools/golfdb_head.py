@@ -14,6 +14,7 @@ SwingNet and GolfDB are CC BY-NC 4.0.
 """
 import json
 import os
+import time
 import sys
 from pathlib import Path
 
@@ -30,7 +31,8 @@ def extract(windows, dst):
     import torch
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from swingnet_propose import MEAN, STD, load_model
-    base, tuned = load_model("cuda"), load_model("cuda", ROOT / "data/swingnet/swingnet_ft.pth")
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    base, tuned = load_model(dev), load_model(dev, ROOT / "data/swingnet/swingnet_ft.pth")
     grey = (0.406 * 255, 0.456 * 255, 0.485 * 255)
     df = pd.read_pickle(ROOT / "data/swingnet/dl/golfdb/data/golfDB.pkl")
     rule = json.loads(Path(windows).read_text())  # test clips: the rule's clips
@@ -62,16 +64,27 @@ def extract(windows, dst):
         feats, pb, pt = [], [], []
         with torch.no_grad():
             for k in range(0, len(x), 64):
-                ft = base.cnn(x[k:k + 64].cuda()).mean(3).mean(2)
+                ft = base.cnn(x[k:k + 64].to(dev)).mean(3).mean(2)
                 feats.append(ft.cpu().numpy())
                 for m, o in ((base, pb), (tuned, pt)):
                     o.append(torch.softmax(m.lin(m.rnn(ft[None])[0])[0], dim=1).cpu().numpy())
         return (np.concatenate(feats).astype(np.float16), np.concatenate(pb).astype(np.float16),
                 np.concatenate(pt).astype(np.float16), np.concatenate([[d[0]], d]).astype(np.float32))
 
-    for n, (yt, g) in enumerate(sorted(df.groupby("youtube_id"), key=lambda kv: kv[0])):
+    # Test videos first, so a download block costs training clips, not test clips.
+    pending = []  # downloads that failed; logged as failed only once a later one works
+    for n, (yt, g) in enumerate(sorted(df.groupby("youtube_id"), key=lambda kv: (1 not in set(kv[1].split), kv[0]),
+                                      reverse=bool(os.environ.get("REVERSE")))):  # REVERSE: a second machine works from the far end
+
         if yt in log:
             continue
+        if len(pending) >= 5:
+            print("BLOCKED", pending, flush=True)
+            return
+        if os.path.exists("STOP"):  # stop file, so nothing has to be killed by name
+            print("STOPPED", flush=True)
+            return
+        time.sleep(float(os.environ.get("PAUSE", "0")))
         path = f"videos/{yt}.mp4"
         for _ in range(3):
             try:
@@ -83,8 +96,13 @@ def extract(windows, dst):
             if os.path.exists(path):
                 break
         if not os.path.exists(path):
-            log[yt] = dict(ok=False, why="download failed", ids=[int(i) for i in g.id])
-        else:
+            pending.append(yt)
+            print(n + 1, yt, "download failed", flush=True)
+            continue
+        for y in pending:
+            log[y] = dict(ok=False, why="download failed")
+        pending = []
+        if True:
             cap = cv2.VideoCapture(path)
             fps = cap.get(cv2.CAP_PROP_FPS)
             if fps > 31 or fps < 20:

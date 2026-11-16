@@ -145,6 +145,29 @@ Real-time clips (191), PCE and each event's hit rate in %. The offsets rows are 
 
 **Not measured:** how long SwingNet takes on a phone, and its heat. It hasn't been converted to LiteRT or Core ML. **Licence:** SwingNet's weights, and so v6, are CC BY-NC 4.0.
 
+## Address and finish within ±100 ms (16 Nov)
+
+GolfAI's reply of 16 Nov on scoring: report GolfDB's standard result at its original tolerance, including address and finish (the tables above). As an additional measure, not a replacement, they also consider address and finish within ±100 ms (about 3 frames at 30 fps) and the absolute timing error in ms.
+
+**Measured**, real-time clips (191), computed from the per-clip errors already saved in `scores.json` and `scores_v6.json`. Nothing was rerun, refitted or chosen for this table. A clip the rule didn't find counts as a miss in the hit rates and is left out of the error columns.
+
+| Clip from | Events from | Swing found | Address within ±100 ms | Finish within ±100 ms | Address, median \|error\| | Finish, median \|error\| | Address, mean \|error\| | Finish, mean \|error\| | Middle six within ±100 ms | Impact, median \|error\| |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Rule, 8 fps pose | **Shipped offsets** | 188 | 43% | **50%** | 101 ms | 97 ms | 184 ms | 164 ms | 81% | 34 ms |
+| Rule, every frame | Shipped offsets | 188 | 31% | 47% | 135 ms | 106 ms | 244 ms | 214 ms | 81% | 18 ms |
+| Rule, 8 fps pose | SwingNet | 188 | 33% | 23% | 133 ms | 200 ms | 301 ms | 295 ms | 94% | 0 ms |
+| Rule, 8 fps pose | **v6** | 188 | **49%** | 38% | 100 ms | 117 ms | 149 ms | 184 ms | 95% | 0 ms |
+| Rule, every frame | SwingNet | 188 | 33% | 23% | 117 ms | 184 ms | 202 ms | 310 ms | 94% | 0 ms |
+| Rule, every frame | v6 | 188 | 48% | 36% | 100 ms | 100 ms | 159 ms | 207 ms | 95% | 0 ms |
+| GolfDB's window | SwingNet | 191 | 34% | 29% | 133 ms | 167 ms | 703 ms | 311 ms | 97% | 0 ms |
+| GolfDB's window | v6 | 191 | 53% | 45% | 67 ms | 100 ms | 147 ms | 182 ms | 97% | 0 ms |
+
+- **At ±100 ms, address and finish are right about half the time at best**, for every method. The wider tolerance roughly doubles the ±1 frame figures (v6 address 35 → 49%, finish 25 → 38%) but doesn't make these two events reliable.
+- **The shipped offsets place finish better than SwingNet or v6** on the phone's clips (50% against 23% and 38%), with the smallest mean error (164 ms). On address v6 leads (49% against 43%).
+- **v6 beats plain SwingNet on both** (address 33 → 49%, finish 23 → 38% on the rule's 8 fps clips) and roughly halves the mean address error (301 → 149 ms).
+- **The middle six events are settled at this tolerance**: 94 to 97% for SwingNet and v6, 81% for the offsets.
+- **Slow motion:** v6 gets 0% on address and finish within ±100 ms and SwingNet 2 to 8%, with median errors of 0.5 to 1.6 s. The priors are in real milliseconds; a phone at the range doesn't record slow motion.
+
 ## What it means
 
 - **Impact, the swing's most important moment, is right in 86% of real-time clips** at full pose rate, within ±1 frame, versus SwingNet's 97%. Its median error is 18 ms.
