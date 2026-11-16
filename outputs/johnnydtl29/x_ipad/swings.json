@@ -25,7 +25,7 @@
  "handedness_source": "detected",
  "x_handedness_note": "the most common per-swing value (0.91 of swings)",
  "x_time_base": "t_ms is milliseconds from the first frame of the source video, also for trimmed clips; frame is the zero-based index of the decoded frame nearest that time",
- "created_at": "2026-11-16T19:24:06Z",
+ "created_at": "2026-11-16T19:28:34Z",
  "producer": {
   "team": "Notfound",
   "method": "on-device body pose (6 joints) + a hand-height and hand-speed swing rule; events are fixed offsets from the rule's address, top and impact",
@@ -287,7 +287,7 @@
      "frames_preserved": true
     },
     "review": {
-     "status": "needs_review",
+     "status": "unreviewed",
      "type": null,
      "by": null,
      "at": null,
@@ -304,13 +304,14 @@
       "x_method": "rule address - 266 ms"
      },
      "toe_up": {
-      "t_ms": 55017,
+      "t_ms": 55010,
       "frame": 3301,
       "t_uncertainty_ms": 83.4,
       "conf": 0.43,
       "status": "estimated",
       "reason": "x_fixed_offset",
-      "x_method": "rule address + 167 ms"
+      "x_method": "rule address + 167 ms; moved to keep the 8 events in order and inside the clip",
+      "x_moved": true
      },
      "mid_backswing": {
       "t_ms": 55010,
@@ -367,10 +368,7 @@
      }
     },
     "x_tempo": 1.2084592145015105,
-    "x_short_finish": false,
-    "x_issues": [
-     "toe_up is after mid_backswing"
-    ]
+    "x_short_finish": false
    },
    {
     "swing_id": "sw_004",
@@ -604,7 +602,7 @@
      "frames_preserved": true
     },
     "review": {
-     "status": "needs_review",
+     "status": "unreviewed",
      "type": null,
      "by": null,
      "at": null,
@@ -621,13 +619,14 @@
       "x_method": "rule address - 266 ms"
      },
      "toe_up": {
-      "t_ms": 100867,
+      "t_ms": 100860,
       "frame": 6052,
       "t_uncertainty_ms": 83.4,
       "conf": 0.43,
       "status": "estimated",
       "reason": "x_fixed_offset",
-      "x_method": "rule address + 167 ms"
+      "x_method": "rule address + 167 ms; moved to keep the 8 events in order and inside the clip",
+      "x_moved": true
      },
      "mid_backswing": {
       "t_ms": 100860,
@@ -684,10 +683,7 @@
      }
     },
     "x_tempo": 1.3201320132013201,
-    "x_short_finish": false,
-    "x_issues": [
-     "toe_up is after mid_backswing"
-    ]
+    "x_short_finish": false
    },
    {
     "swing_id": "sw_007",
@@ -815,7 +811,7 @@
      "frames_preserved": true
     },
     "review": {
-     "status": "needs_review",
+     "status": "unreviewed",
      "type": null,
      "by": null,
      "at": null,
@@ -832,13 +828,14 @@
       "x_method": "rule address - 266 ms"
      },
      "toe_up": {
-      "t_ms": 137700,
+      "t_ms": 137693,
       "frame": 8262,
       "t_uncertainty_ms": 83.4,
       "conf": 0.43,
       "status": "estimated",
       "reason": "x_fixed_offset",
-      "x_method": "rule address + 167 ms"
+      "x_method": "rule address + 167 ms; moved to keep the 8 events in order and inside the clip",
+      "x_moved": true
      },
      "mid_backswing": {
       "t_ms": 137693,
@@ -895,10 +892,7 @@
      }
     },
     "x_tempo": 1.0810810810810811,
-    "x_short_finish": false,
-    "x_issues": [
-     "toe_up is after mid_backswing"
-    ]
+    "x_short_finish": false
    },
    {
     "swing_id": "sw_009",
@@ -1338,7 +1332,7 @@
      "frames_preserved": true
     },
     "review": {
-     "status": "needs_review",
+     "status": "unreviewed",
      "type": null,
      "by": null,
      "at": null,
@@ -1355,13 +1349,14 @@
       "x_method": "rule address - 266 ms"
      },
      "toe_up": {
-      "t_ms": 231433,
+      "t_ms": 231426,
       "frame": 13886,
       "t_uncertainty_ms": 83.4,
       "conf": 0.43,
       "status": "estimated",
       "reason": "x_fixed_offset",
-      "x_method": "rule address + 167 ms"
+      "x_method": "rule address + 167 ms; moved to keep the 8 events in order and inside the clip",
+      "x_moved": true
      },
      "mid_backswing": {
       "t_ms": 231426,
@@ -1418,10 +1413,7 @@
      }
     },
     "x_tempo": 1.4134275618374559,
-    "x_short_finish": false,
-    "x_issues": [
-     "toe_up is after mid_backswing"
-    ]
+    "x_short_finish": false
    },
    {
     "swing_id": "sw_014",
@@ -1445,7 +1437,7 @@
      "frames_preserved": true
     },
     "review": {
-     "status": "needs_review",
+     "status": "unreviewed",
      "type": null,
      "by": null,
      "at": null,
@@ -1462,13 +1454,14 @@
       "x_method": "rule address - 266 ms"
      },
      "toe_up": {
-      "t_ms": 249767,
-      "frame": 14986,
+      "t_ms": 249726,
+      "frame": 14984,
       "t_uncertainty_ms": 83.4,
       "conf": 0.43,
       "status": "estimated",
       "reason": "x_fixed_offset",
-      "x_method": "rule address + 167 ms"
+      "x_method": "rule address + 167 ms; moved to keep the 8 events in order and inside the clip",
+      "x_moved": true
      },
      "mid_backswing": {
       "t_ms": 249726,
@@ -1525,10 +1518,7 @@
      }
     },
     "x_tempo": 1.4022988505747127,
-    "x_short_finish": false,
-    "x_issues": [
-     "toe_up is after mid_backswing"
-    ]
+    "x_short_finish": false
    },
    {
     "swing_id": "sw_015",
@@ -1656,7 +1646,7 @@
      "frames_preserved": true
     },
     "review": {
-     "status": "needs_review",
+     "status": "unreviewed",
      "type": null,
      "by": null,
      "at": null,
@@ -1673,13 +1663,14 @@
       "x_method": "rule address - 266 ms"
      },
      "toe_up": {
-      "t_ms": 293033,
+      "t_ms": 293026,
       "frame": 17582,
       "t_uncertainty_ms": 83.4,
       "conf": 0.43,
       "status": "estimated",
       "reason": "x_fixed_offset",
-      "x_method": "rule address + 167 ms"
+      "x_method": "rule address + 167 ms; moved to keep the 8 events in order and inside the clip",
+      "x_moved": true
      },
      "mid_backswing": {
       "t_ms": 293026,
@@ -1736,10 +1727,7 @@
      }
     },
     "x_tempo": 1.1428571428571428,
-    "x_short_finish": false,
-    "x_issues": [
-     "toe_up is after mid_backswing"
-    ]
+    "x_short_finish": false
    },
    {
     "swing_id": "sw_017",
@@ -2495,7 +2483,7 @@
      "frames_preserved": true
     },
     "review": {
-     "status": "needs_review",
+     "status": "unreviewed",
      "type": null,
      "by": null,
      "at": null,
@@ -2512,13 +2500,14 @@
       "x_method": "rule address - 266 ms"
      },
      "toe_up": {
-      "t_ms": 731650,
-      "frame": 43899,
+      "t_ms": 731576,
+      "frame": 43895,
       "t_uncertainty_ms": 83.4,
       "conf": 0.43,
       "status": "estimated",
       "reason": "x_fixed_offset",
-      "x_method": "rule address + 167 ms"
+      "x_method": "rule address + 167 ms; moved to keep the 8 events in order and inside the clip",
+      "x_moved": true
      },
      "mid_backswing": {
       "t_ms": 731576,
@@ -2575,10 +2564,7 @@
      }
     },
     "x_tempo": 0.9073569482288828,
-    "x_short_finish": true,
-    "x_issues": [
-     "toe_up is after mid_backswing"
-    ]
+    "x_short_finish": true
    },
    {
     "swing_id": "sw_025",
@@ -2918,7 +2904,7 @@
      "frames_preserved": true
     },
     "review": {
-     "status": "needs_review",
+     "status": "unreviewed",
      "type": null,
      "by": null,
      "at": null,
@@ -2935,13 +2921,14 @@
       "x_method": "rule address - 266 ms"
      },
      "toe_up": {
-      "t_ms": 796933,
+      "t_ms": 796926,
       "frame": 47816,
       "t_uncertainty_ms": 83.4,
       "conf": 0.43,
       "status": "estimated",
       "reason": "x_fixed_offset",
-      "x_method": "rule address + 167 ms"
+      "x_method": "rule address + 167 ms; moved to keep the 8 events in order and inside the clip",
+      "x_moved": true
      },
      "mid_backswing": {
       "t_ms": 796926,
@@ -3000,10 +2987,7 @@
     "x_camera_view_reason": "shoulder width at address was between face-on and down-the-line",
     "x_handedness_reason": "the hands were too close to the body's midline to tell",
     "x_tempo": 1.3071895424836601,
-    "x_short_finish": false,
-    "x_issues": [
-     "toe_up is after mid_backswing"
-    ]
+    "x_short_finish": false
    },
    {
     "swing_id": "sw_029",
@@ -3341,7 +3325,7 @@
      "frames_preserved": true
     },
     "review": {
-     "status": "needs_review",
+     "status": "unreviewed",
      "type": null,
      "by": null,
      "at": null,
@@ -3358,13 +3342,14 @@
       "x_method": "rule address - 266 ms"
      },
      "toe_up": {
-      "t_ms": 1380317,
+      "t_ms": 1380310,
       "frame": 82819,
       "t_uncertainty_ms": 83.4,
       "conf": 0.43,
       "status": "estimated",
       "reason": "x_fixed_offset",
-      "x_method": "rule address + 167 ms"
+      "x_method": "rule address + 167 ms; moved to keep the 8 events in order and inside the clip",
+      "x_moved": true
      },
      "mid_backswing": {
       "t_ms": 1380310,
@@ -3423,10 +3408,7 @@
     "x_camera_view_reason": "shoulder width at address was between face-on and down-the-line",
     "x_handedness_reason": "the hands were too close to the body's midline to tell",
     "x_tempo": 1.2422360248447204,
-    "x_short_finish": false,
-    "x_issues": [
-     "toe_up is after mid_backswing"
-    ]
+    "x_short_finish": false
    },
    {
     "swing_id": "sw_033",
@@ -3658,7 +3640,7 @@
      "frames_preserved": true
     },
     "review": {
-     "status": "needs_review",
+     "status": "unreviewed",
      "type": null,
      "by": null,
      "at": null,
@@ -3675,13 +3657,14 @@
       "x_method": "rule address - 266 ms"
      },
      "toe_up": {
-      "t_ms": 1435800,
+      "t_ms": 1435793,
       "frame": 86148,
       "t_uncertainty_ms": 83.4,
       "conf": 0.43,
       "status": "estimated",
       "reason": "x_fixed_offset",
-      "x_method": "rule address + 167 ms"
+      "x_method": "rule address + 167 ms; moved to keep the 8 events in order and inside the clip",
+      "x_moved": true
      },
      "mid_backswing": {
       "t_ms": 1435793,
@@ -3740,10 +3723,7 @@
     "x_camera_view_reason": "shoulder width at address was between face-on and down-the-line",
     "x_handedness_reason": "the hands were too close to the body's midline to tell",
     "x_tempo": 1.3245033112582782,
-    "x_short_finish": false,
-    "x_issues": [
-     "toe_up is after mid_backswing"
-    ]
+    "x_short_finish": false
    },
    {
     "swing_id": "sw_036",
@@ -4605,6 +4585,6 @@
   "candidates_rejected is empty: the app doesn't record the movements it turned down",
   "source_video.sha256 is null: the video is fetched from YouTube (samples/README.md), and a re-download may not be byte-identical",
   "clips are not in git; see outputs/README.md for where they are",
-  "10 of 43 swings have events out of order or outside the clip (x_issues on each): the events are fixed offsets from three different anchors, and on a short backswing two of them cross"
+  "10 of 43 swings have an event moved to keep the 8 in order and inside the clip (x_moved on the event): the events are fixed offsets from three anchors, and on a short backswing two of them cross"
  ]
 }

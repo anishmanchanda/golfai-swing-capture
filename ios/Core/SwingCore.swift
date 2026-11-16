@@ -435,6 +435,14 @@ public let eventRules: [EventRule] = [
     EventRule(name: "finish", anchor: { $0.impactMs }, offsetMs: 674, confidence: 0.48, method: "rule impact + 674 ms"),
 ]
 
+/// The 8 times kept in order and inside the clip (same as Kotlin's orderedEventTimes). The rule's own top (index 3) stays put.
+public func orderedEventTimes(_ raw: [Int64], clipStartMs: Int64, clipEndMs: Int64) -> [Int64] {
+    var t = raw
+    for i in stride(from: 2, through: 0, by: -1) { t[i] = min(t[i], t[i + 1]) }
+    for i in 4..<t.count { t[i] = max(t[i], t[i - 1]) }
+    return t.map { min(max($0, clipStartMs), clipEndMs) }
+}
+
 /// The brief's result file. Anything unknown is left out, as the brief requires.
 public struct SessionResult {
     public var video: String
@@ -503,10 +511,15 @@ public struct SessionResult {
             if s.view == nil { o["camera_view_reason"] = "shoulder width at address was between face-on and down-the-line" }
             if s.handedness == nil { o["handedness_reason"] = "the hands were too close to the body's midline to tell" }
             var events: [String: Any] = [:]
-            for e in eventRules {
-                let t = e.anchor(s) + e.offsetMs
+            let raw = eventRules.map { $0.anchor(s) + $0.offsetMs }
+            let times = orderedEventTimes(raw, clipStartMs: s.clipStartMs, clipEndMs: s.clipEndMs)
+            for (i, e) in eventRules.enumerated() {
+                let t = times[i]
+                let moved = t != raw[i]
                 var ev: [String: Any] = ["t_ms": t, "frame": value(frameOf(t)), "confidence": e.confidence,
-                                         "status": e.offsetMs == 0 ? "detected" : "estimated", "x_method": e.method]
+                                         "status": e.offsetMs == 0 && !moved ? "detected" : "estimated",
+                                         "x_method": moved ? e.method + "; moved to keep the 8 events in order and inside the clip" : e.method]
+                if moved { ev["x_moved"] = true }
                 if frameOf(t) == nil { ev["frame_reason"] = noFrames }
                 events[e.name] = ev
             }

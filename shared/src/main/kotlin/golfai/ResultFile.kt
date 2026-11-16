@@ -40,6 +40,18 @@ val EVENTS = listOf(
 )
 
 /**
+ * The 8 times kept in order and inside the clip. They are fixed offsets from three anchors, so on a short backswing
+ * two can cross (toe-up after mid-backswing on 7% of the vivo's swings, 15 Nov runs). The rule's own top (index 3)
+ * stays put: earlier events may not come after it, later ones may not come before it.
+ */
+fun orderedEventTimes(raw: List<Long>, clipStartMs: Long, clipEndMs: Long): List<Long> {
+    val t = raw.toMutableList()
+    for (i in 2 downTo 0) t[i] = minOf(t[i], t[i + 1])
+    for (i in 4 until t.size) t[i] = maxOf(t[i], t[i - 1])
+    return t.map { it.coerceIn(clipStartMs, clipEndMs) }
+}
+
+/**
  * The brief's result file. Anything unknown is left out, as the brief requires.
  * "toe_up" and "mid_follow_through" are never written yet: they depend on the club shaft,
  * which body pose can't see.
@@ -103,6 +115,7 @@ data class SessionResult(
         "x_device" to device?.let { RawJson(obj("model" to it.model, "fps_processed" to it.fpsProcessed, "battery_used_pct" to it.batteryUsedPct, "uploaded_mb" to it.uploadedMb, "full_video_mb" to it.fullVideoMb)) },
     ).toTypedArray())
 
+    private val MOVED = "; moved to keep the 8 events in order and inside the clip"
     private val NO_FRAMES = "frame times weren't available for this run (a replay of cached pose); t_ms is exact"
 
     private fun manifestSwing(r: SwingResult, frameOf: (Long) -> Long?): String {
@@ -124,14 +137,18 @@ data class SessionResult(
         if (view == null) fields += "camera_view_reason" to "shoulder width at address was between face-on and down-the-line"
         if (hand == null) fields += "handedness_reason" to "the hands were too close to the body's midline to tell"
         fields += "review" to RawJson(full("status" to "unreviewed", "by" to null, "note" to "a person's accept or reject goes here; it never changes the AI fields"))
-        fields += "events" to RawJson(full(*EVENTS.map { e ->
-            val t = e.anchor(s) + e.offsetMs
+        val raw = EVENTS.map { it.anchor(s) + it.offsetMs }
+        val times = orderedEventTimes(raw, s.clipStartMs, s.clipEndMs)
+        fields += "events" to RawJson(full(*EVENTS.mapIndexed { i, e ->
+            val t = times[i]
             val frame = frameOf(t)
+            val moved = t != raw[i]
             e.name to RawJson(full(*listOfNotNull(
                 "t_ms" to t, "frame" to frame, if (frame == null) "frame_reason" to NO_FRAMES else null,
                 "confidence" to e.confidence,
-                "status" to if (e.offsetMs == 0L) "detected" else "estimated",
-                "x_method" to e.method,
+                "status" to if (e.offsetMs == 0L && !moved) "detected" else "estimated",
+                "x_method" to if (moved) e.method + MOVED else e.method,
+                if (moved) "x_moved" to true else null,
             ).toTypedArray()))
         }.toTypedArray()))
         fields += "x_tempo" to s.tempo

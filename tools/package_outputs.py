@@ -8,7 +8,8 @@ knowing our field names. The field mapping is in outputs/README.md.
     python tools/package_outputs.py results/ipad_v5 outputs --sub x_ipad --commit <hash>
     python tools/package_outputs.py results/android-curveball outputs --clips "data/sessions/{video}/android/clips"
 
-Nothing is measured or changed here: every number comes from the device's files or from results/golfdb/scores.json.
+Nothing is detected again here: every number comes from the device's files or from results/golfdb/scores.json.
+The one change is the event ordering the app itself applies from 17 Nov, marked x_moved.
 """
 import argparse
 import csv
@@ -78,13 +79,27 @@ def package(run, video, dst, sub, commit, clips):
     for s in src["swings"]:
         sid = "sw_%03d" % s["order"]
         events = {}
+        # Runs made before the app kept its events in order (orderedEventTimes in ResultFile.kt, 17 Nov) get the same
+        # rule here: the rule's top stays, earlier events may not come after it, later ones not before, all inside the clip.
+        raw = [s["events"][name]["t_ms"] for name in EVENTS]
+        t = list(raw)
+        for i in (2, 1, 0):
+            t[i] = min(t[i], t[i + 1])
+        for i in range(4, 8):
+            t[i] = max(t[i], t[i - 1])
+        t = [min(max(x, s["start_ms"]), s["end_ms"]) for x in t]
+        frame_at = {s["events"][name]["t_ms"]: s["events"][name]["frame"] for name in EVENTS}
+        frame_at.update({s["start_ms"]: s["start_frame"], s["end_ms"]: s["end_frame"]})
         for k, name in enumerate(EVENTS):
             e = s["events"][name]
-            ev = {"t_ms": e["t_ms"], "frame": e["frame"], "t_uncertainty_ms": unc[k], "conf": e["confidence"],
-                  "status": "ok" if e["status"] == "detected" else e["status"]}
-            if e["status"] == "estimated":
+            moved = t[k] != raw[k] or e.get("x_moved", False)
+            ev = {"t_ms": t[k], "frame": frame_at[t[k]], "t_uncertainty_ms": unc[k], "conf": e["confidence"],
+                  "status": "ok" if e["status"] == "detected" and not moved else "estimated"}
+            if ev["status"] == "estimated":
                 ev["reason"] = "x_fixed_offset"
-            ev["x_method"] = e["x_method"]
+            ev["x_method"] = e["x_method"] + ("; moved to keep the 8 events in order and inside the clip" if t[k] != raw[k] else "")
+            if moved:
+                ev["x_moved"] = True
             if e.get("frame_reason"):
                 ev["x_frame_reason"] = e["frame_reason"]
             events[name] = ev
@@ -113,7 +128,7 @@ def package(run, video, dst, sub, commit, clips):
         flaws = [f"{EVENTS[i]} is after {EVENTS[i + 1]}" for i in range(7) if times[i] > times[i + 1]]
         if sw["clip"] and (s["start_ms"] > times[0] or times[-1] > s["end_ms"]):
             flaws.append("an event falls outside the clip")
-        if flaws:  # reported as the device wrote them, not repaired here
+        if flaws:  # can't happen after the ordering above; kept so a new kind of flaw is reported, not hidden
             sw["x_issues"] = flaws
             sw["review"]["status"] = "needs_review"
         swings.append(sw)
@@ -134,10 +149,10 @@ def package(run, video, dst, sub, commit, clips):
     if any("x_swingnet" in s for s in swings):
         issues.append("x_swingnet holds SwingNet v6 event times computed on the device for each saved clip (CC BY-NC 4.0 weights, "
                       "research baseline); the events block is the rule's")
-    flawed = sum("x_issues" in s for s in swings)
-    if flawed:
-        issues.append(f"{flawed} of {len(swings)} swings have events out of order or outside the clip (x_issues on each): the events are "
-                      "fixed offsets from three different anchors, and on a short backswing two of them cross")
+    moved = sum(any(e.get("x_moved") for e in s["events"].values()) for s in swings)
+    if moved:
+        issues.append(f"{moved} of {len(swings)} swings have an event moved to keep the 8 in order and inside the clip (x_moved on the event): "
+                      "the events are fixed offsets from three anchors, and on a short backswing two of them cross")
     yt = YOUTUBE.get(video)
     apple = any(name in str(dev.get("model")) for name in ("iPad", "iPhone"))
     manifest = {
@@ -191,7 +206,8 @@ def check(path):
         assert all(0 <= s["events"][e]["conf"] <= 1 for e in EVENTS), s["swing_id"]
         ordered = times == sorted(times) and (not s["clip"] or s["clip"]["start_ms"] <= times[0] and times[-1] <= s["clip"]["end_ms"])
         assert ordered or s.get("x_issues"), (s["swing_id"], "a flaw that isn't reported")
-    return sum("x_issues" in s for s in m["data"]["swings"])
+        assert ordered, (s["swing_id"], times)
+    return sum(any(e.get("x_moved") for e in s["events"].values()) for s in m["data"]["swings"])
 
 
 if __name__ == "__main__":
@@ -207,4 +223,4 @@ if __name__ == "__main__":
     for folder in sorted(run.iterdir()):
         if (folder / "swings.json").exists():
             n, out = package(run, folder.name, a.dst.resolve(), a.sub, commit, a.clips)
-            print(f"{folder.name}: {n} swings, {check(out)} flagged -> {out.relative_to(ROOT)}")
+            print(f"{folder.name}: {n} swings, {check(out)} with a moved event -> {out.relative_to(ROOT)}")

@@ -12,7 +12,7 @@ Every `swings.json` is a `swing_manifest` for Lane 1A in the pack's envelope: al
 
 ## How they are made
 
-The app writes its own `swings.json` on the device. [`tools/package_outputs.py`](../tools/package_outputs.py) wraps that file in the envelope without changing any detection or time:
+The app writes its own `swings.json` on the device. [`tools/package_outputs.py`](../tools/package_outputs.py) wraps that file in the envelope. It detects nothing again; the one change is the event ordering described below:
 
 ```bash
 python tools/package_outputs.py results/android-curveball outputs --commit 178228d
@@ -46,7 +46,7 @@ Each manifest lists these under `issues`:
 
 - **Shot or practice swing** is not detected (`type` is null).
 - **Rejected candidates** are not recorded.
-- **Events out of order.** On 31 of the vivo's 422 swings and 52 of the iPad's 381, toe-up comes after mid-backswing or top after mid-downswing. The events are fixed offsets from three anchors, and on a short backswing two of them cross. These swings carry `x_issues` and `review.status: "needs_review"`. They are reported as the device wrote them, not repaired.
+- **Events moved to keep their order.** The events are fixed offsets from three anchors, and on a short backswing two of them cross: toe-up came after mid-backswing, or top after mid-downswing, on 31 of the vivo's 422 swings and 52 of the iPad's 381. From 17 Nov the app keeps the 8 in order around the rule's own top and inside the clip (`orderedEventTimes` in `ResultFile.kt` and `SwingCore.swift`). These runs were made before that, so the packager applies the same rule. A moved event has `x_moved: true`, and it shares its time with its neighbour.
 - **Battery** is null for every run here: the devices were plugged in.
 - **`view_conf` and `handedness_conf`** are null: the rule gives no score.
 

@@ -79,6 +79,24 @@ class ResultFileTest {
         assertTrue(json, json.contains("\"x_short_finish\":false"))
     }
 
+    @Test fun `events stay in order around the top and inside the clip`() {
+        // A short backswing: address + 167 lands after top - 240, and finish runs past the clip.
+        val short = DetectedSwing(13000, 13300, 13560, 14400, 12250, 14200, 0.9)
+        val raw = EVENTS.map { it.anchor(short) + it.offsetMs }
+        assertTrue(raw[1] > raw[2])
+        val t = orderedEventTimes(raw, short.clipStartMs, short.clipEndMs)
+        assertEquals(t.sorted(), t)
+        assertEquals(13300L, t[3])
+        assertEquals(raw[2], t[1])
+        assertEquals(14200L, t[7])
+        val json = SessionResult("a.mp4", fps = 30.0, swings = listOf(SwingResult(1, short))).toSwingsJson { it / 10 }
+        assertTrue(json, json.contains("\"toe_up\":{\"t_ms\":13060,"))
+        assertTrue(json, json.contains("moved to keep the 8 events in order") && json.contains("\"x_moved\":true"))
+        // An ordinary swing is untouched.
+        val usual = EVENTS.map { it.anchor(swing) + it.offsetMs }
+        assertEquals(usual.drop(1), orderedEventTimes(usual, 0, 99999).drop(1))
+    }
+
     @Test fun `text is escaped and numbers use a dot`() {
         val json = SessionResult(
             "a\"b.mp4",

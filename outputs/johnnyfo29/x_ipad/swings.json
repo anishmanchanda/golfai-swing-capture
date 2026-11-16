@@ -25,7 +25,7 @@
  "handedness_source": "detected",
  "x_handedness_note": "the most common per-swing value (1.0 of swings)",
  "x_time_base": "t_ms is milliseconds from the first frame of the source video, also for trimmed clips; frame is the zero-based index of the decoded frame nearest that time",
- "created_at": "2026-11-16T19:24:06Z",
+ "created_at": "2026-11-16T19:28:35Z",
  "producer": {
   "team": "Notfound",
   "method": "on-device body pose (6 joints) + a hand-height and hand-speed swing rule; events are fixed offsets from the rule's address, top and impact",
@@ -393,7 +393,7 @@
      "frames_preserved": true
     },
     "review": {
-     "status": "needs_review",
+     "status": "unreviewed",
      "type": null,
      "by": null,
      "at": null,
@@ -410,13 +410,14 @@
       "x_method": "rule address - 266 ms"
      },
      "toe_up": {
-      "t_ms": 158725,
-      "frame": 4757,
+      "t_ms": 158685,
+      "frame": 4756,
       "t_uncertainty_ms": 100.4,
       "conf": 0.43,
       "status": "estimated",
       "reason": "x_fixed_offset",
-      "x_method": "rule address + 167 ms"
+      "x_method": "rule address + 167 ms; moved to keep the 8 events in order and inside the clip",
+      "x_moved": true
      },
      "mid_backswing": {
       "t_ms": 158685,
@@ -473,10 +474,7 @@
      }
     },
     "x_tempo": 0.756701030927835,
-    "x_short_finish": false,
-    "x_issues": [
-     "toe_up is after mid_backswing"
-    ]
+    "x_short_finish": false
    },
    {
     "swing_id": "sw_005",
@@ -9297,6 +9295,6 @@
   "candidates_rejected is empty: the app doesn't record the movements it turned down",
   "source_video.sha256 is null: the video is fetched from YouTube (samples/README.md), and a re-download may not be byte-identical",
   "clips are not in git; see outputs/README.md for where they are",
-  "1 of 88 swings have events out of order or outside the clip (x_issues on each): the events are fixed offsets from three different anchors, and on a short backswing two of them cross"
+  "1 of 88 swings have an event moved to keep the 8 in order and inside the clip (x_moved on the event): the events are fixed offsets from three anchors, and on a short backswing two of them cross"
  ]
 }
