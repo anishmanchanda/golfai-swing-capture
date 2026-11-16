@@ -26,6 +26,9 @@ class CameraSource(
     private val session: CaptureSession,
     private val reader: ImageReader,
     private val preview: SurfaceTexture?,
+    // Which streams the camera feeds, to find what the vivo's camera clips need (they decoded to noise on 15 Nov):
+    // "all" = encoder + pose + 1080p preview, "smallpreview" = the same with a 720p preview, "nopreview" = encoder + pose.
+    private val streams: String = "all",
     private val onError: (String) -> Unit,
 ) {
     private val width = 1920
@@ -92,8 +95,11 @@ class CameraSource(
         codec.start()
         encoder = codec
 
-        preview?.setDefaultBufferSize(width, height)
-        val targets = listOfNotNull(encoderSurface, reader.surface, preview?.let { Surface(it) })
+        val shown = preview.takeIf { streams != "nopreview" }
+        if (streams == "smallpreview") shown?.setDefaultBufferSize(1280, 720) else shown?.setDefaultBufferSize(width, height)
+        val targets = listOfNotNull(encoderSurface, reader.surface, shown?.let { Surface(it) })
+        val level = manager.getCameraCharacteristics(cameraId).get(CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL)
+        android.util.Log.i("SwingCapture", "camera streams=$streams targets=${targets.size} hardware_level=$level encoder=${codec.name}")
 
         manager.openCamera(cameraId, object : CameraDevice.StateCallback() {
             override fun onOpened(device: CameraDevice) {

@@ -82,10 +82,14 @@ class MainActivity : Activity() {
     private var lastMessage = ""
     private val gravity = FloatArray(3) // latest accelerometer reading, in the phone's natural (portrait) axes
     @Volatile private var gravitySeen = false
+    // The last orientation gravity could tell. A stand that leans far back reads as "flat" at the moment Start is
+    // pressed; the screen is locked to landscape, so falling back to it filmed an upright phone as landscape (15 Nov).
+    @Volatile private var lastOrientation: Int? = null
     private val gravityListener = object : SensorEventListener {
         override fun onSensorChanged(event: SensorEvent) {
             event.values.copyInto(gravity, endIndex = 3)
             gravitySeen = true
+            tiltOrientation()?.let { lastOrientation = it }
         }
         override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
     }
@@ -173,7 +177,7 @@ class MainActivity : Activity() {
         }
         val current = begin("camera", area.roi(), cameraRotation(), analysisWidth to analysisHeight)
         camera = CameraSource(
-            this, current.first, current.second, preview.surfaceTexture,
+            this, current.first, current.second, preview.surfaceTexture, intent.getStringExtra("streams") ?: "all",
         ) { message -> ui.post { finishSession(message) } }.also { it.start() }
     }
 
@@ -266,7 +270,8 @@ class MainActivity : Activity() {
         val device = deviceOrientation()
         // captureRotation takes the display's rotation; a phone turned d degrees clockwise is a display at 360 - d.
         val rotation = captureRotation(sensor, if (device == null) displayDegrees else (360 - device) % 360)
-        android.util.Log.i("SwingCapture", "sensor=$sensor display=$displayDegrees device=${device ?: "unknown"} rotation=$rotation")
+        android.util.Log.i("SwingCapture", "sensor=$sensor display=$displayDegrees device=${device ?: "unknown"} tilt_now=${tiltOrientation() ?: "flat"} rotation=$rotation")
+        show(if (rotation == 90 || rotation == 270) "Filming upright (portrait)." else "Filming sideways (landscape).")
         return rotation
     }
 
@@ -274,7 +279,9 @@ class MainActivity : Activity() {
      * How far the phone is turned clockwise from upright portrait, to the nearest 90 degrees, from gravity.
      * Same formula as Android's OrientationEventListener. Null if there's no reading yet or the phone lies flat.
      */
-    private fun deviceOrientation(): Int? {
+    private fun deviceOrientation(): Int? = tiltOrientation() ?: lastOrientation
+
+    private fun tiltOrientation(): Int? {
         if (!gravitySeen) return null
         val x = -gravity[0]
         val y = -gravity[1]
