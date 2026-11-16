@@ -58,13 +58,14 @@ def extract(windows, dst):
 
     def run(frames):
         f = np.asarray(frames)
-        g = f.astype(np.float32).mean(axis=3)
+        g = f.mean(axis=3, dtype=np.float32)
         d = np.abs(g[1:] - g[:-1]).mean(axis=(1, 2))
-        x = torch.from_numpy((f / 255.0 - MEAN) / STD).float().permute(0, 3, 1, 2)
         feats, pb, pt = [], [], []
         with torch.no_grad():
-            for k in range(0, len(x), 64):
-                ft = base.cnn(x[k:k + 64].to(dev)).mean(3).mean(2)
+            for k in range(0, len(f), 64):
+                # Normalised 64 frames at a time: a whole long clip as float64 took over 3 GB on the 8 GB Mac.
+                x = torch.from_numpy((f[k:k + 64] / 255.0 - MEAN) / STD).float().permute(0, 3, 1, 2)
+                ft = base.cnn(x.to(dev)).mean(3).mean(2)
                 feats.append(ft.cpu().numpy())
                 for m, o in ((base, pb), (tuned, pt)):
                     o.append(torch.softmax(m.lin(m.rnn(ft[None])[0])[0], dim=1).cpu().numpy())
@@ -72,6 +73,7 @@ def extract(windows, dst):
                 np.concatenate(pt).astype(np.float16), np.concatenate([[d[0]], d]).astype(np.float32))
 
     # Test videos first, so a download block costs training clips, not test clips.
+    done = 0
     pending = []  # downloads that failed; logged as failed only once a later one works
     for n, (yt, g) in enumerate(sorted(df.groupby("youtube_id"), key=lambda kv: (1 not in set(kv[1].split), kv[0]),
                                       reverse=bool(os.environ.get("REVERSE")))):  # REVERSE: a second machine works from the far end
@@ -84,6 +86,10 @@ def extract(windows, dst):
         local = bool(os.environ.get("LOCAL"))  # videos are uploaded into videos/ by another machine; never download
         if local and not os.path.exists(f"videos/{yt}.mp4"):
             continue
+        if done >= int(os.environ.get("MAXV", "100000")):  # short passes: memory grew to 3.2 GB over one long pass on an 8 GB Mac
+            print("PASS_LIMIT", flush=True)
+            return
+        done += 1
         if os.path.exists("STOP") and not local:  # stop file, so nothing has to be killed by name
             print("STOPPED", flush=True)
             return

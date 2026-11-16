@@ -195,6 +195,42 @@ Real-time clips (191), PCE and each event's hit rate in %:
 - **Slow motion improves a lot** (rule's 8 fps clips: 48.6% → 58.5%; GolfDB's window: SwingNet 65.7% → 72.7%), because the training clips include slow-motion swings and v6's priors are in real milliseconds. A phone at the range doesn't record slow motion, so this doesn't change anything for the app.
 - **Not adopted.** A run on the full training split may still be done if the remaining videos can be downloaded; it would be a fourth, disclosed scoring.
 
+## Retrained sequence layers on 91% of GolfDB's training clips (17 Nov): a gain
+
+**A fourth scoring of the test clips, disclosed.** Same script, same rule for choosing and the same two results as the run above, all fixed in [`tools/golfdb_head_train.py`](../../tools/golfdb_head_train.py) before any test score existed (commit bec9703, unchanged since). Nothing was chosen on test clips. **Measured**, one training run, one random seed; full output in [`head_out_full.json`](head_out_full.json).
+
+**What changed from the run above:** only the amount of training data. 539 of GolfDB's 580 videos were extracted (41 training videos were still blocked by YouTube, and one downloaded empty), giving 812 training clips and 147 validation clips (82 real-time), against 118 and 24 before. The validation fold again picked `feat+motion+probs`, at epoch 6.
+
+**Baselines reproduce:** SwingNet on GolfDB's window 72.7%, v6 on the rule's 8 fps clips 73.6%.
+
+Real-time clips (191), PCE and each event's hit rate in %:
+
+| Clip from | Events from | PCE | address | toe-up | mid-backswing | top | mid-downswing | impact | mid-follow-through | finish |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Rule, 8 fps pose | Shipped offsets | 48.6% | 25 | 30 | 51 | 63 | 61 | 65 | 62 | 31 |
+| Rule, 8 fps pose | v6 | 73.6% | 32 | 84 | 83 | 76 | 96 | 96 | 94 | 27 |
+| Rule, 8 fps pose | **v6 + new address and finish** (primary) | **74.9%** | 37 | 84 | 83 | 76 | 96 | 96 | 94 | 32 |
+| Rule, 8 fps pose | **New network, all 8 events** (second) | **77.4%** | 37 | 84 | 87 | 90 | 97 | 96 | 96 | 32 |
+| Rule, every frame | v6 | 73.4% | 31 | 82 | 84 | 78 | 96 | 96 | 93 | 27 |
+| Rule, every frame | New network, all 8 events | 76.1% | 36 | 83 | 85 | 90 | 95 | 95 | 94 | 30 |
+| GolfDB's window | SwingNet | 72.7% | 21 | 88 | 87 | 76 | 98 | 97 | 95 | 18 |
+| GolfDB's window | v6 | 74.6% | 32 | 86 | 86 | 77 | 98 | 98 | 96 | 23 |
+| GolfDB's window | v6 + new address and finish | 76.8% | 40 | 86 | 86 | 77 | 98 | 98 | 96 | 32 |
+| GolfDB's window | New network, all 8 events | 78.8% | 40 | 87 | 90 | 89 | 97 | 98 | 97 | 32 |
+
+- **Primary result: +1.3 points** on the phone's own clips (73.6 → 74.9%). Address goes from 32 to 37% and finish from 27 to 32%.
+- **The new network for all 8 events scores 77.4%**, 3.8 points over v6: 1,183 hits of 1,528 against 1,125. Most of the extra gain is on top (76 → 90%). No event is worse than v6.
+- **With GolfDB's own window and crop it reaches 78.8%**, against SwingNet's 72.7% on the same input.
+- **Slow motion improves most**: rule's 8 fps clips 48.6 → 59.9%, GolfDB's window 58.6 → 75.9% (SwingNet 65.7%). The training clips include slow-motion swings.
+- **Address and finish are still the weak events** at 37% and 32% within one frame. More data helped them by about 5 points each, not more.
+
+**What this is and isn't:**
+- It is a measured gain on GolfDB's test split from a model chosen without the test clips.
+- It is not on the phone. The app still ships the rule's offsets, and its optional SwingNet path runs v6. Putting this network on the phone needs its weights exported and the Kotlin and Swift sequence code changed from an LSTM to a GRU; that hasn't been done.
+- It is one run with one seed, so the size of the gain could move by a point or so on a rerun. That hasn't been measured.
+- It is trained on GolfDB, so like SwingNet it is CC BY-NC 4.0: a research baseline, not something to ship commercially.
+- The weights are kept locally (`data/golfdb_head/head_chosen_full.pth`, not in git).
+
 ## What it means
 
 - **Impact, the swing's most important moment, is right in 86% of real-time clips** at full pose rate, within ±1 frame, versus SwingNet's 97%. Its median error is 18 ms.
