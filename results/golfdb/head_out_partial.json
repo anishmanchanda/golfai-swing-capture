@@ -1,0 +1,1112 @@
+{
+ "clips": {
+  "train": 118,
+  "val": 24,
+  "test": 350
+ },
+ "variants": {
+  "feat": {
+   "val_addr_fin": 57.7,
+   "epoch": 11,
+   "val_v6_head": {
+    "n": 13,
+    "pce": 87.5,
+    "events": [
+     38,
+     92,
+     100,
+     92,
+     100,
+     100,
+     100,
+     77
+    ],
+    "addr_fin": 57.7
+   },
+   "val_head8": {
+    "n": 13,
+    "pce": 89.4,
+    "events": [
+     38,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     77
+    ],
+    "addr_fin": 57.7
+   },
+   "log": [
+    {
+     "epoch": 0,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 83.7
+    },
+    {
+     "epoch": 1,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 2,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 83.7
+    },
+    {
+     "epoch": 3,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 4,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 5,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 6,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 7,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 8,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 9,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 10,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 11,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 89.4
+    },
+    {
+     "epoch": 12,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 13,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 14,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 15,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 16,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 17,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 89.4
+    },
+    {
+     "epoch": 18,
+     "val_addr_fin": 30.8,
+     "val_head8_pce": 81.7
+    },
+    {
+     "epoch": 19,
+     "val_addr_fin": 38.5,
+     "val_head8_pce": 83.7
+    },
+    {
+     "epoch": 20,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 21,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 22,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 23,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 24,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 25,
+     "val_addr_fin": 38.5,
+     "val_head8_pce": 83.7
+    },
+    {
+     "epoch": 26,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 27,
+     "val_addr_fin": 34.6,
+     "val_head8_pce": 83.7
+    },
+    {
+     "epoch": 28,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 29,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 30,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 31,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 32,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 33,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 34,
+     "val_addr_fin": 38.5,
+     "val_head8_pce": 83.7
+    },
+    {
+     "epoch": 35,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 89.4
+    },
+    {
+     "epoch": 36,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 37,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 38,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 39,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 85.6
+    }
+   ]
+  },
+  "feat+motion": {
+   "val_addr_fin": 57.7,
+   "epoch": 11,
+   "val_v6_head": {
+    "n": 13,
+    "pce": 87.5,
+    "events": [
+     38,
+     92,
+     100,
+     92,
+     100,
+     100,
+     100,
+     77
+    ],
+    "addr_fin": 57.7
+   },
+   "val_head8": {
+    "n": 13,
+    "pce": 89.4,
+    "events": [
+     38,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     77
+    ],
+    "addr_fin": 57.7
+   },
+   "log": [
+    {
+     "epoch": 0,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 1,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 2,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 3,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 4,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 5,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 6,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 7,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 8,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 9,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 10,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 11,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 89.4
+    },
+    {
+     "epoch": 12,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 13,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 14,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 15,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 16,
+     "val_addr_fin": 38.5,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 17,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 18,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 19,
+     "val_addr_fin": 34.6,
+     "val_head8_pce": 83.7
+    },
+    {
+     "epoch": 20,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 21,
+     "val_addr_fin": 38.5,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 22,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 23,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 24,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 25,
+     "val_addr_fin": 38.5,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 26,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 27,
+     "val_addr_fin": 34.6,
+     "val_head8_pce": 82.7
+    },
+    {
+     "epoch": 28,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 29,
+     "val_addr_fin": 38.5,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 30,
+     "val_addr_fin": 38.5,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 31,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 32,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 89.4
+    },
+    {
+     "epoch": 33,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 34,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 35,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 36,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 37,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 38,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 39,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 85.6
+    }
+   ]
+  },
+  "feat+motion+probs": {
+   "val_addr_fin": 61.5,
+   "epoch": 30,
+   "val_v6_head": {
+    "n": 13,
+    "pce": 88.5,
+    "events": [
+     38,
+     92,
+     100,
+     92,
+     100,
+     100,
+     100,
+     85
+    ],
+    "addr_fin": 61.5
+   },
+   "val_head8": {
+    "n": 13,
+    "pce": 90.4,
+    "events": [
+     38,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     85
+    ],
+    "addr_fin": 61.5
+   },
+   "log": [
+    {
+     "epoch": 0,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 83.7
+    },
+    {
+     "epoch": 1,
+     "val_addr_fin": 34.6,
+     "val_head8_pce": 82.7
+    },
+    {
+     "epoch": 2,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 3,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 4,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 5,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 6,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 89.4
+    },
+    {
+     "epoch": 7,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 8,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 9,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 10,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 11,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 12,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 87.5
+    },
+    {
+     "epoch": 13,
+     "val_addr_fin": 38.5,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 14,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 15,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 16,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 89.4
+    },
+    {
+     "epoch": 17,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 89.4
+    },
+    {
+     "epoch": 18,
+     "val_addr_fin": 34.6,
+     "val_head8_pce": 83.7
+    },
+    {
+     "epoch": 19,
+     "val_addr_fin": 34.6,
+     "val_head8_pce": 82.7
+    },
+    {
+     "epoch": 20,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 21,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 22,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 89.4
+    },
+    {
+     "epoch": 23,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 24,
+     "val_addr_fin": 46.2,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 25,
+     "val_addr_fin": 38.5,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 26,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 27,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 28,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 89.4
+    },
+    {
+     "epoch": 29,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 30,
+     "val_addr_fin": 61.5,
+     "val_head8_pce": 90.4
+    },
+    {
+     "epoch": 31,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 32,
+     "val_addr_fin": 57.7,
+     "val_head8_pce": 89.4
+    },
+    {
+     "epoch": 33,
+     "val_addr_fin": 50.0,
+     "val_head8_pce": 86.5
+    },
+    {
+     "epoch": 34,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 35,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 36,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 84.6
+    },
+    {
+     "epoch": 37,
+     "val_addr_fin": 53.8,
+     "val_head8_pce": 88.5
+    },
+    {
+     "epoch": 38,
+     "val_addr_fin": 42.3,
+     "val_head8_pce": 85.6
+    },
+    {
+     "epoch": 39,
+     "val_addr_fin": 61.5,
+     "val_head8_pce": 90.4
+    }
+   ]
+  }
+ },
+ "val_baselines": {
+  "swingnet": {
+   "n": 13,
+   "pce": 84.6,
+   "events": [
+    23,
+    92,
+    100,
+    92,
+    100,
+    100,
+    100,
+    69
+   ],
+   "addr_fin": 46.2
+  },
+  "v6": {
+   "n": 13,
+   "pce": 79.8,
+   "events": [
+    8,
+    92,
+    100,
+    92,
+    100,
+    100,
+    100,
+    46
+   ],
+   "addr_fin": 26.9
+  }
+ },
+ "chosen": "feat+motion+probs",
+ "test": {
+  "real-time gdb swingnet": {
+   "n": 191,
+   "pce": 72.7,
+   "events": [
+    21,
+    88,
+    87,
+    76,
+    98,
+    97,
+    95,
+    18
+   ],
+   "addr_fin": 19.9
+  },
+  "real-time gdb v6": {
+   "n": 191,
+   "pce": 74.6,
+   "events": [
+    32,
+    86,
+    86,
+    77,
+    98,
+    98,
+    96,
+    23
+   ],
+   "addr_fin": 27.5
+  },
+  "real-time gdb v6+head": {
+   "n": 191,
+   "pce": 74.3,
+   "events": [
+    29,
+    86,
+    86,
+    77,
+    98,
+    98,
+    96,
+    24
+   ],
+   "addr_fin": 26.4
+  },
+  "real-time gdb head8": {
+   "n": 191,
+   "pce": 75.7,
+   "events": [
+    29,
+    88,
+    91,
+    85,
+    96,
+    99,
+    93,
+    24
+   ],
+   "addr_fin": 26.4
+  },
+  "real-time full swingnet": {
+   "n": 191,
+   "pce": 69.9,
+   "events": [
+    21,
+    81,
+    81,
+    78,
+    95,
+    96,
+    92,
+    15
+   ],
+   "addr_fin": 18.3
+  },
+  "real-time full v6": {
+   "n": 191,
+   "pce": 73.4,
+   "events": [
+    31,
+    82,
+    84,
+    78,
+    96,
+    96,
+    93,
+    27
+   ],
+   "addr_fin": 29.1
+  },
+  "real-time full v6+head": {
+   "n": 191,
+   "pce": 73.1,
+   "events": [
+    32,
+    82,
+    84,
+    78,
+    96,
+    96,
+    93,
+    24
+   ],
+   "addr_fin": 28.0
+  },
+  "real-time full head8": {
+   "n": 191,
+   "pce": 73.5,
+   "events": [
+    32,
+    85,
+    80,
+    86,
+    96,
+    95,
+    90,
+    24
+   ],
+   "addr_fin": 28.0
+  },
+  "real-time low swingnet": {
+   "n": 191,
+   "pce": 70.4,
+   "events": [
+    20,
+    83,
+    85,
+    75,
+    96,
+    96,
+    94,
+    14
+   ],
+   "addr_fin": 16.8
+  },
+  "real-time low v6": {
+   "n": 191,
+   "pce": 73.6,
+   "events": [
+    32,
+    84,
+    83,
+    76,
+    96,
+    96,
+    94,
+    27
+   ],
+   "addr_fin": 29.3
+  },
+  "real-time low v6+head": {
+   "n": 191,
+   "pce": 73.2,
+   "events": [
+    29,
+    84,
+    83,
+    76,
+    96,
+    96,
+    94,
+    26
+   ],
+   "addr_fin": 27.5
+  },
+  "real-time low head8": {
+   "n": 191,
+   "pce": 74.0,
+   "events": [
+    29,
+    84,
+    84,
+    86,
+    97,
+    97,
+    89,
+    26
+   ],
+   "addr_fin": 27.2
+  },
+  "slow gdb swingnet": {
+   "n": 159,
+   "pce": 65.7,
+   "events": [
+    17,
+    79,
+    81,
+    49,
+    96,
+    97,
+    94,
+    13
+   ],
+   "addr_fin": 14.8
+  },
+  "slow gdb v6": {
+   "n": 159,
+   "pce": 58.6,
+   "events": [
+    1,
+    50,
+    80,
+    50,
+    96,
+    97,
+    95,
+    0
+   ],
+   "addr_fin": 0.3
+  },
+  "slow gdb v6+head": {
+   "n": 159,
+   "pce": 64.2,
+   "events": [
+    27,
+    50,
+    80,
+    50,
+    96,
+    97,
+    95,
+    18
+   ],
+   "addr_fin": 22.6
+  },
+  "slow gdb head8": {
+   "n": 159,
+   "pce": 72.7,
+   "events": [
+    27,
+    79,
+    87,
+    80,
+    96,
+    97,
+    97,
+    18
+   ],
+   "addr_fin": 22.6
+  },
+  "slow full swingnet": {
+   "n": 159,
+   "pce": 60.6,
+   "events": [
+    3,
+    73,
+    75,
+    51,
+    90,
+    92,
+    88,
+    13
+   ],
+   "addr_fin": 7.9
+  },
+  "slow full v6": {
+   "n": 159,
+   "pce": 55.3,
+   "events": [
+    0,
+    55,
+    64,
+    52,
+    90,
+    92,
+    89,
+    0
+   ],
+   "addr_fin": 0.0
+  },
+  "slow full v6+head": {
+   "n": 159,
+   "pce": 57.6,
+   "events": [
+    2,
+    55,
+    64,
+    52,
+    90,
+    92,
+    89,
+    17
+   ],
+   "addr_fin": 9.4
+  },
+  "slow full head8": {
+   "n": 159,
+   "pce": 64.0,
+   "events": [
+    2,
+    69,
+    76,
+    79,
+    90,
+    94,
+    86,
+    17
+   ],
+   "addr_fin": 9.4
+  },
+  "slow low swingnet": {
+   "n": 159,
+   "pce": 54.0,
+   "events": [
+    2,
+    66,
+    65,
+    42,
+    82,
+    82,
+    80,
+    13
+   ],
+   "addr_fin": 7.5
+  },
+  "slow low v6": {
+   "n": 159,
+   "pce": 48.6,
+   "events": [
+    1,
+    43,
+    55,
+    45,
+    82,
+    82,
+    81,
+    0
+   ],
+   "addr_fin": 0.3
+  },
+  "slow low v6+head": {
+   "n": 159,
+   "pce": 50.9,
+   "events": [
+    3,
+    43,
+    55,
+    45,
+    82,
+    82,
+    81,
+    16
+   ],
+   "addr_fin": 9.4
+  },
+  "slow low head8": {
+   "n": 159,
+   "pce": 58.5,
+   "events": [
+    3,
+    65,
+    70,
+    71,
+    81,
+    84,
+    78,
+    16
+   ],
+   "addr_fin": 9.4
+  }
+ }
+}

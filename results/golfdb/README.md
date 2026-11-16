@@ -168,6 +168,33 @@ GolfAI's reply of 16 Nov on scoring: report GolfDB's standard result at its orig
 - **The middle six events are settled at this tolerance**: 94 to 97% for SwingNet and v6, 81% for the offsets.
 - **Slow motion:** v6 gets 0% on address and finish within ±100 ms and SwingNet 2 to 8%, with median errors of 0.5 to 1.6 s. The priors are in real milliseconds; a phone at the range doesn't record slow motion.
 
+## Retrained sequence layers on part of GolfDB's training clips (16 Nov): no real-time gain
+
+**A third scoring of the test clips, disclosed.** The rule for choosing and the two results to report were fixed in [`tools/golfdb_head_train.py`](../../tools/golfdb_head_train.py) and committed (bec9703) before any test score existed. Nothing below was chosen on test clips. **Measured**; full output in [`head_out_partial.json`](head_out_partial.json).
+
+**What it is:** a small new network on top of SwingNet's per-frame image features (BiGRU, about 0.2 M weights), trained to pick one frame per event, with three input variants: features only, plus frame-to-frame motion, plus SwingNet's and v6's event probabilities.
+
+**Trained on a small part of the training split.** YouTube blocked downloads repeatedly, so only 204 of GolfDB's 580 videos were extracted: all 144 test videos and 60 training videos. That is 118 training clips and 24 validation clips (13 real-time), against the planned roughly 900 and 160. The validation fold picked `feat+motion+probs` at epoch 30 on address and finish hit rate, from only 13 real-time clips, so the choice is noisy.
+
+**Baselines reproduce** (re-downloaded videos, same code): SwingNet on GolfDB's window 72.7% (72.4% before), v6 on the rule's 8 fps clips 73.6% (same).
+
+Real-time clips (191), PCE and each event's hit rate in %:
+
+| Clip from | Events from | PCE | address | toe-up | mid-backswing | top | mid-downswing | impact | mid-follow-through | finish |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Rule, 8 fps pose | v6 | 73.6% | 32 | 84 | 83 | 76 | 96 | 96 | 94 | 27 |
+| Rule, 8 fps pose | **v6 + new address and finish** (primary) | **73.2%** | 29 | 84 | 83 | 76 | 96 | 96 | 94 | 26 |
+| Rule, 8 fps pose | New network, all 8 events (second) | 74.0% | 29 | 84 | 84 | 86 | 97 | 97 | 89 | 26 |
+| GolfDB's window | v6 | 74.6% | 32 | 86 | 86 | 77 | 98 | 98 | 96 | 23 |
+| GolfDB's window | v6 + new address and finish | 74.3% | 29 | 86 | 86 | 77 | 98 | 98 | 96 | 24 |
+| GolfDB's window | New network, all 8 events | 75.7% | 29 | 88 | 91 | 85 | 96 | 99 | 93 | 24 |
+
+- **Primary result: no gain.** On the phone's own clips, v6 with the new address and finish scores 73.2% against v6's 73.6%. Address drops from 32 to 29%, finish from 27 to 26%.
+- **The new network for all 8 events is slightly ahead** (74.0% against 73.6% on the rule's clips, 75.7% against 74.6% on GolfDB's window). The gain is on top (76 → 86%); mid-follow-through gets worse (94 → 89%). About one point, from a model chosen on 13 clips, so I don't read it as a real improvement.
+- **Address and finish did not improve with GolfDB's labels either.** That fits everything else tried: they are held poses, and no method here gets them right much more than a quarter to a third of the time at ±1 frame.
+- **Slow motion improves a lot** (rule's 8 fps clips: 48.6% → 58.5%; GolfDB's window: SwingNet 65.7% → 72.7%), because the training clips include slow-motion swings and v6's priors are in real milliseconds. A phone at the range doesn't record slow motion, so this doesn't change anything for the app.
+- **Not adopted.** A run on the full training split may still be done if the remaining videos can be downloaded; it would be a fourth, disclosed scoring.
+
 ## What it means
 
 - **Impact, the swing's most important moment, is right in 86% of real-time clips** at full pose rate, within ±1 frame, versus SwingNet's 97%. Its median error is 18 ms.

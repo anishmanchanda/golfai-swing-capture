@@ -81,12 +81,15 @@ def extract(windows, dst):
         if len(pending) >= 5:
             print("BLOCKED", pending, flush=True)
             return
-        if os.path.exists("STOP"):  # stop file, so nothing has to be killed by name
+        local = bool(os.environ.get("LOCAL"))  # videos are uploaded into videos/ by another machine; never download
+        if local and not os.path.exists(f"videos/{yt}.mp4"):
+            continue
+        if os.path.exists("STOP") and not local:  # stop file, so nothing has to be killed by name
             print("STOPPED", flush=True)
             return
         time.sleep(float(os.environ.get("PAUSE", "0")))
         path = f"videos/{yt}.mp4"
-        for _ in range(3):
+        for _ in range(0 if local else 3):
             try:
                 subprocess.run(["yt-dlp", "-q", "--no-warnings", "-f",
                                 "bv*[fps<=31][height<=720][ext=mp4]/b[fps<=31][height<=720]/bv*[fps<=31]",
