@@ -49,7 +49,7 @@ The offsets' 48.6% and the ±100 ms table were computed before the 17 Nov change
 | ID | Requirement | State | Gap |
 |---|---|---|---|
 | R1 | Installable app | Debug APK builds from source. Android and iOS (iOS needs Xcode and a signing team) | A download link for the APK isn't published yet |
-| R2 | Viewer with results drawn on the video | [tools/viewer.html](../tools/viewer.html) reads a session video and `result.json`: timeline, event table, badge | Video playback not confirmed in a browser; doesn't read the new `swings.json` |
+| R2 | Viewer with results drawn on the video | [tools/viewer.html](../tools/viewer.html) reads a session video and `result.json`: timeline, event table, badge | Doesn't read the new `swings.json`; [tools/review.html](../tools/review.html) does, and plays each clip with its events (seek checked in a browser) |
 | R3 | Clear code, honesty, setup someone can follow | README, this file, [TECHNICAL_NOTE.md](TECHNICAL_NOTE.md); 60 shared unit tests pass | — |
 | R4 | Tools and models used, and what we added | README and [MODEL_COMPARISON.md](MODEL_COMPARISON.md) | — |
 
@@ -61,7 +61,7 @@ The offsets' 48.6% and the ±100 ms table were computed before the 17 Nov change
 | Missing values as null with a reason; custom fields prefixed `x_` | Done |
 | `samples/` retrieval instructions | Done |
 | Clips beside the manifests | **Not yet**: too large for git; Drive link to be added |
-| Mobile-friendly interface to inspect, select and export clips | **Not built** |
+| Mobile-friendly interface to inspect, select and export clips | **Built, partly tested**: [tools/review.html](../tools/review.html), one page with no install. Opens a `swings.json` and its clips; filters, per-swing video with the 8 events, jump to an event, accept or reject, then export the picked clips (share sheet on phones) and save a `.reviewed.json`. Tested in a browser at phone width: list, filters and event jumps (Impact on ye40 swing 2 lands on frame 67, as in the manifest). **Not tested:** accept/reject, export, save, and on a real phone. On Android 11+ a browser can't open the app's own folder, so clips must be copied out first |
 | Unedited demo recording | Not done |
 | Reviewer access for challenge@golfai.in | Not done |
 
@@ -78,7 +78,7 @@ The offsets' 48.6% and the ±100 ms table were computed before the 17 Nov change
 
 1. Live camera clips on the vivo (M1, M6): Keshav's 10-minute diagnostic test, then a fix, then the 30-minute heat test again from a cool start.
 2. SwingNet speed on the vivo: Keshav's run is in progress.
-3. Clip review interface (curveball), APK link (R1), clips Drive link.
+3. Test the review page's accept, export and save, and on a phone; APK link (R1), clips Drive link.
 4. Demo recording and reviewer access.
 
 Older status notes (emulator results of 6 Nov, swing rule history) are in git history and [DETECTOR_V2.md](DETECTOR_V2.md).

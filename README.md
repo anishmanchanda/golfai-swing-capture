@@ -74,6 +74,10 @@ python tools/package_outputs.py results/android-curveball outputs --commit 17822
 
 This wraps a device run's own `swings.json` files into GolfAI's `swing_manifest` layout at `outputs/<video_id>/swings.json`. It detects nothing again. The clips are too large for git; see [outputs/README.md](outputs/README.md).
 
+## Review clips
+
+Open [tools/review.html](tools/review.html) in a browser (phone or laptop), pick a `swings.json` and its clips, then inspect each swing with its 8 events, accept or reject, and export the chosen clips. Or serve the repo (`python3 -m http.server`) and open `tools/review.html?manifest=<path to swings.json>&clips=<clips folder>`. Partly tested; see [docs/MVP_STATUS.md](docs/MVP_STATUS.md#curveball-json-output-pack).
+
 ## Licences and tools
 
 - **Ours:** the swing rule, event offsets, buffer, upload queue, apps, tools and the SwingNet ports to Kotlin and Swift.

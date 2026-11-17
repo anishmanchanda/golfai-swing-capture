@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swing Review</title>
+<!--
+  Swing review: inspect, select and export swing clips on a phone (GolfAI curveball, Lane 1A).
+  One file, no libraries. Open it in any phone or laptop browser, then either:
+    - pick a session's swings.json and its clips with "Open files", or
+    - load over HTTP: review.html?manifest=../outputs/ye40/x_ipad/swings.json&clips=../data/sessions/ye40/ipad_swingnet/clips
+  Reads both the device's own swings.json and the packaged swing_manifest (outputs/). Review decisions go only into each
+  swing's `review` block; the AI fields are never changed. Decisions are kept in this browser until exported.
+-->
+<style>
+  :root { --bg:#fff; --fg:#15201b; --muted:#5b6862; --line:#d7ddd9; --panel:#f2f5f3; --accent:#17603a; --accentfg:#fff;
+          --ok:#1f7a45; --bad:#b42318; --warn:#a15c07; --mark:#b45309; --net:#2f5fb3; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#101513; --fg:#e7ede9; --muted:#9aa8a1; --line:#2b3430; --panel:#19201d;
+          --accent:#5fcf8f; --accentfg:#0d1a13; --ok:#5fcf8f; --bad:#f2786c; --warn:#f0b35a; --mark:#f0a64a; --net:#7ea6f0; } }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.45 system-ui,-apple-system,sans-serif;
+         padding:max(12px, env(safe-area-inset-top)) 16px 120px; }
+  main { max-width:760px; margin:auto; }
+  h1 { font-size:20px; margin:0 0 2px; }
+  .muted { color:var(--muted); font-size:14px; }
+  button, .btn { font:inherit; min-height:44px; padding:8px 14px; border-radius:10px; border:1px solid var(--line);
+                 background:var(--panel); color:var(--fg); cursor:pointer; }
+  button.primary { background:var(--accent); color:var(--accentfg); border-color:var(--accent); font-weight:600; }
+  button.on { outline:2px solid var(--accent); outline-offset:-2px; font-weight:600; }
+  button:disabled { opacity:.45; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  .chips { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; }
+  .chips button { min-height:36px; padding:4px 12px; border-radius:18px; white-space:nowrap; font-size:14px; }
+  #list { list-style:none; margin:8px 0; padding:0; }
+  #list li { display:flex; gap:10px; align-items:center; padding:10px 4px; border-bottom:1px solid var(--line); }
+  #list li .info { flex:1; cursor:pointer; min-width:0; }
+  #list li .title { font-weight:600; }
+  #list input[type=checkbox] { width:24px; height:24px; accent-color:var(--accent); flex:none; }
+  .tag { display:inline-block; font-size:12px; padding:1px 7px; border-radius:9px; border:1px solid var(--line); margin-right:4px; }
+  .tag.accepted { color:var(--ok); border-color:var(--ok); }
+  .tag.rejected { color:var(--bad); border-color:var(--bad); }
+  .tag.needs_review { color:var(--warn); border-color:var(--warn); }
+  #detail { display:none; }
+  .stage { position:relative; background:#000; border-radius:10px; overflow:hidden; }
+  video { display:block; width:100%; max-height:58vh; background:#000; }
+  #badge { position:absolute; top:8px; left:8px; padding:3px 10px; border-radius:6px; background:rgba(0,0,0,.72); color:#fff; font-weight:600; font-size:14px; }
+  .bar { position:relative; height:30px; background:var(--panel); border:1px solid var(--line); border-radius:6px; margin-top:8px; touch-action:none; }
+  .bar .tick { position:absolute; top:0; bottom:0; width:3px; margin-left:-1px; background:var(--mark); }
+  .bar .tick.net { top:50%; background:var(--net); }
+  .bar #now { position:absolute; top:0; bottom:0; width:2px; background:var(--fg); }
+  .events { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:8px; }
+  .events button { padding:4px; font-size:13px; line-height:1.2; }
+  .events button small { display:block; color:var(--muted); font-size:11px; }
+  .events button.moved small::after { content:" moved"; color:var(--warn); }
+  textarea, input[type=text] { width:100%; font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--fg); }
+  .legend span { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 4px 0 10px; vertical-align:middle; }
+  #toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--fg); color:var(--bg); padding:8px 14px; border-radius:8px; display:none; max-width:90vw; }
+  .footer { position:fixed; left:0; right:0; bottom:0; background:var(--bg); border-top:1px solid var(--line); padding:8px 16px max(8px, env(safe-area-inset-bottom)); }
+  .footer .row { max-width:760px; margin:0 auto; flex-wrap:nowrap; }
+  .footer button { padding:8px 10px; flex:1; }
+  #selCount { display:block; max-width:760px; margin:0 auto 2px; font-size:13px; }
+  label.file { display:inline-flex; align-items:center; }
+  label.file input { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Swing review</h1>
+  <div class="muted" id="summary">Open a session's <code>swings.json</code> and its clips.</div>
+  <div class="row" id="openRow">
+    <label class="file btn">Open files<input type="file" id="files" multiple accept=".json,video/*,application/json"></label>
+    <span class="muted">Pick the swings.json and the clips together.</span>
+  </div>
+
+  <section id="browse" hidden>
+    <div class="chips" id="filters"></div>
+    <ul id="list"></ul>
+  </section>
+
+  <section id="detail">
+    <div class="row"><button id="back">← All swings</button><button id="prev">‹ Prev</button><button id="next">Next ›</button></div>
+    <div class="title" id="dtitle"></div>
+    <div class="muted" id="dmeta"></div>
+    <div class="stage"><video id="video" controls playsinline preload="metadata" muted></video><div id="badge"></div></div>
+    <div class="bar" id="bar"><div id="now"></div></div>
+    <div class="muted legend"><span style="background:var(--mark)"></span>event times<span id="netKey" style="background:var(--net)"></span><span id="netLabel">SwingNet</span></div>
+    <div class="events" id="events"></div>
+    <div class="row"><button id="back1">−1 frame</button><button id="play">Play / pause</button><button id="fwd1">+1 frame</button><button id="slow">0.25×</button></div>
+    <div class="row"><button id="accept">✓ Accept</button><button id="reject">✗ Reject</button><button id="clear">Clear</button></div>
+    <textarea id="note" rows="2" placeholder="Note (optional)"></textarea>
+  </section>
+</main>
+
+<div class="footer"><span id="selCount" class="muted">0 selected</span><div class="row">
+  <button id="selAccepted">Pick accepted</button>
+  <button id="share" class="primary">Export clips</button>
+  <button id="save">Save review</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+const EVENTS = ['address','toe_up','mid_backswing','top','mid_downswing','impact','mid_follow_through','finish'];
+const SHORT = {address:'Address', toe_up:'Toe-up', mid_backswing:'Mid-back', top:'Top', mid_downswing:'Mid-down', impact:'Impact', mid_follow_through:'Mid-follow', finish:'Finish'};
+const $ = id => document.getElementById(id);
+let raw = null, kind = '', videoId = 'session', swings = [], clipFiles = {}, clipBase = '', fileName = 'swings.json';
+let state = { reviews: {}, selected: {} }, filter = 'all', current = -1, fps = 30, reviewer = '';
+let shownUrl = null;
+
+// ---- loading ----
+const numOf = name => { const m = /(\d+)\.(mp4|mov|m4v)$/i.exec(name || ''); return m ? parseInt(m[1], 10) : null; };
+
+function adapt(json) {
+  // The packaged manifest (outputs/) has data.swings, sw_NNN, conf and a clip object; the device's own file has swings,
+  // swing_NNN, confidence and clip_path. Both are read into one shape; the original JSON is kept for export.
+  const isManifest = json.kind === 'swing_manifest';
+  const list = isManifest ? json.data.swings : json.swings;
+  fps = (isManifest ? json.source_video && json.source_video.fps : json.fps) || 30;
+  return { kind: isManifest ? 'manifest' : 'device', videoId: json.video_id || 'session', swings: list.map((s, i) => {
+    const n = s.order || i + 1;
+    const clip = isManifest ? s.clip : (s.clip_path ? { path: s.clip_path, start_ms: s.start_ms, end_ms: s.end_ms } : null);
+    const ev = {};
+    EVENTS.forEach(e => { const x = (s.events || {})[e] || {}; ev[e] = { t: x.t_ms, frame: x.frame, status: x.status, moved: !!x.x_moved, conf: x.conf ?? x.confidence }; });
+    const net = s.x_swingnet && s.x_swingnet.events_ms;
+    return { i, n, id: s.swing_id || ('swing_' + String(n).padStart(3, '0')), clip, ev, net,
+             conf: s.conf ?? s.confidence, view: s.x_view ?? s.camera_view, hand: s.x_handedness ?? s.handedness,
+             short: !!s.x_short_finish, aiReview: (s.review && s.review.status) || 'unreviewed',
+             moved: EVENTS.some(e => ev[e].moved) };
+  }) };
+}
+
+function useJson(json, name) {
+  raw = json; fileName = name || fileName;
+  const a = adapt(json); kind = a.kind; swings = a.swings; videoId = a.videoId;
+  try { state = JSON.parse(localStorage.getItem('swingreview:' + videoId) || 'null') || state; } catch (e) {}
+  state.reviews = state.reviews || {}; state.selected = state.selected || {};
+  try { reviewer = localStorage.getItem('swingreview:reviewer') || ''; } catch (e) {}
+  $('summary').textContent = `${videoId}: ${swings.length} swings · ${kind === 'manifest' ? 'packaged manifest' : "device's swings.json"} · ${Math.round(fps)} fps`;
+  $('browse').hidden = false; $('openRow').hidden = true;
+  drawFilters(); drawList(); updateFooter();
+}
+
+$('files').addEventListener('change', async ev => {
+  const files = [...ev.target.files];
+  const json = files.find(f => /\.json$/i.test(f.name) && !/reviewed/i.test(f.name)) || files.find(f => /\.json$/i.test(f.name));
+  files.filter(f => /\.(mp4|mov|m4v)$/i.test(f.name)).forEach(f => { const n = numOf(f.name); if (n != null) clipFiles[n] = f; });
+  if (!json) return toast('Pick the swings.json too.');
+  try { useJson(JSON.parse(await json.text()), json.name); } catch (e) { return toast('Could not read ' + json.name + ': ' + e.message); }
+  if (!Object.keys(clipFiles).length) toast('No clips picked: you can review the times, but not play swings.');
+});
+
+(async function fromUrl() {
+  const q = new URLSearchParams(location.search);
+  if (!q.get('manifest')) return;
+  clipBase = (q.get('clips') || '').replace(/\/$/, '');
+  try { const r = await fetch(q.get('manifest')); useJson(await r.json(), q.get('manifest').split('/').pop()); }
+  catch (e) { toast('Could not load ' + q.get('manifest') + ': ' + e.message); }
+})();
+
+function clipSources(s) {
+  // Match by number, so the manifest's sw_001 finds the device's swing_001.mp4 and the other way round.
+  if (!clipBase || !s.clip) return [];
+  const p = String(s.n).padStart(3, '0'), own = s.clip.path.split('/').pop();
+  return [...new Set([own, `swing_${p}.mp4`, `sw_${p}.mp4`])].map(f => `${clipBase}/${f}`);
+}
+
+// ---- review state ----
+const statusOf = s => (state.reviews[s.id] && state.reviews[s.id].status) || s.aiReview;
+function persist() { try { localStorage.setItem('swingreview:' + videoId, JSON.stringify(state)); } catch (e) {} updateFooter(); }
+function setReview(s, status) {
+  const r = state.reviews[s.id] || {};
+  if (status === null) delete state.reviews[s.id];
+  else state.reviews[s.id] = { ...r, status, at: new Date().toISOString() };
+  if (status === 'accepted' && s.clip) state.selected[s.id] = true;
+  if (status === 'rejected') delete state.selected[s.id];
+  persist();
+}
+
+// ---- list ----
+const FILTERS = [['all','All', () => true], ['needs_review','Needs review', s => statusOf(s) === 'needs_review'],
+  ['unreviewed','Unreviewed', s => statusOf(s) === 'unreviewed'], ['accepted','Accepted', s => statusOf(s) === 'accepted'],
+  ['rejected','Rejected', s => statusOf(s) === 'rejected'], ['moved','Moved event', s => s.moved],
+  ['short','Short finish', s => s.short], ['noclip','No clip', s => !s.clip],
+  ['face_on','Face-on', s => s.view === 'face_on'], ['dtl','Down the line', s => s.view === 'down_the_line'],
+  ['left','Left-handed', s => s.hand === 'left']];
+function drawFilters() {
+  $('filters').innerHTML = '';
+  FILTERS.forEach(([key, label, test]) => {
+    const n = swings.filter(test).length;
+    if (!n && key !== 'all' && key !== filter) return;
+    const b = document.createElement('button'); b.textContent = `${label} ${n}`; b.className = key === filter ? 'on' : '';
+    b.onclick = () => { filter = key; drawFilters(); drawList(); };
+    $('filters').append(b);
+  });
+}
+const visible = () => swings.filter(FILTERS.find(f => f[0] === filter)[2]);
+const mmss = ms => ms == null ? '–' : `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function drawList() {
+  const ul = $('list'); ul.innerHTML = '';
+  visible().forEach(s => {
+    const li = document.createElement('li'), st = statusOf(s);
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!state.selected[s.id]; cb.disabled = !s.clip;
+    cb.setAttribute('aria-label', 'Select swing ' + s.n + ' for export');
+    cb.onchange = () => { if (cb.checked) state.selected[s.id] = true; else delete state.selected[s.id]; persist(); };
+    const info = document.createElement('div'); info.className = 'info';
+    info.innerHTML = `<div class="title">#${s.n} · ${mmss(s.ev.impact.t)}</div>
+      <div class="muted">conf ${s.conf != null ? (+s.conf).toFixed(2) : '–'} · ${esc(s.view || 'view ?')} · ${esc(s.hand || 'hand ?')}</div>
+      <div>${st !== 'unreviewed' ? `<span class="tag ${esc(st)}">${esc(st.replace('_', ' '))}</span>` : ''}${s.moved ? '<span class="tag">moved event</span>' : ''}${s.short ? '<span class="tag">short finish</span>' : ''}${!s.clip ? '<span class="tag">no clip</span>' : ''}${s.net ? '<span class="tag">SwingNet</span>' : ''}</div>`;
+    info.onclick = () => open(swings.indexOf(s));
+    li.append(cb, info); ul.append(li);
+  });
+  if (!ul.children.length) ul.innerHTML = '<li class="muted">No swings in this filter.</li>';
+}
+
+// ---- detail ----
+const video = $('video');
+const relS = (s, t) => (t - s.clip.start_ms) / 1000; // a clip file starts at time 0 = clip.start_ms (checked with ffprobe)
+const span = s => s.clip ? (s.clip.end_ms - s.clip.start_ms) : 1;
+function open(idx) {
+  current = idx; const s = swings[idx];
+  $('browse').hidden = true; $('detail').style.display = 'block'; window.scrollTo(0, 0);
+  $('dtitle').textContent = `Swing #${s.n} of ${swings.length} · impact at ${mmss(s.ev.impact.t)}`;
+  $('dmeta').textContent = `conf ${s.conf != null ? (+s.conf).toFixed(2) : '–'} · ${s.view || 'view unknown'} · ${s.hand || 'handedness unknown'} · AI says ${s.aiReview.replace('_', ' ')}`;
+  $('note').value = (state.reviews[s.id] && state.reviews[s.id].note) || '';
+  video.pause(); video.removeAttribute('src'); video.load();
+  $('badge').textContent = !s.clip ? 'No clip saved' : (clipFiles[s.n] || clipBase ? 'Loading…' : 'Open the clips to play');
+  if (s.clip) clipBlob(s).then(blob => {
+    if (current !== idx) return;
+    if (!blob) { $('badge').textContent = 'Clip not found'; return; }
+    // Played from memory, so seeking works whatever the server does with byte ranges. Clips are a few MB.
+    if (shownUrl) URL.revokeObjectURL(shownUrl);
+    shownUrl = URL.createObjectURL(blob); video.src = shownUrl;
+  });
+  video.playbackRate = 1; $('slow').className = '';
+  drawBar(s); drawEvents(s); drawReview(s);
+}
+function drawBar(s) {
+  const bar = $('bar'); bar.querySelectorAll('.tick').forEach(t => t.remove());
+  $('netKey').hidden = $('netLabel').hidden = !s.net;
+  if (!s.clip) return;
+  const add = (t, cls) => { if (t == null) return; const d = document.createElement('div'); d.className = 'tick ' + cls;
+    d.title = cls; d.style.left = (100 * Math.min(Math.max((t - s.clip.start_ms) / span(s), 0), 1)) + '%'; bar.append(d); };
+  EVENTS.forEach(e => add(s.ev[e].t, ''));
+  if (s.net) EVENTS.forEach(e => add(s.net[e], 'net'));
+}
+function drawEvents(s) {
+  const box = $('events'); box.innerHTML = '';
+  EVENTS.forEach(e => {
+    const b = document.createElement('button'), x = s.ev[e];
+    b.className = x.moved ? 'moved' : '';
+    b.innerHTML = `${SHORT[e]}<small>${x.t != null && s.clip ? relS(s, x.t).toFixed(2) + ' s' : '–'}</small>`;
+    b.disabled = x.t == null || !s.clip;
+    b.onclick = () => { video.pause(); video.currentTime = Math.max(relS(s, x.t), 0); };
+    box.append(b);
+  });
+}
+function drawReview(s) {
+  const st = statusOf(s);
+  $('accept').className = st === 'accepted' ? 'on' : ''; $('reject').className = st === 'rejected' ? 'on' : '';
+}
+function tick() {
+  const s = swings[current]; if (!s || !s.clip) return;
+  const t = s.clip.start_ms + video.currentTime * 1000;
+  $('now').style.left = (100 * Math.min(Math.max((t - s.clip.start_ms) / span(s), 0), 1)) + '%';
+  const passed = EVENTS.filter(e => s.ev[e].t != null && s.ev[e].t <= t + 500 / fps);
+  if (!video.error && video.currentSrc) $('badge').textContent = passed.length ? SHORT[passed[passed.length - 1]] : 'Before address';
+}
+video.addEventListener('timeupdate', tick); video.addEventListener('seeked', tick); video.addEventListener('loadeddata', tick);
+$('bar').addEventListener('pointerdown', ev => {
+  const s = swings[current]; if (!s || !s.clip || !video.duration) return;
+  const r = $('bar').getBoundingClientRect(); video.currentTime = Math.min(Math.max((ev.clientX - r.left) / r.width, 0), 1) * span(s) / 1000;
+});
+$('back1').onclick = () => { video.pause(); video.currentTime = Math.max(video.currentTime - 1 / fps, 0); };
+$('fwd1').onclick = () => { video.pause(); video.currentTime = video.currentTime + 1 / fps; };
+$('play').onclick = () => video.paused ? video.play() : video.pause();
+$('slow').onclick = () => { video.playbackRate = video.playbackRate === 1 ? 0.25 : 1; $('slow').className = video.playbackRate < 1 ? 'on' : ''; };
+$('accept').onclick = () => { setReview(swings[current], 'accepted'); drawReview(swings[current]); };
+$('reject').onclick = () => { setReview(swings[current], 'rejected'); drawReview(swings[current]); };
+$('clear').onclick = () => { setReview(swings[current], null); drawReview(swings[current]); };
+$('note').onchange = () => { const s = swings[current]; const r = state.reviews[s.id] || { status: statusOf(s) };
+  state.reviews[s.id] = { ...r, note: $('note').value || null, at: new Date().toISOString() }; persist(); };
+const step = d => { const v = visible(); const pos = v.indexOf(swings[current]); const next = v[pos + d]; if (next) open(swings.indexOf(next)); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+$('back').onclick = () => { video.pause(); $('detail').style.display = 'none'; $('browse').hidden = false; drawFilters(); drawList(); };
+
+// ---- export ----
+function updateFooter() {
+  $('selCount').textContent = `${Object.keys(state.selected).length} selected · ${Object.keys(state.reviews).length} reviewed`;
+}
+$('selAccepted').onclick = () => { swings.forEach(s => { if (statusOf(s) === 'accepted' && s.clip) state.selected[s.id] = true; }); persist(); drawList(); };
+
+$('save').onclick = () => {
+  if (!raw) return toast('Open a session first.');
+  if (!reviewer) { reviewer = (prompt('Your name for the review (stored in each decision):') || '').trim(); try { localStorage.setItem('swingreview:reviewer', reviewer); } catch (e) {} }
+  const out = JSON.parse(JSON.stringify(raw));
+  const list = kind === 'manifest' ? out.data.swings : out.swings;
+  list.forEach((s, i) => {
+    const r = state.reviews[swings[i].id];
+    if (!r) return; // untouched swings keep the AI's own review block
+    s.review = { ...(s.review || {}), status: r.status, by: reviewer || null, at: r.at, note: r.note ?? (s.review && s.review.note) ?? null };
+  });
+  download(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }), fileName.replace(/\.json$/i, '') + '.reviewed.json');
+  toast('Saved. Only the review blocks changed.');
+};
+
+async function clipBlob(s) {
+  if (clipFiles[s.n]) return clipFiles[s.n];
+  for (const url of clipSources(s)) { try { const r = await fetch(url); if (r.ok) return await r.blob(); } catch (e) {} }
+  return null;
+}
+$('share').onclick = async () => {
+  const chosen = swings.filter(s => state.selected[s.id] && s.clip);
+  if (!chosen.length) return toast('Select clips first: tick them in the list, or press Select accepted.');
+  toast(`Preparing ${chosen.length} clips…`);
+  const files = [];
+  for (const s of chosen) {
+    const b = await clipBlob(s);
+    if (b) files.push(new File([b], `${videoId}_${s.id}.mp4`, { type: 'video/mp4' }));
+  }
+  if (!files.length) return toast('None of the selected clips could be read.');
+  if (navigator.canShare && navigator.canShare({ files })) {
+    try { await navigator.share({ files, title: `${files.length} swing clips` }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  for (const f of files) { download(f, f.name); await new Promise(r => setTimeout(r, 400)); }
+  toast(`Downloading ${files.length} clips.`);
+};
+
+function download(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+let toastTimer;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.display = 'none', 3500); }
+</script>
+</body>
+</html>
