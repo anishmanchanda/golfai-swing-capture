@@ -1,0 +1,3 @@
+elapsed_s,battery_pct,battery_temp_c,thermal_status,frames_seen,frames_analysed,pose_runs,frames_dropped,clips,lost_clips,pending_uploads,buffer_mb
+0,100,31.5,none,0,0,0,0,0,0,0,0.0
+30,100,31.8,none,818,339,291,479,0,0,2,14.7

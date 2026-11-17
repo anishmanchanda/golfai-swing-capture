@@ -1,0 +1,11 @@
+17:57:23 adb reverse set
+17:57:25 server started pid 992 probe=400
+17:57:34 pushed
+17:57:35 app started (t0)
+18:00:41 server STOPPED at t0+186s probe=000
+18:05:40 server RESTARTED at t0+485s pid 1219 probe=400
+18:14:22 session DONE at t0+1007s
+18:14:23 outbox pending files: 0
+18:14:25 pulled session
+18:14:25 server stopped (end)
+18:14:25 END
