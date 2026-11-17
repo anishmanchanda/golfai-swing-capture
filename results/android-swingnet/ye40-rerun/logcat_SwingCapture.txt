@@ -1,0 +1,256 @@
+--------- beginning of main
+11-17 13:44:53.029 14505 14505 I SwingCapture: video 1080x1920 rotation=0 analysis=540x960
+11-17 13:44:53.274 14505 14505 I SwingCapture: SwingNet: on
+11-17 13:44:53.712 14505 14505 I SwingCapture: frames=0 analysed=0 pose=0 no pose runs
+11-17 13:45:24.529 14505 14505 I SwingCapture: frames=921 analysed=592 pose=181 bitmap 21 ms, pose 78 ms
+11-17 13:45:55.313 14505 14505 I SwingCapture: frames=1846 analysed=1142 pose=393 bitmap 21 ms, pose 75 ms
+11-17 13:46:00.891 14505 14598 I SwingCapture: SwingNet swing_001.mp4: 250 frames, decode 4143 ms, cnn 3478 ms, seq 11275 ms 
+11-17 13:46:17.848 14505 14598 I SwingCapture: SwingNet swing_002.mp4: 227 frames, decode 3810 ms, cnn 3168 ms, seq 9977 ms 
+11-17 13:46:25.965 14505 14505 I SwingCapture: frames=2766 analysed=1871 pose=580 bitmap 21 ms, pose 70 ms
+11-17 13:46:29.444 14505 14598 I SwingCapture: SwingNet swing_003.mp4: 155 frames, decode 2597 ms, cnn 2143 ms, seq 6855 ms 
+11-17 13:46:43.374 14505 14598 I SwingCapture: SwingNet swing_004.mp4: 185 frames, decode 3134 ms, cnn 2629 ms, seq 8164 ms 
+11-17 13:46:55.890 14505 14598 I SwingCapture: SwingNet swing_005.mp4: 168 frames, decode 2792 ms, cnn 2338 ms, seq 7385 ms 
+11-17 13:46:56.595 14505 14505 I SwingCapture: frames=3683 analysed=2534 pose=803 bitmap 21 ms, pose 67 ms
+11-17 13:47:13.665 14505 14598 I SwingCapture: SwingNet swing_006.mp4: 239 frames, decode 3927 ms, cnn 3336 ms, seq 10509 ms 
+11-17 13:47:21.633 14505 14598 I SwingCapture: SwingNet swing_007.mp4: 106 frames, decode 1866 ms, cnn 1451 ms, seq 4648 ms 
+11-17 13:47:27.194 14505 14505 I SwingCapture: frames=4603 analysed=3227 pose=1013 bitmap 21 ms, pose 66 ms
+11-17 13:47:38.819 14505 14598 I SwingCapture: SwingNet swing_008.mp4: 231 frames, decode 3804 ms, cnn 3232 ms, seq 10148 ms 
+11-17 13:47:57.752 14505 14505 I SwingCapture: frames=5519 analysed=3891 pose=1237 bitmap 20 ms, pose 65 ms
+11-17 13:48:01.136 14505 14598 I SwingCapture: SwingNet swing_009.mp4: 299 frames, decode 4985 ms, cnn 4191 ms, seq 13140 ms 
+11-17 13:48:16.079 14505 14598 I SwingCapture: SwingNet swing_010.mp4: 199 frames, decode 3386 ms, cnn 2821 ms, seq 8734 ms 
+11-17 13:48:26.746 14505 14598 I SwingCapture: SwingNet swing_011.mp4: 143 frames, decode 2378 ms, cnn 2001 ms, seq 6286 ms 
+11-17 13:48:28.294 14505 14505 I SwingCapture: frames=6435 analysed=4565 pose=1458 bitmap 20 ms, pose 65 ms
+11-17 13:48:51.009 14505 14598 I SwingCapture: SwingNet swing_012.mp4: 297 frames, decode 4913 ms, cnn 4281 ms, seq 15067 ms 
+11-17 13:48:58.862 14505 14505 I SwingCapture: frames=7351 analysed=5250 pose=1656 bitmap 20 ms, pose 65 ms
+11-17 13:49:02.770 14505 14598 I SwingCapture: SwingNet swing_013.mp4: 149 frames, decode 2441 ms, cnn 2065 ms, seq 7253 ms 
+11-17 13:49:20.543 14505 14598 I SwingCapture: SwingNet swing_014.mp4: 203 frames, decode 3784 ms, cnn 3269 ms, seq 10717 ms 
+11-17 13:49:29.439 14505 14505 I SwingCapture: frames=8268 analysed=5920 pose=1848 bitmap 20 ms, pose 66 ms
+11-17 13:49:31.945 14505 14598 I SwingCapture: SwingNet swing_015.mp4: 135 frames, decode 2473 ms, cnn 2109 ms, seq 6819 ms 
+11-17 13:49:41.790 14505 14598 I SwingCapture: SwingNet swing_016.mp4: 111 frames, decode 2180 ms, cnn 1796 ms, seq 5867 ms 
+11-17 13:49:58.882 14505 14598 I SwingCapture: SwingNet swing_017.mp4: 195 frames, decode 3618 ms, cnn 3153 ms, seq 10320 ms 
+11-17 13:50:00.020 14505 14505 I SwingCapture: frames=9187 analysed=6518 pose=2062 bitmap 20 ms, pose 67 ms
+11-17 13:50:21.548 14505 14598 I SwingCapture: SwingNet swing_018.mp4: 259 frames, decode 4776 ms, cnn 4200 ms, seq 13687 ms 
+11-17 13:50:30.542 14505 14505 I SwingCapture: frames=10103 analysed=7124 pose=2271 bitmap 21 ms, pose 67 ms
+11-17 13:50:40.553 14505 14598 I SwingCapture: SwingNet swing_019.mp4: 215 frames, decode 4114 ms, cnn 3485 ms, seq 11404 ms 
+11-17 13:50:57.169 14505 14598 I SwingCapture: SwingNet swing_020.mp4: 189 frames, decode 3547 ms, cnn 3079 ms, seq 9988 ms 
+11-17 13:51:01.076 14505 14505 I SwingCapture: frames=11017 analysed=7804 pose=2450 bitmap 21 ms, pose 67 ms
+11-17 13:51:09.488 14505 14598 I SwingCapture: SwingNet swing_021.mp4: 139 frames, decode 2731 ms, cnn 2232 ms, seq 7355 ms 
+11-17 13:51:31.629 14505 14505 I SwingCapture: frames=11934 analysed=8463 pose=2639 bitmap 22 ms, pose 67 ms
+11-17 13:51:32.068 14505 14598 I SwingCapture: SwingNet swing_022.mp4: 258 frames, decode 4792 ms, cnn 4153 ms, seq 13633 ms 
+11-17 13:51:45.966 14505 14598 I SwingCapture: SwingNet swing_023.mp4: 159 frames, decode 2943 ms, cnn 2576 ms, seq 8377 ms 
+11-17 13:52:00.656 14505 14598 I SwingCapture: SwingNet swing_024.mp4: 167 frames, decode 3141 ms, cnn 2705 ms, seq 8842 ms 
+11-17 13:52:02.154 14505 14505 I SwingCapture: frames=12849 analysed=9100 pose=2827 bitmap 22 ms, pose 68 ms
+11-17 13:52:22.815 14505 14598 I SwingCapture: SwingNet swing_025.mp4: 253 frames, decode 4661 ms, cnn 4105 ms, seq 13390 ms 
+11-17 13:52:32.683 14505 14505 I SwingCapture: frames=13766 analysed=9772 pose=3020 bitmap 22 ms, pose 68 ms
+11-17 13:52:42.436 14505 14598 I SwingCapture: SwingNet swing_026.mp4: 223 frames, decode 4115 ms, cnn 3617 ms, seq 11888 ms 
+11-17 13:52:58.836 14505 14598 I SwingCapture: SwingNet swing_027.mp4: 187 frames, decode 3476 ms, cnn 3014 ms, seq 9908 ms 
+11-17 13:53:03.164 14505 14505 I SwingCapture: frames=14682 analysed=10442 pose=3197 bitmap 22 ms, pose 68 ms
+11-17 13:53:11.228 14505 14598 I SwingCapture: SwingNet swing_028.mp4: 141 frames, decode 2656 ms, cnn 2270 ms, seq 7464 ms 
+11-17 13:53:33.703 14505 14505 I SwingCapture: frames=15598 analysed=11116 pose=3377 bitmap 22 ms, pose 69 ms
+11-17 13:53:35.163 14505 14598 I SwingCapture: SwingNet swing_029.mp4: 275 frames, decode 4969 ms, cnn 4429 ms, seq 14535 ms 
+11-17 13:53:48.806 14505 14598 I SwingCapture: SwingNet swing_030.mp4: 155 frames, decode 2933 ms, cnn 2503 ms, seq 8205 ms 
+11-17 13:54:04.215 14505 14505 I SwingCapture: frames=16513 analysed=11764 pose=3568 bitmap 23 ms, pose 69 ms
+11-17 13:54:04.508 14505 14598 I SwingCapture: SwingNet swing_031.mp4: 179 frames, decode 3312 ms, cnn 2904 ms, seq 9485 ms 
+11-17 13:54:22.702 14505 14598 I SwingCapture: SwingNet swing_032.mp4: 207 frames, decode 3888 ms, cnn 3366 ms, seq 10938 ms 
+11-17 13:54:34.693 14505 14505 I SwingCapture: frames=17427 analysed=12354 pose=3768 bitmap 23 ms, pose 69 ms
+11-17 13:54:41.184 14505 14598 I SwingCapture: SwingNet swing_033.mp4: 210 frames, decode 3962 ms, cnn 3389 ms, seq 11129 ms 
+11-17 13:54:52.917 14505 14598 I SwingCapture: SwingNet swing_034.mp4: 133 frames, decode 2519 ms, cnn 2175 ms, seq 7037 ms 
+11-17 13:55:05.215 14505 14505 I SwingCapture: frames=18343 analysed=12984 pose=3977 bitmap 23 ms, pose 69 ms
+11-17 13:55:09.800 14505 14598 I SwingCapture: SwingNet swing_035.mp4: 193 frames, decode 3590 ms, cnn 3118 ms, seq 10173 ms 
+11-17 13:55:29.625 14505 14598 I SwingCapture: SwingNet swing_036.mp4: 227 frames, decode 4155 ms, cnn 3664 ms, seq 12005 ms 
+11-17 13:55:35.740 14505 14505 I SwingCapture: frames=19259 analysed=13639 pose=4172 bitmap 23 ms, pose 69 ms
+11-17 13:55:55.795 14505 14598 I SwingCapture: SwingNet swing_037.mp4: 300 frames, decode 5446 ms, cnn 4849 ms, seq 15874 ms 
+11-17 13:56:06.224 14505 14505 I SwingCapture: frames=20172 analysed=14320 pose=4362 bitmap 23 ms, pose 69 ms
+11-17 13:56:10.905 14505 14598 I SwingCapture: SwingNet swing_038.mp4: 172 frames, decode 3206 ms, cnn 2803 ms, seq 9100 ms 
+11-17 13:56:34.876 14505 14598 I SwingCapture: SwingNet swing_039.mp4: 275 frames, decode 4987 ms, cnn 4445 ms, seq 14537 ms 
+11-17 13:56:36.706 14505 14505 I SwingCapture: frames=21088 analysed=14978 pose=4552 bitmap 23 ms, pose 69 ms
+11-17 13:56:56.160 14505 14598 I SwingCapture: SwingNet swing_040.mp4: 243 frames, decode 4480 ms, cnn 3910 ms, seq 12892 ms 
+11-17 13:57:07.224 14505 14505 I SwingCapture: frames=22003 analysed=15617 pose=4742 bitmap 23 ms, pose 69 ms
+11-17 13:57:23.274 14505 14598 I SwingCapture: SwingNet swing_041.mp4: 310 frames, decode 5699 ms, cnn 5007 ms, seq 16405 ms 
+11-17 13:57:37.734 14505 14505 I SwingCapture: frames=22917 analysed=16298 pose=4926 bitmap 23 ms, pose 69 ms
+11-17 13:57:45.834 14505 14598 I SwingCapture: SwingNet swing_042.mp4: 258 frames, decode 4752 ms, cnn 4173 ms, seq 13634 ms 
+11-17 13:58:01.456 14505 14598 I SwingCapture: SwingNet swing_043.mp4: 178 frames, decode 3335 ms, cnn 2877 ms, seq 9409 ms 
+11-17 13:58:08.224 14505 14505 I SwingCapture: frames=23831 analysed=16828 pose=5160 bitmap 23 ms, pose 70 ms
+11-17 13:58:24.333 14505 14598 I SwingCapture: SwingNet swing_044.mp4: 261 frames, decode 4848 ms, cnn 4263 ms, seq 13765 ms 
+11-17 13:58:38.702 14505 14505 I SwingCapture: frames=24747 analysed=17471 pose=5352 bitmap 23 ms, pose 70 ms
+11-17 13:58:46.848 14505 14598 I SwingCapture: SwingNet swing_045.mp4: 256 frames, decode 4798 ms, cnn 4133 ms, seq 13582 ms 
+11-17 13:59:06.914 14505 14598 I SwingCapture: SwingNet swing_046.mp4: 229 frames, decode 4230 ms, cnn 3702 ms, seq 12131 ms 
+11-17 13:59:09.163 14505 14505 I SwingCapture: frames=25660 analysed=18106 pose=5550 bitmap 23 ms, pose 70 ms
+11-17 13:59:22.813 14505 14598 I SwingCapture: SwingNet swing_047.mp4: 180 frames, decode 3401 ms, cnn 2943 ms, seq 9553 ms 
+11-17 13:59:39.659 14505 14505 I SwingCapture: frames=26574 analysed=18691 pose=5766 bitmap 23 ms, pose 70 ms
+11-17 13:59:39.896 14505 14598 I SwingCapture: SwingNet swing_048.mp4: 195 frames, decode 3589 ms, cnn 3160 ms, seq 10333 ms 
+11-17 14:00:02.252 14505 14598 I SwingCapture: SwingNet swing_049.mp4: 257 frames, decode 4629 ms, cnn 4149 ms, seq 13576 ms 
+11-17 14:00:10.136 14505 14505 I SwingCapture: frames=27490 analysed=19293 pose=5973 bitmap 23 ms, pose 70 ms
+11-17 14:00:18.399 14505 14598 I SwingCapture: SwingNet swing_050.mp4: 183 frames, decode 3460 ms, cnn 2974 ms, seq 9710 ms 
+11-17 14:00:37.652 14505 14598 I SwingCapture: SwingNet swing_051.mp4: 219 frames, decode 4116 ms, cnn 3567 ms, seq 11569 ms 
+11-17 14:00:40.618 14505 14505 I SwingCapture: frames=28405 analysed=19933 pose=6178 bitmap 23 ms, pose 70 ms
+11-17 14:00:51.637 14505 14598 I SwingCapture: SwingNet swing_052.mp4: 159 frames, decode 3043 ms, cnn 2531 ms, seq 8409 ms 
+11-17 14:01:07.153 14505 14598 I SwingCapture: SwingNet swing_053.mp4: 176 frames, decode 3281 ms, cnn 2868 ms, seq 9365 ms 
+11-17 14:01:11.144 14505 14505 I SwingCapture: frames=29319 analysed=20494 pose=6401 bitmap 23 ms, pose 70 ms
+11-17 14:01:28.599 14505 14598 I SwingCapture: SwingNet swing_054.mp4: 235 frames, decode 4611 ms, cnn 4083 ms, seq 12750 ms 
+11-17 14:01:41.638 14505 14505 I SwingCapture: frames=30235 analysed=21134 pose=6598 bitmap 23 ms, pose 70 ms
+11-17 14:01:49.312 14505 14598 I SwingCapture: SwingNet swing_055.mp4: 234 frames, decode 4210 ms, cnn 3779 ms, seq 12722 ms 
+11-17 14:02:06.204 14505 14598 I SwingCapture: SwingNet swing_056.mp4: 191 frames, decode 3497 ms, cnn 3104 ms, seq 10289 ms 
+11-17 14:02:12.119 14505 14505 I SwingCapture: frames=31149 analysed=21765 pose=6800 bitmap 23 ms, pose 70 ms
+11-17 14:02:22.414 14505 14598 I SwingCapture: SwingNet swing_057.mp4: 179 frames, decode 3437 ms, cnn 3004 ms, seq 9767 ms 
+11-17 14:02:33.287 14505 14598 I SwingCapture: SwingNet swing_058.mp4: 123 frames, decode 2390 ms, cnn 1985 ms, seq 6496 ms 
+11-17 14:02:42.641 14505 14505 I SwingCapture: frames=32066 analysed=22409 pose=6984 bitmap 23 ms, pose 70 ms
+11-17 14:02:56.508 14505 14598 I SwingCapture: SwingNet swing_059.mp4: 257 frames, decode 4692 ms, cnn 4160 ms, seq 14367 ms 
+11-17 14:03:13.113 14505 14505 I SwingCapture: frames=32981 analysed=23002 pose=7198 bitmap 23 ms, pose 70 ms
+11-17 14:03:15.756 14505 14598 I SwingCapture: SwingNet swing_060.mp4: 216 frames, decode 3996 ms, cnn 3483 ms, seq 11767 ms 
+11-17 14:03:33.109 14505 14598 I SwingCapture: SwingNet swing_061.mp4: 187 frames, decode 3742 ms, cnn 3232 ms, seq 10377 ms 
+11-17 14:03:42.006 14505 14598 I SwingCapture: SwingNet swing_062.mp4: 101 frames, decode 1920 ms, cnn 1633 ms, seq 5342 ms 
+11-17 14:03:43.564 14505 14505 I SwingCapture: frames=33892 analysed=23647 pose=7392 bitmap 24 ms, pose 70 ms
+11-17 14:03:58.917 14505 14598 I SwingCapture: SwingNet swing_063.mp4: 183 frames, decode 3447 ms, cnn 2989 ms, seq 10473 ms 
+11-17 14:04:14.029 14505 14505 I SwingCapture: frames=34806 analysed=24237 pose=7605 bitmap 24 ms, pose 70 ms
+11-17 14:04:22.254 14505 14598 I SwingCapture: SwingNet swing_064.mp4: 247 frames, decode 4961 ms, cnn 4226 ms, seq 14149 ms 
+11-17 14:04:44.518 14505 14505 I SwingCapture: frames=35721 analysed=24817 pose=7812 bitmap 24 ms, pose 70 ms
+11-17 14:04:47.007 14505 14598 I SwingCapture: SwingNet swing_065.mp4: 270 frames, decode 4944 ms, cnn 4405 ms, seq 15402 ms 
+11-17 14:05:05.802 14505 14598 I SwingCapture: SwingNet swing_066.mp4: 200 frames, decode 3889 ms, cnn 3460 ms, seq 11445 ms 
+11-17 14:05:15.030 14505 14505 I SwingCapture: frames=36637 analysed=25447 pose=8009 bitmap 24 ms, pose 70 ms
+11-17 14:05:24.873 14505 14598 I SwingCapture: SwingNet swing_067.mp4: 209 frames, decode 3971 ms, cnn 3391 ms, seq 11707 ms 
+11-17 14:05:39.005 14505 14598 I SwingCapture: SwingNet swing_068.mp4: 150 frames, decode 3008 ms, cnn 2569 ms, seq 8553 ms 
+11-17 14:05:45.496 14505 14505 I SwingCapture: frames=37550 analysed=26031 pose=8216 bitmap 24 ms, pose 70 ms
+11-17 14:05:59.904 14505 14598 I SwingCapture: SwingNet swing_069.mp4: 221 frames, decode 4445 ms, cnn 3814 ms, seq 12638 ms 
+11-17 14:06:15.924 14505 14505 I SwingCapture: frames=38462 analysed=26589 pose=8425 bitmap 24 ms, pose 71 ms
+11-17 14:06:25.547 14505 14598 I SwingCapture: SwingNet swing_070.mp4: 273 frames, decode 5313 ms, cnn 4705 ms, seq 15623 ms 
+11-17 14:06:46.436 14505 14505 I SwingCapture: frames=39378 analysed=27203 pose=8626 bitmap 24 ms, pose 71 ms
+11-17 14:06:50.526 14505 14598 I SwingCapture: SwingNet swing_071.mp4: 269 frames, decode 5115 ms, cnn 4449 ms, seq 15413 ms 
+11-17 14:07:01.447 14505 14598 I SwingCapture: SwingNet swing_072.mp4: 115 frames, decode 2350 ms, cnn 1984 ms, seq 6586 ms 
+11-17 14:07:16.952 14505 14505 I SwingCapture: frames=40294 analysed=27809 pose=8818 bitmap 24 ms, pose 71 ms
+11-17 14:07:24.719 14505 14598 I SwingCapture: SwingNet swing_073.mp4: 250 frames, decode 4788 ms, cnn 4324 ms, seq 14158 ms 
+11-17 14:07:42.562 14505 14598 I SwingCapture: SwingNet swing_074.mp4: 195 frames, decode 3645 ms, cnn 3160 ms, seq 11036 ms 
+11-17 14:07:47.449 14505 14505 I SwingCapture: frames=41210 analysed=28435 pose=9014 bitmap 24 ms, pose 71 ms
+11-17 14:07:58.084 14505 14598 I SwingCapture: SwingNet swing_075.mp4: 164 frames, decode 3314 ms, cnn 2826 ms, seq 9380 ms 
+11-17 14:08:13.977 14505 14598 I SwingCapture: SwingNet swing_076.mp4: 169 frames, decode 3334 ms, cnn 2891 ms, seq 9665 ms 
+11-17 14:08:17.950 14505 14505 I SwingCapture: frames=42123 analysed=28994 pose=9229 bitmap 24 ms, pose 71 ms
+11-17 14:08:31.429 14505 14598 I SwingCapture: SwingNet swing_077.mp4: 185 frames, decode 3686 ms, cnn 3204 ms, seq 10561 ms 
+11-17 14:08:48.421 14505 14505 I SwingCapture: frames=43039 analysed=29561 pose=9443 bitmap 24 ms, pose 71 ms
+11-17 14:08:51.294 14505 14598 I SwingCapture: SwingNet swing_078.mp4: 211 frames, decode 4145 ms, cnn 3640 ms, seq 12078 ms 
+11-17 14:09:13.367 14505 14598 I SwingCapture: SwingNet swing_079.mp4: 235 frames, decode 4574 ms, cnn 4059 ms, seq 13439 ms 
+11-17 14:09:18.953 14505 14505 I SwingCapture: frames=43956 analysed=30112 pose=9671 bitmap 24 ms, pose 71 ms
+11-17 14:09:33.760 14505 14598 I SwingCapture: SwingNet swing_080.mp4: 216 frames, decode 4288 ms, cnn 3748 ms, seq 12355 ms 
+11-17 14:09:48.820 14505 14598 I SwingCapture: SwingNet swing_081.mp4: 160 frames, decode 3191 ms, cnn 2745 ms, seq 9122 ms 
+11-17 14:09:49.416 14505 14505 I SwingCapture: frames=44869 analysed=30620 pose=9889 bitmap 24 ms, pose 71 ms
+11-17 14:10:14.184 14505 14598 I SwingCapture: SwingNet swing_082.mp4: 270 frames, decode 5294 ms, cnn 4660 ms, seq 15408 ms 
+11-17 14:10:19.886 14505 14505 I SwingCapture: frames=45784 analysed=31167 pose=10109 bitmap 24 ms, pose 71 ms
+11-17 14:10:31.456 14505 14598 I SwingCapture: SwingNet swing_083.mp4: 183 frames, decode 3682 ms, cnn 3141 ms, seq 10447 ms 
+11-17 14:10:43.356 14505 14598 I SwingCapture: SwingNet swing_084.mp4: 125 frames, decode 2587 ms, cnn 2139 ms, seq 7173 ms 
+11-17 14:10:50.322 14505 14505 I SwingCapture: frames=46695 analysed=31683 pose=10333 bitmap 24 ms, pose 71 ms
+11-17 14:11:01.394 14505 14598 I SwingCapture: SwingNet swing_085.mp4: 189 frames, decode 3910 ms, cnn 3279 ms, seq 10848 ms 
+11-17 14:11:11.359 14505 14598 I SwingCapture: SwingNet swing_086.mp4: 104 frames, decode 2226 ms, cnn 1783 ms, seq 5953 ms 
+11-17 14:11:20.804 14505 14505 I SwingCapture: frames=47609 analysed=32233 pose=10549 bitmap 24 ms, pose 71 ms
+11-17 14:11:34.051 14505 14598 I SwingCapture: SwingNet swing_087.mp4: 239 frames, decode 4834 ms, cnn 4177 ms, seq 13679 ms 
+11-17 14:11:45.318 14505 14598 I SwingCapture: SwingNet swing_088.mp4: 119 frames, decode 2393 ms, cnn 2051 ms, seq 6821 ms 
+11-17 14:11:51.251 14505 14505 I SwingCapture: frames=48524 analysed=32813 pose=10759 bitmap 24 ms, pose 71 ms
+11-17 14:12:01.000 14505 14598 I SwingCapture: SwingNet swing_089.mp4: 166 frames, decode 3321 ms, cnn 2865 ms, seq 9494 ms 
+11-17 14:12:14.288 14505 14598 I SwingCapture: SwingNet swing_090.mp4: 140 frames, decode 2843 ms, cnn 2438 ms, seq 8004 ms 
+11-17 14:12:21.714 14505 14505 I SwingCapture: frames=49437 analysed=33412 pose=10978 bitmap 24 ms, pose 71 ms
+11-17 14:12:29.004 14505 14598 I SwingCapture: SwingNet swing_091.mp4: 155 frames, decode 3090 ms, cnn 2708 ms, seq 8916 ms 
+11-17 14:12:48.362 14505 14598 I SwingCapture: SwingNet swing_092.mp4: 205 frames, decode 4087 ms, cnn 3536 ms, seq 11733 ms 
+11-17 14:12:52.199 14505 14505 I SwingCapture: frames=50351 analysed=33993 pose=11179 bitmap 24 ms, pose 72 ms
+11-17 14:13:02.294 14505 14598 I SwingCapture: SwingNet swing_093.mp4: 147 frames, decode 2960 ms, cnn 2548 ms, seq 8422 ms 
+11-17 14:13:15.352 14505 14598 I SwingCapture: SwingNet swing_094.mp4: 136 frames, decode 2886 ms, cnn 2351 ms, seq 7819 ms 
+11-17 14:13:22.654 14505 14505 I SwingCapture: frames=51265 analysed=34547 pose=11394 bitmap 24 ms, pose 72 ms
+11-17 14:13:36.331 14505 14598 I SwingCapture: SwingNet swing_095.mp4: 223 frames, decode 4359 ms, cnn 3849 ms, seq 12769 ms 
+11-17 14:13:51.629 14505 14598 I SwingCapture: SwingNet swing_096.mp4: 162 frames, decode 3238 ms, cnn 2816 ms, seq 9242 ms 
+11-17 14:13:53.128 14505 14505 I SwingCapture: frames=52179 analysed=35078 pose=11609 bitmap 24 ms, pose 72 ms
+11-17 14:14:12.126 14505 14598 I SwingCapture: SwingNet swing_097.mp4: 217 frames, decode 4300 ms, cnn 3757 ms, seq 12438 ms 
+11-17 14:14:21.793 14505 14598 I SwingCapture: SwingNet swing_098.mp4: 101 frames, decode 2106 ms, cnn 1754 ms, seq 5806 ms 
+11-17 14:14:23.615 14505 14505 I SwingCapture: frames=53093 analysed=35662 pose=11813 bitmap 24 ms, pose 72 ms
+11-17 14:14:43.146 14505 14598 I SwingCapture: SwingNet swing_099.mp4: 227 frames, decode 4433 ms, cnn 3949 ms, seq 12969 ms 
+11-17 14:14:54.086 14505 14505 I SwingCapture: frames=54007 analysed=36229 pose=12024 bitmap 24 ms, pose 72 ms
+11-17 14:15:00.897 14505 14598 I SwingCapture: SwingNet swing_100.mp4: 187 frames, decode 3777 ms, cnn 3239 ms, seq 10732 ms 
+11-17 14:15:24.276 14505 14598 I SwingCapture: SwingNet swing_101.mp4: 247 frames, decode 4929 ms, cnn 4279 ms, seq 14169 ms 
+11-17 14:15:24.535 14505 14505 I SwingCapture: frames=54923 analysed=36832 pose=12224 bitmap 24 ms, pose 72 ms
+11-17 14:15:47.121 14505 14598 I SwingCapture: SwingNet swing_102.mp4: 242 frames, decode 4853 ms, cnn 4139 ms, seq 13850 ms 
+11-17 14:15:54.993 14505 14505 I SwingCapture: frames=55836 analysed=37373 pose=12442 bitmap 24 ms, pose 72 ms
+11-17 14:16:03.215 14505 14598 I SwingCapture: SwingNet swing_103.mp4: 170 frames, decode 3441 ms, cnn 2928 ms, seq 9725 ms 
+11-17 14:16:25.014 14505 14598 I SwingCapture: SwingNet swing_104.mp4: 231 frames, decode 4649 ms, cnn 3937 ms, seq 13211 ms 
+11-17 14:16:25.461 14505 14505 I SwingCapture: frames=56749 analysed=37925 pose=12653 bitmap 24 ms, pose 72 ms
+11-17 14:16:43.784 14505 14598 I SwingCapture: SwingNet swing_105.mp4: 199 frames, decode 3999 ms, cnn 3419 ms, seq 11351 ms 
+11-17 14:16:55.919 14505 14505 I SwingCapture: frames=57664 analysed=38556 pose=12854 bitmap 24 ms, pose 72 ms
+11-17 14:17:06.048 14505 14598 I SwingCapture: SwingNet swing_106.mp4: 236 frames, decode 4679 ms, cnn 4086 ms, seq 13496 ms 
+11-17 14:17:21.904 14505 14598 I SwingCapture: SwingNet swing_107.mp4: 168 frames, decode 3352 ms, cnn 2887 ms, seq 9616 ms 
+11-17 14:17:26.402 14505 14505 I SwingCapture: frames=58578 analysed=39130 pose=13059 bitmap 24 ms, pose 72 ms
+11-17 14:17:34.353 14505 14598 I SwingCapture: SwingNet swing_108.mp4: 131 frames, decode 2682 ms, cnn 2256 ms, seq 7509 ms 
+11-17 14:17:49.319 14505 14598 I SwingCapture: SwingNet swing_109.mp4: 157 frames, decode 3244 ms, cnn 2710 ms, seq 9009 ms 
+11-17 14:17:56.852 14505 14505 I SwingCapture: frames=59493 analysed=39729 pose=13264 bitmap 24 ms, pose 72 ms
+11-17 14:18:05.092 14505 14598 I SwingCapture: SwingNet swing_110.mp4: 167 frames, decode 3319 ms, cnn 2892 ms, seq 9561 ms 
+11-17 14:18:16.589 14505 14598 I SwingCapture: SwingNet swing_111.mp4: 121 frames, decode 2488 ms, cnn 2099 ms, seq 6907 ms 
+11-17 14:18:27.359 14505 14505 I SwingCapture: frames=60405 analysed=40321 pose=13467 bitmap 24 ms, pose 72 ms
+11-17 14:18:30.607 14505 14598 I SwingCapture: SwingNet swing_112.mp4: 148 frames, decode 2964 ms, cnn 2575 ms, seq 8477 ms 
+11-17 14:18:45.113 14505 14598 I SwingCapture: SwingNet swing_113.mp4: 153 frames, decode 3065 ms, cnn 2657 ms, seq 8782 ms 
+11-17 14:18:57.820 14505 14505 I SwingCapture: frames=61321 analysed=40911 pose=13673 bitmap 24 ms, pose 72 ms
+11-17 14:19:05.012 14505 14598 I SwingCapture: SwingNet swing_114.mp4: 211 frames, decode 4209 ms, cnn 3621 ms, seq 12067 ms 
+11-17 14:19:20.929 14505 14598 I SwingCapture: SwingNet swing_115.mp4: 169 frames, decode 3355 ms, cnn 2903 ms, seq 9656 ms 
+11-17 14:19:28.284 14505 14505 I SwingCapture: frames=62234 analysed=41502 pose=13880 bitmap 24 ms, pose 72 ms
+11-17 14:19:42.367 14505 14598 I SwingCapture: SwingNet swing_116.mp4: 227 frames, decode 4512 ms, cnn 3944 ms, seq 12980 ms 
+11-17 14:19:58.723 14505 14505 I SwingCapture: frames=63146 analysed=42059 pose=14100 bitmap 24 ms, pose 72 ms
+11-17 14:20:05.476 14505 14598 I SwingCapture: SwingNet swing_117.mp4: 245 frames, decode 4879 ms, cnn 4216 ms, seq 14012 ms 
+11-17 14:20:23.715 14505 14598 I SwingCapture: SwingNet swing_118.mp4: 193 frames, decode 3867 ms, cnn 3335 ms, seq 11035 ms 
+11-17 14:20:29.218 14505 14505 I SwingCapture: frames=64062 analysed=42667 pose=14296 bitmap 24 ms, pose 72 ms
+11-17 14:20:37.291 14505 14598 I SwingCapture: SwingNet swing_119.mp4: 143 frames, decode 2899 ms, cnn 2469 ms, seq 8206 ms 
+11-17 14:20:46.648 14505 14598 I SwingCapture: SwingNet swing_120.mp4: 98 frames, decode 2045 ms, cnn 1693 ms, seq 5617 ms 
+11-17 14:20:59.687 14505 14505 I SwingCapture: frames=64976 analysed=43293 pose=14490 bitmap 24 ms, pose 72 ms
+11-17 14:21:03.636 14505 14598 I SwingCapture: SwingNet swing_121.mp4: 178 frames, decode 3642 ms, cnn 3101 ms, seq 10243 ms 
+11-17 14:21:19.786 14505 14598 I SwingCapture: SwingNet swing_122.mp4: 170 frames, decode 3444 ms, cnn 2959 ms, seq 9745 ms 
+11-17 14:21:30.127 14505 14505 I SwingCapture: frames=65891 analysed=43910 pose=14695 bitmap 24 ms, pose 72 ms
+11-17 14:21:41.593 14505 14598 I SwingCapture: SwingNet swing_123.mp4: 231 frames, decode 4553 ms, cnn 4011 ms, seq 13241 ms 
+11-17 14:22:00.606 14505 14505 I SwingCapture: frames=66803 analysed=44550 pose=14885 bitmap 24 ms, pose 72 ms
+11-17 14:22:03.717 14505 14598 I SwingCapture: SwingNet swing_124.mp4: 235 frames, decode 4591 ms, cnn 4063 ms, seq 13468 ms 
+11-17 14:22:27.910 14505 14598 I SwingCapture: SwingNet swing_125.mp4: 257 frames, decode 5064 ms, cnn 4456 ms, seq 14671 ms 
+11-17 14:22:31.073 14505 14505 I SwingCapture: frames=67718 analysed=45111 pose=15096 bitmap 24 ms, pose 72 ms
+11-17 14:22:46.743 14505 14598 I SwingCapture: SwingNet swing_126.mp4: 200 frames, decode 3937 ms, cnn 3449 ms, seq 11444 ms 
+11-17 14:23:01.519 14505 14505 I SwingCapture: frames=68632 analysed=45717 pose=15298 bitmap 24 ms, pose 72 ms
+11-17 14:23:01.753 14505 14598 I SwingCapture: SwingNet swing_127.mp4: 158 frames, decode 3236 ms, cnn 2706 ms, seq 9066 ms 
+11-17 14:23:11.991 14505 14598 I SwingCapture: SwingNet swing_128.mp4: 107 frames, decode 2225 ms, cnn 1851 ms, seq 6161 ms 
+11-17 14:23:31.989 14505 14505 I SwingCapture: frames=69544 analysed=46327 pose=15493 bitmap 24 ms, pose 72 ms
+11-17 14:23:36.800 14505 14598 I SwingCapture: SwingNet swing_129.mp4: 263 frames, decode 5188 ms, cnn 4572 ms, seq 15047 ms 
+11-17 14:23:47.016 14505 14598 I SwingCapture: SwingNet swing_130.mp4: 112 frames, decode 2190 ms, cnn 1836 ms, seq 6188 ms 
+11-17 14:24:01.356 14505 14598 I SwingCapture: SwingNet swing_131.mp4: 151 frames, decode 3032 ms, cnn 2635 ms, seq 8670 ms 
+11-17 14:24:02.463 14505 14505 I SwingCapture: frames=70460 analysed=46969 pose=15691 bitmap 24 ms, pose 72 ms
+11-17 14:24:13.876 14505 14598 I SwingCapture: SwingNet swing_132.mp4: 132 frames, decode 2659 ms, cnn 2293 ms, seq 7566 ms 
+11-17 14:24:32.929 14505 14505 I SwingCapture: frames=71373 analysed=47545 pose=15902 bitmap 24 ms, pose 72 ms
+11-17 14:24:33.269 14505 14598 I SwingCapture: SwingNet swing_133.mp4: 205 frames, decode 4097 ms, cnn 3552 ms, seq 11742 ms 
+11-17 14:24:55.949 14505 14598 I SwingCapture: SwingNet swing_134.mp4: 243 frames, decode 4782 ms, cnn 4213 ms, seq 13683 ms 
+11-17 14:25:03.427 14505 14505 I SwingCapture: frames=72289 analysed=48168 pose=16100 bitmap 24 ms, pose 72 ms
+11-17 14:25:03.712 14505 14505 I SwingCapture: frames=72295 analysed=48175 pose=16102 bitmap 24 ms, pose 72 ms
+11-17 14:25:16.107 14505 14598 I SwingCapture: SwingNet swing_135.mp4: 222 frames, decode 4120 ms, cnn 3615 ms, seq 12421 ms 
+11-17 14:25:37.010 14505 14598 I SwingCapture: SwingNet swing_136.mp4: 238 frames, decode 4490 ms, cnn 3709 ms, seq 12702 ms 
+11-17 14:25:52.020 14505 14598 I SwingCapture: SwingNet swing_137.mp4: 169 frames, decode 3305 ms, cnn 2677 ms, seq 9026 ms 
+11-17 14:26:05.113 14505 14598 I SwingCapture: SwingNet swing_138.mp4: 147 frames, decode 2909 ms, cnn 2316 ms, seq 7865 ms 
+11-17 14:26:21.331 14505 14598 I SwingCapture: SwingNet swing_139.mp4: 184 frames, decode 3508 ms, cnn 2884 ms, seq 9824 ms 
+11-17 14:26:41.992 14505 14598 I SwingCapture: SwingNet swing_140.mp4: 237 frames, decode 4345 ms, cnn 3652 ms, seq 12661 ms 
+11-17 14:26:53.439 14505 14598 I SwingCapture: SwingNet swing_141.mp4: 129 frames, decode 2531 ms, cnn 2009 ms, seq 6904 ms 
+11-17 14:27:13.703 14505 14598 I SwingCapture: SwingNet swing_142.mp4: 230 frames, decode 4355 ms, cnn 3632 ms, seq 12275 ms 
+11-17 14:27:23.074 14505 14598 I SwingCapture: SwingNet swing_143.mp4: 105 frames, decode 2134 ms, cnn 1628 ms, seq 5607 ms 
+11-17 14:27:38.348 14505 14598 I SwingCapture: SwingNet swing_144.mp4: 173 frames, decode 3309 ms, cnn 2711 ms, seq 9252 ms 
+11-17 14:27:52.567 14505 14598 I SwingCapture: SwingNet swing_145.mp4: 160 frames, decode 3159 ms, cnn 2502 ms, seq 8555 ms 
+11-17 14:28:06.337 14505 14598 I SwingCapture: SwingNet swing_146.mp4: 157 frames, decode 2956 ms, cnn 2423 ms, seq 8390 ms 
+11-17 14:28:24.270 14505 14598 I SwingCapture: SwingNet swing_147.mp4: 203 frames, decode 3890 ms, cnn 3199 ms, seq 10842 ms 
+11-17 14:28:41.090 14505 14598 I SwingCapture: SwingNet swing_148.mp4: 190 frames, decode 3703 ms, cnn 2953 ms, seq 10162 ms 
+11-17 14:28:51.262 14505 14598 I SwingCapture: SwingNet swing_149.mp4: 113 frames, decode 2331 ms, cnn 1785 ms, seq 6054 ms 
+11-17 14:29:04.898 14505 14598 I SwingCapture: SwingNet swing_150.mp4: 153 frames, decode 3020 ms, cnn 2442 ms, seq 8171 ms 
+11-17 14:29:16.418 14505 14598 I SwingCapture: SwingNet swing_151.mp4: 130 frames, decode 2558 ms, cnn 2010 ms, seq 6950 ms 
+11-17 14:29:33.714 14505 14598 I SwingCapture: SwingNet swing_152.mp4: 199 frames, decode 3832 ms, cnn 3141 ms, seq 10321 ms 
+11-17 14:29:52.973 14505 14598 I SwingCapture: SwingNet swing_153.mp4: 231 frames, decode 3855 ms, cnn 3097 ms, seq 12306 ms 
+11-17 14:30:05.029 14505 14598 I SwingCapture: SwingNet swing_154.mp4: 151 frames, decode 2679 ms, cnn 2097 ms, seq 7277 ms 
+11-17 14:30:24.366 14505 14598 I SwingCapture: SwingNet swing_155.mp4: 227 frames, decode 4250 ms, cnn 3551 ms, seq 11534 ms 
+11-17 14:30:46.168 14505 14598 I SwingCapture: SwingNet swing_156.mp4: 267 frames, decode 4299 ms, cnn 3471 ms, seq 14030 ms 
+11-17 14:30:54.739 14505 14598 I SwingCapture: SwingNet swing_157.mp4: 113 frames, decode 2023 ms, cnn 1480 ms, seq 5066 ms 
+11-17 14:31:06.682 14505 14598 I SwingCapture: SwingNet swing_158.mp4: 144 frames, decode 2477 ms, cnn 1871 ms, seq 7593 ms 
+11-17 14:31:23.823 14505 14598 I SwingCapture: SwingNet swing_159.mp4: 207 frames, decode 3889 ms, cnn 3196 ms, seq 10053 ms 
+11-17 14:31:44.274 14505 14598 I SwingCapture: SwingNet swing_160.mp4: 249 frames, decode 4082 ms, cnn 3228 ms, seq 13139 ms 
+11-17 14:31:57.887 14505 14598 I SwingCapture: SwingNet swing_161.mp4: 171 frames, decode 3095 ms, cnn 2422 ms, seq 8094 ms 
+11-17 14:32:08.030 14505 14598 I SwingCapture: SwingNet swing_162.mp4: 114 frames, decode 2304 ms, cnn 1777 ms, seq 6059 ms 
+11-17 14:32:20.704 14505 14598 I SwingCapture: SwingNet swing_163.mp4: 162 frames, decode 2795 ms, cnn 2145 ms, seq 7732 ms 
+11-17 14:32:42.432 14505 14598 I SwingCapture: SwingNet swing_164.mp4: 262 frames, decode 4756 ms, cnn 4026 ms, seq 12944 ms 
+11-17 14:33:03.269 14505 14598 I SwingCapture: SwingNet swing_165.mp4: 254 frames, decode 4114 ms, cnn 3322 ms, seq 13399 ms 
+11-17 14:33:16.415 14505 14598 I SwingCapture: SwingNet swing_166.mp4: 169 frames, decode 2873 ms, cnn 2204 ms, seq 8068 ms 
+11-17 14:33:37.441 14505 14598 I SwingCapture: SwingNet swing_167.mp4: 250 frames, decode 4681 ms, cnn 3909 ms, seq 12434 ms 
+11-17 14:33:46.918 14505 14598 I SwingCapture: SwingNet swing_168.mp4: 123 frames, decode 2141 ms, cnn 1586 ms, seq 5748 ms 
+11-17 14:33:57.674 14505 14598 I SwingCapture: SwingNet swing_169.mp4: 121 frames, decode 2407 ms, cnn 1900 ms, seq 6448 ms 
+11-17 14:34:16.180 14505 14598 I SwingCapture: SwingNet swing_170.mp4: 230 frames, decode 3830 ms, cnn 3064 ms, seq 11610 ms 
+11-17 14:34:27.958 14505 14598 I SwingCapture: SwingNet swing_171.mp4: 149 frames, decode 2805 ms, cnn 2179 ms, seq 6792 ms 
+11-17 14:34:40.758 14505 14598 I SwingCapture: SwingNet swing_172.mp4: 146 frames, decode 2797 ms, cnn 2253 ms, seq 7749 ms 

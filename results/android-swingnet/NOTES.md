@@ -1,5 +1,7 @@
 # Android results: android-swingnet (vivo V2040, SwingNet on the phone, ye40)
 
+**Update, rerun the same day (`ye40-rerun/`): this one finished.** See "Rerun" below. The rerun is the complete one: all 172 clips have `x_swingnet`, and the app wrote its own `DONE`. The first run, described from "Phone, app and setup" on, stopped early because of the runner's stall rule.
+
 One experimental run on 17 Nov 2026 (12:51–13:37 IST) by Keshav with Claude Code, following [docs/SWINGNET_PHONE_TEST.md](../../docs/SWINGNET_PHONE_TEST.md). Every number is marked **(measured)** or **(inferred)**.
 
 **Summary:**
@@ -93,7 +95,58 @@ None. The SwingCapture log has no error or exception lines, and the full logcat 
 - The video makes a clip about every 14 s on average (2410 s / 170 clips, measured). SwingNet takes about 16 s per clip (median, measured).
 - So the backlog grew during the video: 30 clips were waiting at the end (measured), and with longer sessions it would keep growing (inferred).
 
+## Rerun (`ye40-rerun/`), 13:44–14:35 IST
+
+**Setup:**
+- Same phone, the same installed APK and the same ye40 file. Plugged in and upright, started at 31.9°C and 98% (measured).
+- Started straight after the first run, so not a cold start. logcat was cleared first.
+- **What was different: only how the run was watched.** `ye40-rerun/rerun_swingnet.py` (saved here) uses `tools/run_android.py`'s own helpers to do the same push and the same `am start -S … --es video … --es session ye40`.
+  - Instead of giving up after 300 s without telemetry growth, it waits for the app's own `DONE` file, for up to 20 minutes after telemetry stops. The app's backlog limit is 15 minutes.
+  - It keeps the runner's heat stop (45°C or critical).
+  - The runner, the app and the settings were not changed.
+- `SwingNet: on` was logged at 13:44:53.274 (measured).
+
+**Outcome (measured):**
+- The video ended at 2410 s.
+- The watcher saw telemetry stop at 14:30:38.
+- **The app wrote `DONE` ("File test finished.") and the watcher picked it up at 14:34:42.**
+- At the end of the video SwingNet had done 136 clips. The remaining 36 were done by 14:34:40, about 9 minutes after the video ended.
+- **All 172 clips have `x_swingnet`; 0 errors.**
+- No crash: the SwingCapture log has no errors, and the full logcat has no `FATAL`, `ANR` or low-memory kill. The log is in `ye40-rerun/logcat_SwingCapture.txt`.
+- After pulling I force-stopped the app, as the runner does after a finished video. The session was left on the phone.
+
+| | Rerun | First run | Earlier ye40 (`android-curveball`) | |
+|---|---|---|---|---|
+| Battery temperature at the end of the video | 36.2°C | 35.8°C | 34.0°C | measured |
+| Peak battery temperature | 36.2°C | 35.8°C | 36.4°C | measured |
+| Runner's reading at `DONE` (14:34:42) | 35.2°C | – | – | measured |
+| Highest `thermal_status` | none | none | none | measured |
+| Pose runs per second | 16102 / 2410 = 6.68 | 6.78 | 6.39 | measured |
+| Clips (lost) | 172 (0) | 170 (0) | 175 (0) | measured |
+| Clips with `x_swingnet` | 172 | 139 | – | measured |
+
+**Swings against other runs** (`compare_results.py`, measured):
+- Against `ipad_v5` (169): 162 in common, 7 iPad-only, 10 phone-only.
+- Against `ipad_v4` (157): 155 in common.
+- Against the first run (170): 165 in common.
+- Against `android-curveball` (175): 166 in common.
+
+The rerun started warmer (31.9°C against 28.8°C) because it followed the first run straight away (measured). Pose rate is again no lower than the run without SwingNet (6.68 against 6.39).
+
+**SwingNet cost per clip, all 172 clips (measured):**
+
+| | Median | Min | Max | Total |
+|---|---|---|---|---|
+| Frames per clip | 189 | 98 | 310 | 33,029 |
+| Decode (ms) | 3,630 | 1,866 | 5,699 | 625,717 |
+| `cnn_ms` | 3,103 | 1,451 | 5,007 | 533,699 |
+| `seq_ms` | 10,208 | 4,648 | 16,405 | 1,779,012 |
+| Total per clip (ms) | 16,971 | – | 27,111 | 2,938 s |
+
+Clips arrive about every 14 s (2410 s / 172) and SwingNet takes about 17 s each (median), so a backlog builds during the video. Here it was 36 clips at the end, cleared in about 9 minutes (measured). A longer session would build a longer backlog (inferred).
+
 ## Files
 
+- `ye40-rerun/`: `result.json`, `swings.json` (with `x_swingnet` on all 172), `telemetry.csv`, `system_temps.csv`, `landmarks.csv`, `logcat_SwingCapture.txt` and `rerun_swingnet.py`. Its clips are on the PC in `data/sessions/ye40/android-swingnet-rerun/clips/` (172 files), not committed.
 - `ye40/`: `result.json`, `swings.json` (with `x_swingnet`), `telemetry.csv`, `system_temps.csv`, `landmarks.csv` and `logcat_SwingCapture.txt`. Plus `phone.json`.
 - **Clips are not committed and not uploaded to Drive for this run**, as asked. They're on the PC in `data/sessions/ye40/android-swingnet/clips/` (170 files).
