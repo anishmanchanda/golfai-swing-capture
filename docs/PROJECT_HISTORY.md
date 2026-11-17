@@ -244,7 +244,7 @@ Done the same day: the ±100 ms table and [MODEL_COMPARISON.md](MODEL_COMPARISON
 - The vivo SwingNet output, as `outputs/ye40/x_vivo_swingnet`.
 - The iPad clips (381) and all the manifests, to Drive.
 
-Keshav started the camera diagnostic test.
+**Camera test, round 1** (Keshav, `results/android-camtest/NOTES.md`): noise in all three stream setups, so the extra preview stream wasn't the cause. Orientation now right. Pose found swings from the same camera, and the clips' frames are almost all as large as a keyframe, so the vivo's hardware encoder is compressing noise (inferred). Round 2 tests five encoder setups (`c02e48c`).
 
 ---
 
