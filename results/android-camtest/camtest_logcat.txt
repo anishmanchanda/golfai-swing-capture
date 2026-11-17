@@ -1,0 +1,24 @@
+11-17 15:17:52.906 19992 19992 I SwingCapture: sensor=90 display=90 device=0 tilt_now=0 rotation=90
+11-17 15:17:53.187 19992 19992 I SwingCapture: SwingNet: on
+11-17 15:17:53.723 19992 19992 I SwingCapture: camera streams=all targets=3 hardware_level=3 encoder=OMX.qcom.video.encoder.avc
+11-17 15:17:53.789 19992 19992 I SwingCapture: frames=0 analysed=0 pose=0 no pose runs
+11-17 15:18:14.869 19992 20121 I SwingCapture: SwingNet swing_001.mp4: 143 frames, decode 3531 ms, cnn 2803 ms, seq 6748 ms 
+11-17 15:18:24.228 19992 19992 I SwingCapture: frames=854 analysed=448 pose=192 bitmap 30 ms, pose 82 ms
+11-17 15:18:24.981 19992 20121 I SwingCapture: SwingNet swing_002.mp4: 111 frames, decode 2613 ms, cnn 2092 ms, seq 5031 ms 
+11-17 15:18:45.156 19992 20121 I SwingCapture: SwingNet swing_003.mp4: 146 frames, decode 3660 ms, cnn 2967 ms, seq 8143 ms 
+11-17 15:18:54.641 19992 19992 I SwingCapture: frames=1730 analysed=919 pose=375 bitmap 32 ms, pose 84 ms
+11-17 15:18:55.732 19992 19992 I SwingCapture: frames=1761 analysed=939 pose=380 bitmap 32 ms, pose 84 ms
+11-17 15:18:55.747 19992 20121 I SwingCapture: SwingNet swing_004.mp4: 101 frames, decode 2788 ms, cnn 2153 ms, seq 5648 ms 
+11-17 15:19:04.554 19992 20121 I SwingCapture: SwingNet swing_005.mp4: 95 frames, decode 2223 ms, cnn 1463 ms, seq 5119 ms 
+11-17 15:20:04.154 20247 20247 I SwingCapture: sensor=90 display=90 device=0 tilt_now=0 rotation=90
+11-17 15:20:04.439 20247 20247 I SwingCapture: SwingNet: on
+11-17 15:20:04.905 20247 20247 I SwingCapture: camera streams=nopreview targets=2 hardware_level=3 encoder=OMX.qcom.video.encoder.avc
+11-17 15:20:35.665 20247 20247 I SwingCapture: frames=905 analysed=394 pose=180 bitmap 29 ms, pose 102 ms
+11-17 15:20:47.180 20247 20247 I SwingCapture: frames=1251 analysed=586 pose=239 bitmap 31 ms, pose 99 ms
+11-17 15:21:59.477 20444 20444 I SwingCapture: sensor=90 display=90 device=0 tilt_now=0 rotation=90
+11-17 15:21:59.759 20444 20444 I SwingCapture: SwingNet: on
+11-17 15:22:00.175 20444 20444 I SwingCapture: camera streams=smallpreview targets=3 hardware_level=3 encoder=OMX.qcom.video.encoder.avc
+11-17 15:22:00.246 20444 20444 I SwingCapture: frames=0 analysed=0 pose=0 no pose runs
+11-17 15:22:30.762 20444 20444 I SwingCapture: frames=857 analysed=399 pose=200 bitmap 26 ms, pose 91 ms
+11-17 15:22:41.095 20444 20444 I SwingCapture: frames=1153 analysed=537 pose=264 bitmap 26 ms, pose 92 ms
+11-17 15:22:50.383 20444 20669 I SwingCapture: SwingNet swing_001.mp4: 96 frames, decode 2401 ms, cnn 1496 ms, seq 5444 ms 
