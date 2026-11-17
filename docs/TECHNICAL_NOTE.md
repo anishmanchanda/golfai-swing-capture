@@ -106,6 +106,7 @@ The comparison GolfAI asked for, with accuracy, phone speed and licences, is [MO
 - **Live camera on the vivo fails** (above). This is the biggest open problem.
 - **Missed swings aren't measured.** No session has been labelled swing by swing, so recall in a long session is unknown.
 - **No shot or practice detection.** `type` is null with a reason; body pose can't see the ball.
+- **No outdoor heat test.** Every heat number is indoors. The live-camera session reached 43.0 °C indoors without SwingNet; how hot the phone gets in sun at a range, and whether it throttles, is not measured.
 - **No audio.** Impact comes from pose alone.
 - **Clips start on a keyframe,** so they usually start 3 to 4 s before address rather than the 750 ms asked for.
 - **Confidence is a score, not a probability.** It isn't calibrated.
