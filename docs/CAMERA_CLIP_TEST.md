@@ -141,3 +141,64 @@ ffprobe -v error -show_entries stream=level -of csv=p=0 data\enctest\enc_MODE\cl
 ```
 
 Also paste the `avc encoders:` line. Don't change the app or any setting to get a clip.
+
+---
+
+# Round 3: GPU relay (17 Nov night)
+
+**Round 2 result** (`results/android-enctest/NOTES.md`): noise with the default encoder, with level 4.1 set, and at 720p. The Codec2 Qualcomm encoder isn't on the phone. The software encoder received 0 camera frames. So two different encoders fail at the same point: the camera writing straight into the encoder's input. The preview, which goes through a GPU texture, looks right (inferred reading).
+
+**This APK** (`swing-capture-gl-test.apk`, same signing key) adds `--es encoder gl`: the camera writes into a GPU texture, and the app draws each frame into the encoder's input (`GlRelay.kt`). Same encoder, same 1080p, same timestamps. It logs `gl relay ready …`, `gl relay first frame`, and `gl relay frames=N` at Stop.
+
+## Steps (about 8 minutes)
+
+1. Install and clear the log:
+
+```powershell
+adb install -r -g swing-capture-gl-test.apk
+```
+
+```powershell
+adb logcat -c
+```
+
+2. Same stand, upright, pointing at the laptop playing a golf video.
+
+3. Run `default` first (control), then `gl`:
+
+```powershell
+adb shell am force-stop golfai.capture
+```
+
+```powershell
+adb shell am start -n golfai.capture/.MainActivity --es encoder MODE --es session gl_MODE
+```
+
+   On the phone: **Start**, wait 20 s, **Test clip (last 3 s)**, wait 10 s, **Stop**.
+
+4. **Only if `gl` gives a picture:** run `gl` once more for 3 minutes (session `gl_long`) with a golf video playing, so the app can cut swing clips. Press **Stop** at the end.
+
+5. Save the log, pull the sessions and make one frame per test clip, as in round 2:
+
+```powershell
+adb logcat -d -s SwingCapture > data\gltest_logcat.txt
+```
+
+```powershell
+adb pull /sdcard/Android/data/golfai.capture/files/sessions/gl_MODE data\gltest\
+```
+
+```powershell
+ffmpeg -y -ss 1 -i data\gltest\gl_MODE\clips\test_001.mp4 -frames:v 1 data\gltest\MODE.png
+```
+
+## What to report
+
+Commit to `results/android-gltest`, in `results/android-gltest/`: the PNGs, `gltest_logcat.txt` (SwingCapture lines only), the `telemetry.csv` and `result.json` of `gl_long` if it ran, and a `NOTES.md` with this table. **Don't commit any mp4.**
+
+| Mode | Picture or noise? | Plays upright? | `gl relay frames=` | Swings found (gl_long) |
+|---|---|---|---|---|
+| default | | | – | – |
+| gl | | | | |
+
+If `gl_long` ran: frames and pose fps from its last `telemetry.csv` row, and whether its swing clips play (check two with ffmpeg as above). Don't change the app or any setting.

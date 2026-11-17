@@ -31,7 +31,8 @@ class CameraSource(
     private val streams: String = "all",
     // Which encoder setup, to find why the vivo's encoder turns real camera frames into noise (17 Nov camera test):
     // "default" = the phone's default AVC encoder as before, "profile" = the same with High profile and level 4.1 set,
-    // "c2qti" = Qualcomm's Codec2 encoder by name, "sw" = Android's software encoder, "720" = the default at 1280x720.
+    // "c2qti" = Qualcomm's Codec2 encoder by name, "sw" = Android's software encoder, "720" = the default at 1280x720,
+    // "gl" = the default encoder fed through the GPU (GlRelay) instead of straight from the camera.
     private val encoderMode: String = "default",
     private val onError: (String) -> Unit,
 ) {
@@ -44,6 +45,7 @@ class CameraSource(
     private var camera: CameraDevice? = null
     private var capture: CameraCaptureSession? = null
     private var encoder: MediaCodec? = null
+    private var relay: GlRelay? = null
     @Volatile private var stopped = false
 
     // Its own thread: if pose shared it, every pose run would stall the encoder and lose video.
@@ -109,10 +111,17 @@ class CameraSource(
         val encoderSurface = codec.createInputSurface()
         codec.start()
         encoder = codec
+        val cameraToEncoder = if (encoderMode == "gl") {
+            try {
+                GlRelay(encoderSurface, width, height).also { relay = it }.input
+            } catch (e: Exception) {
+                return onError("GL relay failed: ${e.message}")
+            }
+        } else encoderSurface
 
         val shown = preview.takeIf { streams != "nopreview" }
         if (streams == "smallpreview") shown?.setDefaultBufferSize(1280, 720) else shown?.setDefaultBufferSize(width, height)
-        val targets = listOfNotNull(encoderSurface, reader.surface, shown?.let { Surface(it) })
+        val targets = listOfNotNull(cameraToEncoder, reader.surface, shown?.let { Surface(it) })
         val level = manager.getCameraCharacteristics(cameraId).get(CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL)
         android.util.Log.i("SwingCapture", "camera streams=$streams encoder_mode=$encoderMode size=${width}x$height targets=${targets.size} hardware_level=$level encoder=${codec.name}")
 
@@ -149,6 +158,7 @@ class CameraSource(
             stopped = true
             runCatching { capture?.close() }
             runCatching { camera?.close() }
+            runCatching { relay?.release() }
             runCatching { encoder?.stop() }
             runCatching { encoder?.release() }
             thread.quitSafely()
