@@ -68,7 +68,8 @@ def package(run, video, dst, sub, commit, clips):
     unc, unc_rate = uncertainty(dev.get("fps_processed") or 0)
     view, view_share = majority([s.get("camera_view") for s in src["swings"]])
     hand, hand_share = majority([s.get("handedness") for s in src["swings"]])
-    out_dir = dst / video / sub if sub else dst / video
+    vid = src["video_id"]
+    out_dir = dst / vid / sub if sub else dst / vid
     issues = [
         "type is null for every swing: the app doesn't tell a shot from a practice swing (body pose can't see ball contact)",
         "candidates_rejected is empty: the app doesn't record the movements it turned down",
@@ -153,7 +154,7 @@ def package(run, video, dst, sub, commit, clips):
     if moved:
         issues.append(f"{moved} of {len(swings)} swings have an event moved to keep the 8 in order and inside the clip (x_moved on the event): "
                       "the events are fixed offsets from three anchors, and on a short backswing two of them cross")
-    yt = YOUTUBE.get(video)
+    yt = YOUTUBE.get(vid)
     apple = any(name in str(dev.get("model")) for name in ("iPad", "iPhone"))
     manifest = {
         "schema_version": "0.1.0", "kind": "swing_manifest", "lane": "1A",
@@ -216,11 +217,12 @@ if __name__ == "__main__":
     p.add_argument("dst", type=Path, help="outputs")
     p.add_argument("--sub", default="", help="put the manifest in outputs/<video>/<sub>/ (a second device)")
     p.add_argument("--commit", default=None, help="the commit the device build was made from")
+    p.add_argument("--only", default=None, help="package only this session folder, e.g. ye40-rerun")
     p.add_argument("--clips", default=None, help="repo-relative clips folder with {video} in it; copied and renamed to sw_NNN.mp4")
     a = p.parse_args()
     run = a.run.resolve()
     commit = a.commit or subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     for folder in sorted(run.iterdir()):
-        if (folder / "swings.json").exists():
+        if (folder / "swings.json").exists() and a.only in (None, folder.name):
             n, out = package(run, folder.name, a.dst.resolve(), a.sub, commit, a.clips)
             print(f"{folder.name}: {n} swings, {check(out)} with a moved event -> {out.relative_to(ROOT)}")

@@ -6,6 +6,7 @@ One folder per test video, in GolfAI's recommended layout:
 outputs/<video_id>/swings.json          the vivo V2040 run (Android, the target phone)
 outputs/<video_id>/clips/sw_001.mp4     its clips (not in git, see below)
 outputs/<video_id>/x_ipad/swings.json   the same video on an iPad Air 4 (the iOS port)
+outputs/ye40/x_vivo_swingnet/swings.json   ye40 on the vivo with SwingNet on the phone
 ```
 
 Every `swings.json` is a `swing_manifest` for Lane 1A in the pack's envelope: all 8 events for every swing, with `t_ms`, `frame`, `t_uncertainty_ms`, `conf` and `status`.
@@ -23,6 +24,8 @@ python tools/package_outputs.py results/ipad_v5 outputs --sub x_ipad --commit 17
 ```
 
 `ye40/x_ipad` comes from `results/ipad_swingnet` (commit `e64d9f5`), the one run with SwingNet on the device.
+
+`ye40/x_vivo_swingnet` is the same video on the vivo with SwingNet on (`results/android-swingnet/ye40-rerun`, Keshav, 17 Nov, plugged in): 172 swings, all with `x_swingnet`. Made with `python tools/package_outputs.py results/android-swingnet outputs --sub x_vivo_swingnet --commit 12b9327 --only ye40-rerun`.
 
 ## Field mapping
 
