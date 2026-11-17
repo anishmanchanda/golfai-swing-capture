@@ -178,6 +178,7 @@ class MainActivity : Activity() {
         val current = begin("camera", area.roi(), cameraRotation(), analysisWidth to analysisHeight)
         camera = CameraSource(
             this, current.first, current.second, preview.surfaceTexture, intent.getStringExtra("streams") ?: "all",
+            intent.getStringExtra("encoder") ?: "default",
         ) { message -> ui.post { finishSession(message) } }.also { it.start() }
     }
 

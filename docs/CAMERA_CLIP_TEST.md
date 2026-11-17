@@ -61,3 +61,83 @@ Commit to a branch named `results/android-camtest`, in `results/android-camtest/
 | smallpreview | | | | |
 
 If a clip is missing, say so and paste the log lines around it. Don't change the app or any setting to get a clip.
+
+---
+
+# Round 2: encoder test (17 Nov evening)
+
+**Round 1 result** (`results/android-camtest/NOTES.md`): noise in all three stream modes, so the streams aren't the cause. Pose found swings from the same camera at the same time, so the camera's frames are real. The clips' H.264 stream is well formed, but every frame is almost as large as a keyframe: the encoder is compressing noise (inferred). So the fault is between the camera and the hardware encoder, `OMX.qcom.video.encoder.avc`.
+
+**This APK** (`swing-capture-encoder-test.apk`, same signing key, installs over the last one) adds an `encoder` option:
+
+| `encoder` | What it tries |
+|---|---|
+| `default` | As before: the phone's default AVC encoder at 1080p (a control) |
+| `profile` | The same encoder, with High profile and level 4.1 set explicitly |
+| `c2qti` | Qualcomm's newer Codec2 encoder, `c2.qti.avc.encoder`, picked by name |
+| `sw` | Android's software encoder, `c2.android.avc.encoder`. Slower, but if it gives a picture, the hardware encoder is the fault |
+| `720` | The default encoder at 1280×720 |
+
+At each start the app logs every AVC encoder on the phone (`avc encoders: …`) and the mode it used (`camera streams=all encoder_mode=… size=…`). If a named encoder isn't on the phone, the app stops with "Encoder … isn't on this phone." Report that; it's an answer too.
+
+## Steps (about 12 minutes, plugged in is fine)
+
+1. Install:
+
+```powershell
+adb install -r -g swing-capture-encoder-test.apk
+```
+
+2. Same stand, upright, pointing at the laptop playing a golf video, as in round 1. Clear the log:
+
+```powershell
+adb logcat -c
+```
+
+3. For each `MODE` in `default`, `profile`, `c2qti`, `sw`, `720`:
+
+```powershell
+adb shell am force-stop golfai.capture
+```
+
+```powershell
+adb shell am start -n golfai.capture/.MainActivity --es encoder MODE --es session enc_MODE
+```
+
+   On the phone: **Start**, wait 20 s, **Test clip (last 3 s)**, wait 10 s, **Stop**.
+
+4. Save the log and pull each session:
+
+```powershell
+adb logcat -d -s SwingCapture > data\enctest_logcat.txt
+```
+
+```powershell
+adb pull /sdcard/Android/data/golfai.capture/files/sessions/enc_MODE data\enctest\
+```
+
+5. One frame from each test clip:
+
+```powershell
+ffmpeg -y -ss 1 -i data\enctest\enc_MODE\clips\test_001.mp4 -frames:v 1 data\enctest\MODE.png
+```
+
+## What to report
+
+Commit to `results/android-enctest`, in `results/android-enctest/`: the five PNGs, `enctest_logcat.txt` (SwingCapture lines only) and a `NOTES.md` with this table. **Don't commit any mp4.**
+
+| Mode | Picture or noise? | Plays upright? | `ffprobe` level | `camera streams=` log line |
+|---|---|---|---|---|
+| default | | | | |
+| profile | | | | |
+| c2qti | | | | |
+| sw | | | | |
+| 720 | | | | |
+
+Get the level with:
+
+```powershell
+ffprobe -v error -show_entries stream=level -of csv=p=0 data\enctest\enc_MODE\clips\test_001.mp4
+```
+
+Also paste the `avc encoders:` line. Don't change the app or any setting to get a clip.

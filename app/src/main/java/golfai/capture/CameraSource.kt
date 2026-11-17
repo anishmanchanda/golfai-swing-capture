@@ -29,10 +29,14 @@ class CameraSource(
     // Which streams the camera feeds, to find what the vivo's camera clips need (they decoded to noise on 15 Nov):
     // "all" = encoder + pose + 1080p preview, "smallpreview" = the same with a 720p preview, "nopreview" = encoder + pose.
     private val streams: String = "all",
+    // Which encoder setup, to find why the vivo's encoder turns real camera frames into noise (17 Nov camera test):
+    // "default" = the phone's default AVC encoder as before, "profile" = the same with High profile and level 4.1 set,
+    // "c2qti" = Qualcomm's Codec2 encoder by name, "sw" = Android's software encoder, "720" = the default at 1280x720.
+    private val encoderMode: String = "default",
     private val onError: (String) -> Unit,
 ) {
-    private val width = 1920
-    private val height = 1080
+    private val width = if (encoderMode == "720") 1280 else 1920
+    private val height = if (encoderMode == "720") 720 else 1080
     private val fps = 30
     private val bitrate = 10_000_000
     private val keyframeSeconds = 1 // DESIGN.md D5 compares this with shorter intervals
@@ -80,7 +84,14 @@ class CameraSource(
         val range = Range(fps, fps)
         if (range !in ranges) return onError("${height}p$fps isn't offered. Available: ${ranges.joinToString()}")
 
-        val codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
+        val avc = android.media.MediaCodecList(android.media.MediaCodecList.REGULAR_CODECS).codecInfos
+            .filter { it.isEncoder && MediaFormat.MIMETYPE_VIDEO_AVC in it.supportedTypes }
+        android.util.Log.i("SwingCapture", "avc encoders: " + avc.joinToString {
+            it.name + if (android.os.Build.VERSION.SDK_INT >= 29) (if (it.isHardwareAccelerated) " (hw)" else " (sw)") else ""
+        })
+        val byName = mapOf("c2qti" to "c2.qti.avc.encoder", "sw" to "c2.android.avc.encoder")[encoderMode]
+        if (byName != null && avc.none { it.name == byName }) return onError("Encoder $byName isn't on this phone.")
+        val codec = byName?.let { MediaCodec.createByCodecName(it) } ?: MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
         codec.setCallback(encoderCallback, handler)
         codec.configure(
             MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height).apply {
@@ -88,6 +99,10 @@ class CameraSource(
                 setInteger(MediaFormat.KEY_BIT_RATE, bitrate)
                 setInteger(MediaFormat.KEY_FRAME_RATE, fps)
                 setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, keyframeSeconds)
+                if (encoderMode == "profile") {
+                    setInteger(MediaFormat.KEY_PROFILE, MediaCodecInfo.CodecProfileLevel.AVCProfileHigh)
+                    setInteger(MediaFormat.KEY_LEVEL, MediaCodecInfo.CodecProfileLevel.AVCLevel41)
+                }
             },
             null, null, MediaCodec.CONFIGURE_FLAG_ENCODE,
         )
@@ -99,7 +114,7 @@ class CameraSource(
         if (streams == "smallpreview") shown?.setDefaultBufferSize(1280, 720) else shown?.setDefaultBufferSize(width, height)
         val targets = listOfNotNull(encoderSurface, reader.surface, shown?.let { Surface(it) })
         val level = manager.getCameraCharacteristics(cameraId).get(CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL)
-        android.util.Log.i("SwingCapture", "camera streams=$streams targets=${targets.size} hardware_level=$level encoder=${codec.name}")
+        android.util.Log.i("SwingCapture", "camera streams=$streams encoder_mode=$encoderMode size=${width}x$height targets=${targets.size} hardware_level=$level encoder=${codec.name}")
 
         manager.openCamera(cameraId, object : CameraDevice.StateCallback() {
             override fun onOpened(device: CameraDevice) {
