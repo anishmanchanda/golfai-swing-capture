@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mark a session</title>
+<style>
+:root{--bg:#fafaf8;--fg:#1d1d1f;--mut:#666;--line:#ddd;--acc:#1f7a54;--warn:#b5651d}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--mut:#999;--line:#333;--acc:#4cc38a;--warn:#e0a060}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 -apple-system,Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:12px 16px;display:grid;grid-template-columns:1fr 280px;gap:16px}
+@media (max-width:800px){main{grid-template-columns:1fr}}
+video{width:100%;max-height:72vh;background:#000;border-radius:6px}
+button{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--fg);cursor:pointer}
+button.main{background:var(--acc);color:#fff;border-color:var(--acc)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.mut{color:var(--mut);font-size:12px} kbd{border:1px solid var(--line);border-radius:3px;padding:0 4px;font-size:12px}
+ol{padding-left:22px;max-height:62vh;overflow:auto;margin:6px 0} li{margin:2px 0;cursor:pointer} li .k{color:var(--warn)}
+li button{padding:0 6px;font-size:12px;margin-left:6px}
+</style></head><body><main>
+<section>
+  <div class="row"><input type="file" id="file" accept="video/*"> <span id="name" class="mut"></span></div>
+  <video id="v" controls playsinline></video>
+  <div class="row">
+    <button class="main" id="bSwing">Swing <kbd>S</kbd></button>
+    <button id="bPractice">Practice swing <kbd>P</kbd></button>
+    <button id="bUnsure">Not sure <kbd>U</kbd></button>
+    <button id="bUndo">Undo <kbd>Z</kbd></button>
+  </div>
+  <div class="row">
+    <button data-skip="-5">−5 s <kbd>←</kbd></button><button data-skip="5">+5 s <kbd>→</kbd></button>
+    <span class="mut">Speed</span><button data-rate="1">1×</button><button data-rate="1.5">1.5×</button><button data-rate="2">2×</button>
+    <span class="mut">Play/pause <kbd>Space</kbd></span>
+  </div>
+  <p class="mut">Press a key at the <b>moment of impact</b> (the bottom of the swing) for every complete swing: backswing, downswing through the ball zone, follow-through. A shot is <b>Swing</b>; a swing without a ball is <b>Practice swing</b>. Skip waggles and aborted backswings (GolfAI, 12 Nov). If you're late, pause, step back with ←, press again, then delete the late one with ✕. Marks save in this browser as you go.</p>
+</section>
+<aside>
+  <div class="row"><b id="count">0 marks</b><button id="bSave" class="main">Download marks</button></div>
+  <ol id="list"></ol>
+  <p class="mut">Click a mark to jump to it.</p>
+</aside>
+</main>
+<script>
+const v=document.getElementById('v'), list=document.getElementById('list');
+let vid='', marks=[];
+const key=()=> 'marksession:'+vid;
+function save(){try{localStorage.setItem(key(),JSON.stringify(marks))}catch(e){}}
+function fmt(ms){const s=ms/1000;return Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0')}
+function render(){
+  marks.sort((a,b)=>a.t_ms-b.t_ms);
+  document.getElementById('count').textContent=marks.length+' marks';
+  list.innerHTML='';
+  marks.forEach((m,i)=>{const li=document.createElement('li');
+    li.innerHTML=fmt(m.t_ms)+' '+(m.kind==='swing'?'swing':'<span class="k">'+m.kind+'</span>')+'<button>✕</button>';
+    li.onclick=e=>{if(e.target.tagName==='BUTTON'){marks.splice(i,1);save();render()}else{v.currentTime=m.t_ms/1000}};
+    list.appendChild(li)});
+}
+function mark(kind){if(!vid)return;marks.push({t_ms:Math.round(v.currentTime*1000),kind,added:new Date().toISOString()});save();render()}
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;
+  vid=f.name.replace(/\.[^.]+$/,'');
+  document.getElementById('name').textContent=f.name;
+  v.src=URL.createObjectURL(f);
+  try{marks=JSON.parse(localStorage.getItem(key())||'[]')}catch(e){marks=[]}
+  render()};
+document.getElementById('bSwing').onclick=()=>mark('swing');
+document.getElementById('bPractice').onclick=()=>mark('practice');
+document.getElementById('bUnsure').onclick=()=>mark('unsure');
+document.getElementById('bUndo').onclick=()=>{let i=-1,t='';marks.forEach((m,j)=>{if(m.added>t){t=m.added;i=j}});if(i>=0){marks.splice(i,1);save();render()}};
+document.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>v.currentTime+=+b.dataset.skip);
+document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>v.playbackRate=+b.dataset.rate);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+  const k=e.key.toLowerCase();
+  if(k==='s')mark('swing');else if(k==='p')mark('practice');else if(k==='u')mark('unsure');
+  else if(k==='z')document.getElementById('bUndo').click();
+  else if(e.key==='ArrowLeft'){v.currentTime-=e.shiftKey?1/30:5}else if(e.key==='ArrowRight'){v.currentTime+=e.shiftKey?1/30:5}
+  else if(k===' '){v.paused?v.play():v.pause()}else return;
+  e.preventDefault()});
+document.getElementById('bSave').onclick=()=>{
+  const out={video:vid,marked_by:'owner',blind:true,what:'impact time of every complete swing in the whole video',marks};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));
+  a.download=vid+'.session_marks.json';a.click()};
+</script></body></html>
