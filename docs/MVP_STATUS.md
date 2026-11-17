@@ -27,7 +27,7 @@ Accuracy evidence comes from GolfDB's hand labels (`results/golfdb/`). The owner
 | Path | Where it runs | GolfDB, phone's clips (8 fps pose) | State |
 |---|---|---|---|
 | Rule + fixed offsets | Every build, live on the phone | 48.6% | **Ships** |
-| SwingNet v6 on each saved clip | Android and iOS builds that include the model files; written as `x_swingnet` | 73.6% | Run on the iPad (8.2 s a clip, same 169 swings, `results/ipad_swingnet/NOTES.md`). **Not yet run on the vivo** |
+| SwingNet v6 on each saved clip | Android and iOS builds that include the model files; written as `x_swingnet` | 73.6% | Run on the iPad (8.2 s a clip, same 169 swings, `results/ipad_swingnet/NOTES.md`). vivo, ye40, plugged in: 17.0 s a clip, all 172 clips done, 0 lost, pose rate not lower; a 36-clip backlog at the video's end, cleared in 9 min (`results/android-swingnet/NOTES.md`, measured) |
 | New sequence network trained on GolfDB | Mac and Colab only | 77.4% | Research result. Fourth disclosed scoring of the test clips, one seed. Not on any phone |
 
 Both SwingNet-based paths use CC BY-NC 4.0 weights, so they are research baselines (GolfAI's reply, 16 Nov). Details: [MODEL_COMPARISON.md](MODEL_COMPARISON.md).
@@ -77,7 +77,7 @@ The offsets' 48.6% and the ±100 ms table were computed before the 17 Nov change
 ## Open, in order
 
 1. Live camera clips on the vivo (M1, M6): Keshav's 10-minute diagnostic test, then a fix, then the 30-minute heat test again from a cool start.
-2. SwingNet speed on the vivo: Keshav's run is in progress.
+2. SwingNet on the vivo: done plugged in (17 s a clip). Battery and unplugged heat with SwingNet are not measured.
 3. Test the review page's accept, export and save, and on a phone; APK link (R1), clips Drive link.
 4. Demo recording and reviewer access.
 

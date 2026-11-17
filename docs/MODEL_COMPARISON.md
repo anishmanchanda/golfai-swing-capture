@@ -64,7 +64,7 @@ The dropped ideas gave no gain: stillness tied on address and lost on finish ([`
 | iPad Air 4, per swing | No extra work beyond pose (about 19 ms a pose frame, 8 to 12 pose fps) | **8.2 s a clip, median** (decode and crop 6.6 s, image layers 1.3 s, sequence layers 0.4 s) |
 | Effect on live capture, 40-minute session | Baseline | Same 169 swings found, 0 clips lost; pose skipped 355 of 72,295 frames against 1; heat stayed nominal |
 | App size added | None | About 34 MB (image layers 8.9 MB, sequence weights 25 MB) |
-| Android (vivo) | Runs; 30-minute heat test not done | **Not measured.** Built and unit-tested against PyTorch, never run on a phone |
+| vivo V2040, ye40, 40 min, plugged in | 6.39 pose fps, 175 clips, 0 lost | **17.0 s a clip, median** (decode 3.6 s, image layers 3.1 s, sequence layers 10.2 s). Pose rate not lower (6.68 fps), 172 clips, 0 lost, all 172 with `x_swingnet`, peak 36.2 °C, no throttling. Clips come every 14 s, so a backlog builds: 36 clips at the video's end, cleared 9 min later ([NOTES](../results/android-swingnet/NOTES.md)) |
 
 - The iPad figures are one run of one video on a Debug build, plugged in ([`results/ipad_swingnet/NOTES.md`](../results/ipad_swingnet/NOTES.md)). 80% of the time is an unoptimised crop loop, so a Release build should be faster. That is inferred, not timed.
 - SwingNet kept up on the iPad: it was busy 58% of the session and nothing was left over at the end.
@@ -95,6 +95,6 @@ We did not train or test any other published event network. The choice was betwe
 
 ## What is not measured
 
-- SwingNet's speed, heat and battery on the vivo, and a Release build on any device.
+- SwingNet's battery use and unplugged heat on the vivo (its run was plugged in), how long a backlog grows in a longer session, and a Release build on any device.
 - The new sequence network on any phone, and how much its gain varies between training runs.
 - Accuracy of the on-device SwingNet output against a person's marks. The iPad's times agree with the Mac's on 94% of events within one frame, which shows the two implementations agree, not that either is right.

@@ -98,7 +98,7 @@ GolfDB's 191 real-time test clips, scored with GolfDB's own tolerance, on the cl
 The comparison GolfAI asked for, with accuracy, phone speed and licences, is [MODEL_COMPARISON.md](MODEL_COMPARISON.md). In short:
 
 - **v6:** SwingNet run on our own rule's clips, cropped around the golfer from pose; our fine-tuned sequence layers for the first three events; events forced into order; a timing prior on address and finish. 73.6% against SwingNet's 70.4% on the same clips.
-- **On the phone:** SwingNet's image layers converted to LiteRT (Android) and Core ML (iOS), with the sequence layers and v6 decoding rewritten in Kotlin and Swift. They match PyTorch to within 1e-4 and pick the same frames. On the iPad: 8.2 s a clip, with live detection undisturbed (same 169 swings, 0 lost). **Not yet measured on the vivo.**
+- **On the phone:** SwingNet's image layers converted to LiteRT (Android) and Core ML (iOS), with the sequence layers and v6 decoding rewritten in Kotlin and Swift. They match PyTorch to within 1e-4 and pick the same frames. On the iPad: 8.2 s a clip, with live detection undisturbed (same 169 swings, 0 lost). On the vivo (ye40, plugged in): 17.0 s a clip, all 172 clips done, 0 lost, pose rate not lower; clips arrive every 14 s, so 36 were still waiting at the video's end and were done 9 minutes later ([NOTES](../results/android-swingnet/NOTES.md)).
 - **A new sequence network trained on GolfDB's training clips** (research only, Mac and Colab): 77.4% on the same clips, against v6's 73.6%. It's one training run with one seed, it's the fourth time the test clips were scored (each disclosed), and it isn't on a phone.
 
 ## 4. Limits
