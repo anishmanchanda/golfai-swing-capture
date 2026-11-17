@@ -1,0 +1,34 @@
+11-17 15:49:50.137 22320 22320 I SwingCapture: sensor=90 display=90 device=0 tilt_now=0 rotation=90
+11-17 15:49:50.425 22320 22320 I SwingCapture: SwingNet: on
+11-17 15:49:51.033 22320 22320 I SwingCapture: frames=0 analysed=0 pose=0 no pose runs
+11-17 15:50:12.059 22320 22320 I SwingCapture: frames=586 analysed=263 pose=122 bitmap 28 ms, pose 103 ms
+11-17 15:50:13.311 22320 22320 I SwingCapture: sensor=90 display=90 device=0 tilt_now=0 rotation=90
+11-17 15:50:13.562 22320 22320 I SwingCapture: SwingNet: on
+11-17 15:50:13.848 22320 22320 I SwingCapture: avc encoders: OMX.qcom.video.encoder.avc (hw), c2.android.avc.encoder (sw), OMX.google.h264.encoder (sw)
+11-17 15:50:13.907 22320 22320 I SwingCapture: camera streams=all encoder_mode=default size=1920x1080 targets=3 hardware_level=3 encoder=OMX.qcom.video.encoder.avc
+11-17 15:50:44.468 22320 22320 I SwingCapture: frames=861 analysed=452 pose=182 bitmap 29 ms, pose 91 ms
+11-17 15:50:45.504 22320 23045 I SwingCapture: SwingNet swing_001.mp4: 130 frames, decode 3211 ms, cnn 2598 ms, seq 6444 ms 
+11-17 15:50:45.803 22320 22320 I SwingCapture: frames=900 analysed=472 pose=191 bitmap 28 ms, pose 91 ms
+11-17 15:50:51.770 22320 23045 I SwingCapture: SwingNet swing_002.mp4: 60 frames, decode 1335 ms, cnn 943 ms, seq 3204 ms 
+11-17 15:51:30.855 23141 23141 I SwingCapture: sensor=90 display=90 device=0 tilt_now=0 rotation=90
+11-17 15:51:31.133 23141 23141 I SwingCapture: SwingNet: on
+11-17 15:51:49.741 23141 23253 I SwingCapture: SwingNet swing_001.mp4: 129 frames, decode 3025 ms, cnn 2566 ms, seq 6084 ms 
+11-17 15:52:02.174 23141 23141 I SwingCapture: frames=860 analysed=494 pose=175 bitmap 32 ms, pose 83 ms
+11-17 15:52:03.111 23141 23141 I SwingCapture: frames=887 analysed=511 pose=179 bitmap 32 ms, pose 83 ms
+11-17 15:52:04.419 23141 23253 I SwingCapture: SwingNet swing_002.mp4: 101 frames, decode 2866 ms, cnn 2185 ms, seq 5616 ms 
+11-17 15:54:15.505 23336 23336 I SwingCapture: sensor=90 display=90 device=0 tilt_now=0 rotation=90
+11-17 15:54:15.779 23336 23336 I SwingCapture: SwingNet: on
+11-17 15:54:16.152 23336 23336 I SwingCapture: avc encoders: OMX.qcom.video.encoder.avc (hw), c2.android.avc.encoder (sw), OMX.google.h264.encoder (sw)
+11-17 15:54:16.157 23336 23336 I SwingCapture: frames=0 analysed=0 pose=0 no pose runs
+11-17 15:54:16.176 23336 23336 I SwingCapture: frames=0 analysed=0 pose=0 no pose runs
+11-17 15:55:18.992 23811 23811 I SwingCapture: sensor=90 display=90 device=0 tilt_now=0 rotation=90
+11-17 15:55:19.282 23811 23811 I SwingCapture: SwingNet: on
+11-17 15:55:50.625 23811 23811 I SwingCapture: frames=0 analysed=0 pose=0 no pose runs
+11-17 15:55:53.120 23811 23811 I SwingCapture: frames=0 analysed=0 pose=0 no pose runs
+11-17 15:57:09.473 23960 23960 I SwingCapture: sensor=90 display=90 device=0 tilt_now=0 rotation=90
+11-17 15:57:09.760 23960 23960 I SwingCapture: SwingNet: on
+11-17 15:57:10.131 23960 23960 I SwingCapture: avc encoders: OMX.qcom.video.encoder.avc (hw), c2.android.avc.encoder (sw), OMX.google.h264.encoder (sw)
+11-17 15:57:39.486 23960 24071 I SwingCapture: SwingNet swing_001.mp4: 140 frames, decode 2952 ms, cnn 2543 ms, seq 6512 ms 
+11-17 15:57:40.748 23960 23960 I SwingCapture: frames=860 analysed=470 pose=180 bitmap 29 ms, pose 89 ms
+11-17 15:57:46.375 23960 23960 I SwingCapture: frames=1021 analysed=574 pose=208 bitmap 30 ms, pose 88 ms
+11-17 15:57:51.685 23960 24071 I SwingCapture: SwingNet swing_002.mp4: 122 frames, decode 2584 ms, cnn 2214 ms, seq 6561 ms 
