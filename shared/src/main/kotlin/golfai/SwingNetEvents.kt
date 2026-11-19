@@ -66,19 +66,46 @@ class SwingNetEvents(weights: ByteBuffer) {
     /** One LSTM direction over the frames in the given order; returns the hidden state at each frame, indexed from the chunk's first frame. */
     private fun run(l: Lstm, feats: Array<FloatArray>, order: IntProgression): Array<FloatArray> {
         val first = minOf(order.first, order.last)
-        val out = arrayOfNulls<FloatArray>(order.count())
+        val n = order.count()
+        // The input part of every gate for every frame first, 4 frames at a time: each weight is read once for 4 frames,
+        // and the 4 sums don't wait on each other. Each sum adds the same terms in the same order as before, so the
+        // numbers are identical.
+        val pre = Array(n) { FloatArray(4 * H) }
+        for (r in 0 until 4 * H) {
+            val row = r * IN
+            var t = 0
+            while (t + 4 <= n) {
+                val x0 = feats[first + t]; val x1 = feats[first + t + 1]; val x2 = feats[first + t + 2]; val x3 = feats[first + t + 3]
+                var s0 = l.bias[r]; var s1 = s0; var s2 = s0; var s3 = s0
+                for (j in 0 until IN) {
+                    val w = l.wih[row + j]
+                    s0 += w * x0[j]; s1 += w * x1[j]; s2 += w * x2[j]; s3 += w * x3[j]
+                }
+                pre[t][r] = s0; pre[t + 1][r] = s1; pre[t + 2][r] = s2; pre[t + 3][r] = s3
+                t += 4
+            }
+            while (t < n) {
+                val x = feats[first + t]
+                var s = l.bias[r]
+                for (j in 0 until IN) s += l.wih[row + j] * x[j]
+                pre[t][r] = s
+                t++
+            }
+        }
+        val out = arrayOfNulls<FloatArray>(n)
         var h = FloatArray(H)
         val c = FloatArray(H)
         val gate = FloatArray(4 * H)
         for (t in order) {
-            val x = feats[t]
-            for (r in 0 until 4 * H) {
-                var s = l.bias[r]
-                var i = r * IN
-                for (j in 0 until IN) s += l.wih[i++] * x[j]
-                i = r * H
-                for (k in 0 until H) s += l.whh[i++] * h[k]
-                gate[r] = s
+            val p = pre[t - first]
+            for (r in 0 until 4 * H step 4) { // 4 gate rows at a time, for the same reason; 4 * H is a multiple of 4
+                var s0 = p[r]; var s1 = p[r + 1]; var s2 = p[r + 2]; var s3 = p[r + 3]
+                val i0 = r * H; val i1 = i0 + H; val i2 = i1 + H; val i3 = i2 + H
+                for (k in 0 until H) {
+                    val hk = h[k]
+                    s0 += l.whh[i0 + k] * hk; s1 += l.whh[i1 + k] * hk; s2 += l.whh[i2 + k] * hk; s3 += l.whh[i3 + k] * hk
+                }
+                gate[r] = s0; gate[r + 1] = s1; gate[r + 2] = s2; gate[r + 3] = s3
             }
             val next = FloatArray(H)
             for (k in 0 until H) { // PyTorch's gate order: input, forget, cell, output

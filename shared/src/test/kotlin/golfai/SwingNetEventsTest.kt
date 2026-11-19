@@ -21,10 +21,14 @@ class SwingNetEventsTest {
         val expected = lines.drop(2).map { l -> l.split(" ").map { it.toDouble() } }
         assertEquals(expected.size, feats.size)
         assumeTrue(feats.size > 64) // more than one chunk
-        val start = System.nanoTime()
-        val base = net.baseProbs(feats)
-        val tuned = net.tunedProbs(feats)
-        println("sequence layers: ${feats.size} frames in ${(System.nanoTime() - start) / 1_000_000} ms on this machine")
+        var base = net.baseProbs(feats)
+        var tuned = net.tunedProbs(feats)
+        repeat(3) { // the first run includes JIT warm-up
+            val start = System.nanoTime()
+            base = net.baseProbs(feats)
+            tuned = net.tunedProbs(feats)
+            println("sequence layers: ${feats.size} frames in ${(System.nanoTime() - start) / 1_000_000} ms on this machine")
+        }
         for (t in feats.indices) for (o in 0 until 9) {
             assertEquals("base frame $t output $o", expected[t][o], base[t][o], 1e-4)
             assertEquals("tuned frame $t output $o", expected[t][9 + o], tuned[t][o], 1e-4)
