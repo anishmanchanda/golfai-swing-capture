@@ -1,0 +1,8 @@
+11-20 22:45:21.446 28697 28697 I SwingCapture: sensor=90 display=90 device=270 tilt_now=270 rotation=0
+11-20 22:45:21.477 28697 28697 I SwingCapture: SwingNet: not in this build
+11-20 22:45:21.752 28697 28697 I SwingCapture: avc encoders: c2.qti.avc.encoder (hw), OMX.qcom.video.encoder.avc (hw), c2.android.avc.encoder (sw), OMX.google.h264.encoder (sw)
+11-20 22:45:21.923 28697 28697 I SwingCapture: camera streams=all encoder_mode=default size=1920x1080 targets=3 hardware_level=3 encoder=c2.qti.avc.encoder
+11-20 22:45:22.087 28697 28697 I SwingCapture: frames=0 analysed=0 pose=0 no pose runs
+11-20 22:45:52.260 28697 28697 I SwingCapture: frames=884 analysed=586 pose=585 bitmap 11 ms, pose 37 ms
+11-20 22:46:22.419 28697 28697 I SwingCapture: frames=1789 analysed=1289 pose=891 bitmap 13 ms, pose 39 ms
+11-20 22:46:27.527 28697 28697 I SwingCapture: frames=1942 analysed=1428 pose=916 bitmap 13 ms, pose 39 ms
