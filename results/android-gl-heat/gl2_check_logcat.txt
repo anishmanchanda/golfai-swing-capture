@@ -1,0 +1,4 @@
+11-20 23:27:02.468 23162 23162 I SwingCapture: sensor=90 display=90 device=0 tilt_now=0 rotation=90
+11-20 23:27:02.758 23162 23162 I SwingCapture: SwingNet: on
+11-20 23:27:03.174 23162 23162 I SwingCapture: avc encoders: OMX.qcom.video.encoder.avc (hw), c2.android.avc.encoder (sw), OMX.google.h264.encoder (sw)
+11-20 23:27:44.404 23162 23638 I SwingCapture: gl relay frames=1157
