@@ -19,6 +19,8 @@ To give the 2018 phone its best run: airplane mode on, other apps closed, Low Po
 
 ## Against the same video fed as a file
 
+**Not used for swing counts.** During this run the owner was using the Mac: a window covered the video for a while and the video was seeked forward. The swing comparison below is kept for the record, but the swing-count result is the plugged-in run's. The battery, heat and pose numbers above are unaffected and stand.
+
 The reference is the XR's video-file run (43 clips; the iPad found the same 43). Start was pressed 16.5 s before the video began.
 
 - **40 of 43 matched at a fixed offset,** impact times within −125 to +31 ms of it.
