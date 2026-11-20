@@ -1,0 +1,48 @@
+11-20 23:00:59.320 22132 22132 I SwingCapture: sensor=90 display=90 device=0 tilt_now=0 rotation=90
+11-20 23:00:59.582 22132 22132 I SwingCapture: SwingNet: on
+11-20 23:01:00.148 22132 22132 I SwingCapture: camera streams=all encoder_mode=default size=1920x1080 targets=3 hardware_level=3 encoder=OMX.qcom.video.encoder.avc
+11-20 23:01:00.227 22132 22132 I SwingCapture: frames=0 analysed=0 pose=0 no pose runs
+11-20 23:01:30.722 22132 22132 I SwingCapture: frames=851 analysed=309 pose=202 bitmap 24 ms, pose 106 ms
+11-20 23:01:43.508 22132 22132 I SwingCapture: frames=1216 analysed=463 pose=282 bitmap 24 ms, pose 106 ms
+11-20 23:01:50.358 22132 22287 I SwingCapture: SwingNet swing_001.mp4: 130 frames, decode 3472 ms, cnn 2593 ms, seq 6027 ms 
+11-20 23:02:38.630 22345 22345 I SwingCapture: sensor=90 display=90 device=0 tilt_now=0 rotation=90
+11-20 23:02:38.892 22345 22345 I SwingCapture: SwingNet: on
+11-20 23:02:39.260 22345 22345 I SwingCapture: avc encoders: OMX.qcom.video.encoder.avc (hw), c2.android.avc.encoder (sw), OMX.google.h264.encoder (sw)
+11-20 23:02:40.022 22345 22418 I SwingCapture: gl relay first frame
+11-20 23:03:08.136 22345 22463 I SwingCapture: SwingNet swing_001.mp4: 140 frames, decode 3892 ms, cnn 2965 ms, seq 6721 ms 
+11-20 23:03:10.015 22345 22345 I SwingCapture: frames=860 analysed=437 pose=193 bitmap 32 ms, pose 82 ms
+11-20 23:03:19.453 22345 22345 I SwingCapture: frames=1131 analysed=556 pose=259 bitmap 32 ms, pose 83 ms
+11-20 23:03:19.851 22345 22418 I SwingCapture: gl relay frames=1139
+11-20 23:03:30.668 22345 22463 I SwingCapture: SwingNet swing_002.mp4: 155 frames, decode 4345 ms, cnn 3113 ms, seq 8245 ms 
+11-20 23:04:58.250 22536 22536 I SwingCapture: sensor=90 display=90 device=0 tilt_now=0 rotation=90
+11-20 23:04:58.539 22536 22536 I SwingCapture: SwingNet: on
+11-20 23:04:59.043 22536 22613 I SwingCapture: gl relay ready 1920x1080 EGL 1.0
+11-20 23:04:59.054 22536 22536 I SwingCapture: camera streams=all encoder_mode=gl size=1920x1080 targets=3 hardware_level=3 encoder=OMX.qcom.video.encoder.avc
+11-20 23:04:59.127 22536 22536 I SwingCapture: frames=0 analysed=0 pose=0 no pose runs
+11-20 23:04:59.686 22536 22613 I SwingCapture: gl relay first frame
+11-20 23:05:29.610 22536 22536 I SwingCapture: frames=857 analysed=363 pose=202 bitmap 26 ms, pose 97 ms
+11-20 23:06:00.178 22536 22536 I SwingCapture: frames=1735 analysed=780 pose=369 bitmap 28 ms, pose 101 ms
+11-20 23:06:30.679 22536 22536 I SwingCapture: frames=2612 analysed=1108 pose=590 bitmap 28 ms, pose 99 ms
+11-20 23:06:54.910 22536 22664 I SwingCapture: SwingNet swing_001.mp4: 127 frames, decode 3693 ms, cnn 3122 ms, seq 8331 ms 
+11-20 23:07:01.145 22536 22536 I SwingCapture: frames=3487 analysed=1436 pose=801 bitmap 29 ms, pose 97 ms
+11-20 23:07:11.453 22536 22664 I SwingCapture: SwingNet swing_002.mp4: 139 frames, decode 3846 ms, cnn 3469 ms, seq 8630 ms 
+11-20 23:07:31.664 22536 22536 I SwingCapture: frames=4363 analysed=1795 pose=1013 bitmap 30 ms, pose 95 ms
+11-20 23:07:42.304 22536 22664 I SwingCapture: SwingNet swing_003.mp4: 156 frames, decode 4292 ms, cnn 4003 ms, seq 9739 ms 
+11-20 23:07:57.556 22536 22664 I SwingCapture: SwingNet swing_004.mp4: 132 frames, decode 3718 ms, cnn 3401 ms, seq 8131 ms 
+11-20 23:08:02.172 22536 22536 I SwingCapture: frames=5239 analysed=2135 pose=1221 bitmap 32 ms, pose 94 ms
+11-20 23:08:19.154 22536 22664 I SwingCapture: SwingNet swing_005.mp4: 188 frames, decode 5113 ms, cnn 4889 ms, seq 11594 ms 
+11-20 23:08:32.627 22536 22536 I SwingCapture: frames=6116 analysed=2497 pose=1413 bitmap 32 ms, pose 94 ms
+11-20 23:08:34.380 22536 22664 I SwingCapture: SwingNet swing_006.mp4: 131 frames, decode 3719 ms, cnn 3396 ms, seq 8109 ms 
+11-20 23:08:47.252 22536 22664 I SwingCapture: SwingNet swing_007.mp4: 111 frames, decode 3110 ms, cnn 2743 ms, seq 7017 ms 
+11-20 23:09:03.080 22536 22536 I SwingCapture: frames=6991 analysed=2877 pose=1613 bitmap 33 ms, pose 94 ms
+11-20 23:09:07.566 22536 22664 I SwingCapture: SwingNet swing_008.mp4: 137 frames, decode 3844 ms, cnn 3485 ms, seq 8487 ms 
+11-20 23:09:19.174 22536 22664 I SwingCapture: SwingNet swing_009.mp4: 102 frames, decode 2707 ms, cnn 2547 ms, seq 6352 ms 
+11-20 23:09:33.550 22536 22536 I SwingCapture: frames=7865 analysed=3222 pose=1812 bitmap 33 ms, pose 94 ms
+11-20 23:09:41.004 22536 22664 I SwingCapture: SwingNet swing_010.mp4: 123 frames, decode 3387 ms, cnn 3176 ms, seq 8039 ms 
+11-20 23:10:04.030 22536 22536 I SwingCapture: frames=8720 analysed=3444 pose=1968 bitmap 35 ms, pose 96 ms
+11-20 23:10:05.567 22536 22664 I SwingCapture: SwingNet swing_011.mp4: 137 frames, decode 6425 ms, cnn 4969 ms, seq 13169 ms 
+11-20 23:10:34.525 22536 22536 I SwingCapture: frames=9582 analysed=3652 pose=2119 bitmap 37 ms, pose 98 ms
+11-20 23:10:34.846 22536 22664 I SwingCapture: SwingNet swing_012.mp4: 165 frames, decode 8102 ms, cnn 5869 ms, seq 15305 ms 
+11-20 23:10:45.600 22536 22536 I SwingCapture: frames=9895 analysed=3749 pose=2174 bitmap 38 ms, pose 99 ms
+11-20 23:10:46.030 22536 22613 I SwingCapture: gl relay frames=9903
+11-20 23:10:53.778 22536 22664 I SwingCapture: SwingNet swing_013.mp4: 128 frames, decode 6397 ms, cnn 4660 ms, seq 7873 ms 
