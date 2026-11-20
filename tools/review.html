@@ -3,336 +3,791 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Swing Review</title>
+<meta name="theme-color" content="#FFFFFF">
+<title>Swing review</title>
 <!--
-  Swing review: inspect, select and export swing clips on a phone (GolfAI curveball, Lane 1A).
-  One file, no libraries. Open it in any phone or laptop browser, then either:
-    - pick a session's swings.json and its clips with "Open files", or
-    - load over HTTP: review.html?manifest=../outputs/ye40/x_ipad/swings.json&clips=../data/sessions/ye40/ipad_swingnet/clips
-  Reads both the device's own swings.json and the packaged swing_manifest (outputs/). Review decisions go only into each
-  swing's `review` block; the AI fields are never changed. Decisions are kept in this browser until exported.
+  Swing review (GolfAI Lane 1A). One file, no libraries, laptop or phone browser. Look: docs/UI_SPEC.md.
+  Open it, then either:
+    - pick a session's swings.json and its clips together with "Open files", or
+    - serve the repo and load over HTTP:
+      review.html?manifest=../data/camera/xr_live_johnnydtl29/swings.json&clips=../data/camera/xr_live_johnnydtl29/clips
+      (without &clips= each clip's path is read relative to the swings.json)
+  Reads the device's own swings.json (top-level swings) and the packaged manifest (kind swing_manifest, data.swings).
+  What a viewer changes (keep, discard, star, note, drawings) goes only into each swing's `review` block of the exported
+  .reviewed.json; the AI fields are never changed. Changes are kept in this browser until exported.
 -->
 <style>
-  :root { --bg:#fff; --fg:#15201b; --muted:#5b6862; --line:#d7ddd9; --panel:#f2f5f3; --accent:#17603a; --accentfg:#fff;
-          --ok:#1f7a45; --bad:#b42318; --warn:#a15c07; --mark:#b45309; --net:#2f5fb3; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#101513; --fg:#e7ede9; --muted:#9aa8a1; --line:#2b3430; --panel:#19201d;
-          --accent:#5fcf8f; --accentfg:#0d1a13; --ok:#5fcf8f; --bad:#f2786c; --warn:#f0b35a; --mark:#f0a64a; --net:#7ea6f0; } }
-  * { box-sizing:border-box; }
+  :root { --bg:#FFFFFF; --surface:#F6F6F3; --line:#E4E4DE; --fg:#141414; --muted:#6B6B66; --accent:#1F6B47;
+          --pale:#E7F1EB; --warn:#B4691F; --danger:#B3261E; color-scheme: light; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   [hidden] { display:none !important; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.45 system-ui,-apple-system,sans-serif;
-         padding:max(12px, env(safe-area-inset-top)) 16px 120px; }
-  main { max-width:760px; margin:auto; }
-  h1 { font-size:20px; margin:0 0 2px; }
-  .muted { color:var(--muted); font-size:14px; }
-  button, .btn { font:inherit; min-height:44px; padding:8px 14px; border-radius:10px; border:1px solid var(--line);
-                 background:var(--panel); color:var(--fg); cursor:pointer; }
-  button.primary { background:var(--accent); color:var(--accentfg); border-color:var(--accent); font-weight:600; }
-  button.on { outline:2px solid var(--accent); outline-offset:-2px; font-weight:600; }
-  button:disabled { opacity:.45; }
-  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0; }
-  .chips { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; }
-  .chips button { min-height:36px; padding:4px 12px; border-radius:18px; white-space:nowrap; font-size:14px; }
-  #list { list-style:none; margin:8px 0; padding:0; }
-  #list li { display:flex; gap:10px; align-items:center; padding:10px 4px; border-bottom:1px solid var(--line); }
-  #list li .info { flex:1; cursor:pointer; min-width:0; }
-  #list li .title { font-weight:600; }
-  #list input[type=checkbox] { width:24px; height:24px; accent-color:var(--accent); flex:none; }
-  .tag { display:inline-block; font-size:12px; padding:1px 7px; border-radius:9px; border:1px solid var(--line); margin-right:4px; }
-  .tag.accepted { color:var(--ok); border-color:var(--ok); }
-  .tag.rejected { color:var(--bad); border-color:var(--bad); }
-  .tag.needs_review { color:var(--warn); border-color:var(--warn); }
-  #detail { display:none; }
-  .stage { position:relative; background:#000; border-radius:10px; overflow:hidden; }
-  video { display:block; width:100%; max-height:58vh; background:#000; }
-  #badge { position:absolute; top:8px; left:8px; padding:3px 10px; border-radius:6px; background:rgba(0,0,0,.72); color:#fff; font-weight:600; font-size:14px; }
-  .bar { position:relative; height:30px; background:var(--panel); border:1px solid var(--line); border-radius:6px; margin-top:8px; touch-action:none; }
-  .bar .tick { position:absolute; top:0; bottom:0; width:3px; margin-left:-1px; background:var(--mark); }
-  .bar .tick.net { top:50%; background:var(--net); }
-  .bar #now { position:absolute; top:0; bottom:0; width:2px; background:var(--fg); }
-  .events { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:8px; }
-  .events button { padding:4px; font-size:13px; line-height:1.2; }
-  .events button small { display:block; color:var(--muted); font-size:11px; }
-  .events button.moved small::after { content:" moved"; color:var(--warn); }
-  textarea, input[type=text] { width:100%; font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--fg); }
-  .legend span { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 4px 0 10px; vertical-align:middle; }
-  #toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--fg); color:var(--bg); padding:8px 14px; border-radius:8px; display:none; max-width:90vw; }
-  .footer { position:fixed; left:0; right:0; bottom:0; background:var(--bg); border-top:1px solid var(--line); padding:8px 16px max(8px, env(safe-area-inset-bottom)); }
-  .footer .row { max-width:760px; margin:0 auto; flex-wrap:nowrap; }
-  .footer button { padding:8px 10px; flex:1; }
-  #selCount { display:block; max-width:760px; margin:0 auto 2px; font-size:13px; }
-  label.file { display:inline-flex; align-items:center; }
+  html, body { background:var(--bg); }
+  body { margin:0; color:var(--fg); font:16px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+         padding:max(16px, env(safe-area-inset-top)) 20px 112px; }
+  main { max-width:1040px; margin:0 auto; }
+  .num { font-variant-numeric:tabular-nums; }
+  .muted { color:var(--muted); }
+  .cap { color:var(--muted); font-size:13px; }
+  h1 { font-size:22px; font-weight:600; margin:0; }
+  h2 { font-size:20px; font-weight:600; margin:0; }
+  button, .btn { font:inherit; font-size:15px; min-height:40px; padding:8px 16px; border-radius:999px; border:1px solid var(--line);
+                 background:var(--bg); color:var(--fg); cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
+                 gap:6px; white-space:nowrap; transition:background .2s ease-out, color .2s ease-out, border-color .2s ease-out; }
+  button:disabled { opacity:.4; cursor:default; }
+  .primary { background:var(--accent) !important; border-color:var(--accent) !important; color:#fff !important; font-weight:600; }
+  button.on, .chip.on { background:var(--pale); border-color:var(--accent); color:var(--accent); font-weight:600; }
+  button.danger.on { background:#FBEDEC; border-color:var(--danger); color:var(--danger); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .card { background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .rise { animation:rise .22s ease-out both; }
+  @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+
+  header { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+  header svg { width:36px; height:36px; border-radius:9px; flex:none; }
+  header .t { flex:1; min-width:0; }
+  header .cap { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   label.file input { display:none; }
+
+  #empty { text-align:center; padding:56px 20px; }
+  #empty p { margin:8px auto 20px; max-width:420px; }
+
+  /* summary */
+  .stats { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+  .stat .v { font-size:36px; font-weight:600; line-height:1.1; }
+  .stat .v small { font-size:18px; color:var(--muted); font-weight:500; }
+  .stat .v.g { color:var(--accent); }
+  #chart { width:100%; height:132px; display:block; margin-top:16px; }
+  #chart circle { cursor:pointer; }
+
+  /* gallery */
+  .bar2 { display:flex; gap:8px; align-items:center; justify-content:space-between; margin:28px 0 12px; }
+  .chips { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px 0; min-width:0; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { font-size:14px; min-height:36px; padding:6px 14px; background:var(--surface); border-color:var(--surface); color:var(--fg); }
+  .chip span { color:var(--muted); font-weight:400; }
+  .chip.on span { color:var(--accent); }
+  #grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:16px; }
+  .sc { border:1px solid var(--line); border-radius:16px; overflow:hidden; cursor:pointer; background:var(--bg); position:relative;
+        transition:border-color .2s ease-out; }
+  .sc:hover { border-color:#C9C9C1; }
+  .sc.sel { border-color:var(--accent); outline:2px solid var(--accent); outline-offset:-2px; }
+  .sc .th { aspect-ratio:3/4; background:var(--surface); display:block; width:100%; object-fit:cover; }
+  .sc.land .th { aspect-ratio:16/9; }
+  .sc .meta { padding:10px 12px 12px; }
+  .sc .n { font-weight:600; }
+  .sc .tempo { color:var(--accent); font-size:13px; font-weight:600; }
+  .sc .flags { position:absolute; top:8px; left:8px; right:42px; display:flex; gap:6px; pointer-events:none; }
+  .pill { font-size:12px; padding:2px 9px; border-radius:999px; background:var(--bg); border:1px solid var(--line); color:var(--fg); }
+  .pill.g { color:var(--accent); border-color:var(--accent); background:var(--pale); }
+  .pill.r { color:var(--danger); border-color:var(--danger); }
+  .sc.discarded .th { opacity:.45; }
+  .sc .tick { position:absolute; top:8px; right:8px; width:26px; height:26px; border-radius:50%; border:1.5px solid #fff;
+              background:rgba(20,20,20,.25); display:none; }
+  .selecting .sc .tick { display:block; }
+  .sc.sel .tick { background:var(--accent); border-color:var(--accent); }
+  .sc.sel .tick::after { content:""; position:absolute; left:8px; top:4px; width:6px; height:11px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); }
+
+  /* player */
+  .top { display:flex; align-items:center; gap:8px; margin-bottom:16px; }
+  .top .t { flex:1; min-width:0; }
+  .layout { display:grid; grid-template-columns:minmax(0, 1fr); gap:20px; }
+  @media (min-width:900px) { .layout { grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr); align-items:start; } }
+  .stage { --ar:0.5625; position:relative; width:min(100%, calc(64vh * var(--ar))); aspect-ratio:var(--ar); margin:0 auto;
+           background:#141414; border-radius:16px; overflow:hidden; touch-action:none; }
+  .stage video, .stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .stage video { object-fit:fill; }
+  .stage canvas { pointer-events:none; }
+  .stage.drawing canvas { pointer-events:auto; cursor:crosshair; }
+  .badge { position:absolute; top:12px; left:12px; padding:4px 12px; border-radius:999px; background:rgba(255,255,255,.92);
+           color:var(--fg); font-size:13px; font-weight:600; pointer-events:none; }
+  .badge:empty { display:none; }
+  .scrub { position:relative; height:36px; margin-top:12px; touch-action:none; cursor:pointer; }
+  .scrub .track { position:absolute; left:0; right:0; top:16px; height:4px; border-radius:2px; background:var(--line); }
+  .scrub .fill { position:absolute; left:0; top:16px; height:4px; border-radius:2px; background:var(--accent); }
+  .scrub .ev { position:absolute; top:10px; width:2px; height:16px; margin-left:-1px; background:var(--muted); border-radius:1px; }
+  .scrub .ev.imp { background:var(--accent); width:3px; }
+  .scrub .knob { position:absolute; top:10px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:var(--accent); border:3px solid #fff; outline:1px solid var(--line); }
+  .events { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:8px; }
+  .events button { flex-direction:column; gap:0; border-radius:14px; padding:8px 4px; min-height:52px; font-size:14px; }
+  .events button small { font-size:12px; color:var(--muted); font-weight:400; }
+  .events button.on small { color:var(--accent); }
+  .panel { display:flex; flex-direction:column; gap:16px; }
+  .group .lbl { font-size:13px; color:var(--muted); margin-bottom:8px; }
+  .seg { display:inline-flex; background:var(--surface); border-radius:999px; padding:3px; gap:2px; }
+  .seg button { border:0; background:transparent; min-height:34px; padding:4px 14px; font-size:14px; }
+  .seg button.on { background:var(--bg); color:var(--accent); outline:1px solid var(--line); }
+  .sw { width:22px; height:22px; border-radius:50%; display:inline-block; border:1px solid var(--line); }
+  .colour { padding:8px; min-height:40px; width:40px; }
+  .colour.on { outline:2px solid var(--accent); outline-offset:1px; background:var(--bg); }
+  textarea { width:100%; font:inherit; font-size:15px; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--fg); resize:vertical; }
+  #posterImg { width:100%; border:1px solid var(--line); border-radius:12px; display:block; margin-top:12px; }
+
+  /* compare */
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .pair .stage { width:100%; }
+  .pair .cap { text-align:center; margin-top:8px; }
+  @media (min-width:900px) { .pair .stage { width:min(100%, calc(56vh * var(--ar))); } }
+
+  .footer { position:fixed; left:0; right:0; bottom:0; background:rgba(255,255,255,.96); border-top:1px solid var(--line);
+            padding:12px 20px max(12px, env(safe-area-inset-bottom)); z-index:5; }
+  .footer .in { max-width:1040px; margin:0 auto; display:flex; gap:8px; align-items:center; }
+  .footer .in .cap { flex:1; min-width:0; }
+  #toast { position:fixed; left:50%; bottom:88px; transform:translateX(-50%); background:var(--fg); color:#fff; padding:10px 18px;
+           border-radius:999px; font-size:14px; max-width:90vw; z-index:9; text-align:center; }
+  @media (max-width:520px) {
+    body { padding-left:16px; padding-right:16px; }
+    .stat .v { font-size:28px; }
+    .stat .v small { font-size:15px; }
+    #grid { grid-template-columns:repeat(2, 1fr); gap:12px; }
+    .footer { padding-left:16px; padding-right:16px; }
+    .footer .in button { padding:8px 12px; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>Swing review</h1>
-  <div class="muted" id="summary">Open a session's <code>swings.json</code> and its clips.</div>
-  <div class="row" id="openRow">
-    <label class="file btn">Open files<input type="file" id="files" multiple accept=".json,video/*,application/json"></label>
-    <span class="muted">Pick the swings.json and the clips together.</span>
-  </div>
+  <header>
+    <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#1F6B47"/><path d="M 230 300 A 300 300 0 0 0 794 300" fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round" opacity="0.3" transform="translate(0 40)"/><path d="M 262 250 A 290 290 0 0 0 512 690" fill="none" stroke="#FFFFFF" stroke-width="64" stroke-linecap="round"/><circle cx="512" cy="770" r="62" fill="#FFFFFF"/></svg>
+    <div class="t"><h1>Swing review</h1><div class="cap" id="session">No session open</div></div>
+    <label class="file btn" id="openBtn">Open files<input type="file" id="files" multiple accept=".json,video/*,application/json"></label>
+  </header>
 
-  <section id="browse" hidden>
-    <div class="chips" id="filters"></div>
-    <ul id="list"></ul>
+  <section id="empty" class="card rise">
+    <h2>Open a session</h2>
+    <p class="muted">Pick the session's swings.json and its swing clips together. Nothing leaves this browser.</p>
+    <label class="file btn primary">Open files<input type="file" id="files2" multiple accept=".json,video/*,application/json"></label>
   </section>
 
-  <section id="detail">
-    <div class="row"><button id="back">← All swings</button><button id="prev">‹ Prev</button><button id="next">Next ›</button></div>
-    <div class="title" id="dtitle"></div>
-    <div class="muted" id="dmeta"></div>
-    <div class="stage"><video id="video" controls playsinline preload="metadata" muted></video><div id="badge"></div></div>
-    <div class="bar" id="bar"><div id="now"></div></div>
-    <div class="muted legend"><span style="background:var(--mark)"></span>event times<span id="netKey" style="background:var(--net)"></span><span id="netLabel">SwingNet</span></div>
-    <div class="events" id="events"></div>
-    <div class="row"><button id="back1">−1 frame</button><button id="play">Play / pause</button><button id="fwd1">+1 frame</button><button id="slow">0.25×</button></div>
-    <div class="row"><button id="accept">✓ Accept</button><button id="reject">✗ Reject</button><button id="clear">Clear</button></div>
-    <textarea id="note" rows="2" placeholder="Note (optional)"></textarea>
+  <!-- session summary and gallery -->
+  <section id="home" hidden>
+    <div class="card rise">
+      <div class="stats">
+        <div class="stat"><div class="cap">Swings kept</div><div class="v num" id="sKept">–</div></div>
+        <div class="stat"><div class="cap">Duration</div><div class="v num" id="sDur">–</div></div>
+        <div class="stat"><div class="cap">Average tempo</div><div class="v num g" id="sTempo">–</div></div>
+      </div>
+      <svg id="chart" role="img" aria-label="Tempo of each swing across the session"></svg>
+      <div class="cap">Tempo of each swing across the session: address to top, over top to impact.</div>
+    </div>
+    <div class="bar2">
+      <div class="chips" id="filters"></div>
+      <button id="selectBtn">Select</button>
+    </div>
+    <div id="grid"></div>
+  </section>
+
+  <!-- swing player -->
+  <section id="player" hidden>
+    <div class="top">
+      <button id="back" aria-label="All swings">‹ All</button>
+      <div class="t"><h2 id="pTitle">Swing</h2><div class="cap num" id="pMeta"></div></div>
+      <button id="prev" aria-label="Previous swing">‹</button><button id="next" aria-label="Next swing">›</button>
+    </div>
+    <div class="layout">
+      <div>
+        <div class="stage" id="stage"><video id="video" playsinline muted preload="auto"></video><canvas id="ink"></canvas><div class="badge" id="badge"></div></div>
+        <div class="scrub" id="scrub"><div class="track"></div><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
+        <div class="events" id="events"></div>
+      </div>
+      <div class="panel">
+        <div class="row">
+          <button id="b1" aria-label="Back one frame">‹ Frame</button>
+          <button id="play" class="primary" style="min-width:92px">Play</button>
+          <button id="f1" aria-label="Forward one frame">Frame ›</button>
+          <button id="loop">Loop</button>
+        </div>
+        <div class="group"><div class="lbl">Speed</div>
+          <div class="seg" id="speed"><button data-r="0.25">0.25×</button><button data-r="0.5">0.5×</button><button data-r="1" class="on">1×</button></div>
+        </div>
+        <div class="group" id="srcGroup"><div class="lbl">Events from</div>
+          <div class="seg" id="src"><button data-s="rule" class="on">Swing rule</button><button data-s="net">SwingNet</button></div>
+        </div>
+        <div class="group"><div class="lbl">Draw <span id="drawHint"></span></div>
+          <div class="row" id="tools">
+            <button data-t="line">Line</button><button data-t="shaft">Shaft line</button><button data-t="angle">Angle</button><button data-t="circle">Circle</button>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <button class="colour on" data-c="#1F6B47" aria-label="Green"><span class="sw" style="background:#1F6B47"></span></button>
+            <button class="colour" data-c="#FFFFFF" aria-label="White"><span class="sw" style="background:#FFFFFF"></span></button>
+            <button class="colour" data-c="#B3261E" aria-label="Red"><span class="sw" style="background:#B3261E"></span></button>
+            <button id="undo">Undo</button><button id="clearInk">Clear</button>
+          </div>
+        </div>
+        <div class="group"><div class="lbl">Review</div>
+          <div class="row"><button id="keep">Keep</button><button id="discard" class="danger">Discard</button><button id="starBtn">☆ Star</button></div>
+        </div>
+        <div class="group">
+          <div class="row"><button id="posterBtn">Sequence poster</button><button id="posterSave" hidden>Save image</button></div>
+          <img id="posterImg" alt="The 8 swing events side by side" hidden>
+        </div>
+        <textarea id="note" rows="2" placeholder="Note (optional)"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- compare -->
+  <section id="compare" hidden>
+    <div class="top">
+      <button id="cBack">‹ All</button>
+      <div class="t"><h2>Compare</h2><div class="cap">Synced at impact</div></div>
+    </div>
+    <div class="pair">
+      <div><div class="stage" id="stA"><video id="vA" playsinline muted preload="auto"></video><div class="badge" id="bA"></div></div><div class="cap num" id="cA"></div></div>
+      <div><div class="stage" id="stB"><video id="vB" playsinline muted preload="auto"></video><div class="badge" id="bB"></div></div><div class="cap num" id="cB"></div></div>
+    </div>
+    <div class="scrub" id="cScrub"><div class="track"></div><div class="fill" id="cFill"></div><div class="knob" id="cKnob"></div></div>
+    <div class="row" style="justify-content:center;margin-top:8px">
+      <button id="cb1">‹ Frame</button><button id="cPlay" class="primary" style="min-width:92px">Play</button><button id="cf1">Frame ›</button>
+      <button id="cImp">Impact</button><button id="cLoop" class="on">Loop</button>
+      <div class="seg" id="cSpeed"><button data-r="0.25">0.25×</button><button data-r="0.5" class="on">0.5×</button><button data-r="1">1×</button></div>
+    </div>
   </section>
 </main>
 
-<div class="footer"><span id="selCount" class="muted">0 selected</span><div class="row">
-  <button id="selAccepted">Pick accepted</button>
-  <button id="share" class="primary">Export clips</button>
-  <button id="save">Save review</button>
+<div class="footer" id="footer" hidden><div class="in">
+  <span class="cap num" id="selCount"></span>
+  <button id="compareBtn" hidden>Compare</button>
+  <button id="exportBtn">Export kept</button>
+  <button id="saveBtn" class="primary">Save review</button>
 </div></div>
-<div id="toast"></div>
+<div id="toast" hidden></div>
+<video id="tv" muted playsinline preload="auto" hidden></video>
 
 <script>
 'use strict';
 const EVENTS = ['address','toe_up','mid_backswing','top','mid_downswing','impact','mid_follow_through','finish'];
-const SHORT = {address:'Address', toe_up:'Toe-up', mid_backswing:'Mid-back', top:'Top', mid_downswing:'Mid-down', impact:'Impact', mid_follow_through:'Mid-follow', finish:'Finish'};
+const LABEL = {address:'Address', toe_up:'Toe-up', mid_backswing:'Mid-back', top:'Top', mid_downswing:'Mid-down', impact:'Impact', mid_follow_through:'Mid-follow', finish:'Finish'};
 const $ = id => document.getElementById(id);
-let raw = null, kind = '', videoId = 'session', swings = [], clipFiles = {}, clipBase = '', fileName = 'swings.json';
-let state = { reviews: {}, selected: {} }, filter = 'all', current = -1, fps = 30, reviewer = '';
-let shownUrl = null;
+const mmss = ms => ms == null ? '–' : `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+const tempoTxt = t => t == null ? null : `${(+t).toFixed(1)} : 1`;
+const FONT = '-apple-system, system-ui, sans-serif';
 
-// ---- loading ----
-const numOf = name => { const m = /(\d+)\.(mp4|mov|m4v)$/i.exec(name || ''); return m ? parseInt(m[1], 10) : null; };
+let raw = null, kind = '', videoId = 'session', swings = [], fps = 30, durationMs = null, fileName = 'swings.json';
+let clipFiles = { byName: {}, byNum: {} }, clipBase = '', manifestUrl = '';
+let store = 'swingreview', state = { reviews: {}, star: {}, drawings: {}, selected: {} }, reviewer = '';
+let filter = 'all', selecting = false, current = -1, evSrc = 'rule';
+let thumbs = {};
 
+// ---------- loading ----------
 function adapt(json) {
-  // The packaged manifest (outputs/) has data.swings, sw_NNN, conf and a clip object; the device's own file has swings,
-  // swing_NNN, confidence and clip_path. Both are read into one shape; the original JSON is kept for export.
+  // Manifest (outputs/): kind swing_manifest, data.swings, sw_NNN, a clip object.
+  // Device's own file: swings, swing_NNN, clip_path with the clip's start_ms/end_ms on the swing.
   const isManifest = json.kind === 'swing_manifest';
-  const list = isManifest ? json.data.swings : json.swings;
+  const list = isManifest ? json.data && json.data.swings : json.swings;
+  if (!Array.isArray(list)) throw new Error('no swings list');
   fps = (isManifest ? json.source_video && json.source_video.fps : json.fps) || 30;
+  durationMs = (isManifest ? json.source_video && json.source_video.duration_ms : json.duration_ms) ?? null;
   return { kind: isManifest ? 'manifest' : 'device', videoId: json.video_id || 'session', swings: list.map((s, i) => {
     const n = s.order || i + 1;
     const clip = isManifest ? s.clip : (s.clip_path ? { path: s.clip_path, start_ms: s.start_ms, end_ms: s.end_ms } : null);
     const ev = {};
-    EVENTS.forEach(e => { const x = (s.events || {})[e] || {}; ev[e] = { t: x.t_ms, frame: x.frame, status: x.status, moved: !!x.x_moved, conf: x.conf ?? x.confidence }; });
-    const net = s.x_swingnet && s.x_swingnet.events_ms;
-    return { i, n, id: s.swing_id || ('swing_' + String(n).padStart(3, '0')), clip, ev, net,
-             conf: s.conf ?? s.confidence, view: s.x_view ?? s.camera_view, hand: s.x_handedness ?? s.handedness,
-             short: !!s.x_short_finish, aiReview: (s.review && s.review.status) || 'unreviewed',
-             moved: EVENTS.some(e => ev[e].moved) };
+    EVENTS.forEach(e => { const x = (s.events || {})[e] || {}; ev[e] = x.t_ms ?? null; });
+    const nw = s.x_swingnet;
+    const net = nw && !nw.error && nw.events_ms ? nw.events_ms : null; // same time base as t_ms (session time)
+    return { i, n, id: s.swing_id || ('swing_' + String(n).padStart(3, '0')), clip: clip && clip.path ? clip : null, ev, net,
+             tempo: s.x_tempo ?? null, short: !!s.x_short_finish, aiStatus: (s.review && s.review.status) || 'unreviewed' };
   }) };
 }
 
 function useJson(json, name) {
-  raw = json; fileName = name || fileName;
-  const a = adapt(json); kind = a.kind; swings = a.swings; videoId = a.videoId;
-  try { state = JSON.parse(localStorage.getItem('swingreview:' + videoId) || 'null') || state; } catch (e) {}
-  state.reviews = state.reviews || {}; state.selected = state.selected || {};
+  const a = adapt(json);
+  raw = json; fileName = name || fileName; kind = a.kind; swings = a.swings; videoId = a.videoId;
+  // A device's video_id is "camera" for every live session, so the key also carries the duration and first impact.
+  store = `swingreview:${videoId}:${durationMs ?? ''}:${swings.length ? swings[0].ev.impact ?? '' : ''}`;
+  state = { reviews: {}, star: {}, drawings: {}, selected: {} }; thumbs = {}; blobCache.clear(); thumbRun++;
+  try { Object.assign(state, JSON.parse(localStorage.getItem(store) || '{}')); } catch (e) {}
   try { reviewer = localStorage.getItem('swingreview:reviewer') || ''; } catch (e) {}
-  $('summary').textContent = `${videoId}: ${swings.length} swings · ${kind === 'manifest' ? 'packaged manifest' : "device's swings.json"} · ${Math.round(fps)} fps`;
-  $('browse').hidden = false; $('openRow').hidden = true;
-  drawFilters(); drawList(); updateFooter();
+  $('session').textContent = `${videoId === 'camera' ? 'Live camera session' : videoId} · ${swings.length} swings · ${Math.round(fps)} fps`;
+  $('empty').hidden = true; $('footer').hidden = false;
+  showHome(); makeThumbs();
 }
 
-$('files').addEventListener('change', async ev => {
+async function pickFiles(ev) {
   const files = [...ev.target.files];
   const json = files.find(f => /\.json$/i.test(f.name) && !/reviewed/i.test(f.name)) || files.find(f => /\.json$/i.test(f.name));
-  files.filter(f => /\.(mp4|mov|m4v)$/i.test(f.name)).forEach(f => { const n = numOf(f.name); if (n != null) clipFiles[n] = f; });
-  if (!json) return toast('Pick the swings.json too.');
-  try { useJson(JSON.parse(await json.text()), json.name); } catch (e) { return toast('Could not read ' + json.name + ': ' + e.message); }
-  if (!Object.keys(clipFiles).length) toast('No clips picked: you can review the times, but not play swings.');
-});
+  if (json) { clipFiles = { byName: {}, byNum: {} }; clipBase = manifestUrl = ''; } // a new session: forget the old clips
+  files.filter(f => /\.(mp4|mov|m4v)$/i.test(f.name)).forEach(f => {
+    clipFiles.byName[f.name] = f;
+    const m = /^(?:swing|sw)_(\d+)\.(mp4|mov|m4v)$/i.exec(f.name);
+    if (m) clipFiles.byNum[parseInt(m[1], 10)] = f; // only swing_NNN / sw_NNN, so test_001.mp4 never stands in for swing 1
+  });
+  if (!json && !raw) return toast('Pick the swings.json too.');
+  if (json) { try { useJson(JSON.parse(await json.text()), json.name); } catch (e) { return toast('Could not read ' + json.name + ': ' + e.message); } }
+  else makeThumbs();
+  if (!Object.keys(clipFiles.byName).length) toast('No clips picked: the times show, but swings cannot play.');
+}
+$('files').onchange = pickFiles; $('files2').onchange = pickFiles;
 
 (async function fromUrl() {
   const q = new URLSearchParams(location.search);
   if (!q.get('manifest')) return;
-  clipBase = (q.get('clips') || '').replace(/\/$/, '');
-  try { const r = await fetch(q.get('manifest')); useJson(await r.json(), q.get('manifest').split('/').pop()); }
+  manifestUrl = new URL(q.get('manifest'), location.href).href;
+  clipBase = q.get('clips') ? new URL(q.get('clips').replace(/\/?$/, '/'), location.href).href : '';
+  try { const r = await fetch(manifestUrl); if (!r.ok) throw new Error(r.status); useJson(await r.json(), manifestUrl.split('/').pop()); }
   catch (e) { toast('Could not load ' + q.get('manifest') + ': ' + e.message); }
 })();
 
-function clipSources(s) {
-  // Match by number, so the manifest's sw_001 finds the device's swing_001.mp4 and the other way round.
-  if (!clipBase || !s.clip) return [];
-  const p = String(s.n).padStart(3, '0'), own = s.clip.path.split('/').pop();
-  return [...new Set([own, `swing_${p}.mp4`, `sw_${p}.mp4`])].map(f => `${clipBase}/${f}`);
+// Clips are played from memory, so seeking works whatever the server does with byte ranges. At most three are held
+// at once: a session's clips can be hundreds of MB.
+const blobCache = new Map();
+async function clipBlob(s) {
+  if (!s.clip) return null;
+  const own = s.clip.path.split('/').pop(), p = String(s.n).padStart(3, '0');
+  const f = clipFiles.byName[own] || clipFiles.byNum[s.n];
+  if (f) return f;
+  if (blobCache.has(s.id)) return blobCache.get(s.id);
+  const urls = clipBase ? [own, `swing_${p}.mp4`, `sw_${p}.mp4`].map(n => clipBase + n) : manifestUrl ? [new URL(s.clip.path, manifestUrl).href] : [];
+  for (const u of [...new Set(urls)]) {
+    try {
+      const r = await fetch(u); if (!r.ok) continue;
+      const b = await r.blob(); blobCache.set(s.id, b);
+      while (blobCache.size > 3) blobCache.delete(blobCache.keys().next().value);
+      return b;
+    } catch (e) {}
+  }
+  return null;
+}
+const canPlay = () => !!(clipBase || manifestUrl || Object.keys(clipFiles.byName).length);
+
+// A clip file starts at time 0 = clip.start_ms. Event times are session times.
+const rel = (s, t) => (t - s.clip.start_ms) / 1000;
+const evT = (s, e, src = evSrc) => (src === 'net' && s.net ? s.net[e] : s.ev[e]) ?? null;
+function seekTo(v, t) {
+  return new Promise(res => {
+    const done = () => { v.removeEventListener('seeked', done); res(); };
+    v.addEventListener('seeked', done); v.currentTime = Math.max(0, Math.min(t, (v.duration || t + 1) - 0.001));
+    setTimeout(done, 3000);
+  });
+}
+function loadInto(v, blob) {
+  return new Promise((res, rej) => {
+    if (v._url) URL.revokeObjectURL(v._url);
+    v._url = URL.createObjectURL(blob);
+    v.onloadeddata = () => { v.onloadeddata = v.onerror = null; res(); };
+    v.onerror = () => { v.onloadeddata = v.onerror = null; rej(new Error('cannot decode clip')); };
+    v.src = v._url; v.load();
+  });
 }
 
-// ---- review state ----
-const statusOf = s => (state.reviews[s.id] && state.reviews[s.id].status) || s.aiReview;
-function persist() { try { localStorage.setItem('swingreview:' + videoId, JSON.stringify(state)); } catch (e) {} updateFooter(); }
-function setReview(s, status) {
+// ---------- review state ----------
+const statusOf = s => (state.reviews[s.id] && state.reviews[s.id].status) || s.aiStatus;
+const kept = s => statusOf(s) === 'accepted', discarded = s => statusOf(s) === 'rejected';
+function persist() { try { localStorage.setItem(store, JSON.stringify(state)); } catch (e) {} drawFooter(); }
+function setStatus(s, status) { // Keep = accepted, Discard = rejected; pressing the lit one again clears it
   const r = state.reviews[s.id] || {};
-  if (status === null) delete state.reviews[s.id];
-  else state.reviews[s.id] = { ...r, status, at: new Date().toISOString() };
-  if (status === 'accepted' && s.clip) state.selected[s.id] = true;
-  if (status === 'rejected') delete state.selected[s.id];
+  state.reviews[s.id] = { ...r, status: statusOf(s) === status ? null : status, at: new Date().toISOString() };
+  if (!state.reviews[s.id].status && !state.reviews[s.id].note) delete state.reviews[s.id];
   persist();
 }
 
-// ---- list ----
-const FILTERS = [['all','All', () => true], ['needs_review','Needs review', s => statusOf(s) === 'needs_review'],
-  ['unreviewed','Unreviewed', s => statusOf(s) === 'unreviewed'], ['accepted','Accepted', s => statusOf(s) === 'accepted'],
-  ['rejected','Rejected', s => statusOf(s) === 'rejected'], ['moved','Moved event', s => s.moved],
-  ['short','Short finish', s => s.short], ['noclip','No clip', s => !s.clip],
-  ['face_on','Face-on', s => s.view === 'face_on'], ['dtl','Down the line', s => s.view === 'down_the_line'],
-  ['left','Left-handed', s => s.hand === 'left']];
+// ---------- home: summary + gallery ----------
+const FILTERS = [['all', 'All', () => true], ['full', 'Full swings', s => !s.short], ['short', 'Short finish', s => s.short],
+  ['kept', 'Kept', kept], ['discarded', 'Discarded', discarded], ['starred', 'Starred', s => !!state.star[s.id]]];
+const visible = () => swings.filter(FILTERS.find(f => f[0] === filter)[2]);
+
+function showHome() {
+  stopAll(); current = -1;
+  $('player').hidden = $('compare').hidden = true; $('home').hidden = false;
+  drawSummary(); drawFilters(); drawGrid(); drawFooter();
+}
+function drawSummary() {
+  $('sKept').innerHTML = `${swings.filter(kept).length}<small> / ${swings.length}</small>`;
+  const dur = durationMs ?? (swings.length ? Math.max(...swings.map(s => s.clip ? s.clip.end_ms : s.ev.finish || 0)) : null);
+  $('sDur').textContent = dur ? (dur >= 3600000 ? `${Math.floor(dur / 3600000)} h ${Math.round(dur / 60000) % 60} min` : `${Math.round(dur / 60000)} min`) : '–';
+  const ts = swings.filter(s => s.tempo != null);
+  const avg = ts.length ? ts.reduce((a, s) => a + s.tempo, 0) / ts.length : null;
+  $('sTempo').textContent = avg == null ? '–' : tempoTxt(avg);
+  drawChart(ts, avg);
+}
+function drawChart(ts, avg) {
+  const svg = $('chart'), W = svg.clientWidth || 600, H = 132, L = 34, R = 10, T = 10, B = 22;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  if (!ts.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="13" fill="#6B6B66">No tempo in this file</text>`; return; }
+  const x1 = Math.max(durationMs || 0, ...ts.map(s => s.ev.impact ?? 0)) || 1;
+  let lo = Math.floor(Math.min(...ts.map(s => s.tempo)) * 2) / 2, hi = Math.ceil(Math.max(...ts.map(s => s.tempo)) * 2) / 2;
+  if (hi - lo < 1) hi = lo + 1;
+  const X = t => L + t / x1 * (W - L - R), Y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  let h = '';
+  [lo, (lo + hi) / 2, hi].forEach(v => { h += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E4E4DE"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#6B6B66">${v.toFixed(1)}</text>`; });
+  h += `<line x1="${L}" x2="${W - R}" y1="${Y(avg)}" y2="${Y(avg)}" stroke="#1F6B47" stroke-dasharray="4 4" opacity=".6"/>`;
+  h += `<text x="${L}" y="${H - 4}" font-size="11" fill="#6B6B66">0:00</text><text x="${W - R}" y="${H - 4}" text-anchor="end" font-size="11" fill="#6B6B66">${mmss(x1)}</text>`;
+  ts.forEach(s => {
+    const d = discarded(s);
+    h += `<circle data-i="${s.i}" cx="${X(s.ev.impact ?? 0).toFixed(1)}" cy="${Y(s.tempo).toFixed(1)}" r="${W < 500 ? 4 : 5}" fill="${d ? '#FFFFFF' : '#1F6B47'}" stroke="${d ? '#6B6B66' : '#1F6B47'}" stroke-width="1.5"><title>Swing ${s.n} · ${mmss(s.ev.impact)} · tempo ${tempoTxt(s.tempo)}</title></circle>`;
+  });
+  svg.innerHTML = h;
+  svg.querySelectorAll('circle').forEach(c => c.onclick = () => openSwing(+c.dataset.i));
+}
+window.addEventListener('resize', () => { if (!$('home').hidden && swings.length) drawSummary(); });
+
 function drawFilters() {
   $('filters').innerHTML = '';
   FILTERS.forEach(([key, label, test]) => {
-    const n = swings.filter(test).length;
-    if (!n && key !== 'all' && key !== filter) return;
-    const b = document.createElement('button'); b.textContent = `${label} ${n}`; b.className = key === filter ? 'on' : '';
-    b.onclick = () => { filter = key; drawFilters(); drawList(); };
+    const b = document.createElement('button'); b.className = 'chip' + (key === filter ? ' on' : '');
+    b.innerHTML = `${label} <span class="num">${swings.filter(test).length}</span>`;
+    b.onclick = () => { filter = key; drawFilters(); drawGrid(); };
     $('filters').append(b);
   });
 }
-const visible = () => swings.filter(FILTERS.find(f => f[0] === filter)[2]);
-const mmss = ms => ms == null ? '–' : `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
-const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-function drawList() {
-  const ul = $('list'); ul.innerHTML = '';
-  visible().forEach(s => {
-    const li = document.createElement('li'), st = statusOf(s);
-    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!state.selected[s.id]; cb.disabled = !s.clip;
-    cb.setAttribute('aria-label', 'Select swing ' + s.n + ' for export');
-    cb.onchange = () => { if (cb.checked) state.selected[s.id] = true; else delete state.selected[s.id]; persist(); };
-    const info = document.createElement('div'); info.className = 'info';
-    info.innerHTML = `<div class="title">#${s.n} · ${mmss(s.ev.impact.t)}</div>
-      <div class="muted">conf ${s.conf != null ? (+s.conf).toFixed(2) : '–'} · ${esc(s.view || 'view ?')} · ${esc(s.hand || 'hand ?')}</div>
-      <div>${st !== 'unreviewed' ? `<span class="tag ${esc(st)}">${esc(st.replace('_', ' '))}</span>` : ''}${s.moved ? '<span class="tag">moved event</span>' : ''}${s.short ? '<span class="tag">short finish</span>' : ''}${!s.clip ? '<span class="tag">no clip</span>' : ''}${s.net ? '<span class="tag">SwingNet</span>' : ''}</div>`;
-    info.onclick = () => open(swings.indexOf(s));
-    li.append(cb, info); ul.append(li);
+function drawGrid() {
+  const g = $('grid'); g.innerHTML = ''; g.classList.toggle('selecting', selecting);
+  $('selectBtn').textContent = selecting ? 'Done' : 'Select'; $('selectBtn').classList.toggle('on', selecting);
+  const v = visible();
+  v.forEach((s, k) => {
+    const c = document.createElement('div'), th = thumbs[s.id];
+    c.className = 'sc rise' + (state.selected[s.id] ? ' sel' : '') + (discarded(s) ? ' discarded' : '') + (th && th.land ? ' land' : '');
+    c.style.animationDelay = Math.min(k, 12) * 18 + 'ms';
+    c.dataset.id = s.id;
+    const st = kept(s) ? '<span class="pill g">Kept</span>' : discarded(s) ? '<span class="pill r">Discarded</span>' : '';
+    c.innerHTML = `<img class="th" alt="Swing ${s.n} at impact" ${th ? `src="${th.url}"` : ''}>
+      <div class="flags">${st}${state.star[s.id] ? '<span class="pill g">★</span>' : ''}</div><div class="tick"></div>
+      <div class="meta"><div class="n">Swing ${s.n}</div>
+      <div class="cap num">${mmss(s.ev.impact)}${s.short ? ' · short finish' : ''}${!s.clip ? ' · no clip' : ''}</div>
+      ${s.tempo != null ? `<div class="tempo num">Tempo ${tempoTxt(s.tempo)}</div>` : ''}</div>`;
+    c.onclick = () => {
+      if (!selecting) return openSwing(s.i);
+      if (state.selected[s.id]) delete state.selected[s.id]; else if (s.clip) state.selected[s.id] = true;
+      c.classList.toggle('sel', !!state.selected[s.id]); persist();
+    };
+    g.append(c);
   });
-  if (!ul.children.length) ul.innerHTML = '<li class="muted">No swings in this filter.</li>';
+  if (!v.length) g.innerHTML = '<div class="cap">No swings in this filter.</div>';
+}
+$('selectBtn').onclick = () => { selecting = !selecting; drawGrid(); drawFooter(); };
+
+// Impact-frame thumbnails: one hidden video, one clip at a time, drawn small and kept as JPEG.
+let thumbRun = 0;
+async function makeThumbs() {
+  if (!canPlay()) return;
+  const run = ++thumbRun, tv = $('tv');
+  for (const s of swings) {
+    if (run !== thumbRun) return;
+    if (thumbs[s.id] || !s.clip || s.ev.impact == null) continue;
+    try {
+      const blob = await clipBlob(s); if (!blob) continue;
+      await loadInto(tv, blob);
+      await seekTo(tv, rel(s, s.ev.impact) + 0.5 / fps);
+      if (run !== thumbRun) return;
+      const w = 240, h = Math.round(w * tv.videoHeight / tv.videoWidth), cv = document.createElement('canvas');
+      cv.width = w; cv.height = h; cv.getContext('2d').drawImage(tv, 0, 0, w, h);
+      thumbs[s.id] = { url: cv.toDataURL('image/jpeg', 0.8), land: tv.videoWidth > tv.videoHeight };
+      if (s.i !== current) blobCache.delete(s.id);
+      const card = document.querySelector(`.sc[data-id="${s.id}"]`);
+      if (card) { card.querySelector('img').src = thumbs[s.id].url; card.classList.toggle('land', thumbs[s.id].land); }
+    } catch (e) {}
+  }
+  tv.removeAttribute('src'); tv.load(); if (tv._url) { URL.revokeObjectURL(tv._url); tv._url = null; }
 }
 
-// ---- detail ----
-const video = $('video');
-const relS = (s, t) => (t - s.clip.start_ms) / 1000; // a clip file starts at time 0 = clip.start_ms (checked with ffprobe)
-const span = s => s.clip ? (s.clip.end_ms - s.clip.start_ms) : 1;
-function open(idx) {
-  current = idx; const s = swings[idx];
-  $('browse').hidden = true; $('detail').style.display = 'block'; window.scrollTo(0, 0);
-  $('dtitle').textContent = `Swing #${s.n} of ${swings.length} · impact at ${mmss(s.ev.impact.t)}`;
-  $('dmeta').textContent = `conf ${s.conf != null ? (+s.conf).toFixed(2) : '–'} · ${s.view || 'view unknown'} · ${s.hand || 'handedness unknown'} · AI says ${s.aiReview.replace('_', ' ')}`;
+// ---------- player ----------
+const video = $('video'), ink = $('ink'), stage = $('stage');
+let tool = null, colour = '#1F6B47', draft = null;
+function openSwing(idx) {
+  stopAll(); current = idx; const s = swings[idx];
+  $('home').hidden = $('compare').hidden = true; $('player').hidden = false;
+  $('player').classList.remove('rise'); void $('player').offsetWidth; $('player').classList.add('rise');
+  window.scrollTo(0, 0);
+  $('pTitle').textContent = `Swing ${s.n}`;
+  $('pMeta').textContent = [`Impact ${mmss(s.ev.impact)}`, s.tempo != null ? `Tempo ${tempoTxt(s.tempo)}` : null, s.short ? 'Short finish' : null].filter(Boolean).join(' · ');
   $('note').value = (state.reviews[s.id] && state.reviews[s.id].note) || '';
+  $('srcGroup').hidden = !s.net; if (!s.net) evSrc = 'rule';
+  segOn($('src'), 's', evSrc);
+  $('posterImg').hidden = $('posterSave').hidden = true;
   video.pause(); video.removeAttribute('src'); video.load();
-  $('badge').textContent = !s.clip ? 'No clip saved' : (clipFiles[s.n] || clipBase ? 'Loading…' : 'Open the clips to play');
-  if (s.clip) clipBlob(s).then(blob => {
+  draft = null; drawInk(); drawReview(); drawEvents(); drawScrub(); drawFooter();
+  $('badge').textContent = !s.clip ? 'No clip saved' : canPlay() ? 'Loading…' : 'Open the clips to play';
+  if (s.clip) clipBlob(s).then(async blob => {
     if (current !== idx) return;
     if (!blob) { $('badge').textContent = 'Clip not found'; return; }
-    // Played from memory, so seeking works whatever the server does with byte ranges. Clips are a few MB.
-    if (shownUrl) URL.revokeObjectURL(shownUrl);
-    shownUrl = URL.createObjectURL(blob); video.src = shownUrl;
+    try { await loadInto(video, blob); } catch (e) { $('badge').textContent = 'Clip cannot play here'; return; }
+    if (current !== idx) return;
+    stage.style.setProperty('--ar', video.videoWidth / video.videoHeight);
+    video.playbackRate = +$('speed').querySelector('.on').dataset.r;
+    await seekTo(video, rel(s, s.ev.impact ?? s.clip.start_ms) + 0.5 / fps);
+    sizeInk(); onTime();
   });
-  video.playbackRate = 1; $('slow').className = '';
-  drawBar(s); drawEvents(s); drawReview(s);
 }
-function drawBar(s) {
-  const bar = $('bar'); bar.querySelectorAll('.tick').forEach(t => t.remove());
-  $('netKey').hidden = $('netLabel').hidden = !s.net;
-  if (!s.clip) return;
-  const add = (t, cls) => { if (t == null) return; const d = document.createElement('div'); d.className = 'tick ' + cls;
-    d.title = cls; d.style.left = (100 * Math.min(Math.max((t - s.clip.start_ms) / span(s), 0), 1)) + '%'; bar.append(d); };
-  EVENTS.forEach(e => add(s.ev[e].t, ''));
-  if (s.net) EVENTS.forEach(e => add(s.net[e], 'net'));
-}
-function drawEvents(s) {
-  const box = $('events'); box.innerHTML = '';
+function segOn(seg, key, val) { seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset[key] === String(val))); }
+function drawEvents() {
+  const s = swings[current], box = $('events'); box.innerHTML = '';
   EVENTS.forEach(e => {
-    const b = document.createElement('button'), x = s.ev[e];
-    b.className = x.moved ? 'moved' : '';
-    b.innerHTML = `${SHORT[e]}<small>${x.t != null && s.clip ? relS(s, x.t).toFixed(2) + ' s' : '–'}</small>`;
-    b.disabled = x.t == null || !s.clip;
-    b.onclick = () => { video.pause(); video.currentTime = Math.max(relS(s, x.t), 0); };
+    const t = evT(s, e), b = document.createElement('button');
+    b.innerHTML = `${LABEL[e]}<small class="num">${t != null && s.clip ? Math.max(rel(s, t), 0).toFixed(2) + ' s' : '–'}</small>`;
+    b.disabled = t == null || !s.clip; b.dataset.e = e;
+    b.onclick = () => { video.pause(); seekTo(video, Math.max(rel(s, t), 0) + 0.5 / fps); };
     box.append(b);
   });
 }
-function drawReview(s) {
-  const st = statusOf(s);
-  $('accept').className = st === 'accepted' ? 'on' : ''; $('reject').className = st === 'rejected' ? 'on' : '';
-}
-function tick() {
-  const s = swings[current]; if (!s || !s.clip) return;
-  const t = s.clip.start_ms + video.currentTime * 1000;
-  $('now').style.left = (100 * Math.min(Math.max((t - s.clip.start_ms) / span(s), 0), 1)) + '%';
-  const passed = EVENTS.filter(e => s.ev[e].t != null && s.ev[e].t <= t + 500 / fps);
-  if (!video.error && video.currentSrc) $('badge').textContent = passed.length ? SHORT[passed[passed.length - 1]] : 'Before address';
-}
-video.addEventListener('timeupdate', tick); video.addEventListener('seeked', tick); video.addEventListener('loadeddata', tick);
-$('bar').addEventListener('pointerdown', ev => {
-  const s = swings[current]; if (!s || !s.clip || !video.duration) return;
-  const r = $('bar').getBoundingClientRect(); video.currentTime = Math.min(Math.max((ev.clientX - r.left) / r.width, 0), 1) * span(s) / 1000;
-});
-$('back1').onclick = () => { video.pause(); video.currentTime = Math.max(video.currentTime - 1 / fps, 0); };
-$('fwd1').onclick = () => { video.pause(); video.currentTime = video.currentTime + 1 / fps; };
-$('play').onclick = () => video.paused ? video.play() : video.pause();
-$('slow').onclick = () => { video.playbackRate = video.playbackRate === 1 ? 0.25 : 1; $('slow').className = video.playbackRate < 1 ? 'on' : ''; };
-$('accept').onclick = () => { setReview(swings[current], 'accepted'); drawReview(swings[current]); };
-$('reject').onclick = () => { setReview(swings[current], 'rejected'); drawReview(swings[current]); };
-$('clear').onclick = () => { setReview(swings[current], null); drawReview(swings[current]); };
-$('note').onchange = () => { const s = swings[current]; const r = state.reviews[s.id] || { status: statusOf(s) };
-  state.reviews[s.id] = { ...r, note: $('note').value || null, at: new Date().toISOString() }; persist(); };
-const step = d => { const v = visible(); const pos = v.indexOf(swings[current]); const next = v[pos + d]; if (next) open(swings.indexOf(next)); };
-$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
-$('back').onclick = () => { video.pause(); $('detail').style.display = 'none'; $('browse').hidden = false; drawFilters(); drawList(); };
-
-// ---- export ----
-function updateFooter() {
-  $('selCount').textContent = `${Object.keys(state.selected).length} selected · ${Object.keys(state.reviews).length} reviewed`;
-}
-$('selAccepted').onclick = () => { swings.forEach(s => { if (statusOf(s) === 'accepted' && s.clip) state.selected[s.id] = true; }); persist(); drawList(); };
-
-$('save').onclick = () => {
-  if (!raw) return toast('Open a session first.');
-  if (!reviewer) { reviewer = (prompt('Your name for the review (stored in each decision):') || '').trim(); try { localStorage.setItem('swingreview:reviewer', reviewer); } catch (e) {} }
-  const out = JSON.parse(JSON.stringify(raw));
-  const list = kind === 'manifest' ? out.data.swings : out.swings;
-  list.forEach((s, i) => {
-    const r = state.reviews[swings[i].id];
-    if (!r) return; // untouched swings keep the AI's own review block
-    s.review = { ...(s.review || {}), status: r.status, by: reviewer || null, at: r.at, note: r.note ?? (s.review && s.review.note) ?? null };
+function drawScrub() {
+  const s = swings[current], sc = $('scrub'); sc.querySelectorAll('.ev').forEach(x => x.remove());
+  if (!s.clip) return;
+  const span = s.clip.end_ms - s.clip.start_ms;
+  EVENTS.forEach(e => {
+    const t = evT(s, e); if (t == null) return;
+    const d = document.createElement('div'); d.className = 'ev' + (e === 'impact' ? ' imp' : '');
+    d.style.left = 100 * Math.min(Math.max((t - s.clip.start_ms) / span, 0), 1) + '%'; sc.insertBefore(d, $('knob'));
   });
-  download(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }), fileName.replace(/\.json$/i, '') + '.reviewed.json');
-  toast('Saved. Only the review blocks changed.');
+}
+function onTime() {
+  const s = swings[current]; if (!s || !s.clip || !video.duration) return;
+  const p = Math.min(video.currentTime / video.duration, 1) * 100;
+  $('fill').style.width = p + '%'; $('knob').style.left = p + '%';
+  const t = s.clip.start_ms + video.currentTime * 1000;
+  let last = null, near = null;
+  EVENTS.forEach(e => { const x = evT(s, e); if (x == null) return; if (x <= t + 500 / fps) last = e; if (Math.abs(x - t) <= 500 / fps) near = e; });
+  $('badge').textContent = last ? LABEL[last] : 'Before address';
+  $('events').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.e === near));
+}
+['timeupdate', 'seeked', 'loadeddata'].forEach(n => video.addEventListener(n, onTime));
+video.addEventListener('play', () => { $('play').textContent = 'Pause'; (function f() { onTime(); if (!video.paused) requestAnimationFrame(f); })(); });
+video.addEventListener('pause', () => { $('play').textContent = 'Play'; });
+function dragScrub(el, fn) {
+  const at = ev => { const r = el.getBoundingClientRect(); fn(Math.min(Math.max((ev.clientX - r.left) / r.width, 0), 1)); };
+  el.addEventListener('pointerdown', ev => {
+    el.setPointerCapture(ev.pointerId); at(ev);
+    const up = () => { el.removeEventListener('pointermove', at); el.removeEventListener('pointerup', up); };
+    el.addEventListener('pointermove', at); el.addEventListener('pointerup', up);
+  });
+}
+dragScrub($('scrub'), f => { if (video.duration) { video.pause(); video.currentTime = f * video.duration; } });
+const stepFrame = (v, d) => { if (!v.duration) return; v.pause(); v.currentTime = Math.max(0, Math.min(v.currentTime + d / fps, v.duration - 0.001)); };
+$('b1').onclick = () => stepFrame(video, -1); $('f1').onclick = () => stepFrame(video, 1);
+$('play').onclick = () => { if (video.src) video.paused ? video.play() : video.pause(); };
+$('loop').onclick = () => { video.loop = !video.loop; $('loop').classList.toggle('on', video.loop); };
+$('speed').onclick = e => { const b = e.target.closest('button'); if (!b) return; video.playbackRate = +b.dataset.r; segOn($('speed'), 'r', b.dataset.r); };
+$('src').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  evSrc = b.dataset.s; segOn($('src'), 's', evSrc); drawEvents(); drawScrub(); onTime(); $('posterImg').hidden = $('posterSave').hidden = true;
+};
+const step = d => { const v = visible(), k = v.indexOf(swings[current]); const nx = k < 0 ? swings[current + d] : v[k + d]; if (nx) openSwing(nx.i); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+$('back').onclick = showHome;
+document.addEventListener('keydown', e => {
+  if ($('player').hidden || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === ' ') { e.preventDefault(); $('play').click(); }
+  else if (e.key === 'ArrowLeft') stepFrame(video, -1); else if (e.key === 'ArrowRight') stepFrame(video, 1);
+  else if ((e.metaKey || e.ctrlKey) && e.key === 'z') { e.preventDefault(); $('undo').click(); }
+});
+
+function drawReview() {
+  const s = swings[current];
+  $('keep').classList.toggle('on', kept(s)); $('discard').classList.toggle('on', discarded(s));
+  $('starBtn').classList.toggle('on', !!state.star[s.id]); $('starBtn').textContent = state.star[s.id] ? '★ Starred' : '☆ Star';
+}
+$('keep').onclick = () => { setStatus(swings[current], 'accepted'); drawReview(); };
+$('discard').onclick = () => { setStatus(swings[current], 'rejected'); drawReview(); };
+$('starBtn').onclick = () => { const s = swings[current]; if (state.star[s.id]) delete state.star[s.id]; else state.star[s.id] = true; persist(); drawReview(); };
+$('note').onchange = () => {
+  const s = swings[current], r = state.reviews[s.id] || {};
+  state.reviews[s.id] = { ...r, note: $('note').value || null, at: new Date().toISOString() }; persist();
 };
 
-async function clipBlob(s) {
-  if (clipFiles[s.n]) return clipFiles[s.n];
-  for (const url of clipSources(s)) { try { const r = await fetch(url); if (r.ok) return await r.blob(); } catch (e) {} }
-  return null;
+// ---------- coach drawing ----------
+// Shapes are kept in 0–1 picture coordinates, so they fit the clip at any screen size; the canvas covers the picture
+// exactly because the stage takes the clip's aspect ratio.
+const shapes = () => { const s = swings[current]; return state.drawings[s.id] || (state.drawings[s.id] = []); };
+function sizeInk() { const r = stage.getBoundingClientRect(), d = devicePixelRatio || 1; ink.width = Math.round(r.width * d); ink.height = Math.round(r.height * d); drawInk(); }
+new ResizeObserver(() => { if (!$('player').hidden) sizeInk(); }).observe(stage);
+function angleDeg(a, b, c, W, H) { // angle at b, in picture pixels
+  const u = [(a[0] - b[0]) * W, (a[1] - b[1]) * H], v = [(c[0] - b[0]) * W, (c[1] - b[1]) * H];
+  const cos = (u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v) || 1);
+  return Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI;
 }
-$('share').onclick = async () => {
-  const chosen = swings.filter(s => state.selected[s.id] && s.clip);
-  if (!chosen.length) return toast('Select clips first: tick them in the list, or press Select accepted.');
+function paint(ctx, sh, W, H, k) {
+  const pts = sh.p.map(p => [p[0] * W, p[1] * H]);
+  ctx.strokeStyle = ctx.fillStyle = sh.c; ctx.lineWidth = 3 * k; ctx.lineCap = ctx.lineJoin = 'round';
+  if (sh.t === 'line' || sh.t === 'shaft') {
+    ctx.beginPath(); ctx.moveTo(...pts[0]); ctx.lineTo(...pts[1]); ctx.stroke();
+    if (sh.t === 'shaft') { ctx.beginPath(); ctx.arc(...pts[0], 7 * k, 0, 7); ctx.fill(); } // the dot is at the hands
+  } else if (sh.t === 'circle') {
+    ctx.beginPath(); ctx.arc(...pts[0], Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]), 0, 7); ctx.stroke();
+  } else if (sh.t === 'angle') {
+    ctx.beginPath(); ctx.moveTo(...pts[0]); pts.slice(1).forEach(p => ctx.lineTo(...p)); ctx.stroke();
+    pts.forEach(p => { ctx.beginPath(); ctx.arc(...p, 4 * k, 0, 7); ctx.fill(); });
+    if (pts.length === 3) {
+      const [a, b, c] = pts, a1 = Math.atan2(a[1] - b[1], a[0] - b[0]), a2 = Math.atan2(c[1] - b[1], c[0] - b[0]);
+      let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+      ctx.beginPath(); ctx.arc(...b, 26 * k, a1, a1 + d, d < 0); ctx.stroke();
+      const deg = Math.round(angleDeg(...sh.p, W, H)) + '°', mid = a1 + d / 2;
+      ctx.font = `600 ${16 * k}px ${FONT}`;
+      const tx = b[0] + Math.cos(mid) * 50 * k, ty = b[1] + Math.sin(mid) * 50 * k, tw = ctx.measureText(deg).width;
+      ctx.fillStyle = 'rgba(20,20,20,.75)'; ctx.beginPath(); ctx.roundRect(tx - tw / 2 - 8 * k, ty - 12 * k, tw + 16 * k, 24 * k, 12 * k); ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(deg, tx, ty);
+    }
+  }
+}
+function drawInk() {
+  const ctx = ink.getContext('2d'); ctx.clearRect(0, 0, ink.width, ink.height);
+  if (current < 0) return;
+  [...shapes(), ...(draft ? [draft] : [])].forEach(sh => paint(ctx, sh, ink.width, ink.height, devicePixelRatio || 1));
+}
+const pt = ev => { const r = ink.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height]; };
+ink.addEventListener('pointerdown', ev => {
+  if (!tool) return; ev.preventDefault(); ink.setPointerCapture(ev.pointerId);
+  const p = pt(ev);
+  if (tool === 'angle') {
+    if (!draft) draft = { t: 'angle', c: colour, p: [p, p] };
+    else if (draft.p.length === 2) { draft.p[1] = p; draft.p.push(p); } // second tap is the corner
+    else { draft.p[2] = p; shapes().push(draft); draft = null; persist(); }
+  } else draft = { t: tool, c: colour, p: [p, p] };
+  drawInk();
+});
+ink.addEventListener('pointermove', ev => { if (!draft) return; draft.p[draft.p.length - 1] = pt(ev); drawInk(); });
+ink.addEventListener('pointerup', ev => {
+  if (!draft) return;
+  if (draft.t === 'angle') { draft.p[draft.p.length - 1] = pt(ev); drawInk(); return; }
+  const [a, b] = draft.p;
+  if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 0.01) { shapes().push(draft); persist(); }
+  draft = null; drawInk();
+});
+function setTool(t) {
+  tool = tool === t ? null : t; draft = null; drawInk();
+  $('tools').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === tool));
+  stage.classList.toggle('drawing', !!tool);
+  $('drawHint').textContent = { line: '· drag on the video', shaft: '· drag from the hands along the shaft', angle: '· tap three points, the middle one is the corner', circle: '· drag out from the centre' }[tool] || '';
+}
+$('tools').onclick = e => { const b = e.target.closest('button'); if (b) setTool(b.dataset.t); };
+document.querySelectorAll('.colour').forEach(b => b.onclick = () => { colour = b.dataset.c; document.querySelectorAll('.colour').forEach(x => x.classList.toggle('on', x === b)); });
+$('undo').onclick = () => { if (draft) draft = null; else shapes().pop(); persist(); drawInk(); };
+$('clearInk').onclick = () => { draft = null; shapes().length = 0; persist(); drawInk(); };
+
+// ---------- sequence poster ----------
+let posterBlob = null;
+$('posterBtn').onclick = async () => {
+  const s = swings[current]; if (!s.clip) return toast('No clip for this swing.');
+  const blob = await clipBlob(s); if (!blob) return toast('Clip not found.');
+  $('posterBtn').disabled = true; $('posterBtn').textContent = 'Making poster…';
+  try {
+    const pv = document.createElement('video'); pv.muted = true; pv.playsInline = true;
+    await loadInto(pv, blob);
+    const fw = 300, fh = Math.round(fw * pv.videoHeight / pv.videoWidth), gap = 16, pad = 32, head = 72;
+    const cv = document.createElement('canvas'); cv.width = pad * 2 + fw * 8 + gap * 7; cv.height = head + fh + 48 + pad;
+    const g = cv.getContext('2d'); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, cv.width, cv.height);
+    g.fillStyle = '#141414'; g.font = `600 26px ${FONT}`; g.fillText(`Swing ${s.n}`, pad, 46);
+    const tw = g.measureText(`Swing ${s.n}`).width;
+    g.fillStyle = '#6B6B66'; g.font = `400 18px ${FONT}`;
+    g.fillText([`impact ${mmss(s.ev.impact)}`, s.tempo != null ? `tempo ${tempoTxt(s.tempo)}` : null, evSrc === 'net' ? 'SwingNet events' : 'swing rule events'].filter(Boolean).join(' · '), pad + tw + 16, 46);
+    for (let k = 0; k < 8; k++) {
+      const e = EVENTS[k], t = evT(s, e), x = pad + k * (fw + gap), when = t != null ? Math.max(rel(s, t), 0).toFixed(2) + ' s' : '–';
+      g.save(); g.beginPath(); g.roundRect(x, head, fw, fh, 12); g.clip();
+      g.fillStyle = '#F6F6F3'; g.fillRect(x, head, fw, fh);
+      if (t != null) { await seekTo(pv, Math.max(rel(s, t), 0) + 0.5 / fps); g.drawImage(pv, x, head, fw, fh); }
+      g.restore();
+      g.fillStyle = e === 'impact' ? '#1F6B47' : '#141414'; g.font = `600 18px ${FONT}`; g.fillText(LABEL[e], x, head + fh + 30);
+      g.fillStyle = '#6B6B66'; g.font = `400 15px ${FONT}`; g.fillText(when, x + fw - g.measureText(when).width, head + fh + 30);
+    }
+    URL.revokeObjectURL(pv._url);
+    posterBlob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    const img = $('posterImg'); if (img._url) URL.revokeObjectURL(img._url);
+    img._url = URL.createObjectURL(posterBlob); img.src = img._url; img.hidden = false; $('posterSave').hidden = false;
+  } catch (e) { toast('Could not make the poster: ' + e.message); }
+  $('posterBtn').disabled = false; $('posterBtn').textContent = 'Sequence poster';
+};
+$('posterSave').onclick = () => { const s = swings[current]; if (posterBlob) download(posterBlob, `${videoId}_${s.id}_sequence.png`); };
+
+// ---------- compare, synced at impact ----------
+// A shared time u runs from -lead to +tail seconds around impact; video A leads and B is pulled back into step.
+const vA = $('vA'), vB = $('vB');
+let cmp = null;
+async function openCompare() {
+  const pick = swings.filter(s => state.selected[s.id]);
+  if (pick.length !== 2) return toast('Select two swings to compare.');
+  stopAll();
+  $('home').hidden = $('player').hidden = true; $('compare').hidden = false; $('compareBtn').hidden = true; window.scrollTo(0, 0);
+  const [a, b] = pick;
+  $('cA').textContent = `Swing ${a.n}${a.tempo != null ? ' · tempo ' + tempoTxt(a.tempo) : ''}`;
+  $('cB').textContent = `Swing ${b.n}${b.tempo != null ? ' · tempo ' + tempoTxt(b.tempo) : ''}`;
+  $('bA').textContent = $('bB').textContent = 'Loading…';
+  try {
+    const [ba, bb] = await Promise.all([clipBlob(a), clipBlob(b)]);
+    if (!ba || !bb) throw new Error('clip not found');
+    await Promise.all([loadInto(vA, ba), loadInto(vB, bb)]);
+  } catch (e) { $('bA').textContent = $('bB').textContent = 'Clip not found'; return; }
+  $('stA').style.setProperty('--ar', vA.videoWidth / vA.videoHeight); $('stB').style.setProperty('--ar', vB.videoWidth / vB.videoHeight);
+  const ia = rel(a, a.ev.impact), ib = rel(b, b.ev.impact);
+  cmp = { a, b, ia, ib, lead: Math.min(ia, ib), tail: Math.min(vA.duration - ia, vB.duration - ib) };
+  vA.playbackRate = vB.playbackRate = +$('cSpeed').querySelector('.on').dataset.r;
+  await cSeek(-cmp.lead);
+}
+const cU = () => vA.currentTime - cmp.ia;
+async function cSeek(u) { if (!cmp) return; u = Math.max(-cmp.lead, Math.min(u, cmp.tail - 0.001)); await Promise.all([seekTo(vA, cmp.ia + u), seekTo(vB, cmp.ib + u)]); cDraw(); }
+function cDraw() {
+  if (!cmp) return; const u = cU(), p = (u + cmp.lead) / (cmp.lead + cmp.tail) * 100;
+  $('cFill').style.width = p + '%'; $('cKnob').style.left = p + '%';
+  $('bA').textContent = $('bB').textContent = u < -0.5 / fps ? `${(-u).toFixed(2)} s to impact` : u > 0.5 / fps ? `${u.toFixed(2)} s after impact` : 'Impact';
+}
+function cLoop() {
+  if (!cmp || vA.paused) return;
+  const u = cU();
+  if (u >= cmp.tail - 0.02) {
+    if ($('cLoop').classList.contains('on')) { cSeek(-cmp.lead).then(() => Promise.all([vA.play(), vB.play()])).then(() => requestAnimationFrame(cLoop)); return; }
+    cPause(); return;
+  }
+  const want = cmp.ib + u; if (Math.abs(vB.currentTime - want) > 1.5 / fps) vB.currentTime = want;
+  cDraw(); requestAnimationFrame(cLoop);
+}
+const cPause = () => { vA.pause(); vB.pause(); $('cPlay').textContent = 'Play'; };
+$('cPlay').onclick = async () => {
+  if (!cmp) return;
+  if (!vA.paused) return cPause();
+  if (cU() >= cmp.tail - 0.03) await cSeek(-cmp.lead);
+  await Promise.all([vA.play(), vB.play()]); $('cPlay').textContent = 'Pause'; requestAnimationFrame(cLoop);
+};
+$('cb1').onclick = () => { if (!cmp) return; cPause(); cSeek(cU() - 1 / fps); };
+$('cf1').onclick = () => { if (!cmp) return; cPause(); cSeek(cU() + 1 / fps); };
+$('cImp').onclick = () => { if (!cmp) return; cPause(); cSeek(0); };
+$('cLoop').onclick = () => $('cLoop').classList.toggle('on');
+$('cSpeed').onclick = e => { const b = e.target.closest('button'); if (!b) return; vA.playbackRate = vB.playbackRate = +b.dataset.r; segOn($('cSpeed'), 'r', b.dataset.r); };
+dragScrub($('cScrub'), f => { if (cmp) { cPause(); cSeek(-cmp.lead + f * (cmp.lead + cmp.tail)); } });
+$('cBack').onclick = showHome;
+$('compareBtn').onclick = openCompare;
+function stopAll() { [video, vA, vB].forEach(v => v.pause()); $('cPlay').textContent = 'Play'; cmp = null; if (tool) setTool(tool); }
+
+// ---------- footer, save, export ----------
+function drawFooter() {
+  const sel = swings.filter(s => state.selected[s.id]).length;
+  $('selCount').textContent = selecting || sel ? `${sel} selected` : `${swings.filter(kept).length} kept · ${swings.filter(s => state.star[s.id]).length} starred`;
+  $('compareBtn').hidden = sel !== 2 || $('home').hidden;
+  $('exportBtn').textContent = sel ? 'Export clips' : 'Export kept';
+}
+$('saveBtn').onclick = () => {
+  if (!raw) return toast('Open a session first.');
+  if (!reviewer) { reviewer = (prompt('Your name for the review (stored with each decision):') || '').trim(); try { localStorage.setItem('swingreview:reviewer', reviewer); } catch (e) {} }
+  const out = JSON.parse(JSON.stringify(raw));
+  const list = kind === 'manifest' ? out.data.swings : out.swings;
+  let n = 0;
+  list.forEach((s, i) => {
+    const id = swings[i].id, r = state.reviews[id], star = !!state.star[id], drawn = (state.drawings[id] || []).length ? state.drawings[id] : null;
+    if (!r && !star && !drawn) return; // untouched swings keep their own review block
+    const old = s.review || {}; n++;
+    s.review = { ...old, status: (r && r.status) || old.status || 'unreviewed', by: reviewer || null, at: (r && r.at) || new Date().toISOString(),
+      note: (r && r.note) ?? old.note ?? null, x_star: star,
+      x_drawings: drawn && drawn.map(d => ({ tool: d.t, colour: d.c, points: d.p.map(p => [+p[0].toFixed(4), +p[1].toFixed(4)]) })) };
+    if (drawn) s.review.x_drawings_space = 'points are 0-1 of the clip picture, x from the left, y from the top';
+  });
+  download(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }), fileName.replace(/\.json$/i, '') + '.reviewed.json');
+  toast(`Review saved for ${n} swings. Only the review blocks changed.`);
+};
+$('exportBtn').onclick = async () => {
+  let chosen = swings.filter(s => state.selected[s.id] && s.clip);
+  if (!chosen.length) chosen = swings.filter(s => kept(s) && s.clip);
+  if (!chosen.length) return toast('Keep some swings, or select clips, first.');
   toast(`Preparing ${chosen.length} clips…`);
   const files = [];
-  for (const s of chosen) {
-    const b = await clipBlob(s);
-    if (b) files.push(new File([b], `${videoId}_${s.id}.mp4`, { type: 'video/mp4' }));
-  }
-  if (!files.length) return toast('None of the selected clips could be read.');
+  for (const s of chosen) { const b = await clipBlob(s); if (b) files.push(new File([b], `${videoId}_${s.id}.mp4`, { type: 'video/mp4' })); }
+  if (!files.length) return toast('None of the clips could be read.');
   if (navigator.canShare && navigator.canShare({ files })) {
     try { await navigator.share({ files, title: `${files.length} swing clips` }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
   for (const f of files) { download(f, f.name); await new Promise(r => setTimeout(r, 400)); }
   toast(`Downloading ${files.length} clips.`);
 };
-
 function download(blob, name) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 let toastTimer;
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.display = 'none', 3500); }
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 3500); }
 </script>
 </body>
 </html>
