@@ -1,0 +1,24 @@
+PC time 2026-11-21 02:13:52
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Max charging current: 0
+  Max charging voltage: 4980736
+  Charge counter: 1294920
+  engine: 0
+  soc decimal: 0
+  adapter power: 0
+  board temp status: 0
+  low bat status: 0
+  reverse wl chg status: 0
+  reverse wl chg exception: 0
+  chg shut vbat: 3200
+  status: 2
+  health: 2
+  present: true
+  level: 28
+  scale: 100
+  voltage: 3747
+  temperature: 456
+  technology: Li-poly

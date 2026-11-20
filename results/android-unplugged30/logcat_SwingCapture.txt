@@ -1,0 +1,24 @@
+11-21 02:02:30.331 28423 28423 I SwingCapture: frames=105264 analysed=41795 pose=19670 bitmap 52 ms, pose 101 ms
+11-21 02:03:00.964 28423 28423 I SwingCapture: frames=106146 analysed=42128 pose=19851 bitmap 52 ms, pose 101 ms
+11-21 02:03:31.594 28423 28423 I SwingCapture: frames=107020 analysed=42432 pose=20025 bitmap 52 ms, pose 101 ms
+11-21 02:04:02.333 28423 28423 I SwingCapture: frames=107903 analysed=42732 pose=20220 bitmap 52 ms, pose 101 ms
+11-21 02:04:32.937 28423 28423 I SwingCapture: frames=108776 analysed=43032 pose=20394 bitmap 52 ms, pose 101 ms
+11-21 02:05:03.574 28423 28423 I SwingCapture: frames=109654 analysed=43340 pose=20581 bitmap 52 ms, pose 100 ms
+11-21 02:05:34.156 28423 28423 I SwingCapture: frames=110525 analysed=43592 pose=20775 bitmap 52 ms, pose 100 ms
+11-21 02:06:04.805 28423 28423 I SwingCapture: frames=111406 analysed=43828 pose=20989 bitmap 51 ms, pose 100 ms
+11-21 02:06:35.449 28423 28423 I SwingCapture: frames=112275 analysed=44144 pose=21162 bitmap 51 ms, pose 100 ms
+11-21 02:07:06.103 28423 28423 I SwingCapture: frames=113150 analysed=44435 pose=21342 bitmap 51 ms, pose 100 ms
+11-21 02:07:36.833 28423 28423 I SwingCapture: frames=114030 analysed=44773 pose=21513 bitmap 51 ms, pose 100 ms
+11-21 02:08:07.455 28423 28423 I SwingCapture: frames=114908 analysed=45070 pose=21694 bitmap 51 ms, pose 100 ms
+11-21 02:08:38.150 28423 28423 I SwingCapture: frames=115788 analysed=45397 pose=21866 bitmap 51 ms, pose 100 ms
+11-21 02:09:08.773 28423 28423 I SwingCapture: frames=116667 analysed=45663 pose=22059 bitmap 51 ms, pose 100 ms
+11-21 02:09:39.423 28423 28423 I SwingCapture: frames=117546 analysed=45989 pose=22236 bitmap 51 ms, pose 100 ms
+11-21 02:10:10.047 28423 28423 I SwingCapture: frames=118419 analysed=46236 pose=22428 bitmap 51 ms, pose 100 ms
+11-21 02:10:40.738 28423 28423 I SwingCapture: frames=119300 analysed=46575 pose=22608 bitmap 51 ms, pose 100 ms
+11-21 02:11:11.375 28423 28423 I SwingCapture: frames=120175 analysed=46829 pose=22796 bitmap 51 ms, pose 100 ms
+11-21 02:11:42.117 28423 28423 I SwingCapture: frames=121057 analysed=47151 pose=22981 bitmap 51 ms, pose 100 ms
+11-21 02:12:12.735 28423 28423 I SwingCapture: frames=121932 analysed=47432 pose=23163 bitmap 51 ms, pose 100 ms
+11-21 02:12:43.413 28423 28423 I SwingCapture: frames=122815 analysed=47671 pose=23372 bitmap 51 ms, pose 100 ms
+11-21 02:13:14.055 28423 28423 I SwingCapture: frames=123690 analysed=47932 pose=23562 bitmap 51 ms, pose 100 ms
+11-21 02:13:17.197 28423 28423 I SwingCapture: frames=123779 analysed=47954 pose=23584 bitmap 51 ms, pose 100 ms
+11-21 02:13:17.623 28423 28549 I SwingCapture: gl relay frames=123788
