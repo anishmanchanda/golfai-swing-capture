@@ -93,6 +93,7 @@ class MainActivity : Activity() {
     private var telemetry: File? = null
     private var setup: SetupCamera? = null
     private var starting = false
+    private var resumed = false
     private var startedAt = 0L
     private var lastLogAt = -1L
     private var startBattery = 0
@@ -163,6 +164,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        resumed = true
         // The screen is locked to landscape, so display rotation can't see an upright phone; gravity can.
         val sensors = getSystemService(SensorManager::class.java)
         sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let {
@@ -173,6 +175,7 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         super.onPause()
+        resumed = false
         getSystemService(SensorManager::class.java).unregisterListener(gravityListener)
         closeSetup()
     }
@@ -242,7 +245,8 @@ class MainActivity : Activity() {
         // The setup camera must let go before the session camera opens, or a phone can say it's in use.
         closeSetup {
             starting = false
-            startCameraIfAllowed()
+            if (resumed) startCameraIfAllowed() // not if the app left the screen meanwhile
+            else openSetup()
         }
     }
 
@@ -878,7 +882,14 @@ class MainActivity : Activity() {
             setBackgroundColor(Look.surface)
             visibility = View.GONE
             isClickable = true // nothing under it reacts while it's up
-            addView(column, frame(dp(520), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+            // Scrolls on a short landscape screen rather than cutting the buttons off.
+            addView(android.widget.ScrollView(context).apply {
+                isFillViewport = true
+                addView(FrameLayout(context).apply {
+                    addView(column, frame(dp(520), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+                    setPadding(0, dp(16), 0, dp(16))
+                })
+            }, frame(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.CENTER))
         }
     }
 

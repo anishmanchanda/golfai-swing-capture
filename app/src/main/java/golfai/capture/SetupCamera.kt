@@ -53,6 +53,11 @@ class SetupCamera(
         texture.setDefaultBufferSize(1920, 1080) // what CameraSource shows, so the framing doesn't jump at Start
         surface?.release()
         val target = Surface(texture).also { surface = it }
+        runCatching { open(manager, id, target, retries) } // a refused open leaves no preview; Start still works
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun open(manager: CameraManager, id: String, target: Surface, retries: Int) {
         manager.openCamera(id, object : CameraDevice.StateCallback() {
             override fun onOpened(device: CameraDevice) {
                 camera = device
