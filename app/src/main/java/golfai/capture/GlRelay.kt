@@ -88,7 +88,11 @@ class GlRelay(encoderSurface: Surface, private val width: Int, private val heigh
         val st = texture ?: return
         try {
             st.updateTexImage()
-            st.getTransformMatrix(matrix)
+            // Not st.getTransformMatrix: on the vivo it holds the sensor's 90° turn, so the stored frames came out upright
+            // and squeezed, and the clip's rotation tag then turned them again (20 Nov test, sideways clips). The encoder
+            // must get the frames as the camera wrote them, like the direct path, so only the tag turns them. This is
+            // Android's own matrix for a buffer with no transform: flip vertically into GL's bottom-up texture space.
+            FLIP_V.copyInto(matrix)
             GLES20.glViewport(0, 0, width, height)
             GLES20.glUseProgram(program)
             GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(program, "uTex"), 1, false, matrix, 0)
@@ -145,6 +149,7 @@ class GlRelay(encoderSurface: Surface, private val width: Int, private val heigh
 
     private companion object {
         const val EGL_RECORDABLE_ANDROID = 0x3142
+        val FLIP_V = floatArrayOf(1f, 0f, 0f, 0f, 0f, -1f, 0f, 0f, 0f, 0f, 1f, 0f, 0f, 1f, 0f, 1f) // column-major: v -> 1 - v
         const val VERTEX = """
             uniform mat4 uTex;
             attribute vec4 aPos;

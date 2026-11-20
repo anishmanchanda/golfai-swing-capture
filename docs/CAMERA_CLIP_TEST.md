@@ -202,3 +202,77 @@ Commit to `results/android-gltest`, in `results/android-gltest/`: the PNGs, `glt
 | gl | | | | |
 
 If `gl_long` ran: frames and pose fps from its last `telemetry.csv` row, and whether its swing clips play (check two with ffmpeg as above). Don't change the app or any setting.
+
+---
+
+# Round 4: GPU relay, upright clips, then the 30-minute heat test (20 Nov night)
+
+**Round 3 result** (`results/android-gltest/NOTES.md`): `gl` gives real pictures, `default` is still noise. The `gl` clips play sideways: the relay drew each frame already turned upright (with the sensor's 90° in the camera texture's matrix, so also squeezed into 1920x1080), and the clip's rotation tag turned it again.
+
+**This APK** (`swing-capture-gl2-test.apk`, same signing key) changes one thing in `GlRelay.kt`: it draws each frame as the camera wrote it, like the direct path, so only the rotation tag turns it. Not yet checked on a phone.
+
+## Step 1: orientation check (about 3 minutes, plugged in is fine)
+
+```powershell
+adb install -r -g swing-capture-gl2-test.apk
+```
+
+```powershell
+adb logcat -c
+```
+
+```powershell
+adb shell am force-stop golfai.capture
+```
+
+```powershell
+adb shell am start -n golfai.capture/.MainActivity --es encoder gl --es session gl2_check
+```
+
+Same stand, upright, pointing at the laptop playing a golf video. **Start**, wait 20 s, **Test clip (last 3 s)**, wait 10 s, **Stop**. Then pull and make one frame, **with the rotation tag applied** (the plain command):
+
+```powershell
+adb pull /sdcard/Android/data/golfai.capture/files/sessions/gl2_check data\gltest\
+```
+
+```powershell
+ffmpeg -y -ss 1 -i data\gltest\gl2_check\clips\test_001.mp4 -frames:v 1 data\gltest\gl2.png
+```
+
+**Pass:** `gl2.png` is a real picture, upright (portrait, 1080 wide by 1920 high), and not squeezed: the laptop screen keeps its usual shape and the golfer looks normal. Also open the clip in a normal video player and check it plays upright.
+
+If it fails (sideways, upside down, mirrored or squeezed), stop and report with the PNG. Don't change the app.
+
+## Step 2: 30-minute heat test, only if step 1 passes (M1 and M6)
+
+1. Charge to at least 80%. Let the phone cool to room temperature, out of any case.
+2. Same stand, upright, pointing at the laptop playing a long golf video (for example the ASMR range video), so the camera, encoder and pose all work.
+3. Start it in `gl` mode:
+
+```powershell
+adb shell am force-stop golfai.capture
+```
+
+```powershell
+adb shell am start -n golfai.capture/.MainActivity --es encoder gl --es session gl_heat30
+```
+
+4. **Unplug the phone**, press **Start**, and leave it for 30 full minutes. Stop early only if it's too hot to hold, and write down when.
+5. Press **Stop**, plug in, then:
+
+```powershell
+adb logcat -d -s SwingCapture > data\gl_heat30_logcat.txt
+```
+
+```powershell
+adb pull /sdcard/Android/data/golfai.capture/files/sessions/gl_heat30 data\gltest\
+```
+
+## What to report
+
+Commit to `results/android-gl-heat`, in `results/android-gl-heat/`: `gl2.png`, the logcat files (SwingCapture lines only), `gl_heat30/telemetry.csv` and `gl_heat30/result.json`, one frame from each of two `gl_heat30` swing clips (plain ffmpeg command, tag applied), and a `NOTES.md` with:
+
+- Step 1: upright or not, squeezed or not.
+- Step 2: minutes run; battery start and end; temperature start and peak; highest `thermal_status`; pose fps (last `pose_runs` / `elapsed_s`); frames dropped; clips; clips lost; whether the two swing clips play upright.
+
+**Don't commit any mp4.** Don't change the app or any setting.
