@@ -1,0 +1,8 @@
+                    0 (2) 100 status=discharging health=good plug=none temp=287 volt=4384 charge=3806 modemRailChargemAh=0 wifiRailChargemAh=0 +running +wake_lock +sensor +wifi_radio +phone_scanning +screen phone_state=out +wifi +usb_data wifi_signal_strength=3 wifi_suppl=completed top=u0a140:"com.android.launcher3"
+    +3d06h01m44s132ms (2) 075 screenwake=1000:"android.server.power:PLUGGED:true"
+    +3d06h01m44s109ms (5) 075 plug=usb temp=255 volt=4084 +plugged
+    +3d06h59m47s079ms (5) 079 status=discharging plug=none temp=304 -plugged -charging +cellular_high_tx_power
+    +3d07h00m00s965ms (4) 079 plug=ac +plugged
+    +3d07h06m24s451ms (2) 083 screenwake=1000:"android.server.power:PLUGGED:false"
+    +3d07h06m24s426ms (5) 083 status=discharging plug=none temp=300 volt=4280 -plugged
+    +3d07h06m36s381ms (5) 083 plug=usb volt=4221 +plugged
