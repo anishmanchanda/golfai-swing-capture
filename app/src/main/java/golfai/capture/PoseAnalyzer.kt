@@ -55,6 +55,10 @@ class PoseAnalyzer(
     private var pixels = IntArray(0)
     private var lastT = -1L
 
+    /** The rule's live phase, for the UI's phase strip. Written on the analysis thread after each frame. */
+    @Volatile var phase = golfai.SwingPhase.IDLE
+        private set
+
     @Volatile var framesAnalysed = 0L
         private set
 
@@ -96,6 +100,7 @@ class PoseAnalyzer(
                 .joinToString(",", "$t,") { "${it.x},${it.y}" },
         )
         detector.onFrame(frame)?.let(session::onSwing)
+        phase = detector.phase
     }
 
     /** Call when the source has stopped, so a swing still in its follow-through isn't lost. */

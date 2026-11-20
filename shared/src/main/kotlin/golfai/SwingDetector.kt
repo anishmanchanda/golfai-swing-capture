@@ -44,6 +44,8 @@ data class DetectedSwing(
     val tempo: Double? get() = (impactMs - topMs).takeIf { it > 0 }?.let { (topMs - addressMs).toDouble() / it }
 }
 
+enum class SwingPhase { IDLE, BACKSWING, DOWNSWING, FOLLOW }
+
 /**
  * Finds swings one pose frame at a time from hand height above the hips, in torso lengths:
  * upright with hands low, a quick rise, a fast fall back down, then a rise again into the follow-through.
@@ -84,6 +86,14 @@ class SwingDetector(private val s: Settings = Settings()) {
 
     /** True from the first sign of a takeaway until the swing is finished or abandoned. Asks for full-rate pose. */
     val active get() = state != State.SEEK || rising
+
+    /** Read-only, for the phase strip in the UI: where the rule is now. Never feeds a decision. */
+    val phase: SwingPhase get() = when (state) {
+        State.SEEK -> SwingPhase.IDLE
+        State.BACKSWING -> SwingPhase.BACKSWING
+        State.DOWNSWING -> SwingPhase.DOWNSWING
+        State.FOLLOW -> SwingPhase.FOLLOW
+    }
 
     /** Feed frames in time order. Returns a swing on the frame that completes one. */
     fun onFrame(f: PoseFrame): DetectedSwing? {

@@ -30,7 +30,7 @@ adb shell am force-stop golfai.capture
 adb shell am start -n golfai.capture/.MainActivity --es streams MODE --es session camtest_MODE
 ```
 
-   On the phone: press **Start**, note what the status line says about upright or sideways, wait 20 seconds, press **Test clip (last 3 s)**, wait 10 seconds, press **Stop**.
+   On the phone: press **Start**, note what the message under the status bar says about upright or sideways, wait 20 seconds, long-press the status bar at the top to save a test clip (last 3 s), wait 10 seconds, press **Stop**.
 
 4. Save the log and pull the three sessions:
 
@@ -104,7 +104,7 @@ adb shell am force-stop golfai.capture
 adb shell am start -n golfai.capture/.MainActivity --es encoder MODE --es session enc_MODE
 ```
 
-   On the phone: **Start**, wait 20 s, **Test clip (last 3 s)**, wait 10 s, **Stop**.
+   On the phone: **Start**, wait 20 s, long-press the status bar (test clip, last 3 s), wait 10 s, **Stop**.
 
 4. Save the log and pull each session:
 
@@ -174,7 +174,7 @@ adb shell am force-stop golfai.capture
 adb shell am start -n golfai.capture/.MainActivity --es encoder MODE --es session gl_MODE
 ```
 
-   On the phone: **Start**, wait 20 s, **Test clip (last 3 s)**, wait 10 s, **Stop**.
+   On the phone: **Start**, wait 20 s, long-press the status bar (test clip, last 3 s), wait 10 s, **Stop**.
 
 4. **Only if `gl` gives a picture:** run `gl` once more for 3 minutes (session `gl_long`) with a golf video playing, so the app can cut swing clips. Press **Stop** at the end.
 
@@ -235,7 +235,7 @@ adb shell am force-stop golfai.capture
 adb shell am start -n golfai.capture/.MainActivity --es encoder gl --es session gl2_check
 ```
 
-Same stand, upright, pointing at the laptop playing a golf video. **Start**, wait 20 s, **Test clip (last 3 s)**, wait 10 s, **Stop**. Then pull and make one frame, **with the rotation tag applied** (the plain command):
+Same stand, upright, pointing at the laptop playing a golf video. **Start**, wait 20 s, long-press the status bar (test clip, last 3 s), wait 10 s, **Stop**. Then pull and make one frame, **with the rotation tag applied** (the plain command):
 
 ```powershell
 adb pull /sdcard/Android/data/golfai.capture/files/sessions/gl2_check data\gltest\

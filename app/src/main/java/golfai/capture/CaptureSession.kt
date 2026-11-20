@@ -32,6 +32,7 @@ class CaptureSession(
     private val rotation: Int = 0, // written into each clip so it plays upright
     private val settings: Settings = Settings(),
     private val net: SwingNetRunner? = null, // experimental; null in a normal build
+    private val onSaved: ((SwingResult, File) -> Unit)? = null, // UI only: the swing-saved card; called on the writer thread
 ) {
     private val lock = Any()
     // SwingNet runs on its own thread so a slow clip never holds up saving the next one.
@@ -63,6 +64,9 @@ class CaptureSession(
     val clipCount: Int get() = synchronized(lock) { results.count { it.clip != null } }
     val bufferBytes: Long get() = synchronized(lock) { buffer.bytes }
     val durationMs: Long get() = synchronized(lock) { firstPtsUs?.let { (newestPtsUs - it) / 1000 } ?: 0 }
+
+    /** A copy of every swing so far, for the end-of-session card. */
+    fun swings(): List<SwingResult> = synchronized(lock) { results.toList() }
 
     fun onFormat(newFormat: MediaFormat) = synchronized(lock) { format = newFormat }
 
@@ -194,6 +198,7 @@ class CaptureSession(
         val swingId = synchronized(lock) { results.add(SwingResult(++swingCount, actual, clip = "clips/$name")); swingCount }
         outbox.enqueue(file, "${id}__$name")
         writeResult()
+        onSaved?.invoke(synchronized(lock) { results.last { it.swingId == swingId } }, file)
         net?.let { runner ->
             val times = samples.map { (it.ptsUs - first) / 1000 }.sorted()
             val box = golferBox(actual.clipStartMs, actual.clipEndMs)

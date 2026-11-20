@@ -72,6 +72,16 @@ class SwingDetectorTest {
         }
     }
 
+    @Test fun `phase steps through a full swing and back to idle`() {
+        val detector = SwingDetector()
+        val seen = ArrayList<SwingPhase>()
+        for (f in sequence(fullSwing, 30)) {
+            detector.onFrame(f)
+            if (seen.lastOrNull() != detector.phase) seen.add(detector.phase)
+        }
+        assertEquals(listOf(SwingPhase.IDLE, SwingPhase.BACKSWING, SwingPhase.DOWNSWING, SwingPhase.FOLLOW, SwingPhase.IDLE), seen)
+    }
+
     @Test fun `wedge half swing is caught`() {
         val wedge = listOf(0L to 0.0, 1000L to 0.0, 1500L to 0.7, 1700L to 0.0, 2000L to 0.9, 3000L to 0.9, 3600L to 0.0, 4500L to 0.0)
         assertEquals(1, run(sequence(wedge, 30)).size)
