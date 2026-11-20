@@ -23,6 +23,18 @@ final class Pipeline {
     private var swingCount = 0, testClips = 0
     private var finished = false
     private var frameMs: [Int64] = [] // every frame's time, for real frame numbers in swings.json
+    private var currentPhase = "idle"
+
+    /// For the UI: called on the main queue after each swing clip is saved (number, file, tempo).
+    var onSwingSaved: ((Int, URL, Double?) -> Void)?
+    /// The swing rule's phase, for the UI's phase strip. Read only.
+    var phase: String { lock.lock(); defer { lock.unlock() }; return currentPhase }
+    /// For the end card: seconds filmed, swings saved, their tempos, the full video's size in MB.
+    var summary: (seconds: Double, swings: Int, tempos: [Double], fullMb: Double) {
+        lock.lock(); defer { lock.unlock() }
+        let saved = results.filter { $0.clip != nil }
+        return (Double(newestPtsUs - (firstPtsUs ?? newestPtsUs)) / 1e6, saved.count, saved.compactMap { $0.swing.tempo }, Double(totalBytes) / 1e6)
+    }
 
     private(set) var framesSeen = 0, framesDropped = 0, framesAnalysed = 0, poseRuns = 0, lostClips = 0, totalBytes = 0
     private var poseNs: UInt64 = 0
@@ -176,6 +188,8 @@ final class Pipeline {
             }
         }
         if let swing = detector.onFrame(frame) { addSwing(swing) }
+        let now = detector.phase
+        lock.lock(); currentPhase = now; lock.unlock()
     }
 
     /// A 64x36 greyscale sample of the frame for the motion check.
@@ -246,6 +260,7 @@ final class Pipeline {
         let window = poses.filter { $0.t >= actual.clipStartMs && $0.t <= actual.clipEndMs && $0.torso > 0 }
         lock.unlock()
         writeResult()
+        if let saved = onSwingSaved { let tempo = actual.tempo; DispatchQueue.main.async { saved(swingId, file, tempo) } }
         guard let net else { return }
         func median(_ v: [Double]) -> Double { let s = v.sorted(); return (s[(s.count - 1) / 2] + s[s.count / 2]) / 2 }
         let side = window.isEmpty ? 0 : 5.5 * median(window.map(\.torso))
@@ -396,10 +411,12 @@ final class Pipeline {
 final class CameraSource: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     let session = AVCaptureSession()
     private let queue = DispatchQueue(label: "camera", qos: .userInteractive)
-    private let pipeline: Pipeline
+    private let pipeline: Pipeline?
+    private let onFrame: ((CVPixelBuffer) -> Void)?
 
-    init(pipeline: Pipeline, portrait: Bool = false) throws {
+    init(pipeline: Pipeline?, orientation: AVCaptureVideoOrientation = .landscapeRight, onFrame: ((CVPixelBuffer) -> Void)? = nil) throws {
         self.pipeline = pipeline
+        self.onFrame = onFrame
         super.init()
         guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) else {
             throw NSError(domain: "SwingCapture", code: 1, userInfo: [NSLocalizedDescriptionKey: "No back camera."])
@@ -412,8 +429,8 @@ final class CameraSource: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
         output.alwaysDiscardsLateVideoFrames = true
         output.setSampleBufferDelegate(self, queue: queue)
         session.addOutput(output)
-        // -portrait YES: the phone stands upright (home button / port at the bottom), for portrait scenes. Frames are then 1080x1920.
-        output.connection(with: .video)?.videoOrientation = portrait ? .portrait : .landscapeRight
+        // Frames come out upright for how the phone is held at Start (portrait gives 1080x1920).
+        output.connection(with: .video)?.videoOrientation = orientation
         session.commitConfiguration()
         try device.lockForConfiguration()
         device.activeVideoMinFrameDuration = CMTime(value: 1, timescale: 30)
@@ -426,11 +443,11 @@ final class CameraSource: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
 
     func captureOutput(_ output: AVCaptureOutput, didOutput sample: CMSampleBuffer, from connection: AVCaptureConnection) {
         guard let pixels = CMSampleBufferGetImageBuffer(sample) else { return }
-        pipeline.feed(pixels, pts: CMSampleBufferGetPresentationTimeStamp(sample))
+        if let pipeline { pipeline.feed(pixels, pts: CMSampleBufferGetPresentationTimeStamp(sample)) } else { onFrame?(pixels) }
     }
 
     func captureOutput(_ output: AVCaptureOutput, didDrop sample: CMSampleBuffer, from connection: AVCaptureConnection) {
-        pipeline.noteDroppedByCamera()
+        pipeline?.noteDroppedByCamera()
     }
 }
 
