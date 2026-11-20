@@ -124,6 +124,11 @@ public final class SwingDetector {
 
     public var active: Bool { state != .seek || rising }
 
+    /// For the app's phase strip only: reads the state, changes nothing. "idle", "backswing", "downswing" or "follow".
+    public var phase: String {
+        switch state { case .seek: return "idle"; case .backswing: return "backswing"; case .downswing: return "downswing"; case .follow: return "follow" }
+    }
+
     public func onFrame(_ f: PoseFrame) -> DetectedSwing? {
         let previous = last
         if let previous, f.tMs <= previous.tMs { return nil }
