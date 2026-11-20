@@ -266,7 +266,7 @@ let raw = null, kind = '', videoId = 'session', swings = [], fps = 30, durationM
 let clipFiles = { byName: {}, byNum: {} }, clipBase = '', manifestUrl = '';
 let store = 'swingreview', state = { reviews: {}, star: {}, drawings: {}, selected: {} }, reviewer = '';
 let filter = 'all', selecting = false, current = -1, evSrc = 'rule';
-const thumbs = {};
+let thumbs = {};
 
 // ---------- loading ----------
 function adapt(json) {
@@ -294,7 +294,7 @@ function useJson(json, name) {
   raw = json; fileName = name || fileName; kind = a.kind; swings = a.swings; videoId = a.videoId;
   // A device's video_id is "camera" for every live session, so the key also carries the duration and first impact.
   store = `swingreview:${videoId}:${durationMs ?? ''}:${swings.length ? swings[0].ev.impact ?? '' : ''}`;
-  state = { reviews: {}, star: {}, drawings: {}, selected: {} };
+  state = { reviews: {}, star: {}, drawings: {}, selected: {} }; thumbs = {}; blobCache.clear(); thumbRun++;
   try { Object.assign(state, JSON.parse(localStorage.getItem(store) || '{}')); } catch (e) {}
   try { reviewer = localStorage.getItem('swingreview:reviewer') || ''; } catch (e) {}
   $('session').textContent = `${videoId === 'camera' ? 'Live camera session' : videoId} · ${swings.length} swings · ${Math.round(fps)} fps`;
@@ -305,6 +305,7 @@ function useJson(json, name) {
 async function pickFiles(ev) {
   const files = [...ev.target.files];
   const json = files.find(f => /\.json$/i.test(f.name) && !/reviewed/i.test(f.name)) || files.find(f => /\.json$/i.test(f.name));
+  if (json) { clipFiles = { byName: {}, byNum: {} }; clipBase = manifestUrl = ''; } // a new session: forget the old clips
   files.filter(f => /\.(mp4|mov|m4v)$/i.test(f.name)).forEach(f => {
     clipFiles.byName[f.name] = f;
     const m = /^(?:swing|sw)_(\d+)\.(mp4|mov|m4v)$/i.exec(f.name);
@@ -466,6 +467,7 @@ async function makeThumbs() {
       const blob = await clipBlob(s); if (!blob) continue;
       await loadInto(tv, blob);
       await seekTo(tv, rel(s, s.ev.impact) + 0.5 / fps);
+      if (run !== thumbRun) return;
       const w = 240, h = Math.round(w * tv.videoHeight / tv.videoWidth), cv = document.createElement('canvas');
       cv.width = w; cv.height = h; cv.getContext('2d').drawImage(tv, 0, 0, w, h);
       thumbs[s.id] = { url: cv.toDataURL('image/jpeg', 0.8), land: tv.videoWidth > tv.videoHeight };
