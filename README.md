@@ -7,7 +7,7 @@ Team Notfound. A phone on a stand films a range session, finds each swing on the
 | | |
 |---|---|
 | **Works** | Range videos played through the app at normal speed on a mid-range Android phone (vivo V2040): 5 sessions, 2.3 hours, 422 clips, none lost. The upload queue survived a 5-minute network outage with every clip arriving intact, and uploaded 28% of the video's size. The iPad runs the same rule and agrees exactly on the same pose. An iPhone XR (2018) ran 2 sessions with 211 clips and none lost |
-| **Live camera** | Works on an iPhone XR: 32.5 minutes filming a screen playing a whole range session, 42 clips, none lost, the same swings as feeding the video directly (`results/iphone_xr/live_johnnydtl29/NOTES.md`). On the vivo the direct camera path saves noise; a GPU relay fixes the picture, and its last fix (upright clips) is still being tested |
+| **Live camera** | Works on the vivo through a GPU relay (30 min, 73 clips, none lost, upright; `results/android-gl-heat/NOTES.md`) and on an iPhone XR (32.5 min, 42 clips, none lost, the same swings as feeding the video directly; `results/iphone_xr/live_johnnydtl29/NOTES.md`). Both filmed a screen playing a range session, plugged in. The vivo's direct camera path saved noise; the relay is still a test mode, not the default |
 | **Event timing** | On GolfDB's test clips, within GolfDB's tolerance: 48.6% for the shipped app, 73.6% with the optional on-device SwingNet path. Address and finish are the weak events |
 | **Not measured** | How many swings it misses in a long session |
 
