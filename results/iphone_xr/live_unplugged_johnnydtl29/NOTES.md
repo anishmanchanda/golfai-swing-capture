@@ -22,7 +22,7 @@ To give the 2018 phone its best run: airplane mode on, other apps closed, Low Po
 The reference is the XR's video-file run (43 clips; the iPad found the same 43). Start was pressed 16.5 s before the video began.
 
 - **40 of 43 matched at a fixed offset,** impact times within −125 to +31 ms of it.
-- **The last 2 (28:27 and 28:44)** were saved too, as live clips 42 and 43, but 28.5 s early. The frames show real swings, so the video ran ahead by about 28.5 s somewhere in the swing-free stretch before them (inferred: skipped or sped up on the Mac). Counted as captured.
+- **The last 2 (28:27 and 28:44)** were saved too, as live clips 42 and 43, but 28.5 s early. The frames show real swings, because the owner seeked the video forward by about 28.5 s while the golfer was away (owner's account; the timings agree). Counted as captured.
 - **The only swing not captured: 5:43 (343.3 s),** the club lift that isn't a swing. Same as the plugged-in run.
 - **1 extra clip: live swing 8 at 2:13.7,** flagged short finish. Its frames show a short half swing just before the full swing at 2:18. The file run didn't save it.
 
