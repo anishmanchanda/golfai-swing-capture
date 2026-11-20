@@ -213,6 +213,12 @@ If `gl_long` ran: frames and pose fps from its last `telemetry.csv` row, and whe
 
 ## Step 1: orientation check (about 3 minutes, plugged in is fine)
 
+Get the APK from the repo's GitHub release (needs `gh` signed in as a collaborator):
+
+```powershell
+gh release download test-apks -p swing-capture-gl2-test.apk -R anishmanchanda/golfai-swing-capture
+```
+
 ```powershell
 adb install -r -g swing-capture-gl2-test.apk
 ```
