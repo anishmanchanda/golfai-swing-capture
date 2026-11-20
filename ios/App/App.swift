@@ -31,6 +31,9 @@ final class CaptureViewController: UIViewController {
 
     override var prefersStatusBarHidden: Bool { true }
     override var prefersHomeIndicatorAutoHidden: Bool { true }
+    private let portrait = UserDefaults.standard.bool(forKey: "portrait")
+    // Landscape (charging port right) unless launched with -portrait YES, when the whole screen stands upright too.
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { portrait ? .portrait : .landscapeRight }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -146,13 +149,11 @@ final class CaptureViewController: UIViewController {
     private func startCamera() {
         do {
             let current = try Pipeline(id: sessionId(), videoName: "camera", logPose: false, area: hittingArea())
-            let portrait = UserDefaults.standard.bool(forKey: "portrait")
             let source = try CameraSource(pipeline: current, portrait: portrait)
             let layer = AVCaptureVideoPreviewLayer(session: source.session)
             layer.videoGravity = .resizeAspect
             layer.frame = previewHost.bounds
-            // The screen stays landscape; in portrait mode the preview shows the scene turned, which is only cosmetic.
-            layer.connection?.videoOrientation = .landscapeRight
+            layer.connection?.videoOrientation = portrait ? .portrait : .landscapeRight
             previewHost.layer.addSublayer(layer)
             preview = layer
             camera = source
