@@ -6,7 +6,7 @@ Team Notfound. A phone on a stand films a range session, finds each swing on the
 
 | | |
 |---|---|
-| **Works** | Range videos played through the app at normal speed on a mid-range Android phone (vivo V2040): 5 sessions, 2.3 hours, 422 clips, none lost. The upload queue survived a 5-minute network outage with every clip arriving intact, and uploaded 28% of the video's size. The iPad runs the same rule and agrees exactly on the same pose |
+| **Works** | Range videos played through the app at normal speed on a mid-range Android phone (vivo V2040): 5 sessions, 2.3 hours, 422 clips, none lost. The upload queue survived a 5-minute network outage with every clip arriving intact, and uploaded 28% of the video's size. The iPad runs the same rule and agrees exactly on the same pose. An iPhone XR (2018) ran 2 sessions with 211 clips and none lost |
 | **Fails** | The live camera on the vivo: in a 30-minute camera session every clip was unreadable and only 1 swing was found. Battery (20% used) and heat (43 °C, no throttling) over that session were fine. The cause is being diagnosed |
 | **Event timing** | On GolfDB's test clips, within GolfDB's tolerance: 48.6% for the shipped app, 73.6% with the optional on-device SwingNet path. Address and finish are the weak events |
 | **Not measured** | How many swings it misses in a long session |

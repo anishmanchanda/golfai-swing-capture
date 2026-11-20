@@ -16,7 +16,7 @@ Accuracy evidence comes from GolfDB's hand labels (`results/golfdb/`). The owner
 | ID | Requirement | State | Evidence | Gap |
 |---|---|---|---|---|
 | M1 | Records a range session continuously from a phone on a stand | **Fails on the target phone** | vivo, 15 Nov: 32.5 min live camera, ran to the end, but every camera clip decodes to grey and green noise (`results/android-m6/NOTES.md`, measured). Short camera tests on a Samsung A51 and an iPhone 15 (6 Nov) gave playable, upright clips | Narrowed on 17 Nov: noise in all three stream setups, while pose read real frames from the same camera, so the fault is in the vivo's hardware encoder path (inferred from the clips; `results/android-camtest/NOTES.md`). Encoder test (round 2) sent: [CAMERA_CLIP_TEST.md](CAMERA_CLIP_TEST.md) |
-| M2 | Detects swings on the phone as they happen, keeps only the clips | **Works from video files** | vivo: 5 sessions, 422 clips, 0 lost (`results/android-curveball/NOTES.md`). iPad Air 4: 4 sessions, 381 clips, 0 lost (`results/ipad_v5/NOTES.md`). Detection runs on the device; only clips and the result file leave it | Same as M1 for the live camera. In the vivo camera session the orientation was probably wrong (inferred), so pose saw the golfer sideways |
+| M2 | Detects swings on the phone as they happen, keeps only the clips | **Works from video files** | vivo: 5 sessions, 422 clips, 0 lost (`results/android-curveball/NOTES.md`). iPad Air 4: 4 sessions, 381 clips, 0 lost (`results/ipad_v5/NOTES.md`). iPhone XR (2018): 2 sessions, 211 clips, 0 lost, nearly the same swings as the iPad (`results/iphone_xr/NOTES.md`). Detection runs on the device; only clips and the result file leave it | Same as M1 for the live camera. In the vivo camera session the orientation was probably wrong (inferred), so pose saw the golfer sideways |
 | M3 | Never misses the start of a swing | **Works from video files** | Every vivo clip starts at least 750 ms before the rule's address (measured). The clip starts on a keyframe, so the median lead is 3 to 4 s | Not checked against labelled addresses on range videos. Unverified with the live camera |
 | M4 | 8 events, camera view, handedness | **All present; accuracy measured on GolfDB** | All 8 events for every swing in `swings.json`. GolfDB real-time test clips, rule's clips at 8 pose fps: 48.6% of events within GolfDB's tolerance (`results/golfdb/README.md`). View: right on 116 of 118 face-on and down-the-line clips where the rule answers; no answer on 22 of 80 down-the-line clips | Handedness not measured against labels. Toe-up, address and finish are weak (25 to 31%). The optional SwingNet path does better (next section) |
 | M5 | Uploads only clips, keeps working when the network drops | **Done on the vivo** | Server down for 5 min: queue rose to 13 and drained to 0; all 42 clips arrived byte-identical; 55.8 MB uploaded against a 199.9 MB video (`results/android-m6/NOTES.md`, measured) | Plain HTTP to a local mock server; a real server needs HTTPS |
@@ -39,7 +39,7 @@ The offsets' 48.6% and the ±100 ms table were computed before the 17 Nov change
 | ID | Requirement | State | Evidence |
 |---|---|---|---|
 | P1 | 5+ long range sessions, different golfers and views | **Done** | lefty16 (left-handed), johnnydtl29 and johnnyfo29 (down the line), ye40 (face-on), adam22 (backlit), plus 5 used for development. [samples/README.md](../samples/README.md) |
-| P2 | Fed into a real phone at normal speed | **Done** | All 5 on the vivo; 4 on the iPad |
+| P2 | Fed into a real phone at normal speed | **Done** | All 5 on the vivo; 4 on the iPad; 2 on an iPhone XR |
 | P3 | Start, end and 8 events of every swing marked by hand | **Partial** | Not done for whole sessions. The owner marked 60 random clips blind and reviewed clips and leftovers by eye; those marks fitted the offsets. GolfDB's 350 hand-labelled test clips are the accuracy reference |
 | P4 | Swings captured and missed, false clips, timing error, fps, battery, temperature | **Partial** | False clips: 1 of 60 random clips was not a swing (owner, blind); 6 of 37 short-finish swings were not swings. Timing error: GolfDB. Device numbers: vivo and iPad. **Missed swings: not measured** |
 | P5 | Event timing on GolfDB's test clips | **Done** | [results/golfdb/README.md](../results/golfdb/README.md), at GolfDB's tolerance and within ±100 ms |
@@ -72,7 +72,7 @@ The offsets' 48.6% and the ±100 ms table were computed before the 17 Nov change
 | B1 | Instant replay | Not built |
 | B2 | Shot or practice swing | Not built; `type` is null with a reason. The owner's check found most short-finish swings are practice swings, so it matters |
 | B3 | Tempo | `x_tempo` on every swing |
-| B4 | Android and iPhone | Both. The Swift rule gives exactly the same swings and times as Kotlin on the same pose ([PHONE_CURVEBALL.md](PHONE_CURVEBALL.md)) |
+| B4 | Android and iPhone | Both. The Swift rule gives exactly the same swings and times as Kotlin on the same pose ([PHONE_CURVEBALL.md](PHONE_CURVEBALL.md)). Also run on an iPhone XR: 43 of 43 and 167 of 168 swings shared with the iPad; iOS thermal state reached "serious" while charging ([iphone_xr](../results/iphone_xr/NOTES.md)) |
 
 ## Open, in order
 
