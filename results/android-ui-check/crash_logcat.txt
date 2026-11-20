@@ -1,0 +1,50 @@
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: FATAL EXCEPTION: main
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: Process: golfai.capture, PID: 4771
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: java.lang.RuntimeException: Unable to start activity ComponentInfo{golfai.capture/golfai.capture.MainActivity}: java.lang.NullPointerException: Attempt to invoke virtual method 'android.view.WindowInsetsController com.android.internal.policy.DecorView.getWindowInsetsController()' on a null object reference
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4026)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4171)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2584)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:223)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:324)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8630)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:582)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1061)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'android.view.WindowInsetsController com.android.internal.policy.DecorView.getWindowInsetsController()' on a null object reference
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at com.android.internal.policy.PhoneWindow.getInsetsController(PhoneWindow.java:4084)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at golfai.capture.MainActivity.hideSystemBars(MainActivity.kt:677)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at golfai.capture.MainActivity.onCreate(MainActivity.kt:153)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8802)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8766)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1384)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4007)
+11-21 03:13:40.163  4771  4771 E AndroidRuntime: 	... 12 more
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: FATAL EXCEPTION: main
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: Process: golfai.capture, PID: 4914
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: java.lang.RuntimeException: Unable to start activity ComponentInfo{golfai.capture/golfai.capture.MainActivity}: java.lang.NullPointerException: Attempt to invoke virtual method 'android.view.WindowInsetsController com.android.internal.policy.DecorView.getWindowInsetsController()' on a null object reference
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4026)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4171)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2584)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:223)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:324)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8630)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:582)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1061)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'android.view.WindowInsetsController com.android.internal.policy.DecorView.getWindowInsetsController()' on a null object reference
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at com.android.internal.policy.PhoneWindow.getInsetsController(PhoneWindow.java:4084)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at golfai.capture.MainActivity.hideSystemBars(MainActivity.kt:677)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at golfai.capture.MainActivity.onCreate(MainActivity.kt:153)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8802)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:8766)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1384)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4007)
+11-21 03:13:41.909  4914  4914 E AndroidRuntime: 	... 12 more
