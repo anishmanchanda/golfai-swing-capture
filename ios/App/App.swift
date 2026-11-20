@@ -146,10 +146,12 @@ final class CaptureViewController: UIViewController {
     private func startCamera() {
         do {
             let current = try Pipeline(id: sessionId(), videoName: "camera", logPose: false, area: hittingArea())
-            let source = try CameraSource(pipeline: current)
+            let portrait = UserDefaults.standard.bool(forKey: "portrait")
+            let source = try CameraSource(pipeline: current, portrait: portrait)
             let layer = AVCaptureVideoPreviewLayer(session: source.session)
             layer.videoGravity = .resizeAspect
             layer.frame = previewHost.bounds
+            // The screen stays landscape; in portrait mode the preview shows the scene turned, which is only cosmetic.
             layer.connection?.videoOrientation = .landscapeRight
             previewHost.layer.addSublayer(layer)
             preview = layer

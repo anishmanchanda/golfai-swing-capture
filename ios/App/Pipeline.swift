@@ -398,7 +398,7 @@ final class CameraSource: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
     private let queue = DispatchQueue(label: "camera", qos: .userInteractive)
     private let pipeline: Pipeline
 
-    init(pipeline: Pipeline) throws {
+    init(pipeline: Pipeline, portrait: Bool = false) throws {
         self.pipeline = pipeline
         super.init()
         guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) else {
@@ -412,7 +412,8 @@ final class CameraSource: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
         output.alwaysDiscardsLateVideoFrames = true
         output.setSampleBufferDelegate(self, queue: queue)
         session.addOutput(output)
-        output.connection(with: .video)?.videoOrientation = .landscapeRight
+        // -portrait YES: the phone stands upright (home button / port at the bottom), for portrait scenes. Frames are then 1080x1920.
+        output.connection(with: .video)?.videoOrientation = portrait ? .portrait : .landscapeRight
         session.commitConfiguration()
         try device.lockForConfiguration()
         device.activeVideoMinFrameDuration = CMTime(value: 1, timescale: 30)
