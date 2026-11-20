@@ -178,7 +178,9 @@ class MainActivity : Activity() {
         val current = begin("camera", area.roi(), cameraRotation(), analysisWidth to analysisHeight)
         camera = CameraSource(
             this, current.first, current.second, preview.surfaceTexture, intent.getStringExtra("streams") ?: "all",
-            intent.getStringExtra("encoder") ?: "default",
+            // The GPU relay by default: the direct camera-to-encoder path saved noise on the vivo (rounds 1-4).
+            // --es encoder default gives the old direct path.
+            intent.getStringExtra("encoder") ?: "gl",
         ) { message -> ui.post { finishSession(message) } }.also { it.start() }
     }
 

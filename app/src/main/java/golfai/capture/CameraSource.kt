@@ -33,7 +33,7 @@ class CameraSource(
     // "default" = the phone's default AVC encoder as before, "profile" = the same with High profile and level 4.1 set,
     // "c2qti" = Qualcomm's Codec2 encoder by name, "sw" = Android's software encoder, "720" = the default at 1280x720,
     // "gl" = the default encoder fed through the GPU (GlRelay) instead of straight from the camera.
-    private val encoderMode: String = "default",
+    private val encoderMode: String = "gl",
     private val onError: (String) -> Unit,
 ) {
     private val width = if (encoderMode == "720") 1280 else 1920
