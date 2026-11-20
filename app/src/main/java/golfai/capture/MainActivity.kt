@@ -150,8 +150,8 @@ class MainActivity : Activity() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        hideSystemBars()
         buildUi()
+        hideSystemBars() // after setContentView: on the vivo (Android 13) the window has no insets controller before it (crash, 21 Nov)
 
         val video = intent.getStringExtra("video")
         if (video != null) {
@@ -671,7 +671,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun hideSystemBars() {
+    private fun hideSystemBars() = runCatching { // full screen is cosmetic; never let it stop the app
         if (Build.VERSION.SDK_INT >= 30) {
             window.setDecorFitsSystemWindows(false)
             window.insetsController?.let {
