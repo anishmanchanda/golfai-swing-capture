@@ -44,7 +44,7 @@ If anyone asks how much the screen costs: on the clearer video the live run caug
 
 **Stopping.** Press Stop and let the session card appear, showing the number of swings, the duration, the average tempo, the battery used, the heat and how much of the video was kept.
 
-> When the golfer is done, they get a summary of the session. The phone keeps only the swing clips, a small fraction of the whole video. On Android those clips upload by themselves; on the iPhone they stay on the phone until the golfer shares them.
+> When the golfer is done, they get a summary of the session. The phone keeps only the swing clips, a small fraction of the whole video. Those clips are what would go to GolfAI: the Android app has an upload queue that sends only the clips to a server and waits out network drops. We tested it with a stand-in server on a laptop, since we don't have GolfAI's own.
 
 **The sessions screen.** Tap New session, then swipe up from the bottom of the screen (or tap the Sessions pill) to open the sessions page. Open the 32-minute session from the live run, which is already on the XR. Show the grid of swings, each with a still frame at impact, and scroll to the bottom for a moment to show the Unsure section, where the app puts the few swings it isn't sure about. Then open one of the swings at the top. Tap through the eight events and let the clip jump to each exact frame. Then play it at a quarter speed and let the events light up one after another, step forward a frame or two, and swipe left to move on to the next swing.
 
@@ -70,7 +70,7 @@ If you have a few seconds spare, show one entry of `swings.json` in the outputs 
 >
 > With the live camera, a 2018 iPhone XR filmed a 32-minute session and saved 42 clips without losing any. It caught every real swing that the app found when it was given the same video directly. Unplugged for half an hour, the XR used 15 percent of its battery, and the vivo used 22 percent and reached 44.6 degrees without ever slowing itself down.
 >
-> We also cut the network for five minutes in the middle of a session. All 42 clips still arrived intact once it came back, and the app uploaded only about a quarter of the video's size.
+> We tested uploading with a stand-in server on a laptop, since we don't have GolfAI's own. We switched it off for five minutes in the middle of a session; all 42 clips still arrived intact once it came back, and the app sent only about a quarter of the video's size.
 >
 > For the timing of the eight events, on GolfDB's test clips, 48.6 percent land within GolfDB's tolerance using our swing rule alone, and 73.6 percent with the optional SwingNet model running on the phone.
 >
@@ -84,7 +84,7 @@ If someone asks why Android detects pose fewer times a second than the iPhone, t
 
 **Say:**
 
-> What makes Swing Capture different is that everything happens on the phone. It keeps only the swings, never a two-gigabyte video, and on Android only those clips are uploaded. It never cuts a swing short, because every clip starts at least three quarters of a second before address. It works on Android and on iPhone, even a 2018 iPhone, with the same rule finding the same swings. And every number we've shown you was measured, and wherever something didn't work, we've said so.
+> What makes Swing Capture different is that everything happens on the phone. It keeps only the swings, never a two-gigabyte video, so only the swings would ever need uploading. It never cuts a swing short, because every clip starts at least three quarters of a second before address. It works on Android and on iPhone, even a 2018 iPhone, with the same rule finding the same swings. And every number we've shown you was measured, and wherever something didn't work, we've said so.
 
 ## Things to avoid
 
