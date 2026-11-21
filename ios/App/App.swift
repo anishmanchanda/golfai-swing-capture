@@ -76,6 +76,7 @@ final class CaptureViewController: UIViewController {
     private let topText = Look.label("", Look.font(15, .medium))
     private let heatDot = UIView()
     private let gear = UIButton(type: .system)
+    private let history = UIButton(type: .system)
     private let startStop = UIButton(type: .custom)
     private let phaseStrip = PhaseStrip()
     private let savedCard = UIView()
@@ -134,7 +135,7 @@ final class CaptureViewController: UIViewController {
     // MARK: Layout
 
     private func buildViews() {
-        for v in [previewHost, areaView, topPill, gear, savedCard, replayCard, phaseStrip, startStop] {
+        for v in [previewHost, areaView, topPill, gear, history, savedCard, replayCard, phaseStrip, startStop] {
             v.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(v)
         }
@@ -154,6 +155,14 @@ final class CaptureViewController: UIViewController {
         gear.backgroundColor = UIColor.white.withAlphaComponent(0.94)
         gear.layer.cornerRadius = 20
         gear.addAction(UIAction { [weak self] _ in self?.showSettings() }, for: .touchUpInside)
+
+        history.setImage(UIImage(systemName: "clock.arrow.circlepath", withConfiguration: UIImage.SymbolConfiguration(pointSize: 18, weight: .medium)), for: .normal)
+        history.tintColor = Look.text
+        history.backgroundColor = UIColor.white.withAlphaComponent(0.94)
+        history.layer.cornerRadius = 20
+        history.addAction(UIAction { [weak self] _ in
+            self?.present(UINavigationController(rootViewController: SessionsViewController()), animated: true)
+        }, for: .touchUpInside)
 
         startStop.layer.cornerRadius = 38
         startStop.titleLabel?.font = Look.font(17, .semibold)
@@ -201,6 +210,10 @@ final class CaptureViewController: UIViewController {
             gear.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -16),
             gear.widthAnchor.constraint(equalToConstant: 40),
             gear.heightAnchor.constraint(equalToConstant: 40),
+            history.topAnchor.constraint(equalTo: safe.topAnchor, constant: 12),
+            history.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
+            history.widthAnchor.constraint(equalToConstant: 40),
+            history.heightAnchor.constraint(equalToConstant: 40),
 
             startStop.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -20),
             startStop.centerXAnchor.constraint(equalTo: safe.centerXAnchor),
@@ -243,6 +256,7 @@ final class CaptureViewController: UIViewController {
 
     private func setButton(running: Bool) {
         startStop.setTitle(running ? "Stop" : "Start", for: .normal)
+        history.isHidden = running
         startStop.setTitleColor(running ? Look.danger : .white, for: .normal)
         startStop.backgroundColor = running ? .white : Look.green
         startStop.layer.borderWidth = running ? 1 : 0
