@@ -158,6 +158,20 @@ final class SessionViewController: UIViewController, UICollectionViewDataSource,
     private let session: SavedSession
     private var collection: UICollectionView!
 
+    private lazy var store = ReviewStore(sessionDir: session.dir)
+    private var filter = 0 // All, Starred, Kept, Discarded
+    private var shown: [SavedSession.Swing] {
+        session.swings.filter { s in
+            let r = store[s.number]
+            switch filter {
+            case 1: return r.star
+            case 2: return r.keep == true
+            case 3: return r.keep == false
+            default: return true
+            }
+        }
+    }
+
     init(_ session: SavedSession) {
         self.session = session
         super.init(nibName: nil, bundle: nil)
@@ -176,7 +190,7 @@ final class SessionViewController: UIViewController, UICollectionViewDataSource,
             let group = NSCollectionLayoutGroup.horizontal(layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .estimated(230)), subitems: Array(repeating: item, count: columns))
             let section = NSCollectionLayoutSection(group: group)
             section.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 14, bottom: 24, trailing: 14)
-            let header = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .estimated(110)),
+            let header = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .estimated(160)),
                                                                      elementKind: UICollectionView.elementKindSectionHeader, alignment: .top)
             section.boundarySupplementaryItems = [header]
             return section
@@ -191,29 +205,49 @@ final class SessionViewController: UIViewController, UICollectionViewDataSource,
         view.addSubview(collection)
     }
 
-    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int { session.swings.count }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        store = ReviewStore(sessionDir: session.dir) // a swing page may have changed it
+        collection.reloadData()
+    }
+
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int { shown.count }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "swing", for: indexPath) as! SwingCell
-        cell.show(session.swings[indexPath.item])
+        let s = shown[indexPath.item]
+        cell.show(s, review: store[s.number])
         return cell
     }
 
     func collectionView(_ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
         let header = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: "stats", for: indexPath) as! StatsHeader
-        header.show([("Swings", "\(session.swings.count)"), ("Duration", clock(session.durationMs)), ("Avg tempo", tempoText(session.averageTempo))])
+        let kept = session.swings.filter { store[$0.number].keep == true }.count
+        header.show([("Swings", "\(session.swings.count)"), ("Kept", "\(kept)"), ("Duration", clock(session.durationMs)), ("Avg tempo", tempoText(session.averageTempo))])
+        header.filter.selectedSegmentIndex = filter
+        header.onFilter = { [weak self] i in
+            guard let self else { return }
+            self.filter = i
+            self.collection.reloadSections(IndexSet(integer: 0))
+        }
         return header
     }
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        navigationController?.pushViewController(SwingViewController(session.swings, index: indexPath.item), animated: true)
+        navigationController?.pushViewController(SwingViewController(shown, index: indexPath.item, store: store), animated: true)
     }
 }
 
 private final class StatsHeader: UICollectionReusableView {
     private let stack = UIStackView()
+    let filter = UISegmentedControl(items: ["All", "Starred", "Kept", "Discarded"])
+    var onFilter: ((Int) -> Void)?
     override init(frame: CGRect) {
         super.init(frame: frame)
+        filter.selectedSegmentTintColor = Look.greenPale
+        filter.translatesAutoresizingMaskIntoConstraints = false
+        filter.addAction(UIAction { [weak self] _ in self.map { $0.onFilter?($0.filter.selectedSegmentIndex) } }, for: .valueChanged)
+        addSubview(filter)
         Look.card(stack)
         stack.distribution = .fillEqually
         stack.isLayoutMarginsRelativeArrangement = true
@@ -224,7 +258,10 @@ private final class StatsHeader: UICollectionReusableView {
             stack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 6),
             stack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -6),
             stack.topAnchor.constraint(equalTo: topAnchor, constant: 4),
-            stack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -10),
+            filter.topAnchor.constraint(equalTo: stack.bottomAnchor, constant: 14),
+            filter.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 6),
+            filter.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -6),
+            filter.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -10),
         ])
     }
     required init?(coder: NSCoder) { fatalError() }
@@ -248,6 +285,7 @@ private final class SwingCell: UICollectionViewCell {
     private let title = Look.label("", Look.font(15, .semibold))
     private let detail = Look.label("", Look.numbers(13, .regular), Look.secondary)
     private let badge = Look.label("", Look.font(11, .medium), Look.secondary)
+    private let marks = UILabel()
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -263,7 +301,11 @@ private final class SwingCell: UICollectionViewCell {
         let text = UIStackView(arrangedSubviews: [title, detail])
         text.axis = .vertical
         text.spacing = 2
-        for v in [thumb, text, badge] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false; contentView.addSubview(v) }
+        marks.backgroundColor = UIColor.white.withAlphaComponent(0.94)
+        marks.layer.cornerRadius = 12
+        marks.clipsToBounds = true
+        marks.textAlignment = .center
+        for v in [thumb, text, badge, marks] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false; contentView.addSubview(v) }
         NSLayoutConstraint.activate([
             thumb.topAnchor.constraint(equalTo: contentView.topAnchor),
             thumb.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
@@ -277,11 +319,28 @@ private final class SwingCell: UICollectionViewCell {
             badge.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
             badge.heightAnchor.constraint(equalToConstant: 20),
             badge.widthAnchor.constraint(equalToConstant: 86),
+            marks.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 8),
+            marks.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
+            marks.heightAnchor.constraint(equalToConstant: 24),
+            marks.widthAnchor.constraint(greaterThanOrEqualToConstant: 24),
         ])
     }
     required init?(coder: NSCoder) { fatalError() }
 
-    func show(_ s: SavedSession.Swing) {
+    func show(_ s: SavedSession.Swing, review: SwingReview) {
+        let icons = NSMutableAttributedString()
+        func add(_ name: String, _ color: UIColor) {
+            let a = NSTextAttachment(image: UIImage(systemName: name, withConfiguration: UIImage.SymbolConfiguration(pointSize: 13, weight: .bold))!.withTintColor(color, renderingMode: .alwaysOriginal))
+            icons.append(NSAttributedString(string: icons.length == 0 ? " " : "  "))
+            icons.append(NSAttributedString(attachment: a))
+        }
+        if review.star { add("star.fill", Look.warning) }
+        if review.keep == true { add("checkmark", Look.green) }
+        if review.keep == false { add("xmark", Look.danger) }
+        if icons.length > 0 { icons.append(NSAttributedString(string: " ")) }
+        marks.attributedText = icons
+        marks.isHidden = icons.length == 0
+        contentView.alpha = review.keep == false ? 0.5 : 1
         thumb.image = nil
         Thumbs.load(s.clip, at: s.impactClipTime, into: thumb)
         title.text = "Swing \(s.number)"
@@ -307,14 +366,22 @@ final class SwingViewController: UIViewController {
     private let info = Look.label("", Look.numbers(14, .regular), Look.secondary)
     private var chips: [UIButton] = []
     private var observer: Any?
+    private let store: ReviewStore
+    private let drawing = DrawingView()
+    private let tools = UISegmentedControl(items: ["hand.point.up.left", "line.diagonal", "line.diagonal.arrow", "angle", "circle"].map { UIImage(systemName: $0)! })
+    private let colorButton = UIButton(type: .system)
+    private let keepButton = UIButton(type: .system)
+    private let discardButton = UIButton(type: .system)
+    private let starButton = UIButton(type: .system)
     private var playing = true
     private let rates: [Float] = [0.25, 0.5, 1]
 
     private var events: [Int64?] { source.selectedSegmentIndex == 1 ? (swing.swingNet ?? swing.events) : swing.events }
 
-    init(_ swings: [SavedSession.Swing], index: Int) {
+    init(_ swings: [SavedSession.Swing], index: Int, store: ReviewStore) {
         self.swings = swings
         self.index = index
+        self.store = store
         super.init(nibName: nil, bundle: nil)
         navigationItem.largeTitleDisplayMode = .never
     }
@@ -333,7 +400,14 @@ final class SwingViewController: UIViewController {
         playerLayer.player = player
         playerLayer.videoGravity = .resizeAspect
         videoHost.layer.addSublayer(playerLayer)
-        videoHost.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(togglePlay)))
+        let tap = UITapGestureRecognizer(target: self, action: #selector(videoTapped))
+        tap.cancelsTouchesInView = false // the drawing layer needs its taps too
+        videoHost.addGestureRecognizer(tap)
+        videoHost.addSubview(drawing)
+        drawing.onChange = { [weak self] marks in
+            guard let self else { return }
+            self.store[self.swing.number].marks = marks
+        }
         player.isMuted = true
 
         timeline.onScrub = { [weak self] fraction in self?.scrub(to: fraction) }
@@ -385,11 +459,73 @@ final class SwingViewController: UIViewController {
         let eventsHeader = UIStackView(arrangedSubviews: [eventsTitle, UIView(), source])
         eventsHeader.alignment = .center
 
-        let stack = UIStackView(arrangedSubviews: [videoHost, timeline, controls, info, eventsHeader, grid])
+        // Drawing: tools (none, line, shaft line, angle, circle), colour, undo, clear.
+        tools.selectedSegmentIndex = 0
+        tools.selectedSegmentTintColor = Look.greenPale
+        tools.addAction(UIAction { [weak self] _ in
+            guard let self else { return }
+            let kinds: [DrawingView.Tool?] = [nil, .line, .shaft, .angle, .circle]
+            self.drawing.tool = kinds[self.tools.selectedSegmentIndex]
+            if self.drawing.tool != nil, self.playing { self.togglePlay() }
+        }, for: .valueChanged)
+        colorButton.addAction(UIAction { [weak self] _ in
+            guard let self else { return }
+            let order = ["green", "white", "red"]
+            self.drawing.color = order[((order.firstIndex(of: self.drawing.color) ?? 0) + 1) % order.count]
+            self.paintColorButton()
+        }, for: .touchUpInside)
+        colorButton.widthAnchor.constraint(equalToConstant: 36).isActive = true
+        paintColorButton()
+        let undo = iconButton("arrow.uturn.backward") { [weak self] in
+            guard let self, !self.drawing.marks.isEmpty else { return }
+            self.drawing.marks.removeLast()
+            self.store[self.swing.number].marks = self.drawing.marks
+        }
+        let clear = iconButton("trash") { [weak self] in
+            guard let self else { return }
+            self.drawing.marks = []
+            self.store[self.swing.number].marks = []
+        }
+        let drawBar = UIStackView(arrangedSubviews: [tools, colorButton, undo, clear])
+        drawBar.alignment = .center
+        drawBar.spacing = 6
+
+        // Keep, discard, star, and the sequence poster.
+        func pill(_ b: UIButton, _ title: String, _ icon: String, _ action: @escaping () -> Void) {
+            var c = UIButton.Configuration.gray()
+            c.title = title
+            c.image = UIImage(systemName: icon, withConfiguration: UIImage.SymbolConfiguration(pointSize: 13, weight: .semibold))
+            c.imagePadding = 6
+            c.cornerStyle = .capsule
+            c.baseForegroundColor = Look.text
+            c.baseBackgroundColor = Look.surface
+            c.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { $0.merging(AttributeContainer([.font: Look.font(14, .semibold)])) }
+            b.configuration = c
+            b.addAction(UIAction { _ in action() }, for: .touchUpInside)
+        }
+        pill(keepButton, "Keep", "checkmark") { [weak self] in self?.decide(keep: true) }
+        pill(discardButton, "Discard", "xmark") { [weak self] in self?.decide(keep: false) }
+        pill(starButton, "Star", "star") { [weak self] in
+            guard let self else { return }
+            self.store[self.swing.number].star.toggle()
+            self.paintActions()
+        }
+        let posterButton = UIButton(type: .system)
+        pill(posterButton, "Poster", "square.grid.2x2") { [weak self] in
+            guard let self else { return }
+            let nav = UINavigationController(rootViewController: PosterViewController(self.swing, events: self.events))
+            self.pause()
+            self.present(nav, animated: true)
+        }
+        let actions = UIStackView(arrangedSubviews: [keepButton, discardButton, starButton, posterButton])
+        actions.spacing = 8
+        actions.distribution = .fillEqually
+
+        let stack = UIStackView(arrangedSubviews: [videoHost, timeline, controls, drawBar, info, actions, eventsHeader, grid])
         stack.axis = .vertical
         stack.spacing = 12
         stack.setCustomSpacing(4, after: videoHost)
-        stack.setCustomSpacing(20, after: info)
+        stack.setCustomSpacing(20, after: actions)
         stack.translatesAutoresizingMaskIntoConstraints = false
         let scroll = UIScrollView()
         scroll.translatesAutoresizingMaskIntoConstraints = false
@@ -432,6 +568,39 @@ final class SwingViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         playerLayer.frame = videoHost.bounds
+        drawing.frame = videoHost.bounds
+        drawing.videoRect = playerLayer.videoRect
+    }
+
+    @objc private func videoTapped() {
+        if drawing.tool == nil { togglePlay() }
+    }
+
+    private func paintColorButton() {
+        colorButton.setImage(UIImage(systemName: "circle.fill", withConfiguration: UIImage.SymbolConfiguration(pointSize: 22))?
+            .withTintColor(markColors[drawing.color] ?? .white, renderingMode: .alwaysOriginal), for: .normal)
+        colorButton.layer.borderColor = Look.hairline.cgColor
+    }
+
+    private func decide(keep: Bool) {
+        let current = store[swing.number].keep
+        store[swing.number].keep = current == keep ? nil : keep // tapping again undoes it
+        UISelectionFeedbackGenerator().selectionChanged()
+        paintActions()
+    }
+
+    private func paintActions() {
+        let r = store[swing.number]
+        func set(_ b: UIButton, on: Bool, color: UIColor, icon: String) {
+            var c = b.configuration
+            c?.baseBackgroundColor = on ? color : Look.surface
+            c?.baseForegroundColor = on ? .white : Look.text
+            c?.image = UIImage(systemName: icon, withConfiguration: UIImage.SymbolConfiguration(pointSize: 13, weight: .semibold))
+            b.configuration = c
+        }
+        set(keepButton, on: r.keep == true, color: Look.green, icon: "checkmark")
+        set(discardButton, on: r.keep == false, color: Look.danger, icon: "xmark")
+        set(starButton, on: r.star, color: Look.warning, icon: r.star ? "star.fill" : "star")
     }
 
     override func viewWillDisappear(_ animated: Bool) {
@@ -451,6 +620,8 @@ final class SwingViewController: UIViewController {
         if swing.shortFinish { text += "  ·  short finish" }
         info.text = text
         player.replaceCurrentItem(with: AVPlayerItem(url: swing.clip))
+        drawing.marks = store[swing.number].marks
+        paintActions()
         playing = true
         applyRate()
         refreshEvents()
@@ -474,6 +645,7 @@ final class SwingViewController: UIViewController {
     private func tick() {
         let now = player.currentTime().seconds
         let duration = player.currentItem?.duration.seconds ?? 0
+        if drawing.videoRect != playerLayer.videoRect { drawing.videoRect = playerLayer.videoRect }
         if duration.isFinite, duration > 0 {
             timeline.progress = now / duration
             if timeline.marks.isEmpty || timeline.durationSeen != duration {

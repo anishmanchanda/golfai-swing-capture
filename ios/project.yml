@@ -27,6 +27,7 @@ targets:
       properties:
         CFBundleDisplayName: Swing Capture
         NSCameraUsageDescription: Films your range session and saves each swing as a clip.
+        NSPhotoLibraryAddUsageDescription: Saves a swing sequence poster to your photos.
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
