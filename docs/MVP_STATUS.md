@@ -18,10 +18,10 @@ All four are older or mid-range, which is the point: none is a current flagship.
 
 | Device | Class and age | Pose | Pose runs a second, video files | Clips saved | Lost |
 |---|---|---|---|---|---|
-| vivo V2040 | Mid-range, Snapdragon SM7150, about 2020 | MediaPipe on the CPU | 6.2–6.5 (8.4 on the 60 fps video) | 422 | 0 |
-| Samsung Galaxy S21 FE | Upper mid-range, Snapdragon 888, 2022 | MediaPipe on the CPU | 7.6–8.4 (14.3) | 422 | 0 |
 | iPhone XR | 2018, battery at 79% | Apple Vision, Neural Engine | 8.9–12.6 | 211 | 0 |
 | iPad Air 4 | 2020 | Apple Vision, Neural Engine | 10.7–14.8 | 381 | 0 |
+| vivo V2040 | Mid-range, Snapdragon SM7150, about 2020 | MediaPipe on the CPU | 6.2–6.5 (8.4 on the 60 fps video) | 422 | 0 |
+| Samsung Galaxy S21 FE | Upper mid-range, Snapdragon 888, 2022 | MediaPipe on the CPU | 7.6–8.4 (14.3) | 422 | 0 |
 
 - The Android phones run pose on the CPU; the Apple devices use their built-in AI chip, which is most of the speed gap (inferred). A GPU or NPU pose delegate on Android is the obvious next step and wasn't tried.
 - Pose runs a second are averages: the app drops to 5 a second when nothing moves, to save battery, and speeds up for movement. The detector's 5-a-second floor held on every device.
