@@ -19,7 +19,9 @@ struct SavedSession {
 
         /// Seconds into the clip file: the clip starts at startMs.
         func clipTime(_ ms: Int64) -> Double { Double(ms - startMs) / 1000 }
-        var impactClipTime: Double { events[5].map(clipTime) ?? 0 }
+        /// The times shown everywhere: SwingNet's (better on GolfDB: 73.6% against 48.6%) where it has one, else the rule's.
+        var best: [Int64?] { swingNet.map { net in zip(net, events).map { $0 ?? $1 } } ?? events }
+        var impactClipTime: Double { best[5].map(clipTime) ?? 0 }
     }
     let dir: URL
     let date: Date
@@ -160,6 +162,10 @@ final class SessionViewController: UIViewController, UICollectionViewDataSource,
 
     private lazy var store = ReviewStore(sessionDir: session.dir)
     private var filter = 0 // All, Starred, Kept, Discarded
+    /// Confident swings first, then the unsure ones (short finish: the app's own flag; in the blind check 6 of 37 weren't swings,
+    /// against 1 of 60 random clips). Each part keeps swing order and numbers.
+    private var sections: [[SavedSession.Swing]] { [shown.filter { !$0.shortFinish }, shown.filter { $0.shortFinish }] }
+    private var ordered: [SavedSession.Swing] { sections[0] + sections[1] }
     private var shown: [SavedSession.Swing] {
         session.swings.filter { s in
             let r = store[s.number]
@@ -183,14 +189,14 @@ final class SessionViewController: UIViewController, UICollectionViewDataSource,
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = Look.surface
-        let layout = UICollectionViewCompositionalLayout { _, env in
+        let layout = UICollectionViewCompositionalLayout { sectionIndex, env in
             let columns = env.container.effectiveContentSize.width > 600 ? 4 : 2
             let item = NSCollectionLayoutItem(layoutSize: .init(widthDimension: .fractionalWidth(1 / CGFloat(columns)), heightDimension: .estimated(230)))
             item.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 6, bottom: 6, trailing: 6)
             let group = NSCollectionLayoutGroup.horizontal(layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .estimated(230)), subitems: Array(repeating: item, count: columns))
             let section = NSCollectionLayoutSection(group: group)
             section.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 14, bottom: 24, trailing: 14)
-            let header = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .estimated(160)),
+            let header = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .estimated(sectionIndex == 0 ? 160 : 56)),
                                                                      elementKind: UICollectionView.elementKindSectionHeader, alignment: .top)
             section.boundarySupplementaryItems = [header]
             return section
@@ -202,6 +208,7 @@ final class SessionViewController: UIViewController, UICollectionViewDataSource,
         collection.delegate = self
         collection.register(SwingCell.self, forCellWithReuseIdentifier: "swing")
         collection.register(StatsHeader.self, forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader, withReuseIdentifier: "stats")
+        collection.register(UnsureHeader.self, forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader, withReuseIdentifier: "unsure")
         view.addSubview(collection)
     }
 
@@ -211,16 +218,23 @@ final class SessionViewController: UIViewController, UICollectionViewDataSource,
         collection.reloadData()
     }
 
-    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int { shown.count }
+    func numberOfSections(in collectionView: UICollectionView) -> Int { 2 }
+
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int { sections[section].count }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "swing", for: indexPath) as! SwingCell
-        let s = shown[indexPath.item]
+        let s = sections[indexPath.section][indexPath.item]
         cell.show(s, review: store[s.number])
         return cell
     }
 
     func collectionView(_ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
+        if indexPath.section == 1 {
+            let header = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: "unsure", for: indexPath) as! UnsureHeader
+            header.isHidden = sections[1].isEmpty
+            return header
+        }
         let header = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: "stats", for: indexPath) as! StatsHeader
         let kept = session.swings.filter { store[$0.number].keep == true }.count
         header.show([("Swings", "\(session.swings.count)"), ("Kept", "\(kept)"), ("Duration", clock(session.durationMs)), ("Avg tempo", tempoText(session.averageTempo))])
@@ -228,14 +242,34 @@ final class SessionViewController: UIViewController, UICollectionViewDataSource,
         header.onFilter = { [weak self] i in
             guard let self else { return }
             self.filter = i
-            self.collection.reloadSections(IndexSet(integer: 0))
+            self.collection.reloadData()
         }
         return header
     }
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        navigationController?.pushViewController(SwingViewController(shown, index: indexPath.item, store: store), animated: true)
+        navigationController?.pushViewController(SwingViewController(ordered, index: indexPath.section == 0 ? indexPath.item : sections[0].count + indexPath.item, store: store), animated: true)
     }
+}
+
+private final class UnsureHeader: UICollectionReusableView {
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        let title = Look.label("Unsure", Look.font(17, .semibold))
+        let note = Look.label("Short finishes. Some may not be full swings.", Look.font(13), Look.secondary)
+        let stack = UIStackView(arrangedSubviews: [title, note])
+        stack.axis = .vertical
+        stack.spacing = 2
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 6),
+            stack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -6),
+            stack.topAnchor.constraint(equalTo: topAnchor, constant: 18),
+            stack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -6),
+        ])
+    }
+    required init?(coder: NSCoder) { fatalError() }
 }
 
 private final class StatsHeader: UICollectionReusableView {
@@ -344,9 +378,8 @@ private final class SwingCell: UICollectionViewCell {
         thumb.image = nil
         Thumbs.load(s.clip, at: s.impactClipTime, into: thumb)
         title.text = "Swing \(s.number)"
-        detail.text = "\(clock(s.events[5] ?? s.startMs))  ·  \(tempoText(s.tempo))"
-        badge.text = "Short finish"
-        badge.isHidden = !s.shortFinish
+        detail.text = "\(clock(s.best[5] ?? s.startMs))  ·  \(tempoText(s.tempo))"
+        badge.isHidden = true
     }
 }
 
@@ -362,7 +395,6 @@ final class SwingViewController: UIViewController {
     private let timeline = Timeline()
     private let playButton = UIButton(type: .system)
     private let speed = UISegmentedControl(items: ["0.25×", "0.5×", "1×"])
-    private let source = UISegmentedControl(items: ["Rule", "SwingNet"])
     private let info = Look.label("", Look.numbers(14, .regular), Look.secondary)
     private var chips: [UIButton] = []
     private var observer: Any?
@@ -380,7 +412,7 @@ final class SwingViewController: UIViewController {
     private var playing = true
     private let rates: [Float] = [0.25, 0.5, 1]
 
-    private var events: [Int64?] { source.selectedSegmentIndex == 1 ? (swing.swingNet ?? swing.events) : swing.events }
+    private var events: [Int64?] { swing.best }
 
     init(_ swings: [SavedSession.Swing], index: Int, store: ReviewStore) {
         self.swings = swings
@@ -457,10 +489,8 @@ final class SwingViewController: UIViewController {
             grid.addArrangedSubview(line)
         }
 
-        source.selectedSegmentIndex = 0
-        source.addAction(UIAction { [weak self] _ in self?.refreshEvents() }, for: .valueChanged)
         let eventsTitle = Look.label("Events", Look.font(17, .semibold))
-        let eventsHeader = UIStackView(arrangedSubviews: [eventsTitle, UIView(), source])
+        let eventsHeader = UIStackView(arrangedSubviews: [eventsTitle, UIView()])
         eventsHeader.alignment = .center
 
         // Drawing: tools (none, line, shaft line, angle, circle), colour, undo, clear.
@@ -666,10 +696,7 @@ final class SwingViewController: UIViewController {
         title = "Swing \(swing.number)"
         navigationItem.rightBarButtonItems?[2].isEnabled = index > 0
         navigationItem.rightBarButtonItems?[1].isEnabled = index < swings.count - 1
-        source.isHidden = swing.swingNet == nil
-        if swing.swingNet == nil { source.selectedSegmentIndex = 0 }
-        var text = "\(clock(swing.events[5] ?? swing.startMs)) into the session  ·  tempo \(tempoText(swing.tempo))"
-        if swing.shortFinish { text += "  ·  short finish" }
+        let text = "\(clock(swing.best[5] ?? swing.startMs)) into the session  ·  tempo \(tempoText(swing.tempo))"
         info.text = text
         player.replaceCurrentItem(with: AVPlayerItem(url: swing.clip))
         drawing.marks = store[swing.number].marks
