@@ -46,6 +46,10 @@ If anyone asks how much the screen costs: on the clearer video the live run caug
 
 > When the golfer is done, they get a summary of the session. The phone keeps only the swing clips, a small fraction of the whole video. Those clips are what would go to GolfAI: the Android app has an upload queue that sends only the clips to a server and waits out network drops. We tested it with a stand-in server on a laptop, since we don't have GolfAI's own.
 
+If the card shows peak heat as Serious, say:
+
+> The heat reads "serious" because this is a 2018 iPhone whose battery is down to 79% of its original capacity. Even so, in our 30-minute unplugged run it reached that level and the pose detection didn't slow down at all, and no clips were lost.
+
 **The sessions screen.** Tap New session, then swipe up from the bottom of the screen (or tap the Sessions pill) to open the sessions page. Open the 32-minute session from the live run, which is already on the XR. Show the grid of swings, each with a still frame at impact, and scroll to the bottom for a moment to show the Unsure section, where the app puts the few swings it isn't sure about. Then open one of the swings at the top. Tap through the eight events and let the clip jump to each exact frame. Then play it at a quarter speed and let the events light up one after another, step forward a frame or two, and swipe left to move on to the next swing.
 
 > Every swing from every session stays on the phone with all eight of its events. If I tap Top, I'm on the exact frame where the club reaches the top, and the time next to each event tells me how far it is from impact. I can slow the swing down, step through it frame by frame, and move straight on to the next one.
