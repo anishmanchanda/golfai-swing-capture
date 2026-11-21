@@ -2,16 +2,27 @@
 
 Team Notfound. A phone on a stand films a range session, finds each swing on the phone as it happens, saves a short clip of it with all 8 event times, and uploads only the clips. Android (Kotlin) and iPhone/iPad (Swift) share the same swing rule.
 
-## Where it stands (17 Nov)
+## Where it stands (21 Nov)
 
 | | |
 |---|---|
 | **Works** | Range videos played through the app at normal speed on a mid-range Android phone (vivo V2040): 5 sessions, 2.3 hours, 422 clips, none lost. The upload queue survived a 5-minute network outage with every clip arriving intact, and uploaded 28% of the video's size. The iPad runs the same rule and agrees exactly on the same pose. A Samsung Galaxy S21 FE ran the same 5 sessions: 422 clips, none lost. An iPhone XR (2018) ran 2 sessions with 211 clips and none lost. All devices are older or mid-range; see the device table in [docs/MVP_STATUS.md](docs/MVP_STATUS.md) |
 | **Live camera** | Works on the vivo through a GPU relay (30 min, 73 clips, none lost, upright; `results/android-gl-heat/NOTES.md`) and on an iPhone XR (32.5 min, 42 clips, none lost, the same swings as feeding the video directly; `results/iphone_xr/live_johnnydtl29/NOTES.md`). Both filmed a screen playing a range session. Unplugged, the vivo used 22% battery and reached 44.6 °C in 30 min with no throttling (`results/android-unplugged30`); the XR used 15%. The vivo's direct camera path saved noise, so the relay is now the default |
 | **Event timing** | On GolfDB's test clips, within GolfDB's tolerance: 48.6% for the shipped app, 73.6% with the optional on-device SwingNet path. Address and finish are the weak events |
+| **The app** | The iPhone app shows the swing phase live, a saved-swing card with tempo and an instant replay, and a session summary. Swiping up opens every session: each swing with its 8 events, frame stepping, coach drawing tools, keep/discard/star and a sequence poster. The Android app has the same capture pipeline with simpler screens, and is the one that uploads |
 | **Not measured** | How many swings it misses in a long session |
 
 Every requirement, with its evidence and its gap: [docs/MVP_STATUS.md](docs/MVP_STATUS.md).
+
+## Links
+
+| What | Where |
+|---|---|
+| Demo video (4 min 42 s) | [Google Drive](https://drive.google.com/file/d/15U2Mb7KfhZuU3RGaxzvUKjoC49lW0uKs/view) |
+| Android APK (`swing-capture.apk`, from `main`) | [Drive APK folder](https://drive.google.com/drive/folders/1BMRSa_tXUHO9nFvFoIVmZst_XCoPfOWK) or the repo's [`test-apks` release](https://github.com/anishmanchanda/golfai-swing-capture/releases/tag/test-apks) |
+| Swing clips for each test video, in the `outputs/` layout | [Drive outputs folder](https://drive.google.com/drive/folders/1C1PyxjnEYN6O_e4UB41Gs77sI5_3j4Jb) |
+| Everything above, plus the 44 s demo segment | [Drive golfAI folder](https://drive.google.com/drive/folders/1IFJzGtlJjBNTA_gKd8sqvATiFcfoC0-J) |
+| iPhone app | Build from `ios/` with Xcode (see Build and test); there's no TestFlight build |
 
 ## Read next
 

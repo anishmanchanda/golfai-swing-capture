@@ -55,4 +55,4 @@ Each manifest lists these under `issues`:
 
 ## Clips
 
-The clips are too large for git (about 0.2 to 0.8 GB per video). They are on Google Drive: **link to be added before submission**. Each device clip `swing_NNN.mp4` is `clips/sw_NNN.mp4` here. With the clips on disk, `--clips "data/sessions/{video}/<run>/clips"` copies and renames them into place.
+The clips are too large for git (about 0.2 to 0.8 GB per video). They are on Google Drive in the same layout: [outputs folder](https://drive.google.com/drive/folders/1C1PyxjnEYN6O_e4UB41Gs77sI5_3j4Jb). Each device clip `swing_NNN.mp4` is `clips/sw_NNN.mp4` here. With the clips on disk, `--clips "data/sessions/{video}/<run>/clips"` copies and renames them into place.

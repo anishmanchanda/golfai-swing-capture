@@ -1,6 +1,6 @@
 # Swing Capture: what we did, day by day (4–21 Nov 2026)
 
-Team Notfound, GolfAI Challenge 1, Lane 1A (Swing Capture). Anish Manchanda (owner) with Claude Code; Keshav Goel ran the Android tests on his vivo V2040 and Windows PC, and Aryan Thakur ran the Samsung Galaxy S21 FE.
+Team Notfound, GolfAI Challenge 1, Lane 1A (Swing Capture). Anish Manchanda (owner) with Claude Code; Keshav Goel ran the Android tests on his vivo V2040 and Windows PC, and Aryan ran the Samsung Galaxy S21 FE.
 
 This is the full record: what was built each day, what was measured, what improved, what failed or was lost, and what we decided. Every number comes from a file in this repo, named by path. **Measured** means a run produced it; **inferred** means it was reasoned from the code or the data, not run. Times are IST.
 
