@@ -482,7 +482,7 @@ final class SwingViewController: UIViewController {
             }
         }
         // The current event is the last one the playhead has passed.
-        let current = events.enumerated().last { _, t in t.map { swing.clipTime($0) <= now + 0.017 } ?? false }?.offset
+        let current = events.lastIndex { t in t.map { swing.clipTime($0) <= now + 0.017 } ?? false } // not enumerated().last: that needs iOS 18's stdlib and crashes on the XR
         for (i, chip) in chips.enumerated() {
             let on = i == current
             chip.backgroundColor = on ? Look.green : Look.surface
