@@ -76,7 +76,7 @@ final class CaptureViewController: UIViewController {
     private let topText = Look.label("", Look.font(15, .medium))
     private let heatDot = UIView()
     private let gear = UIButton(type: .system)
-    private let history = UIButton(type: .system)
+    private let history = UIButton(type: .system) // the "Sessions" handle at the bottom; a swipe up opens it too
     private let startStop = UIButton(type: .custom)
     private let phaseStrip = PhaseStrip()
     private let savedCard = UIView()
@@ -156,13 +156,22 @@ final class CaptureViewController: UIViewController {
         gear.layer.cornerRadius = 20
         gear.addAction(UIAction { [weak self] _ in self?.showSettings() }, for: .touchUpInside)
 
-        history.setImage(UIImage(systemName: "clock.arrow.circlepath", withConfiguration: UIImage.SymbolConfiguration(pointSize: 18, weight: .medium)), for: .normal)
-        history.tintColor = Look.text
-        history.backgroundColor = UIColor.white.withAlphaComponent(0.94)
-        history.layer.cornerRadius = 20
-        history.addAction(UIAction { [weak self] _ in
-            self?.present(UINavigationController(rootViewController: SessionsViewController()), animated: true)
-        }, for: .touchUpInside)
+        var handle = UIButton.Configuration.plain()
+        handle.image = UIImage(systemName: "chevron.compact.up", withConfiguration: UIImage.SymbolConfiguration(pointSize: 15, weight: .bold))
+        handle.title = "Sessions"
+        handle.imagePlacement = .leading
+        handle.imagePadding = 6
+        handle.baseForegroundColor = Look.text
+        handle.background.backgroundColor = UIColor.white.withAlphaComponent(0.94)
+        handle.cornerStyle = .capsule
+        handle.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { $0.merging(AttributeContainer([.font: Look.font(12, .semibold)])) }
+        history.configuration = handle
+        history.addAction(UIAction { [weak self] _ in self?.showSessions() }, for: .touchUpInside)
+        let swipe = UISwipeGestureRecognizer(target: self, action: #selector(swipedUp))
+        swipe.direction = .up
+        swipe.delegate = self
+        view.addGestureRecognizer(swipe)
+        areaView.gestureRecognizers?.forEach { $0.require(toFail: swipe) }
 
         startStop.layer.cornerRadius = 38
         startStop.titleLabel?.font = Look.font(17, .semibold)
@@ -210,10 +219,8 @@ final class CaptureViewController: UIViewController {
             gear.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -16),
             gear.widthAnchor.constraint(equalToConstant: 40),
             gear.heightAnchor.constraint(equalToConstant: 40),
-            history.topAnchor.constraint(equalTo: safe.topAnchor, constant: 12),
-            history.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
-            history.widthAnchor.constraint(equalToConstant: 40),
-            history.heightAnchor.constraint(equalToConstant: 40),
+            history.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -16),
+            history.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -16),
 
             startStop.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -20),
             startStop.centerXAnchor.constraint(equalTo: safe.centerXAnchor),
@@ -581,6 +588,16 @@ final class CaptureViewController: UIViewController {
 
     // MARK: Settings
 
+    private func showSessions() {
+        guard pipeline == nil, presentedViewController == nil else { return }
+        let nav = UINavigationController(rootViewController: SessionsViewController())
+        nav.navigationBar.prefersLargeTitles = true
+        nav.navigationBar.tintColor = Look.green
+        present(nav, animated: true)
+    }
+
+    @objc private func swipedUp() { showSessions() }
+
     private func showSettings() {
         let sheet = SettingsViewController()
         sheet.onResetArea = { [weak self] in
@@ -881,5 +898,13 @@ final class SettingsViewController: UIViewController {
         let row = UIStackView(arrangedSubviews: [label, toggle])
         row.alignment = .center
         return row
+    }
+}
+
+/// A swipe up opens the sessions page, but only from the lower part of the screen, so it doesn't fight
+/// drawing the hitting area, and only before Start.
+extension CaptureViewController: UIGestureRecognizerDelegate {
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        g is UISwipeGestureRecognizer ? touch.location(in: view).y > view.bounds.height * 0.7 : true
     }
 }
