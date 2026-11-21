@@ -1,6 +1,6 @@
-# Swing Capture: what we did, day by day (4–17 Nov 2026)
+# Swing Capture: what we did, day by day (4–21 Nov 2026)
 
-Team Notfound, GolfAI Challenge 1, Lane 1A (Swing Capture). Anish Manchanda (owner) with Claude Code; Keshav Goel ran every Android phone test on his vivo V2040 and Windows PC.
+Team Notfound, GolfAI Challenge 1, Lane 1A (Swing Capture). Anish Manchanda (owner) with Claude Code; Keshav Goel ran the Android tests on his vivo V2040 and Windows PC, and Aryan Thakur ran the Samsung Galaxy S21 FE.
 
 This is the full record: what was built each day, what was measured, what improved, what failed or was lost, and what we decided. Every number comes from a file in this repo, named by path. **Measured** means a run produced it; **inferred** means it was reasoned from the code or the data, not run. Times are IST.
 
@@ -12,13 +12,16 @@ This is the full record: what was built each day, what was measured, what improv
 | 6 Nov | App works end to end: Android, iOS port, shared Kotlin logic. Emulator, Samsung A51, iPhone 15, iPad: no clips lost. Accuracy not measured |
 | 7 Nov | First by-eye review showed missed swings and junk clips. Swing rule rewritten (v2, v3). Clarifying email sent to GolfAI |
 | 8 Nov | First run on the target phone (vivo V2040): crashed on the first frame, fixed; 6 videos, 427 clips, 0 lost |
-| 9–11 Nov | SwingNet fine-tuned on the owner's corrected events: twice as good on the events he moved. Heavy work moved to Colab |
+| 9–11 Nov | SwingNet fine-tuned on the owner's corrected events: twice as good on the events the owner moved. Heavy work moved to Colab |
 | 12 Nov | GolfAI's scope reply received. Owner's first blind marks |
 | 13 Nov | Event timing "v6" (SwingNet + timing prior). 4 new held-out videos. **Android failed on all 4**: they're portrait videos and the app was landscape-only |
 | 14 Nov | Upright support: Android went from 0 to 304 of 340 swings matching the iPad. Held-out blind test confirms v6 on address. Curveball pack received |
 | 15 Nov | Curveball build on both platforms; vivo 5 videos, 422 clips, 0 lost. Upload outage test passed. **Live camera clips were noise on the vivo.** GolfDB benchmark: shipped app 48.6%, v6 73.6%. SwingNet running on the iPad |
 | 16 Nov | GolfAI's scoring and licence reply. Model comparison written. GolfDB retraining hit YouTube blocks and lost Colab sessions; first try gave no gain. Submission layout started; event-order defect found and fixed |
 | 17 Nov | Retraining on 812 GolfDB clips: 77.4% (research only). Status, technical note and README rewritten. Review page built. SwingNet measured on the vivo. Clips on Drive. Camera diagnostic running |
+| 18–19 Nov | Every vivo encoder setup still recorded noise. SwingNet's sequence layers sped up, bit-identical. 44-second demo segment |
+| 20 Nov | iPhone XR video-file runs: 211 clips, 0 lost. A GPU relay fixes the vivo's live camera: 30 min, 73 clips, 0 lost |
+| 21 Nov | XR live camera: 42 clips, 0 lost, every real swing; unplugged 15% battery. vivo unplugged: 22%, 44.6 °C, no throttling. Samsung S21 FE: 422 clips, 0 lost. Redesigned iPhone app with a sessions page, events, coach tools. Demo recorded |
 
 **Where it stands (17 Nov evening):**
 - **Works:** swing capture on real phones from video files, with all 8 events per swing, and an upload queue that survives the network dropping.
@@ -248,6 +251,51 @@ Done the same day: the ±100 ms table and [MODEL_COMPARISON.md](MODEL_COMPARISON
 
 ---
 
+## 18–19 Nov: camera rounds and a faster SwingNet
+
+**Camera test, round 2** (Keshav, 17 Nov evening, `results/android-enctest/NOTES.md`): every encoder setup the vivo has still recorded noise, and the software encoder got no frames at all. So the fault sat between the camera and the hardware encoder, not in the encoder settings.
+
+**SwingNet sequence layers sped up** (`dae82ad`): the Kotlin code now works on 4 frames and 4 gate rows at a time. The output is bit-identical (0 of 1,602 values differ).
+
+**A 44-second segment** for the demo video: the hook, how it works, one real swing with its events, the evidence and the USP, made from real frames and measured numbers only.
+
+## 20 Nov (Fri): the vivo camera fixed, and an iPhone XR
+
+**iPhone XR (2018) from video files** (`results/iphone_xr/NOTES.md`): johnnydtl29 43 clips and ye40 168 clips, 0 lost, nearly the same swings as the iPad (43 of 43, 167 of 168). Thermal state reached "serious" while charging.
+
+**Camera test, rounds 3 and 4** (Keshav):
+- Passing the camera frames through the GPU (an OpenGL relay to the encoder) gives real pictures on the vivo.
+- With the relay drawing frames as the camera wrote them, the clips stand upright.
+- 30 minutes plugged in on the relay: 73 clips, 0 lost, 45.2 °C, no throttling (`results/android-gl-heat`).
+
+## 21 Nov (Sat): live runs, a third phone, and the app the demo shows
+
+**Live camera on the iPhone XR**, filming a screen playing a real session:
+- johnnydtl29, plugged in, 32.5 min: 42 clips, 0 lost, 42 of the file run's 43 swings (the 43rd is a club lift).
+- Unplugged, 29.6 min: battery 95% → 80%, thermal state serious from 25.5 min, no slowdown in pose time. Swing counts from this run aren't used, because the Mac was in use during it.
+- ye40, plugged in, 43.5 min: 161 clips, 0 lost, every full swing of the file run captured.
+
+**The GPU relay became the vivo's default path.**
+
+**Keshav's unplugged vivo run** (`results/android-unplugged30`): at 30 min, battery 84% → 62% and 44.6 °C, `thermal_status` none; it ran on to 72 min, peaked at 45.6 °C and never throttled; 70 clips, 0 lost.
+
+**Aryan's Samsung Galaxy S21 FE** (`results/android-s21fe`): all 5 videos, 137 min, 422 clips, 0 lost, no throttling; on johnnyfo29 exactly the vivo's 87 swings.
+
+**The app:**
+- A UI spec (white and golf green), then a redesigned iPhone app: a setup helper, orientation from how the phone is held, a status bar, a phase strip, a saved-swing card with tempo, an instant replay and a session summary.
+- A new app icon: an iron at impact with a dotted swing path.
+- A sessions page: every session, a swing grid with impact frames, and a page per swing with its 8 events, frame stepping and slow motion. It shows SwingNet's event times where the phone has them.
+- Review moved onto the phone at the owner's request: drawing tools (line, shaft line, angle, circle) on a coach page, keep, discard and star, a sequence poster, and short-finish swings grouped as Unsure.
+- The Android redesign crashed on launch on the vivo (Keshav); fixed on `ui-android-fix`, not yet rechecked on a phone.
+
+**Bugs found:**
+- The swing page crashed on the XR's iOS 18 (a Swift library feature that needs iOS 26). Fixed, and the built app was checked for any other such feature.
+- Android lint found a call that would crash on Android 10. Fixed on `main` and the UI branch.
+
+**Submission:** the repo tidied (working notes to `docs/archive/`, a docs index, merged branches deleted), the docs brought up to date, the demo script written, the 44-second segment re-rendered with the new results, and the demo video recorded on the XR.
+
+---
+
 ## How the main numbers moved
 
 | Measure | Start | Now | What moved it |
@@ -291,16 +339,16 @@ Done the same day: the ±100 ms table and [MODEL_COMPARISON.md](MODEL_COMPARISON
 - Agreement between two devices is never called accuracy.
 - Every scoring of GolfDB's test clips is disclosed (four so far).
 
-## Open, as of 17 Nov evening
+## Open, as of 21 Nov evening
 
-1. The camera diagnostic, then a camera fix, then a 30-minute unplugged test from a cool start, outdoors.
-2. The vivo clips to Drive (they're on Keshav's PC), and a shared Drive link for reviewers.
-3. Test the review page's accept, export and save, including on a phone.
-4. APK download link, demo recording, and reviewer access for challenge@golfai.in.
+1. A test at a real range in sunlight, and a hand-labelled session to measure missed swings.
+2. The new Android UI checked on a phone, then merged.
+3. Upload on the iPhone; the sessions and coach screens on Android.
+4. Better address and finish timing.
 
 ## For Claude, after a context reset
 
-- **Branches:** work goes to `results/...` branches, and `main` is fast-forwarded to them. The current one is `results/review-page`.
+- **Branches:** since 20 Nov work goes straight to `main`; device results arrive on `results/...` branches and are merged. The Android redesign is on `ui-android-fix`.
 - **Packaging:** `tools/package_outputs.py`; see [outputs/README.md](../outputs/README.md).
 - **Clips on Drive:** `My Drive/golfAI/submission/outputs/`, in the same layout as `outputs/`. Copied with `scratchpad/to_drive.py`, with each upload confirmed through Swift's `ubiquitousItemIsUploaded`.
 - **GolfDB research files:** weights and features are in `data/golfdb_head/`, not in git.
