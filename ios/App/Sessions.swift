@@ -36,7 +36,7 @@ struct SavedSession {
         guard let data = try? Data(contentsOf: dir.appendingPathComponent("swings.json")),
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
         func ms(_ v: Any?) -> Int64? { (v as? NSNumber)?.int64Value }
-        let swings = (json["swings"] as? [[String: Any]] ?? []).enumerated().compactMap { i, s -> Swing? in
+        let swings = zip(0..., json["swings"] as? [[String: Any]] ?? []).compactMap { i, s -> Swing? in
             guard let clip = s["clip_path"] as? String else { return nil }
             let id = (s["swing_id"] as? String).flatMap { Int($0.filter(\.isNumber)) } ?? (i + 1)
             let events = s["events"] as? [String: [String: Any]] ?? [:]
@@ -482,7 +482,7 @@ final class SwingViewController: UIViewController {
             }
         }
         // The current event is the last one the playhead has passed.
-        let current = events.lastIndex { t in t.map { swing.clipTime($0) <= now + 0.017 } ?? false } // not enumerated().last: that needs iOS 18's stdlib and crashes on the XR
+        let current = events.lastIndex { t in t.map { swing.clipTime($0) <= now + 0.017 } ?? false } // not enumerated().last: that needs iOS 26's Swift library and crashed the XR (iOS 18)
         for (i, chip) in chips.enumerated() {
             let on = i == current
             chip.backgroundColor = on ? Look.green : Look.surface
