@@ -28,7 +28,7 @@ A swing doesn't need all 8 events. It counts if the club goes back from address,
 
 This part deliberately shows no generated times, so your marks can check them fairly. The 25 swings were picked at random and come up one after another.
 
-- [ ] Open [mark_swings.html](../tools/mark_swings.html) in Chrome.
+- [ ] Open [mark_swings.html](../../tools/mark_swings.html) in Chrome.
 - [ ] Under **Test swings**, choose the `data/sessions` folder once. Chrome may ask to confirm "upload", but files stay on your Mac.
 - [ ] For each swing, step with `←` `→` and press `1`–`8` on the right frame. `Shift`+`1`–`8` means the event didn't happen, and `X` means there's no swing in the clip. After all 8, the next swing opens by itself.
 - [ ] Press **Save JSON** at the end. Move `test_swings.labels.json` to `labels/review/events/`.
@@ -37,7 +37,7 @@ This part deliberately shows no generated times, so your marks can check them fa
 
 This is the review. Each clip shows 8 frames, one per event, with the generated time under each. The proposals come from SwingNet and can be wrong. Address and finish are its weakest events. The least certain clips come first, and these are usually the ones needing the most correction. Your progress is saved in the browser, so you can stop at any time.
 
-1. Open [review_events.html](../tools/review_events.html) in Chrome.
+1. Open [review_events.html](../../tools/review_events.html) in Chrome.
 2. Under **Run folder**, choose the video's `ipad_v4` folder from the table. Chrome may ask to confirm "upload", but files stay on your Mac.
 3. For each clip, look at the 8 frames and use these keys:
 
@@ -73,7 +73,7 @@ This is the review. Each clip shows 8 frames, one per event, with the generated 
 
 This settles whether the retrained model or SwingNet places events better. Nothing is proposed, so your marks can't lean toward either model. The 21 swings are 3 from each video that no person has reviewed.
 
-1. Open [review_events.html](../tools/review_events.html) in Chrome.
+1. Open [review_events.html](../../tools/review_events.html) in Chrome.
 2. Under **Run folder**, choose `data/blind`.
 3. For each swing, step through the clip and mark each event on its frame. Use the definitions in the first table. **Finish is the end of the hold:** the last frame before the golfer relaxes, not the first frame of the held pose. (The first blind round, 13 Nov, was marked at the start of the hold by mistake.)
 

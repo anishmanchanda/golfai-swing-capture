@@ -16,3 +16,6 @@ ios/Models/
 outputs/**/clips/
 samples/*.mp4
 swing-capture-*.apk
+brag-output*/
+.claude/
+swing-capture.apk

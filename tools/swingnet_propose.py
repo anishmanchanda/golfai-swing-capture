@@ -173,7 +173,7 @@ def main():
 
 # v6 (third round, 13 Nov): hybrid probabilities (tuned model for address, toe-up, mid-backswing; SwingNet for the rest),
 # then address and finish re-picked with a timing prior: weight, typical gap (ms) and spread (ms) from the neighbouring event.
-# Fitted on the owner's blind marks plus the events moved in review; see docs/OVERNIGHT_PROGRESS.md (third round).
+# Fitted on the owner's blind marks plus the events moved in review; see docs/archive/OVERNIGHT_PROGRESS.md (third round).
 # Address only. The finish prior (weight 8, 480 ms, 128 ms) made finish a near-fixed offset (412/489 clips within 1 frame of
 # mid-follow-through + 480 ms), its weight was unstable across folds (0.25-4), and the finish target itself is open
 # (owner marked start of hold; the spec says "just before the golfer relaxes"). Leaving finish out was decided after seeing results.

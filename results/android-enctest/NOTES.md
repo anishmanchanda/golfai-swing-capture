@@ -1,6 +1,6 @@
 # Camera test round 2: encoder test on the vivo V2040 (17 Nov 2026)
 
-Followed "Round 2: encoder test" in [docs/CAMERA_CLIP_TEST.md](../../docs/CAMERA_CLIP_TEST.md) on `main` (`0697c8f`), by Keshav with Claude Code. Every number is **(measured)** unless marked inferred.
+Followed "Round 2: encoder test" in [docs/archive/CAMERA_CLIP_TEST.md](../../docs/archive/CAMERA_CLIP_TEST.md) on `main` (`0697c8f`), by Keshav with Claude Code. Every number is **(measured)** unless marked inferred.
 
 **Result:**
 - **Every clip that was recorded is still noise**: `default`, `profile` and `720`.

@@ -24,7 +24,7 @@
 - Fixed shift.
 - Prior plus hands-still.
 
-All raw numbers are in `results/swingnet_ft/out_decode.txt` and `docs/OVERNIGHT_PROGRESS.md`.
+All raw numbers are in `results/swingnet_ft/out_decode.txt` and `docs/archive/OVERNIGHT_PROGRESS.md`.
 
 **Needs you:**
 1. **Finish: start of the hold or end of the hold?** If start, the finish prior comes back with a properly validated weight.

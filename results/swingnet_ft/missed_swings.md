@@ -19,7 +19,7 @@ Nobody has reviewed this but me. Counts come from my own reading of frame strips
 
 That's at least 30 swings on top of the 340 clipped, about 9% more. Put the other way round: the iPad found at most about 92% of the swings in these videos (340 of at least 370). The 923.2 s one turned up late, while checking the what-if below, which tells me my strips missed some: treat 30 as a floor.
 
-An earlier note in `docs/OVERNIGHT_PROGRESS.md` listed adam22 at 69.5 s and 70.3 s as two swings; they're one. The 49.7 s one is the finish of the 48.4 s swing.
+An earlier note in `docs/archive/OVERNIGHT_PROGRESS.md` listed adam22 at 69.5 s and 70.3 s as two swings; they're one. The 49.7 s one is the finish of the 48.4 s swing.
 
 ## Why the rule rejected them (measured, from the port)
 

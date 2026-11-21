@@ -38,7 +38,7 @@ This is the full record: what was built each day, what was measured, what improv
 ## 5 Nov (Thu): plan before code
 
 - Considered building iOS first for the cross-platform bonus. Kept Android as the primary target because the brief requires a **mid-range** phone (M6).
-- Wrote the expectations first, as the owner asked: [REQUIREMENTS.md](REQUIREMENTS.md) (IDs M1–M6, P1–P5, R1–R4, B1–B4), [DESIGN.md](DESIGN.md), [PLAN.md](PLAN.md), [TEST_PLAN.md](TEST_PLAN.md).
+- Wrote the expectations first, as the owner asked: [REQUIREMENTS.md](REQUIREMENTS.md) (IDs M1–M6, P1–P5, R1–R4, B1–B4), [DESIGN.md](DESIGN.md), [archive/PLAN.md](archive/PLAN.md), [TEST_PLAN.md](TEST_PLAN.md).
 - Downloaded the brief's reference videos.
 
 ## 6 Nov (Fri): first working app on four devices
@@ -103,7 +103,7 @@ Result on the iPad, misses the owner had flagged that the new rule now finds: 10
 ## 9–11 Nov: fine-tuning SwingNet
 
 - Training on the 8 GB Mac froze it twice, so **all heavy work moved to Google Colab** (through the `colab` CLI, with uploads in 20 MB pieces).
-- **Fine-tune on the owner's 107 reviewed swings** (`docs/OVERNIGHT_PROGRESS.md`, measured, each video tested by a model that never saw it):
+- **Fine-tune on the owner's 107 reviewed swings** (`docs/archive/OVERNIGHT_PROGRESS.md`, measured, each video tested by a model that never saw it):
   - On the events the owner moved: **19/82 → 41/82** within 2 frames.
   - Finish got worse: 101 → 53 of 106 on all labels.
 - A clip-score filter rejected 19–20 of the 25 non-swing clips and none of the 107 swings.

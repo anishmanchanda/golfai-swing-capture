@@ -23,6 +23,7 @@ Every requirement, with its evidence and its gap: [docs/MVP_STATUS.md](docs/MVP_
 | [outputs/README.md](outputs/README.md) | The `swings.json` manifests for each test video, and the field mapping |
 | [samples/README.md](samples/README.md) | How to fetch the test videos |
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | What the brief asks for, with the IDs used everywhere here |
+| [docs/README.md](docs/README.md) | Index of every other doc |
 
 ## Repository layout
 

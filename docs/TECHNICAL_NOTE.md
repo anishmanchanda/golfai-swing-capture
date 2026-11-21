@@ -78,7 +78,7 @@ The 30-minute heat test on the vivo (unplugged, upright, live camera) ran 32.5 m
 - Clips cut from video files on the same phone play correctly, so the fault is in live camera recording.
 - Short camera tests on a Samsung A51 and an iPhone 15 (6 Nov) gave playable, upright clips.
 
-The cause isn't found. A diagnostic build records with three different camera stream setups, so a 10-minute test can show which works ([CAMERA_CLIP_TEST.md](CAMERA_CLIP_TEST.md)). That build also changes the orientation fallback. Neither has run on a phone yet.
+The cause isn't found. A diagnostic build records with three different camera stream setups, so a 10-minute test can show which works ([archive/CAMERA_CLIP_TEST.md](archive/CAMERA_CLIP_TEST.md)). That build also changes the orientation fallback. Neither has run on a phone yet.
 
 ### Event timing on GolfDB (P5, measured)
 

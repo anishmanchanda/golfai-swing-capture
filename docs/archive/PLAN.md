@@ -1,6 +1,6 @@
 # Plan
 
-**Now:** the iOS port has run 6 sessions on an iPad ([status](MVP_STATUS.md)). Next: the iPhone run, the review by eye, and [Android tests](ANDROID_TESTS.md) on a friend's phone.
+**Now:** the iOS port has run 6 sessions on an iPad ([status](../MVP_STATUS.md)). Next: the iPhone run, the review by eye, and [Android tests](../ANDROID_TESTS.md) on a friend's phone.
 
 ## Timeline (Android first)
 

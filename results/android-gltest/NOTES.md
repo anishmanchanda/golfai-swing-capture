@@ -1,6 +1,6 @@
 # Camera test round 3: GPU relay on the vivo V2040 (20 Nov 2026)
 
-Followed "Round 3: GPU relay" in [docs/CAMERA_CLIP_TEST.md](../../docs/CAMERA_CLIP_TEST.md) on `main` (`e667bd2`), by Keshav with Claude Code. Every number is **(measured)** unless marked inferred.
+Followed "Round 3: GPU relay" in [docs/archive/CAMERA_CLIP_TEST.md](../../docs/archive/CAMERA_CLIP_TEST.md) on `main` (`e667bd2`), by Keshav with Claude Code. Every number is **(measured)** unless marked inferred.
 
 **Result:**
 - **The GPU relay (`gl`) records real pictures. `default` is still noise.**

@@ -1,6 +1,6 @@
 # Camera clip test on the vivo V2040 (17 Nov 2026)
 
-Followed [docs/CAMERA_CLIP_TEST.md](../../docs/CAMERA_CLIP_TEST.md) on branch `results/outputs-layout` (`ceaa7df`), by Keshav with Claude Code. Every number is **(measured)** unless marked inferred.
+Followed [docs/archive/CAMERA_CLIP_TEST.md](../../docs/archive/CAMERA_CLIP_TEST.md) on branch `results/outputs-layout` (`ceaa7df`), by Keshav with Claude Code. Every number is **(measured)** unless marked inferred.
 
 **Result: every camera clip is still noise in all three stream modes. Orientation now works: all three said "Filming upright" and the clips carry the 90° tag.**
 

@@ -2,7 +2,7 @@
 
 **Update, rerun the same day (`ye40-rerun/`): this one finished.** See "Rerun" below. The rerun is the complete one: all 172 clips have `x_swingnet`, and the app wrote its own `DONE`. The first run, described from "Phone, app and setup" on, stopped early because of the runner's stall rule.
 
-One experimental run on 17 Nov 2026 (12:51–13:37 IST) by Keshav with Claude Code, following [docs/SWINGNET_PHONE_TEST.md](../../docs/SWINGNET_PHONE_TEST.md). Every number is marked **(measured)** or **(inferred)**.
+One experimental run on 17 Nov 2026 (12:51–13:37 IST) by Keshav with Claude Code, following [docs/archive/SWINGNET_PHONE_TEST.md](../../docs/archive/SWINGNET_PHONE_TEST.md). Every number is marked **(measured)** or **(inferred)**.
 
 **Summary:**
 - The ye40 video ran to the end, and SwingNet was on.

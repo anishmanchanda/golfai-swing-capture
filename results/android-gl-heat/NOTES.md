@@ -1,6 +1,6 @@
 # Camera test round 4: upright GPU-relay clips, then a 30-minute run in gl mode (vivo V2040, 20–21 Nov 2026)
 
-Followed "Round 4" in [docs/CAMERA_CLIP_TEST.md](../../docs/CAMERA_CLIP_TEST.md), by Keshav with Claude Code. Every number is **(measured)** unless marked inferred.
+Followed "Round 4" in [docs/archive/CAMERA_CLIP_TEST.md](../../docs/archive/CAMERA_CLIP_TEST.md), by Keshav with Claude Code. Every number is **(measured)** unless marked inferred.
 
 **Summary:**
 - **Step 1 passes:** `gl` clips are now upright portrait and not squeezed.

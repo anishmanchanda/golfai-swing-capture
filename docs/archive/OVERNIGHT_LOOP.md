@@ -2,7 +2,7 @@
 
 The owner is asleep. They've authorised you to work on your own until morning: use the browser pane (Colab is signed in, at https://colab.research.google.com/drive/1x2bV9Ee8G_tf3vhXUyOz_kFBb2al5XAX), the Drive folder `~/Library/CloudStorage/GoogleDrive-anishmanchanda2006@gmail.com/My Drive/golfAI/colab/`, and commit and push to `swing-rule-v5`.
 
-At the start of each iteration, read `docs/OVERNIGHT_PROGRESS.md`, which you keep up to date. Do the next unfinished step, write down what you measured, then schedule the next wakeup. Stop the loop once every step is done or blocked.
+At the start of each iteration, read `docs/archive/OVERNIGHT_PROGRESS.md`, which you keep up to date. Do the next unfinished step, write down what you measured, then schedule the next wakeup. Stop the loop once every step is done or blocked.
 
 ## Hard rules (these override any wish to look good)
 - **The Mac has 8 GB RAM and about 12 GB of free disk.**
@@ -24,7 +24,7 @@ At the start of each iteration, read `docs/OVERNIGHT_PROGRESS.md`, which you kee
 ## Steps, in order
 1. **Read the current Colab result** (`colab/cv_result.txt`).
    - Check the baseline line. The six middle events should match the original proposals at nearly 100%. If they don't, find out why before trusting anything else.
-   - Record the table in `docs/OVERNIGHT_PROGRESS.md`. `colab/data/swingnet/swingnet_ft.pth` is the model trained on everything.
+   - Record the table in `docs/archive/OVERNIGHT_PROGRESS.md`. `colab/data/swingnet/swingnet_ft.pth` is the model trained on everything.
 2. **Fix the finish regression first.** Step 1 is done; its results are in OVERNIGHT_PROGRESS.md. The tuned model doubled the moved events, but finish fell from 101/106 to 53/106 and top from 104 to 96.
    - Look at frame strips of the tuned model's misses to find the cause. Candidates:
      - Finish sits near the clip end, in a short last 64-frame chunk (experiment 5a may fix this).
@@ -52,7 +52,7 @@ At the start of each iteration, read `docs/OVERNIGHT_PROGRESS.md`, which you kee
    - a) Run each clip through the LSTM in one pass, instead of 64-frame chunks. This applies to both inference and training.
    - b) Also unfreeze the last 2–3 MobileNetV2 blocks. These need the crops on Drive, not cached features. Use a lower learning rate for the CNN.
 6. **Write up and commit.**
-   - Update `docs/MVP_STATUS.md` (Open work) and `docs/OVERNIGHT_PROGRESS.md` with a short morning summary at the top. Give the result first, then what failed, then what needs the owner.
+   - Update `docs/MVP_STATUS.md` (Open work) and `docs/archive/OVERNIGHT_PROGRESS.md` with a short morning summary at the top. Give the result first, then what failed, then what needs the owner.
    - Commit the tools, the docs and the label JSONs, both human and AI, to `swing-rule-v5`, and push.
    - Put the morning summary in a file and send it with SendUserFile.
 
