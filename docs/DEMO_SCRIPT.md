@@ -1,72 +1,85 @@
-# Demo video script (3–5 min)
+# Demo video script (about 4½ minutes)
 
-The form asks for: 1 the solution, 2 a live demonstration, 3 evidence, 4 the USP, in that order. Talk over it in your own words; the lines below are a guide, not something to read out. One take per part is fine, joined afterwards. A simple recording beats a polished one.
+The form asks for four parts in this order: the solution, a live demonstration, the evidence, and what makes the project stand out. The 44-second segment on Drive (`golfAI/demo/swing-capture-demo-segment.mp4`) already covers most of parts 1, 3 and 4, so the video is that segment cut into three pieces with your live recording in the middle. The spoken lines below are written to be read out as they are, but say them in your own words if that feels more natural. One take per part is fine; join them afterwards. A plain, clear recording is better than a polished one.
 
-## Before you record (10 min)
+## Before you record
 
-- **Mac:** QuickTime with `samples/johnnydtl29.mp4` at 0:00, full screen, brightness up. Close every other window, turn on Do Not Disturb.
-- **Phone:** the XR (or iPad) on its stand, upright, facing the Mac screen. Open Swing Capture from the home screen (the new UI turns with the phone). Sound on in settings, so the tick is heard.
-- **Screen recording of the phone:** Control Center → Screen Recording on the phone itself, or film the phone with a second phone. The phone's own recording looks cleanest.
-- **Review page:** `tools/review.html` open in Chrome, with `data/camera/xr_live_johnnydtl29/` ready to load (the swings.json and clips from the 32-minute live run).
-- **Mac screen recording:** ⌘⇧5 → Record entire screen, with the microphone on.
+Give yourself about ten minutes to set up.
 
-## Part 1: the solution (about 40 s)
+On the Mac, open `samples/johnnydtl29.mp4` in QuickTime, move it to 0:00, make it full screen and turn the brightness up. Close every other window and turn on Do Not Disturb, so no notification appears in the recording.
 
-**Show:** the first part of the 44 s segment (`golfAI/demo/` on Drive: hook and "how it works"), or the phone on its stand next to the Mac.
+Put the iPhone XR on its stand, upright, facing the Mac screen. Open Swing Capture from the home screen, and check in settings that sound is on, so the tick is heard when a swing is saved. Start the phone's own screen recording from Control Center; it gives a much cleaner picture than filming the phone with another camera.
 
-**Say:**
-- "We're team Notfound, Lane 1A, swing capture."
-- "The problem: a golfer films a whole range session, maybe 30 or 40 minutes, but only the swings matter. Scrubbing through that is painful, and uploading all of it is slow and expensive."
-- "Our app runs on a phone on a stand. It watches the golfer's body with pose detection on the phone itself, finds each swing as it happens, saves only that swing as a short clip with all 8 event times, and uploads only the clips."
-- "It runs on Android and iPhone with the same swing rule."
+In Chrome, open `tools/review.html` and have the folder `data/camera/xr_live_johnnydtl29/` ready to load. That is the result file and the 42 clips from the 32-minute live run.
 
-## Part 2: live demonstration (about 2 min), the most important part
+Finally, start the Mac's screen recording with ⌘⇧5, choosing the whole screen and turning the microphone on.
 
-**Show, in order:**
-1. **Setup screen (10 s):** the camera preview, the top pill saying "Looking for the golfer…" then "Ready". Drag a hitting area over the golfer on screen.
-   - *Say:* "Before starting, it checks the golfer is fully in frame. I can mark where they stand."
-2. **Press Start, then play the video on the Mac (45 s):** let 2–3 swings happen.
-   - *Point out:* the status bar (time, swings, battery, heat dot), the phase strip lighting up Address → Backswing → Top → Downswing → Finish, the "Swing N saved" card with tempo, the tick, and the instant replay in the corner.
-   - *Say:* "Here it's filming a screen playing a real range session, so we can show it indoors. It follows the swing live, and the moment a swing finishes it saves the clip and shows me an instant replay."
-3. **Press Stop (10 s):** the end card with swings, duration, average tempo, battery, heat and clip size.
-   - *Say:* "At the end, a session summary. Only these clips leave the phone, not the whole video."
-4. **Sessions screen on the phone (30 s):** tap New session, then swipe up from the bottom (or tap the Sessions pill).
-   - The list of sessions: open the 32-minute one (on the XR it's already there from the live run).
-   - The swing grid with a still at impact for each swing; open one.
-   - Tap through the 8 events: Address, Toe-up, Mid-back, Top, Mid-down, Impact, Follow, Finish. Each jumps to its exact frame and shows its time from impact. Play at 0.25× and watch the events light up in turn; step a frame or two.
-   - ⌄ to the next swing.
-   - *Say:* "Every swing is on the phone with all 8 events. Tap one and you're on that frame."
-5. **Review page (20 s):** the same session in a browser.
-   - Draw a shaft line or an angle on one swing (it stays on while playing), then show the sequence poster.
-   - *Say:* "A coach can open the same session in any browser, draw on it, and export a sequence poster."
-6. **Optional, 5 s:** one line of `swings.json` in the outputs folder. "And it all comes out in GolfAI's swing manifest format."
+## Part 1: the solution (about 40 seconds)
 
-## Part 3: evidence (about 1 min)
-
-**Show:** the evidence part of the segment (re-rendered with the new numbers), or `docs/MVP_STATUS.md` / the results notes on screen.
-
-**Say only what's measured:**
-- "Live camera on an iPhone XR from 2018: 32 minutes of a real range session, 42 clips, none lost. Compared with feeding the same video to the app directly, it caught every real swing."
-- "Unplugged for 29 minutes it used about 15% battery, with an old battery."
-- "On Android, a mid-range vivo from around 2020: 5 range sessions, 2.3 hours, 422 clips, none lost. With the network cut for 5 minutes, all 42 clips still arrived intact, and it uploaded about a quarter of the video's size."
-- "A second Android phone, a Samsung Galaxy S21 FE: the same 5 sessions, 422 clips, none lost, and on one session exactly the same 87 swings as the vivo."
-- "Live camera on the vivo, unplugged for 30 minutes: 22% battery, 44.6 °C, no throttling, no clips lost."
-- *If asked why Android is slower:* "Pose runs on the CPU on Android and on Apple's AI chip on iPhone, and all our test phones are old or mid-range. It didn't cost Android swings."
-- "For the 8 event times, on GolfDB's test clips: 48.6% within GolfDB's tolerance for the shipped rule, and 73.6% with the optional on-device SwingNet model."
-- **Say the honest limits:** "The vivo's camera needed a fix, a GPU relay; it now records cleanly. Everything live was filmed off a screen indoors, not in sun at a real range, and address and finish are our weakest events."
-
-## Part 4: USP, finish with this (about 30 s)
+**On screen:** the first 18 seconds of the segment. It opens with 29 minutes of range video rushing past while 42 swings land on a timeline, then shows the five steps of how the app works, then one real swing with its 8 events lighting up in turn.
 
 **Say:**
-- "What makes it different: everything happens on the phone. Only the swings leave it, not a 2 GB video."
-- "It never cuts off a swing: every clip starts at least 750 ms before address."
-- "It works on Android and iPhone, down to a 2018 iPhone, with the same rule giving the same swings."
-- "And every number we've shown is measured; where something failed, we've said so."
 
-**End on** the segment's end card (Swing Capture, Team Notfound).
+> We're team Notfound, and this is Swing Capture, our entry for Lane 1A.
+>
+> A golfer at the range might film a whole session, thirty or forty minutes of video, but only the swings matter. Scrubbing through all of that to find them is painful, and uploading the whole video is slow and expensive.
+>
+> Swing Capture runs on a phone standing on a tripod. It watches the golfer's body with pose detection on the phone itself, recognises each swing as it happens, and saves just that swing as a short clip, together with the timing of all eight events from address to finish. Only those clips are uploaded. The same swing rule runs on Android and on iPhone.
 
-## Don'ts
+## Part 2: the live demonstration (about 2 minutes)
 
-- Don't call filming a screen "a real range"; say it's a screen playing a real session.
-- Don't claim shot or practice detection, accuracy beyond the GolfDB numbers, or upload on iPhone (the iPhone app doesn't upload; upload was tested on Android).
-- Don't show the arm-swing false clip as a success. If it comes up, say it's a known false clip.
+This is the most important part of the video, so take your time with it.
+
+**Setup.** Show the camera screen before you press Start. The pill at the top first says "Looking for the golfer…" and then turns green with "Ready" once the golfer is fully in frame. Drag a box over the golfer to mark the hitting area.
+
+> Before a session starts, the app checks that the golfer is fully in frame, and I can mark the area where they're standing, so nobody walking past in the background gets mistaken for a swing.
+
+**Recording.** Press Start, then play the video on the Mac and let two or three swings happen. While they do, point out the status bar at the top with the session time, the number of swings, the battery and the heat dot. Point out the strip at the bottom that lights up through address, backswing, top, downswing and finish as the golfer swings, and the card that slides up saying the swing was saved, with its tempo, a tick and an instant replay in the corner.
+
+> Here the phone is filming a screen that plays a real range session, so that we can show it indoors. You can see it following the swing as it happens. The moment a swing finishes, the clip is saved, and the golfer gets an instant replay without touching the phone.
+
+**Stopping.** Press Stop and let the session card appear, showing the number of swings, the duration, the average tempo, the battery used, the heat and how much of the video was kept.
+
+> When the golfer is done, they get a summary of the session. Only these clips ever leave the phone, not the whole video.
+
+**The sessions screen.** Tap New session, then swipe up from the bottom of the screen (or tap the Sessions pill) to open the sessions page. Open the 32-minute session from the live run, which is already on the XR. Show the grid of swings, each with a still frame at impact, and open one of them. Tap through the eight events and let the clip jump to each exact frame. Then play it at a quarter speed and let the events light up one after another, step forward a frame or two, and move on to the next swing.
+
+> Every swing from every session stays on the phone with all eight of its events. If I tap Top, I'm on the exact frame where the club reaches the top, and the time next to each event tells me how far it is from impact. I can slow the swing down, step through it frame by frame, and move straight on to the next one.
+
+**The review page.** Switch to Chrome and load the same session. Draw a shaft line or an angle on one swing and let it play so the drawing stays on top, then show the sequence poster.
+
+> A coach can open the same session in any browser, without installing anything. They can draw on a swing while it plays and export a sequence of the eight positions as a single image.
+
+If you have a few seconds spare, show one entry of `swings.json` in the outputs folder and say: "And everything comes out in GolfAI's own swing manifest format."
+
+## Part 3: the evidence (about 1 minute)
+
+**On screen:** seconds 18 to 32 of the segment, with the six evidence cards and the limits line at the bottom. You can also show `docs/MVP_STATUS.md` if you want the full table.
+
+**Say:**
+
+> Every number we're showing has been measured on real devices, and our test phones are deliberately ordinary ones.
+>
+> On a mid-range vivo from around 2020, we played five full range sessions through the app, two and a third hours in total. It saved 422 swing clips and lost none. A second Android phone, a Samsung Galaxy S21 FE, did the same five sessions with the same result, and on one of them it found exactly the same 87 swings as the vivo.
+>
+> With the live camera, a 2018 iPhone XR filmed a 32-minute session and saved 42 clips without losing any. It caught every real swing that the app found when it was given the same video directly. Unplugged for half an hour, the XR used 15 percent of its battery, and the vivo used 22 percent and reached 44.6 degrees without ever slowing itself down.
+>
+> We also cut the network for five minutes in the middle of a session. All 42 clips still arrived intact once it came back, and the app uploaded only about a quarter of the video's size.
+>
+> For the timing of the eight events, on GolfDB's test clips, 48.6 percent land within GolfDB's tolerance using our swing rule alone, and 73.6 percent with the optional SwingNet model running on the phone.
+>
+> There are limits we want to be clear about. All of our live runs filmed a screen indoors, not a real range in sunlight, and address and finish are the events we time least well.
+
+If someone asks why Android detects pose fewer times a second than the iPhone, the answer is: "On Android, pose detection runs on the phone's main processor, while the iPhone uses Apple's dedicated AI chip, and all our test phones are older or mid-range models. It didn't cost the Android phones any swings."
+
+## Part 4: what makes it stand out (about 30 seconds)
+
+**On screen:** seconds 32 to 44 of the segment, ending on the card with the app icon, "Swing Capture" and "Team Notfound".
+
+**Say:**
+
+> What makes Swing Capture different is that everything happens on the phone. Only the swings leave it, never a two-gigabyte video. It never cuts a swing short, because every clip starts at least three quarters of a second before address. It works on Android and on iPhone, even a 2018 iPhone, with the same rule finding the same swings. And every number we've shown you was measured, and wherever something didn't work, we've said so.
+
+## Things to avoid
+
+Don't call the screen recording "a real range"; it's a screen playing a real range session, and the video should say so. Don't claim that the app tells shots from practice swings, or accuracy beyond the GolfDB numbers. The iPhone app doesn't upload, because uploading was built and tested on Android, so don't say it does. And if the arm swing without a club shows up as a saved clip, don't present it as a success; it's a known false clip, and it's fine to say so.
