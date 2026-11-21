@@ -406,9 +406,10 @@ final class SwingViewController: UIViewController {
     private let discardButton = UIButton(type: .system)
     private let starButton = UIButton(type: .system)
     private let posterButton = UIButton(type: .system)
-    private let pageHint = Look.label("Swipe for coach tools  →", Look.font(12, .medium), Look.secondary)
+    private let pageHint = Look.label("Swipe up for coach tools", Look.font(12, .medium), Look.secondary)
     private let pager = UIScrollView()
     fileprivate var pagerView: UIScrollView { pager }
+    fileprivate var isDrawing: Bool { drawing.tool != nil }
     private var playing = true
     private let rates: [Float] = [0.25, 0.5, 1]
 
@@ -569,26 +570,28 @@ final class SwingViewController: UIViewController {
 
         pageHint.textAlignment = .center
 
+        // Up and down: the swing page and the coach page. Left and right (below): the previous and next swing.
         pager.isPagingEnabled = true
-        pager.showsHorizontalScrollIndicator = false
+        pager.showsVerticalScrollIndicator = false
         pager.delegate = self
         let pages = UIStackView()
+        pages.axis = .vertical
         pages.translatesAutoresizingMaskIntoConstraints = false
         pager.addSubview(pages)
         var pageConstraints: [NSLayoutConstraint] = []
         for content in [swingPage, coachPage] {
-            let page = UIScrollView()
-            page.showsVerticalScrollIndicator = false
+            let page = UIView()
+            page.clipsToBounds = true
             content.translatesAutoresizingMaskIntoConstraints = false
             page.addSubview(content)
             pages.addArrangedSubview(page)
             pageConstraints += [
                 page.widthAnchor.constraint(equalTo: pager.frameLayoutGuide.widthAnchor),
                 page.heightAnchor.constraint(equalTo: pager.frameLayoutGuide.heightAnchor),
-                content.topAnchor.constraint(equalTo: page.contentLayoutGuide.topAnchor, constant: 12),
-                content.bottomAnchor.constraint(equalTo: page.contentLayoutGuide.bottomAnchor, constant: -24),
-                content.leadingAnchor.constraint(equalTo: page.frameLayoutGuide.leadingAnchor, constant: 16),
-                content.trailingAnchor.constraint(equalTo: page.frameLayoutGuide.trailingAnchor, constant: -16),
+                content.topAnchor.constraint(equalTo: page.topAnchor, constant: 12),
+                content.bottomAnchor.constraint(lessThanOrEqualTo: page.bottomAnchor, constant: -12),
+                content.leadingAnchor.constraint(equalTo: page.leadingAnchor, constant: 16),
+                content.trailingAnchor.constraint(equalTo: page.trailingAnchor, constant: -16),
             ]
         }
 
@@ -613,15 +616,21 @@ final class SwingViewController: UIViewController {
             pages.bottomAnchor.constraint(equalTo: pager.contentLayoutGuide.bottomAnchor),
             pages.leadingAnchor.constraint(equalTo: pager.contentLayoutGuide.leadingAnchor),
             pages.trailingAnchor.constraint(equalTo: pager.contentLayoutGuide.trailingAnchor),
-            pages.heightAnchor.constraint(equalTo: pager.frameLayoutGuide.heightAnchor),
+            pages.widthAnchor.constraint(equalTo: pager.frameLayoutGuide.widthAnchor),
             videoHost.heightAnchor.constraint(equalTo: safe.heightAnchor, multiplier: 0.48),
             timeline.heightAnchor.constraint(equalToConstant: 32),
             grid.heightAnchor.constraint(equalToConstant: 116),
             posterButton.heightAnchor.constraint(equalToConstant: 44),
         ])
 
-        let up = UIBarButtonItem(image: UIImage(systemName: "chevron.up"), primaryAction: UIAction { [weak self] _ in self?.show(-1) })
-        let down = UIBarButtonItem(image: UIImage(systemName: "chevron.down"), primaryAction: UIAction { [weak self] _ in self?.show(1) })
+        for direction in [UISwipeGestureRecognizer.Direction.left, .right] {
+            let swipe = UISwipeGestureRecognizer(target: self, action: #selector(swiped(_:)))
+            swipe.direction = direction
+            swipe.delegate = self
+            view.addGestureRecognizer(swipe)
+        }
+        let up = UIBarButtonItem(image: UIImage(systemName: "chevron.left"), primaryAction: UIAction { [weak self] _ in self?.slide(-1) })
+        let down = UIBarButtonItem(image: UIImage(systemName: "chevron.right"), primaryAction: UIAction { [weak self] _ in self?.slide(1) })
         let share = UIBarButtonItem(systemItem: .action, primaryAction: UIAction { [weak self] _ in
             guard let self else { return }
             let sheet = UIActivityViewController(activityItems: [self.swing.clip], applicationActivities: nil)
@@ -647,11 +656,27 @@ final class SwingViewController: UIViewController {
     }
 
     fileprivate func pageChanged(_ page: Int) {
-        pageHint.text = page == 0 ? "Swipe for coach tools  →" : "←  Swipe back to the swing"
+        pageHint.text = page == 0 ? "Swipe up for coach tools" : "Swipe down for the swing"
         if page == 0, drawing.tool != nil { // drawing only on the coach page; the video tap plays again
             tools.selectedSegmentIndex = 0
             drawing.tool = nil
         }
+    }
+
+    @objc private func swiped(_ g: UISwipeGestureRecognizer) { slide(g.direction == .left ? 1 : -1) }
+
+    /// Moves to the next (1) or previous (-1) swing with a slide, like turning a page.
+    private func slide(_ delta: Int) {
+        let target = index + delta
+        guard target >= 0, target < swings.count else { return }
+        let t = CATransition()
+        t.type = .push
+        t.subtype = delta > 0 ? .fromRight : .fromLeft
+        t.duration = 0.25
+        t.timingFunction = CAMediaTimingFunction(name: .easeOut)
+        videoHost.layer.add(t, forKey: "slide")
+        pager.layer.add(t, forKey: "slide")
+        show(delta)
     }
 
     @objc private func videoTapped() {
@@ -829,9 +854,22 @@ private final class Timeline: UIView {
     }
 }
 
-extension SwingViewController: UIScrollViewDelegate {
+extension SwingViewController: UIScrollViewDelegate, UIGestureRecognizerDelegate {
     func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
-        guard scrollView === pagerView, scrollView.bounds.width > 0 else { return }
-        pageChanged(Int((scrollView.contentOffset.x / scrollView.bounds.width).rounded()))
+        guard scrollView === pagerView, scrollView.bounds.height > 0 else { return }
+        pageChanged(Int((scrollView.contentOffset.y / scrollView.bounds.height).rounded()))
     }
+
+    /// Swiping to the next swing must not start from the scrubber, a speed control, or while drawing.
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        guard g is UISwipeGestureRecognizer else { return true }
+        var v = touch.view
+        while let current = v {
+            if current is Timeline || current is UISegmentedControl || (current is DrawingView && isDrawing) { return false }
+            v = current.superview
+        }
+        return true
+    }
+
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
 }
