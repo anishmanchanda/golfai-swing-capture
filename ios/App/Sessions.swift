@@ -373,6 +373,10 @@ final class SwingViewController: UIViewController {
     private let keepButton = UIButton(type: .system)
     private let discardButton = UIButton(type: .system)
     private let starButton = UIButton(type: .system)
+    private let posterButton = UIButton(type: .system)
+    private let pageSwitch = UISegmentedControl(items: ["Swing", "Coach"])
+    private let pager = UIScrollView()
+    fileprivate var pagerView: UIScrollView { pager }
     private var playing = true
     private let rates: [Float] = [0.25, 0.5, 1]
 
@@ -510,40 +514,82 @@ final class SwingViewController: UIViewController {
             self.store[self.swing.number].star.toggle()
             self.paintActions()
         }
-        let posterButton = UIButton(type: .system)
-        pill(posterButton, "Poster", "square.grid.2x2") { [weak self] in
+        pill(posterButton, "Sequence poster", "square.grid.2x2") { [weak self] in
             guard let self else { return }
             let nav = UINavigationController(rootViewController: PosterViewController(self.swing, events: self.events))
             self.pause()
             self.present(nav, animated: true)
         }
-        let actions = UIStackView(arrangedSubviews: [keepButton, discardButton, starButton, posterButton])
+        let actions = UIStackView(arrangedSubviews: [keepButton, discardButton, starButton])
         actions.spacing = 8
         actions.distribution = .fillEqually
 
-        let stack = UIStackView(arrangedSubviews: [videoHost, timeline, controls, drawBar, info, actions, eventsHeader, grid])
-        stack.axis = .vertical
-        stack.spacing = 12
-        stack.setCustomSpacing(4, after: videoHost)
-        stack.setCustomSpacing(20, after: actions)
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        let scroll = UIScrollView()
-        scroll.translatesAutoresizingMaskIntoConstraints = false
-        scroll.addSubview(stack)
-        view.addSubview(scroll)
+        // Two pages under the video: the swing (decide, events) and the coach (drawing, poster). Swipe or tap to switch.
+        let swingPage = UIStackView(arrangedSubviews: [info, actions, eventsHeader, grid])
+        swingPage.axis = .vertical
+        swingPage.spacing = 12
+        swingPage.setCustomSpacing(20, after: actions)
+        let hint = Look.label("Pick a tool, then draw on the video. Angle: tap three points, the corner second. Shaft line: drag from the hands down the club.", Look.font(13), Look.secondary)
+        hint.numberOfLines = 0
+        posterButton.setContentHuggingPriority(.required, for: .vertical)
+        let coachPage = UIStackView(arrangedSubviews: [drawBar, hint, posterButton])
+        coachPage.axis = .vertical
+        coachPage.spacing = 14
+        coachPage.alignment = .fill
+
+        pageSwitch.selectedSegmentIndex = 0
+        pageSwitch.selectedSegmentTintColor = Look.greenPale
+        pageSwitch.addAction(UIAction { [weak self] _ in self?.goToPage(self?.pageSwitch.selectedSegmentIndex ?? 0, animated: true) }, for: .valueChanged)
+
+        pager.isPagingEnabled = true
+        pager.showsHorizontalScrollIndicator = false
+        pager.delegate = self
+        let pages = UIStackView()
+        pages.translatesAutoresizingMaskIntoConstraints = false
+        pager.addSubview(pages)
+        var pageConstraints: [NSLayoutConstraint] = []
+        for content in [swingPage, coachPage] {
+            let page = UIScrollView()
+            page.showsVerticalScrollIndicator = false
+            content.translatesAutoresizingMaskIntoConstraints = false
+            page.addSubview(content)
+            pages.addArrangedSubview(page)
+            pageConstraints += [
+                page.widthAnchor.constraint(equalTo: pager.frameLayoutGuide.widthAnchor),
+                page.heightAnchor.constraint(equalTo: pager.frameLayoutGuide.heightAnchor),
+                content.topAnchor.constraint(equalTo: page.contentLayoutGuide.topAnchor, constant: 12),
+                content.bottomAnchor.constraint(equalTo: page.contentLayoutGuide.bottomAnchor, constant: -24),
+                content.leadingAnchor.constraint(equalTo: page.frameLayoutGuide.leadingAnchor, constant: 16),
+                content.trailingAnchor.constraint(equalTo: page.frameLayoutGuide.trailingAnchor, constant: -16),
+            ]
+        }
+
+        let top = UIStackView(arrangedSubviews: [videoHost, timeline, controls, pageSwitch])
+        top.axis = .vertical
+        top.spacing = 8
+        top.setCustomSpacing(4, after: videoHost)
+        top.translatesAutoresizingMaskIntoConstraints = false
+        pager.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(top)
+        view.addSubview(pager)
         let safe = view.safeAreaLayoutGuide
-        NSLayoutConstraint.activate([
-            scroll.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            scroll.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            scroll.topAnchor.constraint(equalTo: safe.topAnchor),
-            scroll.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            stack.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor, constant: 8),
-            stack.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor, constant: -24),
-            stack.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
-            stack.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -16),
-            videoHost.heightAnchor.constraint(equalTo: safe.heightAnchor, multiplier: 0.52),
-            timeline.heightAnchor.constraint(equalToConstant: 36),
+        NSLayoutConstraint.activate(pageConstraints + [
+            top.topAnchor.constraint(equalTo: safe.topAnchor, constant: 8),
+            top.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
+            top.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -16),
+            pager.topAnchor.constraint(equalTo: top.bottomAnchor),
+            pager.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
+            pager.trailingAnchor.constraint(equalTo: safe.trailingAnchor),
+            pager.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            pages.topAnchor.constraint(equalTo: pager.contentLayoutGuide.topAnchor),
+            pages.bottomAnchor.constraint(equalTo: pager.contentLayoutGuide.bottomAnchor),
+            pages.leadingAnchor.constraint(equalTo: pager.contentLayoutGuide.leadingAnchor),
+            pages.trailingAnchor.constraint(equalTo: pager.contentLayoutGuide.trailingAnchor),
+            pages.heightAnchor.constraint(equalTo: pager.frameLayoutGuide.heightAnchor),
+            videoHost.heightAnchor.constraint(equalTo: safe.heightAnchor, multiplier: 0.48),
+            timeline.heightAnchor.constraint(equalToConstant: 32),
             grid.heightAnchor.constraint(equalToConstant: 116),
+            posterButton.heightAnchor.constraint(equalToConstant: 44),
         ])
 
         let up = UIBarButtonItem(image: UIImage(systemName: "chevron.up"), primaryAction: UIAction { [weak self] _ in self?.show(-1) })
@@ -570,6 +616,19 @@ final class SwingViewController: UIViewController {
         playerLayer.frame = videoHost.bounds
         drawing.frame = videoHost.bounds
         drawing.videoRect = playerLayer.videoRect
+    }
+
+    private func goToPage(_ page: Int, animated: Bool) {
+        pager.setContentOffset(CGPoint(x: CGFloat(page) * pager.bounds.width, y: 0), animated: animated)
+        pageChanged(page)
+    }
+
+    fileprivate func pageChanged(_ page: Int) {
+        pageSwitch.selectedSegmentIndex = page
+        if page == 0, drawing.tool != nil { // drawing only on the coach page; the video tap plays again
+            tools.selectedSegmentIndex = 0
+            drawing.tool = nil
+        }
     }
 
     @objc private func videoTapped() {
@@ -747,5 +806,12 @@ private final class Timeline: UIView {
         let head = UIBezierPath(ovalIn: CGRect(x: inset + w * p - 7, y: y - 7, width: 14, height: 14))
         UIColor.white.setFill(); head.fill()
         Look.green.setStroke(); head.lineWidth = 2; head.stroke()
+    }
+}
+
+extension SwingViewController: UIScrollViewDelegate {
+    func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
+        guard scrollView === pagerView, scrollView.bounds.width > 0 else { return }
+        pageChanged(Int((scrollView.contentOffset.x / scrollView.bounds.width).rounded()))
     }
 }
