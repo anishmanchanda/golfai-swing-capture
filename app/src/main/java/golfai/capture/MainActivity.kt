@@ -263,13 +263,17 @@ class MainActivity : Activity() {
         return Triple(current, images, handler)
     }
 
+    /** The display's rotation constant; `display` needs Android 11 and minSdk is 29, so read it from the window manager. */
+    @Suppress("DEPRECATION")
+    private fun displayRotation() = windowManager.defaultDisplay.rotation
+
     private fun cameraRotation(): Int {
         val manager = getSystemService(CameraManager::class.java)
         val back = manager.cameraIdList.firstOrNull {
             manager.getCameraCharacteristics(it).get(CameraCharacteristics.LENS_FACING) == CameraCharacteristics.LENS_FACING_BACK
         } ?: return 0
         val sensor = manager.getCameraCharacteristics(back).get(CameraCharacteristics.SENSOR_ORIENTATION) ?: 0
-        val displayDegrees = display!!.rotation * 90
+        val displayDegrees = displayRotation() * 90
         val device = deviceOrientation()
         // captureRotation takes the display's rotation; a phone turned d degrees clockwise is a display at 360 - d.
         val rotation = captureRotation(sensor, if (device == null) displayDegrees else (360 - device) % 360)
