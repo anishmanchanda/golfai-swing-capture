@@ -4,7 +4,7 @@ Team Notfound. A phone on a stand films a range session, finds each swing on the
 
 ## Where it stands (21 Nov)
 
-| | |
+| Area | Status |
 |---|---|
 | **Works** | On an iPhone XR (2018), the phone in the demo: 2 sessions, 211 clips, none lost. The iPad runs the same rule and agrees exactly with Android on the same pose. Range videos played through the app at normal speed on a mid-range Android phone (vivo V2040): 5 sessions, 2.3 hours, 422 clips, none lost. The upload queue survived a 5-minute network outage with every clip arriving intact, and uploaded 28% of the video's size. A Samsung Galaxy S21 FE ran the same 5 sessions: 422 clips, none lost. All devices are older or mid-range; see the device table in [docs/MVP_STATUS.md](docs/MVP_STATUS.md) |
 | **Live camera** | Works on an iPhone XR (32.5 min, 42 clips, none lost, the same swings as feeding the video directly; `results/iphone_xr/live_johnnydtl29/NOTES.md`) and on the vivo through a GPU relay (30 min, 73 clips, none lost, upright; `results/android-gl-heat/NOTES.md`). Both filmed a screen playing a range session. Unplugged, the vivo used 22% battery and reached 44.6 °C in 30 min with no throttling (`results/android-unplugged30`); the XR used 15%. The vivo's direct camera path saved noise, so the relay is now the default |
