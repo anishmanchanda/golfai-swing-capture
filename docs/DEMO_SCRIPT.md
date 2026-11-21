@@ -20,7 +20,7 @@ The form asks for: 1 the solution, 2 a live demonstration, 3 evidence, 4 the USP
 - "Our app runs on a phone on a stand. It watches the golfer's body with pose detection on the phone itself, finds each swing as it happens, saves only that swing as a short clip with all 8 event times, and uploads only the clips."
 - "It runs on Android and iPhone with the same swing rule."
 
-## Part 2: live demonstration (about 1 min 45 s), the most important part
+## Part 2: live demonstration (about 2 min), the most important part
 
 **Show, in order:**
 1. **Setup screen (10 s):** the camera preview, the top pill saying "Looking for the golfer…" then "Ready". Drag a hitting area over the golfer on screen.
@@ -30,12 +30,16 @@ The form asks for: 1 the solution, 2 a live demonstration, 3 evidence, 4 the USP
    - *Say:* "Here it's filming a screen playing a real range session, so we can show it indoors. It follows the swing live, and the moment a swing finishes it saves the clip and shows me an instant replay."
 3. **Press Stop (10 s):** the end card with swings, duration, average tempo, battery, heat and clip size.
    - *Say:* "At the end, a session summary. Only these clips leave the phone, not the whole video."
-4. **Review page (40 s):** load the 32-minute session.
-   - Show the summary and tempo chart, the gallery, and open one swing.
-   - Tap the 8 events, step a few frames at 0.25×, and draw a line or angle (it stays on while playing).
-   - Show the sequence poster, then Keep / Discard.
-   - *Say:* "Afterwards, a coach or golfer reviews the session in any browser: every swing, its 8 events, frame by frame, with drawing tools."
-5. **Optional, 5 s:** one line of `swings.json` in the outputs folder. "And it all comes out in GolfAI's swing manifest format."
+4. **Sessions screen on the phone (30 s):** tap New session, then swipe up from the bottom (or tap the Sessions pill).
+   - The list of sessions: open the 32-minute one (on the XR it's already there from the live run).
+   - The swing grid with a still at impact for each swing; open one.
+   - Tap through the 8 events: Address, Toe-up, Mid-back, Top, Mid-down, Impact, Follow, Finish. Each jumps to its exact frame and shows its time from impact. Play at 0.25× and watch the events light up in turn; step a frame or two.
+   - ⌄ to the next swing.
+   - *Say:* "Every swing is on the phone with all 8 events. Tap one and you're on that frame."
+5. **Review page (20 s):** the same session in a browser.
+   - Draw a shaft line or an angle on one swing (it stays on while playing), then show the sequence poster.
+   - *Say:* "A coach can open the same session in any browser, draw on it, and export a sequence poster."
+6. **Optional, 5 s:** one line of `swings.json` in the outputs folder. "And it all comes out in GolfAI's swing manifest format."
 
 ## Part 3: evidence (about 1 min)
 
@@ -44,9 +48,12 @@ The form asks for: 1 the solution, 2 a live demonstration, 3 evidence, 4 the USP
 **Say only what's measured:**
 - "Live camera on an iPhone XR from 2018: 32 minutes of a real range session, 42 clips, none lost. Compared with feeding the same video to the app directly, it caught every real swing."
 - "Unplugged for 29 minutes it used about 15% battery, with an old battery."
-- "On a mid-range Android phone, the vivo: 5 range sessions, 2.3 hours, 422 clips, none lost. With the network cut for 5 minutes, all 42 clips still arrived intact, and it uploaded about a quarter of the video's size."
+- "On Android, a mid-range vivo from around 2020: 5 range sessions, 2.3 hours, 422 clips, none lost. With the network cut for 5 minutes, all 42 clips still arrived intact, and it uploaded about a quarter of the video's size."
+- "A second Android phone, a Samsung Galaxy S21 FE: the same 5 sessions, 422 clips, none lost, and on one session exactly the same 87 swings as the vivo."
+- "Live camera on the vivo, unplugged for 30 minutes: 22% battery, 44.6 °C, no throttling, no clips lost."
+- *If asked why Android is slower:* "Pose runs on the CPU on Android and on Apple's AI chip on iPhone, and all our test phones are old or mid-range. It didn't cost Android swings."
 - "For the 8 event times, on GolfDB's test clips: 48.6% within GolfDB's tolerance for the shipped rule, and 73.6% with the optional on-device SwingNet model."
-- **Say the honest limits:** "The vivo's camera needed a fix, a GPU relay; it now records 30 minutes cleanly. We haven't tested outdoors in sun, and address and finish are our weakest events."
+- **Say the honest limits:** "The vivo's camera needed a fix, a GPU relay; it now records cleanly. Everything live was filmed off a screen indoors, not in sun at a real range, and address and finish are our weakest events."
 
 ## Part 4: USP, finish with this (about 30 s)
 
