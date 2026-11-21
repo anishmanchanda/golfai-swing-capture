@@ -24,6 +24,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Films your range session and saves each swing as a clip.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Saves a swing sequence poster to your photos.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
