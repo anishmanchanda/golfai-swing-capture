@@ -229,10 +229,14 @@ class MainActivity : Activity() {
         hint.background = shape(if (ready) Look.green else Look.glass, stroke = if (ready) null else Look.hairline)
     }
 
+    /** The display's rotation constant; `display` needs Android 11 and minSdk is 29, so read it from the window manager. */
+    @Suppress("DEPRECATION")
+    private fun displayRotation() = windowManager.defaultDisplay.rotation
+
     /** Degrees to turn the screen's preview clockwise so the golfer is upright, when the phone is held unlike the screen. */
     private fun previewTurn(): Int {
         val device = deviceOrientation() ?: return 0
-        val assumed = (360 - display!!.rotation * 90) % 360 // the phone turn the landscape display stands for
+        val assumed = (360 - displayRotation() * 90) % 360 // the phone turn the landscape display stands for
         return ((device - assumed) % 360 + 360) % 360
     }
 
@@ -355,7 +359,7 @@ class MainActivity : Activity() {
             manager.getCameraCharacteristics(it).get(CameraCharacteristics.LENS_FACING) == CameraCharacteristics.LENS_FACING_BACK
         } ?: return 0
         val sensor = manager.getCameraCharacteristics(back).get(CameraCharacteristics.SENSOR_ORIENTATION) ?: 0
-        val displayDegrees = display!!.rotation * 90
+        val displayDegrees = displayRotation() * 90
         val device = deviceOrientation()
         // captureRotation takes the display's rotation; a phone turned d degrees clockwise is a display at 360 - d.
         val rotation = captureRotation(sensor, if (device == null) displayDegrees else (360 - device) % 360)
