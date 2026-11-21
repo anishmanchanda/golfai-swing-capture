@@ -90,6 +90,35 @@ This wraps a device run's own `swings.json` files into GolfAI's `swing_manifest`
 
 On the iPhone, swipe up on the camera screen to open the sessions page: every swing with its 8 events, frame stepping, drawing tools, keep/discard/star and a sequence poster. On a laptop, open [tools/review.html](tools/review.html) in a browser (phone or laptop), pick a `swings.json` and its clips, then inspect each swing with its 8 events, accept or reject, and export the chosen clips. Or serve the repo (`python3 -m http.server`) and open `tools/review.html?manifest=<path to swings.json>&clips=<clips folder>`. Partly tested; see [docs/MVP_STATUS.md](docs/MVP_STATUS.md#curveball-json-output-pack).
 
+## Alternatives considered
+
+| Choice | Alternatives | Why we chose it |
+|---|---|---|
+| Body pose: MediaPipe Pose Lite (Android), Apple Vision (iOS) | Heavier pose models | Runs live on older phones (6–15 pose runs a second) under a licence that allows commercial use |
+| Swing finding: our swing rule on hand speed and height | Running SwingNet over the whole video | The rule runs live on every pose frame and costs nothing beyond pose; SwingNet takes 8–17 s a clip and is non-commercial |
+| Event timing: rule + fixed offsets (shipped), v6 SwingNet (optional, on the phone) | SwingNet unchanged; stillness for address and finish; priors refitted on GolfDB; a new sequence network | Accuracy against phone cost and licence; the numbers are in [docs/MODEL_COMPARISON.md](docs/MODEL_COMPARISON.md) |
+| Clip cutting: rolling encoded buffer, cut on keyframes | Recording the whole session and cutting afterwards | Never keeps the full video and never cuts the start of a swing |
+
+## Our improvements
+
+- The swing rule, event offsets, rolling buffer, upload queue and both apps.
+- v6: SwingNet on our rule's clips, cropped around the golfer from pose, with our fine-tuned sequence layers, events forced into order and a timing prior on address and finish. It scores 73.6% on GolfDB's test clips, against SwingNet's 70.4% on the same clips.
+- SwingNet ported to the phone (LiteRT on Android, Core ML on iOS, the sequence layers and decoding in Kotlin and Swift). It matches PyTorch to within 1e-4.
+
+Details are in [docs/TECHNICAL_NOTE.md](docs/TECHNICAL_NOTE.md#3-what-we-added-on-top-of-swingnet).
+
+## Limitations
+
+- No test at a real range: every live run filmed a screen indoors.
+- Missed swings in a long session aren't measured.
+- No shot or practice-swing detection, and no audio.
+- Address and finish are the events timed least well.
+- Upload is Android-only. The sessions page, instant replay and coach tools are iPhone-only.
+- Clips usually start 3–4 s before address because they're cut on keyframes.
+- Confidence isn't calibrated.
+
+The full list is in [docs/TECHNICAL_NOTE.md](docs/TECHNICAL_NOTE.md#4-limits).
+
 ## Licences and tools
 
 - **Ours:** the swing rule, event offsets, buffer, upload queue, apps, tools and the SwingNet ports to Kotlin and Swift.
