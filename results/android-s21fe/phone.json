@@ -1,0 +1,9 @@
+{
+ "ro.product.manufacturer": "samsung",
+ "ro.product.model": "SM-G990B2",
+ "ro.soc.model": "SM8350",
+ "ro.board.platform": "lahaina",
+ "ro.build.version.release": "16",
+ "ro.product.cpu.abi": "arm64-v8a",
+ "ram_gb": 7.5
+}

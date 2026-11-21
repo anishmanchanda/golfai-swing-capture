@@ -1,0 +1,8 @@
+    +3d07h06m24s451ms (2) 083 screenwake=1000:"android.server.power:PLUGGED:false"
+    +3d07h06m24s426ms (5) 083 status=discharging plug=none temp=300 volt=4280 -plugged
+    +3d07h06m36s381ms (5) 083 plug=usb volt=4221 +plugged
+    +3d08h12m47s358ms (5) 084 status=discharging plug=none temp=294 volt=4190 -plugged -charging +cellular_high_tx_power
+    +3d08h25m19s200ms (5) 084 plug=usb temp=276 volt=4113 +plugged
+    +3d08h25m57s403ms (5) 084 status=discharging plug=none volt=4135 -plugged
+    +3d09h26m55s504ms (25) TIME: 2026-11-21-02-01-52
+    +3d09h38m35s243ms (5) 028 plug=usb temp=456 volt=3706 +plugged
