@@ -6,8 +6,8 @@ Team Notfound. A phone on a stand films a range session, finds each swing on the
 
 | | |
 |---|---|
-| **Works** | Range videos played through the app at normal speed on a mid-range Android phone (vivo V2040): 5 sessions, 2.3 hours, 422 clips, none lost. The upload queue survived a 5-minute network outage with every clip arriving intact, and uploaded 28% of the video's size. The iPad runs the same rule and agrees exactly on the same pose. An iPhone XR (2018) ran 2 sessions with 211 clips and none lost |
-| **Live camera** | Works on the vivo through a GPU relay (30 min, 73 clips, none lost, upright; `results/android-gl-heat/NOTES.md`) and on an iPhone XR (32.5 min, 42 clips, none lost, the same swings as feeding the video directly; `results/iphone_xr/live_johnnydtl29/NOTES.md`). Both filmed a screen playing a range session, plugged in. The vivo's direct camera path saved noise; the relay is still a test mode, not the default |
+| **Works** | Range videos played through the app at normal speed on a mid-range Android phone (vivo V2040): 5 sessions, 2.3 hours, 422 clips, none lost. The upload queue survived a 5-minute network outage with every clip arriving intact, and uploaded 28% of the video's size. The iPad runs the same rule and agrees exactly on the same pose. A Samsung Galaxy S21 FE ran the same 5 sessions: 422 clips, none lost. An iPhone XR (2018) ran 2 sessions with 211 clips and none lost. All devices are older or mid-range; see the device table in [docs/MVP_STATUS.md](docs/MVP_STATUS.md) |
+| **Live camera** | Works on the vivo through a GPU relay (30 min, 73 clips, none lost, upright; `results/android-gl-heat/NOTES.md`) and on an iPhone XR (32.5 min, 42 clips, none lost, the same swings as feeding the video directly; `results/iphone_xr/live_johnnydtl29/NOTES.md`). Both filmed a screen playing a range session. Unplugged, the vivo used 22% battery and reached 44.6 °C in 30 min with no throttling (`results/android-unplugged30`); the XR used 15%. The vivo's direct camera path saved noise, so the relay is now the default |
 | **Event timing** | On GolfDB's test clips, within GolfDB's tolerance: 48.6% for the shipped app, 73.6% with the optional on-device SwingNet path. Address and finish are the weak events |
 | **Not measured** | How many swings it misses in a long session |
 
@@ -54,7 +54,7 @@ On Windows use `.\gradlew.bat` instead. The debug APK is at `app/build/outputs/a
 
 ## Run on a phone
 
-**From the camera:** install the APK, put the phone on a stand facing the golfer, open **Swing Capture**, drag on the preview to mark the hitting area, and press **Start**. Clips and result files are saved under `Android/data/golfai.capture/files/sessions/`. (The live camera currently fails on the vivo; see above.)
+**From the camera:** install the APK, put the phone on a stand facing the golfer, open **Swing Capture**, drag on the preview to mark the hitting area, and press **Start**. Clips and result files are saved under `Android/data/golfai.capture/files/sessions/`.
 
 **From a video file, as the brief asks:** `tools/run_android.py` downloads a test video, plays it through the app on a connected phone at normal speed, and pulls the results back. It works on Windows, macOS and Linux. The full procedure, including the heat and upload tests, is [docs/ANDROID_TESTS.md](docs/ANDROID_TESTS.md).
 
