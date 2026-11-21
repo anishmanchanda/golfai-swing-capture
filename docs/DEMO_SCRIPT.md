@@ -44,7 +44,7 @@ If anyone asks how much the screen costs: on the clearer video the live run caug
 
 **Stopping.** Press Stop and let the session card appear, showing the number of swings, the duration, the average tempo, the battery used, the heat and how much of the video was kept.
 
-> When the golfer is done, they get a summary of the session. Only these clips ever leave the phone, not the whole video.
+> When the golfer is done, they get a summary of the session. The phone keeps only the swing clips, a small fraction of the whole video. On Android those clips upload by themselves; on the iPhone they stay on the phone until the golfer shares them.
 
 **The sessions screen.** Tap New session, then swipe up from the bottom of the screen (or tap the Sessions pill) to open the sessions page. Open the 32-minute session from the live run, which is already on the XR. Show the grid of swings, each with a still frame at impact, and scroll to the bottom for a moment to show the Unsure section, where the app puts the few swings it isn't sure about. Then open one of the swings at the top. Tap through the eight events and let the clip jump to each exact frame. Then play it at a quarter speed and let the events light up one after another, step forward a frame or two, and swipe left to move on to the next swing.
 
@@ -84,7 +84,7 @@ If someone asks why Android detects pose fewer times a second than the iPhone, t
 
 **Say:**
 
-> What makes Swing Capture different is that everything happens on the phone. Only the swings leave it, never a two-gigabyte video. It never cuts a swing short, because every clip starts at least three quarters of a second before address. It works on Android and on iPhone, even a 2018 iPhone, with the same rule finding the same swings. And every number we've shown you was measured, and wherever something didn't work, we've said so.
+> What makes Swing Capture different is that everything happens on the phone. It keeps only the swings, never a two-gigabyte video, and on Android only those clips are uploaded. It never cuts a swing short, because every clip starts at least three quarters of a second before address. It works on Android and on iPhone, even a 2018 iPhone, with the same rule finding the same swings. And every number we've shown you was measured, and wherever something didn't work, we've said so.
 
 ## Things to avoid
 
