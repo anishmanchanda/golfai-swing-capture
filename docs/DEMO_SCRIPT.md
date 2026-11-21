@@ -40,7 +40,7 @@ This is the most important part of the video, so take your time with it.
 
 > When the golfer is done, they get a summary of the session. Only these clips ever leave the phone, not the whole video.
 
-**The sessions screen.** Tap New session, then swipe up from the bottom of the screen (or tap the Sessions pill) to open the sessions page. Open the 32-minute session from the live run, which is already on the XR. Show the grid of swings, each with a still frame at impact, and open one of them. Tap through the eight events and let the clip jump to each exact frame. Then play it at a quarter speed and let the events light up one after another, step forward a frame or two, and move on to the next swing.
+**The sessions screen.** Tap New session, then swipe up from the bottom of the screen (or tap the Sessions pill) to open the sessions page. Open the 32-minute session from the live run, which is already on the XR. Show the grid of swings, each with a still frame at impact, and scroll to the bottom for a moment to show the Unsure section, where the app puts the few swings it isn't sure about. Then open one of the swings at the top. Tap through the eight events and let the clip jump to each exact frame. Then play it at a quarter speed and let the events light up one after another, step forward a frame or two, and move on to the next swing.
 
 > Every swing from every session stays on the phone with all eight of its events. If I tap Top, I'm on the exact frame where the club reaches the top, and the time next to each event tells me how far it is from impact. I can slow the swing down, step through it frame by frame, and move straight on to the next one.
 
