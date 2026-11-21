@@ -10,9 +10,7 @@ On the Mac, open `samples/johnnydtl29.mp4` in QuickTime, move it to 0:00, make i
 
 Put the iPhone XR on its stand, upright, facing the Mac screen. Open Swing Capture from the home screen, and check in settings that sound is on, so the tick is heard when a swing is saved. Start the phone's own screen recording from Control Center; it gives a much cleaner picture than filming the phone with another camera.
 
-In Chrome, open `tools/review.html` and have the folder `data/camera/xr_live_johnnydtl29/` ready to load. That is the result file and the 42 clips from the 32-minute live run.
-
-Finally, start the Mac's screen recording with ⌘⇧5, choosing the whole screen and turning the microphone on.
+Everything in the demonstration happens on the phone, so the Mac only plays the range video. If you want your voice recorded by the Mac rather than the phone, start the Mac's screen recording with ⌘⇧5 and turn the microphone on; otherwise turn on the microphone in the phone's screen recording (long-press the record button in Control Center).
 
 ## Part 1: the solution (about 40 seconds)
 
@@ -46,9 +44,11 @@ This is the most important part of the video, so take your time with it.
 
 > Every swing from every session stays on the phone with all eight of its events. If I tap Top, I'm on the exact frame where the club reaches the top, and the time next to each event tells me how far it is from impact. I can slow the swing down, step through it frame by frame, and move straight on to the next one.
 
-**The review page.** Switch to Chrome and load the same session. Draw a shaft line or an angle on one swing and let it play so the drawing stays on top, then show the sequence poster.
+**Reviewing a swing on the phone.** Still on the same swing, pick the angle tool under the video and tap three points, for example the shoulder, the hip and the knee, so the angle appears in degrees. Pick the shaft-line tool and drag along the club, starting from the hands. Then press play and let the drawings stay on top of the swing as it moves. Tap Star and Keep. Finally, tap Poster to show the eight positions of the swing side by side as a single image, and open the share sheet to show it can be saved or sent.
 
-> A coach can open the same session in any browser, without installing anything. They can draw on a swing while it plays and export a sequence of the eight positions as a single image.
+> A golfer or a coach can review the swing right here. I can measure an angle, draw the shaft line, and the drawings stay on while the swing plays. I can keep the swings worth keeping, star the best ones, and turn any swing into a sequence of its eight positions to save or send to a coach.
+
+Go back to the session to show the stars and ticks on the swing cards, and tap Starred to filter down to the starred swings.
 
 If you have a few seconds spare, show one entry of `swings.json` in the outputs folder and say: "And everything comes out in GolfAI's own swing manifest format."
 
