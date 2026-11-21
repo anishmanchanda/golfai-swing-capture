@@ -28,6 +28,12 @@ Everything in the demonstration happens on the phone, so the Mac only plays the 
 
 This is the most important part of the video, so take your time with it.
 
+**Opening line.** Before touching the phone, look at the camera (or just speak over the setup) and say where this runs and what the viewer is about to see.
+
+> Before the live demo: we've run Swing Capture on four devices, two Android phones, a vivo and a Samsung Galaxy S21 FE, and two Apple devices, an iPhone XR from 2018 and an iPad Air. Today it's on the iPhone XR. Since we can't bring a golfer indoors, the phone is filming a laptop screen that plays a real range session. That's a harder picture than a real camera gets: it's a recording of a recording, with screen glare and less detail. So what you see here is closer to a worst case than to a real range.
+
+If anyone asks how much the screen costs: on the clearer video the live run caught every real swing; on a lower-quality one it saved every full swing the app found when given the video directly, and only missed a few short, unsure ones.
+
 **Setup.** Show the camera screen before you press Start. The pill at the top first says "Looking for the golfer…" and then turns green with "Ready" once the golfer is fully in frame. Drag a box over the golfer to mark the hitting area.
 
 > Before a session starts, the app checks that the golfer is fully in frame, and I can mark the area where they're standing, so nobody walking past in the background gets mistaken for a swing.
