@@ -65,7 +65,7 @@ The offsets' 48.6% and the ±100 ms table were computed before the 17 Nov change
 
 | ID | Requirement | State | Gap |
 |---|---|---|---|
-| R1 | Installable app | Debug APK builds from source. Android and iOS (iOS needs Xcode and a signing team) | A download link for the APK isn't published yet |
+| R1 | Installable app | Debug APK builds from source. Android and iOS (iOS needs Xcode and a signing team) | APKs are on the repository's `test-apks` release (the repository is private; reviewers are given access) and in the Drive APK folder |
 | R2 | Viewer with results drawn on the video | **In the iPhone app** (21 Nov): a sessions page (swipe up) lists every session and its swings; each swing plays with its 8 events on a timeline, jumps to each event's frame, steps frame by frame at 0.25–1×, and takes drawings (line, shaft line, angle in degrees, circle) that stay on while it plays. [tools/review.html](../tools/review.html) does the same in a browser | Android app has no sessions page yet. The iPhone pages were used on the XR and iPad by the owner; a crash on iOS 18 when opening a swing was found and fixed |
 | R3 | Clear code, honesty, setup someone can follow | README, this file, [TECHNICAL_NOTE.md](TECHNICAL_NOTE.md); 60 shared unit tests pass | — |
 | R4 | Tools and models used, and what we added | README and [MODEL_COMPARISON.md](MODEL_COMPARISON.md) | — |
@@ -86,16 +86,16 @@ The offsets' 48.6% and the ±100 ms table were computed before the 17 Nov change
 
 | ID | Bonus | State |
 |---|---|---|
-| B1 | Instant replay | Not built |
-| B2 | Shot or practice swing | Not built; `type` is null with a reason. The owner's check found most short-finish swings are practice swings, so it matters |
-| B3 | Tempo | `x_tempo` on every swing |
+| B1 | Instant replay | **Built on the iPhone app** (21 Nov): the moment a swing is saved, a card shows "Swing N saved" with its tempo, and the clip loops at 0.5× in a corner for about 6 s. Used on the iPad and the XR by the owner. Not on Android |
+| B2 | Shot or practice swing | Not built; `type` is null with a reason. The owner's check found most short-finish swings are practice swings, so it matters. The iPhone sessions page puts short-finish swings in a separate Unsure section, which is as far as we go |
+| B3 | Tempo | `x_tempo` on every swing, shown on the saved-swing card, the session summary and each swing on the iPhone. It runs about 1.3 : 1 rather than golf's usual 3 : 1 because the rule's address is late (see M4) |
 | B4 | Android and iPhone | Both. The Swift rule gives exactly the same swings and times as Kotlin on the same pose ([PHONE_CURVEBALL.md](PHONE_CURVEBALL.md)). Android runs on two phones from different makers (vivo, Samsung) with 0 clips lost. Also run on an iPhone XR: 43 of 43 and 167 of 168 swings shared with the iPad; iOS thermal state reached "serious" while charging ([iphone_xr](../results/iphone_xr/NOTES.md)) |
 
 ## Open, in order
 
-1. A long live-camera run on the S21 FE, and a GPU pose delegate on Android (not tried).
-2. SwingNet on the vivo: done plugged in (17 s a clip). Battery and unplugged heat with SwingNet are not measured.
-3. The same sessions page on Android; APK link (R1), clips Drive link.
-4. Demo recording and reviewer access.
+1. The new Android UI (branch `ui-android-fix`) is waiting for an on-phone check; `main` has the older Android screens.
+2. The sessions page, instant replay and upload on both platforms: today the first two are iPhone-only and upload is Android-only.
+3. A test at a real range in sunlight; a long live-camera run on the S21 FE; a GPU pose delegate on Android (not tried).
+4. SwingNet on the vivo unplugged: battery and heat with SwingNet aren't measured.
 
 Older status notes (emulator results of 6 Nov, swing rule history) are in git history and [DETECTOR_V2.md](DETECTOR_V2.md).

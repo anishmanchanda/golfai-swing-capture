@@ -51,7 +51,15 @@ From the pose at address and top: how wide the shoulders look gives face-on or d
 
 ### Upload (M5)
 
-Each clip and the result file are copied into a queue folder on disk and sent with HTTP PUT, so repeating an upload overwrites instead of duplicating. The queue survives the network dropping and the app being killed. Only clips and result files are ever sent.
+Each clip and the result file are copied into a queue folder on disk and sent with HTTP PUT, so repeating an upload overwrites instead of duplicating. The queue survives the network dropping and the app being killed. Only clips and result files are ever sent. Upload is in the Android app only, and has been tested against a stand-in server on a laptop (`tools/mock_server.py`) over plain HTTP; we don't have GolfAI's server. The iPhone app keeps its clips on the phone.
+
+### The app
+
+The iPhone app (21 Nov) is what the demo shows. Before Start, a pill reads "Looking for the golfer…" until pose sees the whole body, and the golfer can drag a box to mark the hitting area. Orientation follows how the phone is held when Start is pressed. During a session, a status bar shows time, swings, battery and a heat dot, a strip lights up through address, backswing, top, downswing and finish from the rule's live state, and each saved swing gets a card with its tempo and a looping 0.5× instant replay. Stop shows a session summary.
+
+Swiping up opens the sessions page: every session, a grid of swings with a frame at impact, and a page per swing that plays the clip with its 8 events on a timeline (SwingNet's times where the phone has them, the rule's otherwise), jumps to each event's exact frame, steps frame by frame, and plays at 0.25× to 1×. Swiping left and right moves between swings; swiping up opens coach tools (line, shaft line, angle in degrees, circle) that stay on while the clip plays, and an 8-frame sequence poster to save or share. Swings can be kept, discarded or starred, and short-finish swings are grouped at the end as Unsure. None of this changes the swing rule or the result files; choices and drawings go in a separate `review.json`.
+
+The Android app has the same capture pipeline with simpler screens; a matching redesign is on the `ui-android-fix` branch and hasn't been checked on a phone yet. `tools/review.html` offers the same review in a laptop browser.
 
 ### Output
 
@@ -65,20 +73,22 @@ Each test video was played through the app at normal speed in place of the camer
 
 | Device | Sessions | Clips | Lost clips | Pose rate | Notes |
 |---|---|---|---|---|---|
-| vivo V2040 (Qualcomm SM7150, 8 GB, Android 13) | 5, 2.3 hours | 422 | 0 | 6.2 to 8.4 fps | Plugged in; peak 36.6 °C, no throttling ([NOTES](../results/android-curveball/NOTES.md)) |
-| iPad Air 4 | 4, 2 hours | 381 | 0 | 10.7 to 14.8 fps | Plugged in; thermal state nominal ([NOTES](../results/ipad_v5/NOTES.md)) |
+| vivo V2040 (mid-range, Snapdragon SM7150, Android 13, about 2020) | 5, 2.3 hours | 422 | 0 | 6.2 to 8.4 fps | Plugged in; peak 36.6 °C, no throttling ([NOTES](../results/android-curveball/NOTES.md)) |
+| Samsung Galaxy S21 FE (Snapdragon 888, Android 16, 2022) | 5, 2.3 hours | 422 | 0 | 7.6 to 14.3 fps | Plugged in; battery at most 32.9 °C, no throttling; on johnnyfo29 exactly the vivo's 87 swings ([NOTES](../results/android-s21fe/NOTES.md)) |
+| iPhone XR (2018, battery at 79%) | 2 | 211 | 0 | 8.9 to 12.6 fps | Plugged in; 43 of 43 and 167 of 168 swings shared with the iPad ([NOTES](../results/iphone_xr/NOTES.md)) |
+| iPad Air 4 (2020) | 4, 2 hours | 381 | 0 | 10.7 to 14.8 fps | Plugged in; thermal state nominal ([NOTES](../results/ipad_v5/NOTES.md)) |
+
+Android runs pose (MediaPipe) on the phone's CPU, and the Apple devices use their Neural Engine through Vision, which is most of the speed gap (inferred). The lower rate didn't cost the Android phones swings in these runs. Device agreement is not accuracy.
 
 **Upload with the network down (vivo):** with the server off for 5 minutes, the queue rose to 13 files and drained to 0 after the restart. All 42 clips arrived byte-identical. 55.8 MB was uploaded against a 199.9 MB video, 28% ([NOTES](../results/android-m6/NOTES.md)).
 
-### With the live camera (measured): not working on the vivo
+### With the live camera (measured)
 
-The 30-minute heat test on the vivo (unplugged, upright, live camera) ran 32.5 minutes:
-- Battery went from 98% to 78%, temperature from 33.9 to 43.0 °C, and there was no thermal throttling. 7.4 pose fps, 0 clips lost.
-- **Every camera clip decoded to grey and green noise**, and the session found only 1 swing. Its clip carries no rotation tag, which suggests the app took the upright phone for landscape (inferred).
-- Clips cut from video files on the same phone play correctly, so the fault is in live camera recording.
-- Short camera tests on a Samsung A51 and an iPhone 15 (6 Nov) gave playable, upright clips.
+All live runs filmed a screen playing a real range session indoors; none was at a range.
 
-The cause isn't found. A diagnostic build records with three different camera stream setups, so a 10-minute test can show which works ([archive/CAMERA_CLIP_TEST.md](archive/CAMERA_CLIP_TEST.md)). That build also changes the orientation fallback. Neither has run on a phone yet.
+- **vivo:** its direct camera-to-encoder path saved clips that decode to noise. Passing the camera frames through the GPU (an OpenGL relay to the encoder) fixed it, and that path is now the default. Plugged in for 30.1 min: 73 clips, 0 lost, upright, 45.2 °C, no throttling ([NOTES](../results/android-gl-heat/NOTES.md)). Unplugged from a cool start: at 30 min, battery 84% → 62% and 44.6 °C, `thermal_status` none, 5.8 pose runs a second; the run went on to 72 min and peaked at 45.6 °C, still none; 70 clips, 0 lost. Pose skipped 61% of camera frames ([NOTES](../results/android-unplugged30/NOTES.md)).
+- **iPhone XR:** plugged in, 32.5 min of johnnydtl29: 42 clips, 0 lost, 13.6 pose runs a second; 42 of the 43 swings the video-file run found, the 43rd being a club lift ([NOTES](../results/iphone_xr/live_johnnydtl29/NOTES.md)). Unplugged for 29.6 min: battery 95% → 80%, 43 clips, 0 lost, thermal state serious from 25.5 min with no slowdown in pose time (38 → 34 ms a run) ([NOTES](../results/iphone_xr/live_unplugged_johnnydtl29/NOTES.md)). On ye40, a lower-quality video: 161 clips, 0 lost, every full swing of the file run captured; the misses were 6 short-finish clips and 1 non-swing ([NOTES](../results/iphone_xr/live_ye40/NOTES.md)).
+- **Samsung S21 FE:** the direct path gives a real upright 1080p picture; no long live run yet.
 
 ### Event timing on GolfDB (P5, measured)
 
@@ -103,10 +113,11 @@ The comparison GolfAI asked for, with accuracy, phone speed and licences, is [MO
 
 ## 4. Limits
 
-- **Live camera on the vivo fails** (above). This is the biggest open problem.
+- **No range test.** Every live run filmed a screen indoors; none was outdoors with a real golfer.
+- **Platform gaps.** Upload is Android-only; the sessions page, instant replay and coach tools are iPhone-only so far.
 - **Missed swings aren't measured.** No session has been labelled swing by swing, so recall in a long session is unknown.
 - **No shot or practice detection.** `type` is null with a reason; body pose can't see the ball.
-- **No outdoor heat test.** Every heat number is indoors. The live-camera session reached 43.0 °C indoors without SwingNet; how hot the phone gets in sun at a range, and whether it throttles, is not measured.
+- **No outdoor heat test.** Every heat number is indoors. The vivo's live camera reached 44.6 °C at 30 minutes unplugged without throttling; how hot a phone gets in sun at a range, and whether it throttles, is not measured.
 - **No audio.** Impact comes from pose alone.
 - **Clips start on a keyframe,** so they usually start 3 to 4 s before address rather than the 750 ms asked for.
 - **Confidence is a score, not a probability.** It isn't calibrated.
