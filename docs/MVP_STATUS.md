@@ -66,7 +66,7 @@ The offsets' 48.6% and the ±100 ms table were computed before the 17 Nov change
 | ID | Requirement | State | Gap |
 |---|---|---|---|
 | R1 | Installable app | Debug APK builds from source. Android and iOS (iOS needs Xcode and a signing team) | A download link for the APK isn't published yet |
-| R2 | Viewer with results drawn on the video | [tools/viewer.html](../tools/viewer.html) reads a session video and `result.json`: timeline, event table, badge | Doesn't read the new `swings.json`; [tools/review.html](../tools/review.html) does, and plays each clip with its events (seek checked in a browser) |
+| R2 | Viewer with results drawn on the video | **In the iPhone app** (21 Nov): a sessions page (swipe up) lists every session and its swings; each swing plays with its 8 events on a timeline, jumps to each event's frame, steps frame by frame at 0.25–1×, and takes drawings (line, shaft line, angle in degrees, circle) that stay on while it plays. [tools/review.html](../tools/review.html) does the same in a browser | Android app has no sessions page yet. The iPhone pages were used on the XR and iPad by the owner; a crash on iOS 18 when opening a swing was found and fixed |
 | R3 | Clear code, honesty, setup someone can follow | README, this file, [TECHNICAL_NOTE.md](TECHNICAL_NOTE.md); 60 shared unit tests pass | — |
 | R4 | Tools and models used, and what we added | README and [MODEL_COMPARISON.md](MODEL_COMPARISON.md) | — |
 
@@ -78,7 +78,7 @@ The offsets' 48.6% and the ±100 ms table were computed before the 17 Nov change
 | Missing values as null with a reason; custom fields prefixed `x_` | Done |
 | `samples/` retrieval instructions | Done |
 | Clips beside the manifests | **Not yet**: too large for git; Drive link to be added |
-| Mobile-friendly interface to inspect, select and export clips | **Built, partly tested**: [tools/review.html](../tools/review.html), one page with no install. Opens a `swings.json` and its clips; filters, per-swing video with the 8 events, jump to an event, accept or reject, then export the picked clips (share sheet on phones) and save a `.reviewed.json`. Tested in a browser at phone width: list, filters and event jumps (Impact on ye40 swing 2 lands on frame 67, as in the manifest). **Not tested:** accept/reject, export, save, and on a real phone. On Android 11+ a browser can't open the app's own folder, so clips must be copied out first |
+| Mobile-friendly interface to inspect, select and export clips | **Built in the iPhone app** (21 Nov): keep, discard and star on each swing, filters on the swing grid, an 8-frame sequence poster, and share for a clip or poster; choices and drawings are saved in the session's `review.json`. Also **built, partly tested**: [tools/review.html](../tools/review.html), one page with no install. Opens a `swings.json` and its clips; filters, per-swing video with the 8 events, jump to an event, accept or reject, then export the picked clips (share sheet on phones) and save a `.reviewed.json`. Tested in a browser at phone width: list, filters and event jumps (Impact on ye40 swing 2 lands on frame 67, as in the manifest). **Not tested:** accept/reject, export, save, and on a real phone. On Android 11+ a browser can't open the app's own folder, so clips must be copied out first |
 | Unedited demo recording | Not done |
 | Reviewer access for challenge@golfai.in | Not done |
 
@@ -95,7 +95,7 @@ The offsets' 48.6% and the ±100 ms table were computed before the 17 Nov change
 
 1. A long live-camera run on the S21 FE, and a GPU pose delegate on Android (not tried).
 2. SwingNet on the vivo: done plugged in (17 s a clip). Battery and unplugged heat with SwingNet are not measured.
-3. Test the review page's accept, export and save, and on a phone; APK link (R1), clips Drive link.
+3. The same sessions page on Android; APK link (R1), clips Drive link.
 4. Demo recording and reviewer access.
 
 Older status notes (emulator results of 6 Nov, swing rule history) are in git history and [DETECTOR_V2.md](DETECTOR_V2.md).
