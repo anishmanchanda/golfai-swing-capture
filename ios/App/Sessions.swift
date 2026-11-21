@@ -374,7 +374,7 @@ final class SwingViewController: UIViewController {
     private let discardButton = UIButton(type: .system)
     private let starButton = UIButton(type: .system)
     private let posterButton = UIButton(type: .system)
-    private let pageSwitch = UISegmentedControl(items: ["Swing", "Coach"])
+    private let pageHint = Look.label("Swipe for coach tools  →", Look.font(12, .medium), Look.secondary)
     private let pager = UIScrollView()
     fileprivate var pagerView: UIScrollView { pager }
     private var playing = true
@@ -537,9 +537,7 @@ final class SwingViewController: UIViewController {
         coachPage.spacing = 14
         coachPage.alignment = .fill
 
-        pageSwitch.selectedSegmentIndex = 0
-        pageSwitch.selectedSegmentTintColor = Look.greenPale
-        pageSwitch.addAction(UIAction { [weak self] _ in self?.goToPage(self?.pageSwitch.selectedSegmentIndex ?? 0, animated: true) }, for: .valueChanged)
+        pageHint.textAlignment = .center
 
         pager.isPagingEnabled = true
         pager.showsHorizontalScrollIndicator = false
@@ -564,7 +562,7 @@ final class SwingViewController: UIViewController {
             ]
         }
 
-        let top = UIStackView(arrangedSubviews: [videoHost, timeline, controls, pageSwitch])
+        let top = UIStackView(arrangedSubviews: [videoHost, timeline, controls, pageHint])
         top.axis = .vertical
         top.spacing = 8
         top.setCustomSpacing(4, after: videoHost)
@@ -618,13 +616,8 @@ final class SwingViewController: UIViewController {
         drawing.videoRect = playerLayer.videoRect
     }
 
-    private func goToPage(_ page: Int, animated: Bool) {
-        pager.setContentOffset(CGPoint(x: CGFloat(page) * pager.bounds.width, y: 0), animated: animated)
-        pageChanged(page)
-    }
-
     fileprivate func pageChanged(_ page: Int) {
-        pageSwitch.selectedSegmentIndex = page
+        pageHint.text = page == 0 ? "Swipe for coach tools  →" : "←  Swipe back to the swing"
         if page == 0, drawing.tool != nil { // drawing only on the coach page; the video tap plays again
             tools.selectedSegmentIndex = 0
             drawing.tool = nil
