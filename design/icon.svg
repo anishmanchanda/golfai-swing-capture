@@ -2,12 +2,12 @@
   <rect width="1024" height="1024" fill="#1F6B47"/>
   <g transform="translate(-70 -10)">
     <path d="M 800 250 A 360 360 0 0 1 770 670" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-dasharray="2 68" opacity="0.6"/>
-    <line x1="350" y1="150" x2="566" y2="654" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round"/>
-    <path d="M 546 630 Q 566 618 588 630 L 606 694 L 812 718 Q 852 724 850 766 L 846 800 Q 842 832 806 832 L 590 832 Q 552 832 552 796 L 548 690 Z" fill="#FFFFFF"/>
+    <line x1="350" y1="150" x2="540" y2="594" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round"/>
+    <path d="M 519 604 L 561 586 L 640 728 L 812 718 Q 852 716 852 758 L 848 800 Q 844 832 808 832 L 612 832 Q 582 832 580 800 L 578 752 Z" fill="#FFFFFF"/>
     <g stroke="#1F6B47" stroke-width="12" stroke-linecap="round" opacity="0.35">
-      <line x1="630" y1="744" x2="800" y2="756"/>
-      <line x1="626" y1="776" x2="806" y2="784"/>
-      <line x1="622" y1="806" x2="800" y2="810"/>
+      <line x1="640" y1="760" x2="810" y2="752"/>
+      <line x1="636" y1="788" x2="812" y2="782"/>
+      <line x1="632" y1="814" x2="806" y2="810"/>
     </g>
     <circle cx="420" cy="776" r="58" fill="#FFFFFF"/>
   </g>
