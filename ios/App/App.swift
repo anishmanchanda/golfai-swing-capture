@@ -120,6 +120,13 @@ final class CaptureViewController: UIViewController {
         UIDevice.current.isBatteryMonitoringEnabled = true
         if let area = VisionPose.parseArea(UserDefaults.standard.string(forKey: "area")) { Prefs.area = area }
         buildViews()
+        WatchLink.shared.onCommand = { [weak self] command in
+            guard let self, UIApplication.shared.applicationState == .active, !self.isTestRun else { return }
+            if command == "start", self.pipeline == nil, self.startStop.isEnabled { self.startCamera() }
+            if command == "stop", self.pipeline != nil { self.stop() }
+            if command == "status" { self.sendWatchStatus() }
+        }
+        WatchLink.shared.activate()
 
         // The camera can't film from the background, so the session ends rather than silently recording nothing.
         NotificationCenter.default.addObserver(forName: UIScene.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
@@ -421,6 +428,10 @@ final class CaptureViewController: UIViewController {
         phaseTick = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
             guard let self, let p = self.pipeline else { return }
             self.phaseStrip.phase = p.phase
+            if p.phase != self.watchPhase {
+                self.watchPhase = p.phase
+                self.sendWatchStatus()
+            }
         }
         refresh()
     }
@@ -437,6 +448,25 @@ final class CaptureViewController: UIViewController {
         let clock = String(format: "%d:%02d", seconds / 60, seconds % 60)
         showTop("\(clock)  ·  \(swings) \(swings == 1 ? "swing" : "swings")\(battery)", heat: true)
         heatDot.backgroundColor = heatColor(heat)
+        sendWatchStatus()
+    }
+
+    // MARK: Apple Watch
+
+    private var watchPhase = "idle"
+
+    /// Live status for the companion watch app. `ended` is the session that just stopped.
+    private func sendWatchStatus(ended: Pipeline? = nil) {
+        var m: [String: AnyHashable] = ["type": "status", "running": pipeline != nil,
+                                        "heat": ProcessInfo.processInfo.thermalState.rawValue]
+        if let p = pipeline ?? ended {
+            m["swings"] = p.summary.swings
+            m["secs"] = Int(Date().timeIntervalSince(startedAt))
+        }
+        if let p = pipeline { m["phase"] = p.phase }
+        let level = UIDevice.current.batteryLevel
+        if level >= 0 { m["battery"] = Int((level * 100).rounded()) }
+        WatchLink.shared.send(m)
     }
 
     private func heatColor(_ s: ProcessInfo.ThermalState) -> UIColor {
@@ -453,6 +483,9 @@ final class CaptureViewController: UIViewController {
         savedTempo.isHidden = tempo == nil
         if Prefs.haptics { UINotificationFeedbackGenerator().notificationOccurred(.success) }
         if Prefs.sound { AudioServicesPlaySystemSound(1104) }
+        var watch: [String: AnyHashable] = ["type": "swing", "n": number]
+        if let tempo { watch["tempo"] = tempo }
+        WatchLink.shared.send(watch)
         savedCard.transform = CGAffineTransform(translationX: 0, y: 16)
         UIView.animate(withDuration: 0.22, delay: 0, options: .curveEaseOut) {
             self.savedCard.alpha = 1
@@ -501,6 +534,8 @@ final class CaptureViewController: UIViewController {
         pipeline = nil
         tick?.invalidate()
         phaseTick?.invalidate()
+        watchPhase = "idle"
+        sendWatchStatus(ended: current)
         phaseStrip.phase = "idle"
         setButton(running: false)
         startStop.isEnabled = false
