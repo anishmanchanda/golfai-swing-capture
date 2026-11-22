@@ -141,8 +141,32 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate, HKWorkout
 
 struct ContentView: View {
     @EnvironmentObject var m: WatchModel
+    @Environment(\.isLuminanceReduced) private var dimmed   // Always On, wrist down
+    @State private var autoStarted = false
 
     var body: some View {
+        Group { if dimmed { dimmedView } else { fullView } }
+            .onAppear {
+                // Opening the app starts the golf workout, so it stays frontmost and in Always On
+                // like the Workout app until "Stay awake" is turned off.
+                guard !autoStarted else { return }
+                autoStarted = true
+                if !m.awake { m.toggleAwake() }
+            }
+    }
+
+    /// Always On: only what can be read at a glance; no buttons.
+    private var dimmedView: some View {
+        VStack(spacing: 2) {
+            if m.running { Text(clock).font(.caption.monospacedDigit()).foregroundStyle(.secondary) }
+            Text("\(m.swings)")
+                .font(.system(size: 60, weight: .medium, design: .rounded).monospacedDigit())
+            Text(m.running ? (m.phase == "idle" ? "Watching" : m.phase.capitalized) : "Not recording")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private var fullView: some View {
         ScrollView {
             VStack(spacing: 6) {
                 HStack {
