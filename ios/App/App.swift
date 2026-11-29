@@ -76,6 +76,11 @@ final class CaptureViewController: UIViewController {
     private let topText = Look.label("", Look.font(15, .medium))
     private let heatDot = UIView()
     private let gear = UIButton(type: .system)
+    private let pauseButton = UIButton(type: .system) // top left while recording from the camera
+    private let pausedCard = UIView()
+    private let pausedDetail = Look.label("", Look.font(14, .regular), Look.secondary)
+    private var pausedAt: Date?
+    private var pausedTotal: TimeInterval = 0
     private let history = UIButton(type: .system) // the "Sessions" handle at the bottom; a swipe up opens it too
     private let startStop = UIButton(type: .custom)
     private let phaseStrip = PhaseStrip()
@@ -142,7 +147,7 @@ final class CaptureViewController: UIViewController {
     // MARK: Layout
 
     private func buildViews() {
-        for v in [previewHost, areaView, topPill, gear, history, savedCard, replayCard, phaseStrip, startStop] {
+        for v in [previewHost, areaView, topPill, gear, pauseButton, history, savedCard, replayCard, phaseStrip, startStop, pausedCard] {
             v.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(v)
         }
@@ -162,6 +167,47 @@ final class CaptureViewController: UIViewController {
         gear.backgroundColor = UIColor.white.withAlphaComponent(0.94)
         gear.layer.cornerRadius = 20
         gear.addAction(UIAction { [weak self] _ in self?.showSettings() }, for: .touchUpInside)
+
+        pauseButton.setImage(UIImage(systemName: "pause.fill", withConfiguration: UIImage.SymbolConfiguration(pointSize: 16, weight: .semibold)), for: .normal)
+        pauseButton.tintColor = Look.text
+        pauseButton.backgroundColor = UIColor.white.withAlphaComponent(0.94)
+        pauseButton.layer.cornerRadius = 20
+        pauseButton.accessibilityLabel = "Pause"
+        pauseButton.isHidden = true
+        pauseButton.addAction(UIAction { [weak self] _ in self?.pauseOrResume() }, for: .touchUpInside)
+
+        Look.card(pausedCard)
+        pausedCard.isHidden = true
+        let pausedTitle = Look.label("Paused", Look.font(20, .semibold))
+        var viewConfig = UIButton.Configuration.filled()
+        viewConfig.title = "View swings"
+        viewConfig.baseBackgroundColor = Look.green
+        viewConfig.cornerStyle = .capsule
+        let viewSwings = UIButton(configuration: viewConfig)
+        viewSwings.addAction(UIAction { [weak self] _ in self?.showCurrentSwings() }, for: .touchUpInside)
+        var resumeConfig = UIButton.Configuration.gray()
+        resumeConfig.title = "Resume"
+        resumeConfig.cornerStyle = .capsule
+        let resumeButton = UIButton(configuration: resumeConfig)
+        resumeButton.addAction(UIAction { [weak self] _ in self?.pauseOrResume() }, for: .touchUpInside)
+        let pausedStack = UIStackView(arrangedSubviews: [pausedTitle, pausedDetail, viewSwings, resumeButton])
+        pausedStack.axis = .vertical
+        pausedStack.alignment = .fill
+        pausedStack.spacing = 10
+        pausedStack.setCustomSpacing(18, after: pausedDetail)
+        pausedTitle.textAlignment = .center
+        pausedDetail.textAlignment = .center
+        pausedDetail.numberOfLines = 0
+        pausedStack.translatesAutoresizingMaskIntoConstraints = false
+        pausedCard.addSubview(pausedStack)
+        NSLayoutConstraint.activate([
+            pausedStack.leadingAnchor.constraint(equalTo: pausedCard.leadingAnchor, constant: 20),
+            pausedStack.trailingAnchor.constraint(equalTo: pausedCard.trailingAnchor, constant: -20),
+            pausedStack.topAnchor.constraint(equalTo: pausedCard.topAnchor, constant: 20),
+            pausedStack.bottomAnchor.constraint(equalTo: pausedCard.bottomAnchor, constant: -20),
+            viewSwings.heightAnchor.constraint(equalToConstant: 46),
+            resumeButton.heightAnchor.constraint(equalToConstant: 46),
+        ])
 
         var handle = UIButton.Configuration.plain()
         handle.image = UIImage(systemName: "chevron.compact.up", withConfiguration: UIImage.SymbolConfiguration(pointSize: 15, weight: .bold))
@@ -222,6 +268,13 @@ final class CaptureViewController: UIViewController {
             heatDot.widthAnchor.constraint(equalToConstant: 10),
             heatDot.heightAnchor.constraint(equalToConstant: 10),
 
+            pauseButton.topAnchor.constraint(equalTo: safe.topAnchor, constant: 12),
+            pauseButton.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
+            pauseButton.widthAnchor.constraint(equalToConstant: 40),
+            pauseButton.heightAnchor.constraint(equalToConstant: 40),
+            pausedCard.centerXAnchor.constraint(equalTo: safe.centerXAnchor),
+            pausedCard.centerYAnchor.constraint(equalTo: safe.centerYAnchor),
+            pausedCard.widthAnchor.constraint(equalToConstant: 280),
             gear.topAnchor.constraint(equalTo: safe.topAnchor, constant: 12),
             gear.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -16),
             gear.widthAnchor.constraint(equalToConstant: 40),
@@ -423,6 +476,10 @@ final class CaptureViewController: UIViewController {
         peakHeat = ProcessInfo.processInfo.thermalState
         current.onSwingSaved = { [weak self] number, clip, tempo in self?.swingSaved(number, clip, tempo) }
         setButton(running: true)
+        pausedTotal = 0
+        pausedAt = nil
+        pauseButton.isHidden = camera == nil // pause is for the live camera, not the video-file tests
+        setPauseIcon(paused: false)
         UIView.animate(withDuration: 0.22) { self.phaseStrip.alpha = 1 }
         tick = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.refresh() }
         phaseTick = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
@@ -442,13 +499,80 @@ final class CaptureViewController: UIViewController {
         if level >= 0 { pipeline.batteryPct = Double(level) * 100 } // iOS reports this in steps of about 5%
         let heat = ProcessInfo.processInfo.thermalState
         if heat.rawValue > peakHeat.rawValue { peakHeat = heat }
-        let seconds = Int(Date().timeIntervalSince(startedAt))
+        let seconds = Int(activeSeconds)
         let swings = pipeline.summary.swings
+        if pausedAt != nil {
+            let clock = String(format: "%d:%02d", seconds / 60, seconds % 60)
+            showTop("Paused  ·  \(clock)  ·  \(swings) \(swings == 1 ? "swing" : "swings")", color: Look.secondary)
+            pausedDetail.text = "\(swings) \(swings == 1 ? "swing" : "swings") so far  ·  \(clock) filmed"
+            sendWatchStatus()
+            return
+        }
         let battery = level >= 0 ? "  ·  \(Int((level * 100).rounded()))%" : ""
         let clock = String(format: "%d:%02d", seconds / 60, seconds % 60)
         showTop("\(clock)  ·  \(swings) \(swings == 1 ? "swing" : "swings")\(battery)", heat: true)
         heatDot.backgroundColor = heatColor(heat)
         sendWatchStatus()
+    }
+
+    // MARK: Pause
+
+    /// Seconds filmed, without time spent paused.
+    private var activeSeconds: TimeInterval {
+        Date().timeIntervalSince(startedAt) - pausedTotal - (pausedAt.map { Date().timeIntervalSince($0) } ?? 0)
+    }
+
+    private func setPauseIcon(paused: Bool) {
+        pauseButton.setImage(UIImage(systemName: paused ? "play.fill" : "pause.fill",
+                                     withConfiguration: UIImage.SymbolConfiguration(pointSize: 16, weight: .semibold)), for: .normal)
+        pauseButton.accessibilityLabel = paused ? "Resume" : "Pause"
+    }
+
+    /// Pause stops the camera (saving battery) once any clip still being finished is saved; the swings so far
+    /// can then be viewed. Resume carries on in the same session.
+    private func pauseOrResume() {
+        guard let current = pipeline, let source = camera else { return }
+        if let at = pausedAt {
+            pausedTotal += Date().timeIntervalSince(at)
+            pausedAt = nil
+            pausedCard.isHidden = true
+            setPauseIcon(paused: false)
+            current.resume()
+            source.start()
+            UIView.animate(withDuration: 0.22) { self.phaseStrip.alpha = 1 }
+            refresh()
+            return
+        }
+        guard !current.isPaused else { return }
+        pauseButton.isEnabled = false
+        showTop("Pausing…", color: Look.secondary)
+        current.pause { [weak self] in
+            source.stop(then: {
+                DispatchQueue.main.async {
+                    guard let self, self.pipeline === current else { return }
+                    self.pauseButton.isEnabled = true
+                    self.pausedAt = Date()
+                    self.setPauseIcon(paused: true)
+                    self.phaseStrip.phase = "idle"
+                    self.phaseStrip.alpha = 0
+                    self.pausedCard.isHidden = false
+                    self.refresh()
+                }
+            })
+        }
+    }
+
+    private func showCurrentSwings() {
+        guard let current = pipeline, presentedViewController == nil else { return }
+        guard let session = SavedSession.load(current.dir), !session.swings.isEmpty else {
+            pausedDetail.text = "No swings saved yet."
+            return
+        }
+        let nav = UINavigationController(rootViewController: SessionViewController(session))
+        nav.navigationBar.tintColor = Look.green
+        let close = UIBarButtonItem(systemItem: .done, primaryAction: UIAction { [weak nav] _ in nav?.dismiss(animated: true) })
+        nav.viewControllers.first?.navigationItem.rightBarButtonItem = close
+        present(nav, animated: true)
     }
 
     // MARK: Apple Watch
@@ -461,9 +585,9 @@ final class CaptureViewController: UIViewController {
                                         "heat": ProcessInfo.processInfo.thermalState.rawValue]
         if let p = pipeline ?? ended {
             m["swings"] = p.summary.swings
-            m["secs"] = Int(Date().timeIntervalSince(startedAt))
+            m["secs"] = Int(activeSeconds)
         }
-        if let p = pipeline { m["phase"] = p.phase }
+        if let p = pipeline { m["phase"] = pausedAt != nil ? "paused" : p.phase }
         let level = UIDevice.current.batteryLevel
         if level >= 0 { m["battery"] = Int((level * 100).rounded()) }
         WatchLink.shared.send(m)
@@ -536,6 +660,9 @@ final class CaptureViewController: UIViewController {
         phaseTick?.invalidate()
         watchPhase = "idle"
         sendWatchStatus(ended: current)
+        pausedAt = nil
+        pauseButton.isHidden = true
+        pausedCard.isHidden = true
         phaseStrip.phase = "idle"
         setButton(running: false)
         startStop.isEnabled = false

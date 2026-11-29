@@ -336,6 +336,9 @@ public final class SwingDetector {
         max(abs(f.hips.x - addressHipX), abs(f.hips.y - addressHipY)) / torso
     }
 
+    /// Forget any swing in progress, after a pause: the rule must see a fresh still address.
+    public func restart() { reset() }
+
     private func reset() {
         state = .seek
         lows.removeAll()

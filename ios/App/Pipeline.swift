@@ -24,6 +24,13 @@ final class Pipeline {
     private var finished = false
     private var frameMs: [Int64] = [] // every frame's time, for real frame numbers in swings.json
     private var currentPhase = "idle"
+    // Pause: frames are ignored while paused. A clip still waiting for its last frames finishes before the pause starts.
+    private var paused = false
+    private var pausePending: (() -> Void)?
+    private var resumeMs: Int64 = 0        // clips never start before the last resume (the first frame after it is a keyframe)
+    private var resumeNext = false
+    private var pausedUs: Int64 = 0        // time spent paused, left out of the filmed time and frame rates
+    private var pausedAtUs: Int64?
 
     /// For the UI: called on the main queue after each swing clip is saved (number, file, tempo).
     var onSwingSaved: ((Int, URL, Double?) -> Void)?
@@ -33,7 +40,7 @@ final class Pipeline {
     var summary: (seconds: Double, swings: Int, tempos: [Double], fullMb: Double) {
         lock.lock(); defer { lock.unlock() }
         let saved = results.filter { $0.clip != nil }
-        return (Double(newestPtsUs - (firstPtsUs ?? newestPtsUs)) / 1e6, saved.count, saved.compactMap { $0.swing.tempo }, Double(totalBytes) / 1e6)
+        return (Double(newestPtsUs - (firstPtsUs ?? newestPtsUs) - pausedUs) / 1e6, saved.count, saved.compactMap { $0.swing.tempo }, Double(totalBytes) / 1e6)
     }
 
     private(set) var framesSeen = 0, framesDropped = 0, framesAnalysed = 0, poseRuns = 0, lostClips = 0, totalBytes = 0
@@ -93,15 +100,21 @@ final class Pipeline {
     func feed(_ pixels: CVPixelBuffer, pts: CMTime) {
         let ptsUs = Int64(pts.seconds * 1_000_000)
         lock.lock()
-        if finished { lock.unlock(); return }
+        if finished || paused { lock.unlock(); return }
         if firstPtsUs == nil { firstPtsUs = ptsUs }
+        let keyframe = resumeNext
+        if resumeNext {
+            resumeNext = false
+            resumeMs = (ptsUs - firstPtsUs!) / 1000
+            if let at = pausedAtUs { pausedUs += max(0, ptsUs - at); pausedAtUs = nil }
+        }
         frameMs.append((ptsUs - firstPtsUs!) / 1000)
         framesSeen += 1
         let takePose = !poseBusy
         if takePose { poseBusy = true } else { framesDropped += 1 }
         lock.unlock()
 
-        encode(pixels, pts: pts)
+        encode(pixels, pts: pts, keyframe: keyframe)
         guard takePose else { return }
         poseQueue.async { [self] in
             analyse(pixels, ptsUs: ptsUs)
@@ -114,11 +127,12 @@ final class Pipeline {
 
     func noteDroppedByCamera() { lock.lock(); framesDropped += 1; lock.unlock() }
 
-    private func encode(_ pixels: CVPixelBuffer, pts: CMTime) {
+    private func encode(_ pixels: CVPixelBuffer, pts: CMTime, keyframe: Bool = false) {
         if encoder == nil { encoder = makeEncoder(CVPixelBufferGetWidth(pixels), CVPixelBufferGetHeight(pixels)) }
         guard let encoder else { return }
+        let props = keyframe ? [kVTEncodeFrameOptionKey_ForceKeyFrame: kCFBooleanTrue] as CFDictionary : nil
         VTCompressionSessionEncodeFrame(encoder, imageBuffer: pixels, presentationTimeStamp: pts, duration: .invalid,
-                                        frameProperties: nil, infoFlagsOut: nil) { [weak self] status, _, sample in
+                                        frameProperties: props, infoFlagsOut: nil) { [weak self] status, _, sample in
             if status == noErr, let sample { self?.onEncoded(sample) }
         }
     }
@@ -152,8 +166,55 @@ final class Pipeline {
         let newestMs = (newestPtsUs - (firstPtsUs ?? ptsUs)) / 1000
         let ready = waiting.filter { $0.swing.clipEndMs <= newestMs }
         waiting.removeAll { $0.swing.clipEndMs <= newestMs }
+        let pauseNow = pausePending != nil && waiting.isEmpty ? pausePending : nil
+        if pauseNow != nil { beginPause() }
         lock.unlock()
         for item in ready { writer.async { self.writeClip(item.swing, test: item.test) } }
+        if let pauseNow { pauseDone(pauseNow) }
+    }
+
+    // MARK: Pause
+
+    /// Stops taking frames once any clip still waiting for frames is complete, writes swings.json,
+    /// then calls `then` on the main queue. The session's clips can be viewed while paused.
+    func pause(then: @escaping () -> Void) {
+        lock.lock()
+        guard !paused, !finished else { lock.unlock(); DispatchQueue.main.async(execute: then); return }
+        if waiting.isEmpty {
+            beginPause()
+            lock.unlock()
+            pauseDone(then)
+        } else {
+            pausePending = then
+            lock.unlock()
+        }
+    }
+
+    /// Takes frames again. The swing rule starts fresh, and no clip reaches back before this moment.
+    func resume() {
+        poseQueue.async { [self] in
+            detector.restart()
+            lock.lock()
+            currentPhase = detector.phase
+            paused = false
+            resumeNext = true
+            lock.unlock()
+        }
+    }
+
+    var isPaused: Bool { lock.lock(); defer { lock.unlock() }; return paused || pausePending != nil }
+
+    private func beginPause() { // call with the lock held
+        paused = true
+        pausePending = nil
+        pausedAtUs = newestPtsUs
+    }
+
+    private func pauseDone(_ then: @escaping () -> Void) {
+        writer.async { // after any clip queued before it
+            self.writeResult()
+            DispatchQueue.main.async(execute: then)
+        }
     }
 
     // MARK: Pose
@@ -225,7 +286,7 @@ final class Pipeline {
     private func writeClip(_ swing: DetectedSwing, test: Bool) {
         lock.lock()
         let base = firstPtsUs ?? 0
-        let entries = buffer.from(base + swing.clipStartMs * 1000, to: base + swing.clipEndMs * 1000)
+        let entries = buffer.from(base + max(swing.clipStartMs, resumeMs) * 1000, to: base + swing.clipEndMs * 1000)
         let number = swingCount + 1
         if test { testClips += 1 }
         let tests = testClips
@@ -300,6 +361,7 @@ final class Pipeline {
     private func writeResult() {
         lock.lock()
         let ms = (newestPtsUs - (firstPtsUs ?? newestPtsUs)) / 1000
+        let activeMs = ms - pausedUs / 1000
         let swings = results
         let seen = framesSeen, runs = poseRuns, bytes = totalBytes
         let used = startBattery.flatMap { start in batteryPct.map { start - $0 } }
@@ -307,9 +369,9 @@ final class Pipeline {
         lock.unlock()
         let result = SessionResult(
             video: videoName,
-            fps: ms > 0 ? Double(seen) * 1000 / Double(ms) : nil,
+            fps: activeMs > 0 ? Double(seen) * 1000 / Double(activeMs) : nil,
             durationMs: ms,
-            device: DeviceReport(model: Pipeline.model, fpsProcessed: ms > 0 ? Double(runs) * 1000 / Double(ms) : nil,
+            device: DeviceReport(model: Pipeline.model, fpsProcessed: activeMs > 0 ? Double(runs) * 1000 / Double(activeMs) : nil,
                                  batteryUsedPct: used, fullVideoMb: Double(bytes) / 1e6),
             swings: swings
         )
